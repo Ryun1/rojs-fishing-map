@@ -1,4 +1,4 @@
-import type { LatLon } from './types';
+import type { LatLon, Sector, Spot } from './types';
 
 export const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
 
@@ -36,4 +36,24 @@ export function F(kmh: number): string {
 /* Map projection, the same one used to draw the coastline paths (tools/map.md). */
 export function mapXY(lat: number, lon: number): [number, number] {
   return [(lon + 28.68) * Math.cos(38.5 * Math.PI / 180) * 1000, (38.70 - lat) * 1000];
+}
+
+/* Degrees from direction d to sector s = [from, to] (clockwise); 0 when inside. */
+export function sectorDist(d: number, s: Sector): number {
+  const w = (s[1] - s[0] + 360) % 360, off = (d - s[0] + 360) % 360;
+  return off <= w ? 0 : Math.min(off - w, 360 - off);
+}
+/* Share of open-sea wave height that reaches the spot from direction d. */
+export function exposure(spot: Spot, d: number | null | undefined, windWave: boolean): number {
+  if (d == null || isNaN(d)) return 0.6;
+  let dOpen = 180;
+  spot.open.forEach((s) => { dOpen = Math.min(dOpen, sectorDist(d, s)); });
+  if (dOpen === 0) return 1;
+  const inCh = spot.channel.some((s) => sectorDist(d, s) <= 5);
+  return Math.max(1 - dOpen / 45, inCh ? (windWave ? 0.5 : 0.3) : 0, 0.15);
+}
+export function windRel(spot: Spot, from: number | null | undefined): string {
+  if (from == null) return '';
+  const a = angDiff(from, spot.face);
+  return a <= 60 ? 'onshore' : (a >= 120 ? 'offshore' : 'cross-shore');
 }
