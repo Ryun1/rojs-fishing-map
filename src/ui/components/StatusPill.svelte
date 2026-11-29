@@ -2,6 +2,9 @@
   import { app, refresh } from '../store.svelte';
 
   const none = $derived(app.source === 'live' && !app.live && !app.loading);
+  /* The name starts with the visible text (WCAG 2.5.3), then the full status and what pressing does. */
+  const label = $derived(app.loading ? app.statusShort + '. Loading the forecast'
+    : app.statusShort + '. ' + app.status.text + '. Refresh the forecast');
 
   /* Stays enabled while loading (aria-disabled), so a focused pill keeps focus through the refresh. */
   function press(): void {
@@ -9,9 +12,9 @@
   }
 </script>
 
-<!-- The pill shows a short form; the full status is its accessible name and tooltip. -->
+<!-- The pill shows a short form; the full status is in its accessible name and tooltip. -->
 <button id="status" type="button" class="pill" class:stale={app.status.stale} class:none aria-disabled={app.loading}
-  aria-busy={app.loading} aria-label={app.status.text} title={app.status.text} onclick={press}>
+  aria-busy={app.loading} aria-label={label} title={app.status.text} onclick={press}>
   <svg class:spin={app.loading} viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7" /><path d="M21 4v5h-5" /></svg>
   <span class="st">{app.statusShort}</span>
 </button>

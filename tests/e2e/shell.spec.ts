@@ -66,7 +66,7 @@ test.describe('status pill', () => {
     await page.goto('app.html');
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Forecast 09:00');
-    await expect(s).toHaveAttribute('aria-label', 'Forecast loaded 09:00');
+    await expect(s).toHaveAttribute('aria-label', 'Forecast 09:00. Forecast loaded 09:00. Refresh the forecast');
     await expect(s).toHaveAttribute('title', 'Forecast loaded 09:00');
     await expect(s).not.toHaveClass(/\bstale\b/);
   });
@@ -79,7 +79,8 @@ test.describe('status pill', () => {
     await page.goto('app.html');
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Forecast 30 h old');
-    await expect(s).toHaveAttribute('aria-label', 'Forecast from Mon 10:00, 30 h old');
+    await expect(s).toHaveAttribute('aria-label', 'Forecast 30 h old. Forecast from Mon 10:00, 30 h old. Refresh the forecast');
+    await expect(s).toHaveAttribute('title', 'Forecast from Mon 10:00, 30 h old');
     await expect(s).toHaveClass(/\bstale\b/);
     await expect(page.getByText('Could not reach Open-Meteo, so the forecast saved on this phone 30 h ago is shown.')).toBeVisible();
     await expect(page.locator('.banner')).toHaveClass(/\bwarn\b/);
@@ -89,7 +90,7 @@ test.describe('status pill', () => {
     await mockNetwork(page, 'offline');
     await page.goto('app.html');
     await expect(page.locator('#status .st')).toHaveText('No forecast');
-    await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast');
+    await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast. No forecast. Refresh the forecast');
     await expect(page.getByText('Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.')).toBeVisible();
   });
 
@@ -117,6 +118,7 @@ test.describe('status pill during a load', () => {
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Loading…');
     await expect(s).toHaveAttribute('aria-disabled', 'true');
+    await expect(s).toHaveAccessibleName('Loading…. Loading the forecast');
     await s.focus();
     await page.keyboard.press('Enter');
     await expect(s).toBeFocused();
