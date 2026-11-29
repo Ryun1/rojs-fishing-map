@@ -152,3 +152,14 @@ export function factorRows(r: Score | Unscored, _month: number, sp: Species): Fa
     value: key === 'cond' ? (['temp', 'wave', 'tide'] as (keyof Adj)[]).reduce((t, k) => t + Math.round(s.adj[k] * 100), 0) : Math.round(s.f[key] * 100)
   }));
 }
+
+/** A whole number with its sign, using a real minus sign: "+3", "−2", "0". */
+export function signed(n: number): string {
+  return n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
+}
+
+/** Sea temperature against its 1991-2020 normal for the date, in words. */
+export function anomText(a: number | null | undefined): string {
+  if (a == null) return 'temperature unknown';
+  return Math.abs(a) < 1 ? 'about normal for the date' : Math.abs(a).toFixed(1) + ' °C ' + (a > 0 ? 'warmer' : 'cooler') + ' than normal';
+}
