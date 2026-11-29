@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { roving } from '../a11y';
   import { go, route, tabOf, type TabId } from '../router.svelte';
 
   type Tab = { id: TabId; label: string; path: string; icon: Snippet };
@@ -13,7 +12,7 @@
   const active = $derived(tabOf(route));
   let list: HTMLElement;
 
-  /* Arrow keys move the tab stop around; when the screen changes, the selected tab is the only stop again. */
+  /* Roving tabindex: the selected tab is the only tab stop. */
   $effect(() => {
     const a = active;
     list.querySelectorAll<HTMLElement>('[role=tab]').forEach(b => { b.tabIndex = b.id === 'tab-' + a ? 0 : -1; });
@@ -24,6 +23,17 @@
     go(t.path);
     window.scrollTo(0, 0);
   }
+
+  /* Automatic activation, as legacy: arrows (wrapping), Home and End move focus and open that tab. */
+  function onkeydown(e: KeyboardEvent): void {
+    const i = tabs.findIndex(t => t.id === active);
+    const j = ({ ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 } as Record<string, number>)[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    const t = tabs[(j + tabs.length) % tabs.length];
+    open(t);
+    document.getElementById('tab-' + t.id)?.focus();
+  }
 </script>
 
 {#snippet forecastIcon()}<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /><path d="M12 3v7M9 7l3 3 3-3" />{/snippet}
@@ -32,10 +42,10 @@
 {#snippet aboutIcon()}<circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" />{/snippet}
 
 <nav class="tabbar" aria-label="Sections">
-  <div class="tabs" role="tablist" bind:this={list} use:roving={{ items: '[role=tab]', cols: 0 }}>
+  <div class="tabs" role="tablist" bind:this={list}>
     {#each tabs as t (t.id)}
       <button type="button" role="tab" id="tab-{t.id}" aria-controls="panel" aria-selected={active === t.id}
-        tabindex={active === t.id ? 0 : -1} onclick={() => open(t)}>
+        tabindex={active === t.id ? 0 : -1} onclick={() => open(t)} {onkeydown}>
         <svg viewBox="0 0 24 24" aria-hidden="true">{@render t.icon()}</svg>{t.label}
       </button>
     {/each}

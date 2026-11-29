@@ -26,17 +26,27 @@ test.describe('tabs', () => {
     }
   });
 
-  test('arrow keys move focus along the tabs and Enter opens one', async ({ page }) => {
+  test('arrow keys, Home and End move focus and open the tab, as legacy', async ({ page }) => {
     await page.goto('app.html');
-    await page.getByRole('tab', { name: 'Forecast' }).focus();
+    const tab = (name: string) => page.getByRole('tab', { name });
+    const opened = async (name: string, hash: RegExp) => {
+      await expect(tab(name)).toBeFocused();
+      await expect(tab(name)).toHaveAttribute('aria-selected', 'true');
+      await expect(tab(name)).toHaveAttribute('tabindex', '0');
+      await expect(page.locator('[role=tab][tabindex="0"]')).toHaveCount(1);
+      await expect(page).toHaveURL(hash);
+    };
+    await tab('Forecast').focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('tab', { name: 'Fish' })).toBeFocused();
+    await opened('Fish', /#\/fish$/);
     await page.keyboard.press('End');
-    await expect(page.getByRole('tab', { name: 'About' })).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/about$/);
-    await expect(page.getByRole('tab', { name: 'About' })).toHaveAttribute('tabindex', '0');
-    await expect(page.getByRole('tab', { name: 'Forecast' })).toHaveAttribute('tabindex', '-1');
+    await opened('About', /#\/about$/);
+    await page.keyboard.press('ArrowRight');
+    await opened('Forecast', /#\/$/);
+    await page.keyboard.press('ArrowLeft');
+    await opened('About', /#\/about$/);
+    await page.keyboard.press('Home');
+    await opened('Forecast', /#\/$/);
   });
 
   test('back returns to the previous tab, and old hashes still open their screen', async ({ page }) => {
@@ -55,7 +65,9 @@ test.describe('status pill', () => {
     await mockNetwork(page, 'calm');
     await page.goto('app.html');
     const s = page.locator('#status');
-    await expect(s.locator('.st')).toHaveText('Forecast loaded 09:00');
+    await expect(s.locator('.st')).toHaveText('Forecast 09:00');
+    await expect(s).toHaveAttribute('aria-label', 'Forecast loaded 09:00');
+    await expect(s).toHaveAttribute('title', 'Forecast loaded 09:00');
     await expect(s).not.toHaveClass(/\bstale\b/);
   });
 
@@ -66,15 +78,18 @@ test.describe('status pill', () => {
     await mockNetwork(page, 'offline');
     await page.goto('app.html');
     const s = page.locator('#status');
-    await expect(s.locator('.st')).toHaveText('Forecast from Mon 10:00, 30 h old');
+    await expect(s.locator('.st')).toHaveText('Forecast 30 h old');
+    await expect(s).toHaveAttribute('aria-label', 'Forecast from Mon 10:00, 30 h old');
     await expect(s).toHaveClass(/\bstale\b/);
     await expect(page.getByText('Could not reach Open-Meteo, so the forecast saved on this phone 30 h ago is shown.')).toBeVisible();
+    await expect(page.locator('.banner')).toHaveClass(/\bwarn\b/);
   });
 
   test('says there is no forecast when offline with nothing saved', async ({ page }) => {
     await mockNetwork(page, 'offline');
     await page.goto('app.html');
     await expect(page.locator('#status .st')).toHaveText('No forecast');
+    await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast');
     await expect(page.getByText('Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.')).toBeVisible();
   });
 
@@ -83,13 +98,54 @@ test.describe('status pill', () => {
     await mockNetwork(page, 'calm');
     await page.goto('app.html');
     const s = page.locator('#status');
-    await expect(s.locator('.st')).toHaveText('Forecast loaded 09:00');
+    await expect(s.locator('.st')).toHaveText('Forecast 09:00');
     await s.focus();
     await page.keyboard.press('Enter');
     await expect(page.getByText('Forecast updated: wind and waves for the next 7 days.')).toBeVisible();
     await expect(s).toBeFocused();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe('status');
   });
+});
+
+test.describe('status pill during a load', () => {
+  test('a press while the automatic load runs does nothing and keeps focus', async ({ page }) => {
+    await freeze(page, '2026-11-24T10:00:00Z');
+    let release = (): void => {};
+    const gate = new Promise<void>(r => { release = r; });
+    const net = await mockNetwork(page, 'calm', [], { gate });
+    await page.goto('app.html');
+    const s = page.locator('#status');
+    await expect(s.locator('.st')).toHaveText('Loading…');
+    await expect(s).toHaveAttribute('aria-disabled', 'true');
+    await s.focus();
+    await page.keyboard.press('Enter');
+    await expect(s).toBeFocused();
+    await expect(page.locator('.banner')).toHaveCount(0);
+    release();
+    await expect(s.locator('.st')).toHaveText('Forecast 09:00');
+    await expect(s).toBeFocused();
+    await expect(page.locator('.banner')).toHaveCount(0);
+    expect(net.hits()).toBe(1);
+  });
+});
+
+test.describe('top bar', () => {
+  for (const width of [390, 360]) {
+    test('stays one line at ' + width + ' px', async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await freeze(page, '2026-11-24T10:00:00Z');
+      await mockNetwork(page, 'calm');
+      await page.goto('app.html');
+      await expect(page.locator('#status .st')).toHaveText('Forecast 09:00');
+      const h1 = await page.locator('header h1').boundingBox();
+      const pill = await page.locator('#status').boundingBox();
+      /* 26 px type at line-height 1: one line is 26 px tall. */
+      expect(h1!.height).toBeLessThanOrEqual(27);
+      expect(pill!.height).toBeLessThanOrEqual(46);
+      expect(h1!.x + h1!.width).toBeLessThanOrEqual(pill!.x);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
 });
 
 test.describe('theme', () => {

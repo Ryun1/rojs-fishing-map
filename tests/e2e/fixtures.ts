@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import type { Live, Warning } from '../../src/engine/conditions';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 
@@ -13,17 +13,24 @@ export function fixtureFor(kind: Exclude<NetKind, 'offline'>): Live {
 }
 
 /* Serves Open-Meteo marine and weather and the IPMA warnings from the engine fixtures, shaped like the real responses
-   (one object per spot, each with an `hourly` block). 'offline' fails every request. */
-export async function mockNetwork(page: Page, kind: NetKind, warnings: Warning[] = []): Promise<void> {
+   (one object per spot, each with an `hourly` block). 'offline' fails every request. With `gate`, Open-Meteo answers
+   only once it resolves, so a test can act while a load is in flight. `hits` counts the Open-Meteo marine requests. */
+export async function mockNetwork(page: Page, kind: NetKind, warnings: Warning[] = [], opts: { gate?: Promise<unknown> } = {}): Promise<{ hits: () => number }> {
   const fx = kind === 'offline' ? null : fixtureFor(kind);
-  const serve = (body: unknown) => (route: import('@playwright/test').Route) =>
-    fx ? route.fulfill({ json: body, headers: { 'access-control-allow-origin': '*' } }) : route.abort('internetdisconnected');
+  let marine = 0;
+  const serve = (body: unknown, gated = true) => async (route: Route) => {
+    if (route.request().url().includes('marine-api')) marine++;
+    if (gated && opts.gate) await opts.gate;
+    return fx ? route.fulfill({ json: body, headers: { 'access-control-allow-origin': '*' } }) : route.abort('internetdisconnected');
+  };
   await page.route('https://marine-api.open-meteo.com/**', serve(fx ? fx.m.map(h => ({ hourly: h })) : null));
   await page.route('https://api.open-meteo.com/**', serve(fx ? fx.w.map(h => ({ hourly: h })) : null));
-  await page.route('https://api.ipma.pt/**', serve(warnings));
+  await page.route('https://api.ipma.pt/**', serve(warnings, false));
+  return { hits: () => marine };
 }
 
-/* Fixes the page's clock (fake timers: the 20 s tick only runs when the test advances time). */
+/* Starts the page's clock at `iso`. Time then runs on as normal (and the 20 s tick with it); use page.clock.pauseAt
+   to hold it still. */
 export async function freeze(page: Page, iso: string): Promise<void> {
   await page.clock.install({ time: new Date(iso) });
 }

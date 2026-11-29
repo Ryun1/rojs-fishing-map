@@ -1,5 +1,5 @@
-import { beforeEach, expect, test } from 'vitest';
-import { app, condCtx, io, refresh, restore, setNow, setPrefs, setWhen, useForecast, useManual } from '../../src/ui/store.svelte';
+import { beforeEach, expect, test, vi } from 'vitest';
+import { app, condCtx, DEFAULT_MANUAL, io, refresh, restore, setNow, setPrefs, setWhen, shortStatus, useForecast, useManual } from '../../src/ui/store.svelte';
 import { LIVE_KEY, PREFS_KEY, WARN_KEY } from '../../src/engine/live';
 import { FIXTURES, liveFixture, WARN } from '../engine/fixtures';
 
@@ -32,7 +32,9 @@ let storage: ReturnType<typeof memStorage>;
 beforeEach(() => {
   storage = memStorage();
   io.storage = () => storage;
-  Object.assign(app, { source: 'live', live: null, warn: null, warnAt: null, loading: false, loadMsg: null, tideOverride: null, fish: '', len: 3, gps: null });
+  io.fetch = offlineFetch;
+  Object.assign(app, { source: 'live', live: null, warn: null, warnAt: null, loading: false, loadMsg: null, loadFailed: false, tideOverride: null,
+    fish: '', len: 3, gps: null, theme: 'system', spot: 'madalena', manual: { ...DEFAULT_MANUAL } });
   setWhen(T12);
   app.now = T12;
 });
@@ -99,6 +101,7 @@ test('explicit failed load switches back to the saved forecast', async () => {
   expect(app.tideOverride).toBeNull();
   expect(app.loading).toBe(false);
   expect(app.loadMsg).toContain('saved on this phone');
+  expect(app.loadFailed).toBe(true);
   app.source = 'manual';
   await refresh(false);
   expect(app.source).toBe('manual');
@@ -130,8 +133,7 @@ test('auto load keeps manual', async () => {
 test('warnings load on their own and their failure is swallowed', async () => {
   io.fetch = onlineFetch([redWarn(), { ...redWarn(), idAreaAviso: 'AOC' }]);
   await refresh(false);
-  await Promise.resolve();
-  expect(app.warn).toHaveLength(1);
+  await vi.waitFor(() => expect(app.warn).toHaveLength(1));
   expect(app.warnAt).not.toBeNull();
   expect(JSON.parse(storage.getItem(WARN_KEY) ?? '{}').list).toHaveLength(1);
   const fx = calm();
@@ -153,4 +155,28 @@ test('week is null in manual mode and a week of days otherwise', () => {
   expect(app.source).toBe('live');
   expect(app.tideOverride).toBeNull();
   expect(app.week).toHaveLength(7);
+});
+
+test('a load already in flight makes refresh do nothing', async () => {
+  const f = vi.fn(onlineFetch());
+  io.fetch = f as unknown as typeof fetch;
+  app.loading = true;
+  await refresh(true);
+  expect(f).not.toHaveBeenCalled();
+  expect(app.loadMsg).toBeNull();
+  app.loading = false;
+  await refresh(true);
+  expect(f).toHaveBeenCalledTimes(3);
+  expect(app.loadFailed).toBe(false);
+});
+
+test('the pill has a short form of the status', () => {
+  const at = T12 - 20 * 60000;
+  expect(shortStatus('live', { ...calm(), at }, T12, false)).toMatch(/^Forecast \d\d:\d\d$/);
+  expect(shortStatus('live', { ...calm(), at: T12 - 30 * 3600000 }, T12, false)).toBe('Forecast 30 h old');
+  expect(shortStatus('manual', calm(), T12, false)).toBe('Your values');
+  expect(shortStatus('live', null, T12, true)).toBe('Loading…');
+  expect(shortStatus('live', null, T12, false)).toBe('No forecast');
+  app.live = { ...calm(), at };
+  expect(app.statusShort).toBe(shortStatus('live', app.live, app.now, false));
 });

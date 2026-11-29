@@ -18,5 +18,5 @@
   }
   .name { display: flex; flex-direction: column; min-width: 0; }
   .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  h1 { font-size: 26px; line-height: 1; }
+  h1 { font-size: 26px; line-height: 1; white-space: nowrap; }
 </style>

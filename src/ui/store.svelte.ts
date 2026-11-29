@@ -8,7 +8,7 @@ import {
   fetchLive, fetchWarnings, loadFailMessage, loadPrefs, restoreLive, restoreWarn, saveLive, savePrefs, saveWarn, statusText,
   type Len, type Prefs,
 } from '../engine/live';
-import { whenAt } from '../engine/time';
+import { hmLocal, whenAt } from '../engine/time';
 import type { TideState, When } from '../engine/types';
 
 export type Source = 'live' | 'manual';
@@ -38,6 +38,8 @@ class AppState {
   loading = $state(false);
   /** The message from the last load (legacy #livemsg); null hides it. */
   loadMsg = $state<string | null>(null);
+  /** True when `loadMsg` reports a failed load (the banner shows it as a warning). */
+  loadFailed = $state(false);
   gps = $state.raw<{ lat: number; lon: number } | null>(null);
   theme = $state<Theme>('system');
   /** Wall clock, refreshed by the 20 s tick; drives the status age and the week view's first day. */
@@ -55,6 +57,15 @@ class AppState {
   /** The status pill: same rules as legacy setStatus. */
   status: { text: string; stale: boolean } = $derived(statusText(
     this.source === 'manual' ? 'manual' : this.live ? 'live' : 'none', this.live ? this.live.at : 0, this.now, this.loading));
+  /** The pill's short form of `status.text`, so the top bar stays one line. */
+  statusShort: string = $derived(shortStatus(this.source, this.live, this.now, this.loading));
+}
+
+export function shortStatus(source: Source, live: Live | null, nowMs: number, loading: boolean): string {
+  if (source === 'manual') return 'Your values';
+  if (!live) return loading ? 'Loading…' : 'No forecast';
+  const age = (nowMs - live.at) / 60000;
+  return age < 90 ? 'Forecast ' + hmLocal(live.at) : 'Forecast ' + Math.round(age / 60) + ' h old';
 }
 
 export const app = new AppState();
@@ -115,9 +126,11 @@ export function restore(nowMs = Date.now()): void {
   app.fish = p.fish; app.len = p.len; app.theme = p.theme;
 }
 
-/** Load the forecast (legacy loadLive). An automatic load never replaces typed values; an explicit one (Refresh) does. */
+/** Load the forecast (legacy loadLive). An automatic load never replaces typed values; an explicit one (Refresh) does.
+    Does nothing while a load is already in flight. */
 export async function refresh(explicit: boolean): Promise<void> {
-  if (explicit) app.loadMsg = 'Loading the forecast for every spot…';
+  if (app.loading) return;
+  if (explicit) { app.loadMsg = 'Loading the forecast for every spot…'; app.loadFailed = false; }
   app.loading = true;
   /* Warnings come separately; if IPMA can't be reached the last saved list stays. */
   fetchWarnings(io.fetch).then(list => {
@@ -134,6 +147,7 @@ export async function refresh(explicit: boolean): Promise<void> {
     if (explicit || app.source !== 'manual') { app.source = 'live'; app.tideOverride = null; }
     app.loading = false;
     app.loadMsg = explicit ? 'Forecast updated: wind and waves for the next 7 days.' : null;
+    app.loadFailed = false;
   } catch {
     app.loading = false;
     /* With a saved forecast, a failed load still puts it back in use, unless typed values are in use and nobody asked. */
@@ -141,6 +155,7 @@ export async function refresh(explicit: boolean): Promise<void> {
       app.source = 'live';
       if (explicit) app.tideOverride = null;
     }
+    app.loadFailed = true;
     app.loadMsg = loadFailMessage(app.source === 'manual' ? 'manual' : app.live ? 'live' : 'none', app.live, Date.now());
   }
 }

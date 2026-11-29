@@ -16,7 +16,7 @@
 
 <TopBar />
 {#if app.loadMsg}
-  <Banner ondismiss={() => { app.loadMsg = null; }}>{app.loadMsg}</Banner>
+  <Banner tone={app.loadFailed ? 'warn' : 'info'} ondismiss={() => { app.loadMsg = null; }}>{app.loadMsg}</Banner>
 {/if}
 <main>
   <div id="panel" role="tabpanel" aria-labelledby="tab-{tabOf(route)}" tabindex="-1">
