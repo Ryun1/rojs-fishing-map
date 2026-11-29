@@ -6377,6 +6377,253 @@
    "2026-11-24T23:30Z|lajes|sargo": "Through the day at Lajes do PicoAll dayGood07:00–16:30White seabream 71Good000612182422:30–23:00 Good, White seabream 28DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayGood07:00–16:30White seabream 64Good000612182422:30–23:00 Good, White seabream 25DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|ponta|sargo": "Through the day at Ponta da IlhaAll dayGood07:00–16:30White seabream 76Good000612182422:30–23:00 Good, White seabream 30DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time."
+  },
+  "weekData7": [
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "date": "2026-11-24",
+    "k": 0,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "date": "2026-11-25",
+    "k": 1,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "date": "2026-11-26",
+    "k": 2,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "date": "2026-11-27",
+    "k": 3,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 28,
+    "date": "2026-11-28",
+    "k": 4,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 29,
+    "date": "2026-11-29",
+    "k": 5,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 30,
+    "date": "2026-11-30",
+    "k": 6,
+    "row": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  ],
+  "nextStretch7": {
+   "2026-11-27T10:00Z|madalena": "Good until midnight",
+   "2026-11-27T10:00Z|saoroque": "Good until midnight",
+   "2026-11-27T10:00Z|lajes": "Good until midnight",
+   "2026-11-27T10:00Z|calheta": "Good until midnight",
+   "2026-11-27T10:00Z|ponta": "Good until midnight"
   }
  },
  "mid": {
@@ -12757,6 +13004,253 @@
    "2026-11-24T23:30Z|lajes|sargo": "Through the day at Lajes do PicoAll dayPoor07:00–16:30White seabream 73Poor000612182422:30–23:00 Poor, White seabream 29DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayFair07:00–16:30White seabream 64Fair000612182422:30–23:00 Fair, White seabream 26DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|ponta|sargo": "Through the day at Ponta da IlhaAll dayFair07:00–16:30White seabream 77Fair000612182422:30–23:00 Fair, White seabream 31DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time."
+  },
+  "weekData7": [
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "date": "2026-11-24",
+    "k": 0,
+    "row": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "date": "2026-11-25",
+    "k": 1,
+    "row": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "date": "2026-11-26",
+    "k": 2,
+    "row": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "date": "2026-11-27",
+    "k": 3,
+    "row": [
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 28,
+    "date": "2026-11-28",
+    "k": 4,
+    "row": [
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 29,
+    "date": "2026-11-29",
+    "k": 5,
+    "row": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 30,
+    "date": "2026-11-30",
+    "k": 6,
+    "row": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "nextStretch7": {
+   "2026-11-27T10:00Z|madalena": "Fair until 19:00",
+   "2026-11-27T10:00Z|saoroque": "Fair until midnight",
+   "2026-11-27T10:00Z|lajes": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|calheta": "Fair until midnight",
+   "2026-11-27T10:00Z|ponta": "Fair until midnight"
   }
  },
  "rough": {
@@ -19137,6 +19631,253 @@
    "2026-11-24T23:30Z|lajes|sargo": "Through the day at Lajes do PicoAll dayUnsafeNo standout window for White seabream on this date.000612182422:30–23:00 Unsafe, White seabream 0DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayUnsafeNo standout window for White seabream on this date.000612182422:30–23:00 Unsafe, White seabream 0DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|ponta|sargo": "Through the day at Ponta da IlhaAll dayUnsafeNo standout window for White seabream on this date.000612182422:30–23:00 Unsafe, White seabream 0DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time."
+  },
+  "weekData7": [
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "date": "2026-11-24",
+    "k": 0,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "date": "2026-11-25",
+    "k": 1,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "date": "2026-11-26",
+    "k": 2,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "date": "2026-11-27",
+    "k": 3,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 28,
+    "date": "2026-11-28",
+    "k": 4,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 29,
+    "date": "2026-11-29",
+    "k": 5,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 30,
+    "date": "2026-11-30",
+    "k": 6,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   }
+  ],
+  "nextStretch7": {
+   "2026-11-27T10:00Z|madalena": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|saoroque": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|lajes": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|calheta": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|ponta": "No Good or Fair hours left on this day"
   }
  },
  "long": {
@@ -25517,6 +26258,253 @@
    "2026-11-24T23:30Z|lajes|sargo": "Through the day at Lajes do Pico00:00–07:00Fair07:00–19:00Good19:00–00:00Fair07:00–16:30White seabream 74Good000612182422:30–23:00 Fair, White seabream 29DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayGood07:00–16:30White seabream 65Good000612182422:30–23:00 Good, White seabream 26DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|ponta|sargo": "Through the day at Ponta da Ilha00:00–07:00Fair07:00–19:00Good19:00–00:00Fair07:00–16:30White seabream 77Good000612182422:30–23:00 Fair, White seabream 31DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time."
+  },
+  "weekData7": [
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "date": "2026-11-24",
+    "k": 0,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "date": "2026-11-25",
+    "k": 1,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "date": "2026-11-26",
+    "k": 2,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "date": "2026-11-27",
+    "k": 3,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 28,
+    "date": "2026-11-28",
+    "k": 4,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 29,
+    "date": "2026-11-29",
+    "k": 5,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 30,
+    "date": "2026-11-30",
+    "k": 6,
+    "row": [
+     [
+      3,
+      2,
+      3
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  ],
+  "nextStretch7": {
+   "2026-11-27T10:00Z|madalena": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|saoroque": "Fair until 19:00",
+   "2026-11-27T10:00Z|lajes": "Good until 19:00",
+   "2026-11-27T10:00Z|calheta": "Good until midnight",
+   "2026-11-27T10:00Z|ponta": "Good until 19:00"
   }
  },
  "mid_warn": {
@@ -31897,6 +32885,253 @@
    "2026-11-24T23:30Z|lajes|sargo": "Through the day at Lajes do PicoAll dayPoor07:00–16:30White seabream 73Poor000612182422:30–23:00 Poor, White seabream 29DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayPoor07:00–16:30White seabream 64Poor000612182422:30–23:00 Poor, White seabream 26DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|ponta|sargo": "Through the day at Ponta da IlhaAll dayPoor07:00–16:30White seabream 77Poor000612182422:30–23:00 Poor, White seabream 31DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time."
+  },
+  "weekData7": [
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "date": "2026-11-24",
+    "k": 0,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "date": "2026-11-25",
+    "k": 1,
+    "row": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "date": "2026-11-26",
+    "k": 2,
+    "row": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "date": "2026-11-27",
+    "k": 3,
+    "row": [
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 28,
+    "date": "2026-11-28",
+    "k": 4,
+    "row": [
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 29,
+    "date": "2026-11-29",
+    "k": 5,
+    "row": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "y": 2026,
+    "m": 11,
+    "d": 30,
+    "date": "2026-11-30",
+    "k": 6,
+    "row": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "nextStretch7": {
+   "2026-11-27T10:00Z|madalena": "Fair until 19:00",
+   "2026-11-27T10:00Z|saoroque": "Fair until midnight",
+   "2026-11-27T10:00Z|lajes": "No Good or Fair hours left on this day",
+   "2026-11-27T10:00Z|calheta": "Fair until midnight",
+   "2026-11-27T10:00Z|ponta": "Fair until midnight"
   }
  }
 }

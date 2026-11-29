@@ -99,7 +99,12 @@ function capture({ spec, times, withTide }) {
     for (const fish of ['', 'barracuda']) timeline['2026-11-24|' + sp.id + '|' + fish] = J(P.dayTimeline(sp, i, 2026, 11, 24, fish));
   });
   const week = J(P.weekData());
-  return { cond, score, forecast: { rankSpots: rank, dayTimeline: timeline, nextStretch: next, weekData: week, summary, besttimes: best } };
+  // Nine-day fixture (2026-11-23 for 216 h) so weekData covers all seven days; mid (and mid_warn) vary the wave by day.
+  const vary = spec.vary;
+  st.live = window.picoTest.liveFixture(Date.UTC(2026, 10, 23, 0), 216, (s, h) => (vary ? Object.assign({}, v, { wave: 0.4 + 0.15 * ((h / 24) | 0) }) : v));
+  const week7 = J(P.weekData()), next7 = {}, w7 = P.whenAt(Date.UTC(2026, 10, 27, 10));
+  P.SPOTS.forEach((sp, i) => { next7['2026-11-27T10:00Z|' + sp.id] = P.nextStretch(sp, i, w7); });
+  return { cond, score, forecast: { rankSpots: rank, dayTimeline: timeline, nextStretch: next, weekData: week, summary, besttimes: best, weekData7: week7, nextStretch7: next7 } };
 }
 
 const fmt = (o) => JSON.stringify(o, null, 1) + '\n';
@@ -115,7 +120,7 @@ try {
 
   const cond = {}, score = {}, forecast = {};
   for (const [name, f] of Object.entries(FIXTURES)) {
-    const spec = f.base ? Object.assign({}, FIXTURES[f.base], { warn: f.warn }) : f;
+    const spec = f.base ? Object.assign({}, FIXTURES[f.base], { warn: f.warn, vary: f.base === 'mid' }) : Object.assign({}, f, { vary: name === 'mid' });
     const r = await page.evaluate(capture, { spec, times: TIMES, withTide: false });
     cond[name] = r.cond; score[name] = r.score; forecast[name] = r.forecast;
   }
