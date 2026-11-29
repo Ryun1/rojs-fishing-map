@@ -3,8 +3,15 @@
 
   const none = $derived(app.source === 'live' && !app.live && !app.loading);
   /* The name starts with the visible text (WCAG 2.5.3), then the full status and what pressing does. */
-  const label = $derived(app.loading ? app.statusShort + '. Loading the forecast'
-    : app.statusShort + '. ' + app.status.text + '. Refresh the forecast');
+  const label = $derived(statusLabel(app.statusShort, app.status.text, app.loading));
+
+  /* Parts joined with '. ', a trailing ellipsis dropped, the full text left out when it repeats the short one.
+     "Loading…" alone becomes just "Loading the forecast", which still starts with the visible word. */
+  function statusLabel(short: string, full: string, loading: boolean): string {
+    const s = short.replace(/…$/, '');
+    if (loading) return s === 'Loading' ? 'Loading the forecast' : s + '. Loading the forecast';
+    return [s, full === short ? '' : full.replace(/…$/, ''), 'Refresh the forecast'].filter(Boolean).join('. ');
+  }
 
   /* Stays enabled while loading (aria-disabled), so a focused pill keeps focus through the refresh. */
   function press(): void {

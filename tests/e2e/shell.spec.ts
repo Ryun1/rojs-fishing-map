@@ -90,7 +90,7 @@ test.describe('status pill', () => {
     await mockNetwork(page, 'offline');
     await page.goto('app.html');
     await expect(page.locator('#status .st')).toHaveText('No forecast');
-    await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast. No forecast. Refresh the forecast');
+    await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast. Refresh the forecast');
     await expect(page.getByText('Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.')).toBeVisible();
   });
 
@@ -118,7 +118,7 @@ test.describe('status pill during a load', () => {
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Loading…');
     await expect(s).toHaveAttribute('aria-disabled', 'true');
-    await expect(s).toHaveAccessibleName('Loading…. Loading the forecast');
+    await expect(s).toHaveAccessibleName('Loading the forecast');
     await s.focus();
     await page.keyboard.press('Enter');
     await expect(s).toBeFocused();
