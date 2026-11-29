@@ -1,4 +1,46 @@
 <script lang="ts">
+  import { ANNOUNCE_ID, announce } from './a11y';
+  import Banner from './components/Banner.svelte';
+  import TabBar from './components/TabBar.svelte';
+  import TopBar from './components/TopBar.svelte';
+  import { route, tabOf } from './router.svelte';
+  import About from './screens/About.svelte';
+  import FishList from './screens/FishList.svelte';
+  import Home from './screens/Home.svelte';
+  import Spot from './screens/Spot.svelte';
+  import Week from './screens/Week.svelte';
+  import { app } from './store.svelte';
+
+  $effect(() => { if (app.loadMsg) announce(app.loadMsg); });
 </script>
 
-<h1>Pico Fishing Forecast</h1>
+<TopBar />
+{#if app.loadMsg}
+  <Banner ondismiss={() => { app.loadMsg = null; }}>{app.loadMsg}</Banner>
+{/if}
+<main>
+  <div id="panel" role="tabpanel" aria-labelledby="tab-{tabOf(route)}" tabindex="-1">
+    {#if route.name === 'spot'}
+      <Spot />
+    {:else if route.name === 'fish'}
+      <FishList />
+    {:else if route.name === 'week'}
+      <Week />
+    {:else if route.name === 'about'}
+      <About />
+    {:else}
+      <Home />
+    {/if}
+  </div>
+</main>
+<TabBar />
+<div id={ANNOUNCE_ID} class="sr-only" aria-live="polite"></div>
+
+<style>
+  main {
+    max-width: 880px; margin: 0 auto;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+  }
+  #panel:focus { outline: none; }
+</style>

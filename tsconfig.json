@@ -13,5 +13,5 @@
     "types": ["node", "svelte", "vite/client"]
   },
   "exclude": ["node_modules", "dist", "docs", "tools"],
-  "include": ["src/**/*.ts", "src/**/*.svelte", "tests/engine/**/*.ts", "tests/e2e/**/*.ts", "*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.svelte", "tests/engine/**/*.ts", "tests/ui/**/*.ts", "tests/e2e/**/*.ts", "*.ts"]
 }
