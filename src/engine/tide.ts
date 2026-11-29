@@ -1,4 +1,4 @@
-import type { Tide, TideExtreme } from './types';
+import type { Tide } from './types';
 
 type TideCon = [string, number, number, number, number, number, number, number, number, string];
 type Nodal = Record<string, [number, number]>;
@@ -59,23 +59,15 @@ export function tideExtremes(fromMs: number, toMs: number): { t: number; h: numb
   return out;
 }
 
-/* Memo for tideAt: extremes for a six-hour bucket, spanning 14 h before it to 26 h after its end, which covers
-   every m in the bucket (tideAt reads m - 14 h to m + 26 h). Least recently used, at most 64 buckets. */
-const BUCKET = 21600000, CACHE_MAX = 64;
-const extremesCache = new Map<number, { t: number; h: number; high: boolean }[]>();
-function cachedExtremes(m: number) {
-  const key = Math.floor(m / BUCKET), hit = extremesCache.get(key);
-  if (hit) { extremesCache.delete(key); extremesCache.set(key, hit); return hit; }
-  const start = key * BUCKET, ex = tideExtremes(start - 14 * 3600000, start + 6 * 3600000 + 26 * 3600000);
-  extremesCache.set(key, ex);
-  if (extremesCache.size > CACHE_MAX) extremesCache.delete(extremesCache.keys().next().value as number);
-  return ex;
-}
-/* Tide at a spot: lag shifts Horta's curve later by that many minutes. */
-export function tideAt(utc: number, lag: number): Tide | null {
-  const L = (lag || 0) * 60000, m = utc - L;
-  const ex = cachedExtremes(m);
-  let prev: TideExtreme & { high: boolean } | null = null, nxt: TideExtreme & { high: boolean } | null = null, i: number;
+/* Memo for tideAt, keyed on the exact m = utc - lag in ms, so a hit returns exactly what the unmemoised function
+   would. Least recently used, at most TIDE_CACHE_MAX entries. Cached results are deep-frozen and shared, so callers
+   must treat them as immutable (writes throw in strict mode). */
+const TIDE_CACHE_MAX = 2048;
+const tideCache = new Map<number, Tide | null>();
+export function tideCacheSize(): number { return tideCache.size; }
+function tideCompute(m: number, L: number): Tide | null {
+  const ex = tideExtremes(m - 14 * 3600000, m + 26 * 3600000);
+  let prev: { t: number; h: number; high: boolean } | null = null, nxt: { t: number; h: number; high: boolean } | null = null, i: number;
   for (i = 0; i < ex.length; i++) { if (ex[i].t <= m) prev = ex[i]; else if (!nxt) nxt = ex[i]; }
   if (!prev || !nxt) return null;
   const st = m - prev.t < 1800000 ? (prev.high ? 'high' : 'low') : (nxt.t - m <= 1800000 ? (nxt.high ? 'high' : 'low') : (nxt.high ? 'rising' : 'falling'));
@@ -84,6 +76,21 @@ export function tideAt(utc: number, lag: number): Tide | null {
     const k = ex[i].high ? 'high' : 'low';
     if (ex[i].t > m && !next[k]) next[k] = { t: ex[i].t + L, h: ex[i].h };
   }
-  return { state: st, next, level: tideHeight(m) };
+  if (next.high) Object.freeze(next.high);
+  if (next.low) Object.freeze(next.low);
+  return Object.freeze({ state: st, next: Object.freeze(next), level: tideHeight(m) });
+}
+/* Tide at a spot: lag shifts Horta's curve later by that many minutes. */
+export function tideAt(utc: number, lag: number): Tide | null {
+  const L = (lag || 0) * 60000, m = utc - L;
+  if (tideCache.has(m)) {
+    const hit = tideCache.get(m) as Tide | null;
+    tideCache.delete(m); tideCache.set(m, hit);
+    return hit;
+  }
+  const r = tideCompute(m, L);
+  tideCache.set(m, r);
+  if (tideCache.size > TIDE_CACHE_MAX) tideCache.delete(tideCache.keys().next().value as number);
+  return r;
 }
 /* TIDE END */

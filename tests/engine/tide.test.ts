@@ -38,3 +38,39 @@ test('tideAt is stable across repeated calls (memo)', () => {
   const t = Date.UTC(2026, 10, 24, 7, 45);
   expect(tideAt(t, 20)).toEqual(tideAt(t, 20));
 });
+
+import { readFileSync } from 'node:fs';
+import { tideCacheSize } from '../../src/engine/tide';
+
+function legacyTideAt(): (utc: number, lag: number) => unknown {
+  const html = readFileSync('index.html', 'utf8');
+  const code = html.slice(html.indexOf('/* TIDE START'), html.indexOf('/* TIDE END */'));
+  return new Function(code + '\nreturn tideAt;')() as (utc: number, lag: number) => unknown;
+}
+
+test('tideAt equals the legacy function off-grid, on first call and on cache hit', () => {
+  const legacy = legacyTideAt();
+  const start = Date.UTC(2026, 9, 20);
+  let n = 0;
+  for (let t = start; t < start + 24 * 864e5; t += 17 * 60000) {
+    for (const lag of [0, 5, 13, 20, 35]) {
+      const want = legacy(t, lag);
+      expect(tideAt(t, lag)).toEqual(want);
+      expect(tideAt(t, lag)).toEqual(want);
+      n++;
+    }
+  }
+  expect(n).toBeGreaterThanOrEqual(2000);
+}, 120000);
+
+test('tideAt results are frozen so the cache cannot be corrupted', () => {
+  const r = tideAt(Date.UTC(2026, 10, 24, 7, 45), 0)!;
+  expect(Object.isFrozen(r)).toBe(true);
+  expect(Object.isFrozen(r.next)).toBe(true);
+  expect(() => { (r as { level: number }).level = 0; }).toThrow();
+});
+
+test('tide cache is bounded (LRU)', () => {
+  for (let i = 0; i < 2100; i++) tideAt(Date.UTC(2027, 0, 1) + i * 60000, 0);
+  expect(tideCacheSize()).toBe(2048);
+});

@@ -23,3 +23,22 @@ test('sun, moon and phase', () => {
   expect(phaseOf(0, s.rise, s.set)).toBe('night');
   expect(moonInfo(2026, 11, 24)).toMatch(/% lit, .*tide/);
 });
+
+import { readFileSync } from 'node:fs';
+
+test('sunTimes and moonInfo match the legacy code and goldens', () => {
+  const html = readFileSync('index.html', 'utf8');
+  const code = html.slice(html.indexOf('var AZF'), html.indexOf('function km('));
+  const legacy = new Function('clamp', code + '\nreturn { sunTimes: sunTimes, moonInfo: moonInfo };')(
+    (x: number, a: number, b: number) => Math.min(b, Math.max(a, x)),
+  ) as { sunTimes: typeof sunTimes; moonInfo: typeof moonInfo };
+  // golden cond.json (rounded to 6 dp): madalena, key 2026-11-24T00:30Z = local 2026-11-23
+  const s = sunTimes(2026, 11, 23, 38.53622, -28.53302);
+  expect(Math.round(s.rise * 1e6) / 1e6).toBe(464.26129);
+  expect(Math.round(s.set * 1e6) / 1e6).toBe(1057.428372);
+  for (const [y, m, d] of [[2026, 11, 24], [2026, 6, 21], [2027, 3, 28], [2026, 10, 25], [2028, 2, 29]]) {
+    expect(sunTimes(y, m, d, 38.5, -28.4)).toEqual(legacy.sunTimes(y, m, d, 38.5, -28.4));
+    expect(moonInfo(y, m, d)).toBe(legacy.moonInfo(y, m, d));
+  }
+  expect(moonInfo(2026, 11, 24)).toBe(legacy.moonInfo(2026, 11, 24));
+});
