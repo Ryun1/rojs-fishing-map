@@ -21,9 +21,11 @@ The engine is good and the app is accurate. The UI has hit the limits of how it 
 5. **Self-host the fonts** with `@fontsource` packages, so they work offline on first install. Today they come from Google Fonts at runtime.
 6. **Use hash routing** (`#/`, `#/spot/madalena`, `#/fish/sargo`, `#/week`, `#/about`). It works on any static host, needs no server rewrites, and the existing tab links already use hashes.
 7. **Keep saved data across the upgrade.** The localStorage keys `pico-live-v1`, `pico-warn-v1` and `pico-prefs-v1` keep their names and shapes, so an installed phone keeps its saved forecast and preferences.
-8. **Deploy with GitHub Pages via a GitHub Actions workflow that builds `dist/` (call).** The current host isn't recorded in the repo. If it's Netlify or Cloudflare Pages instead, only the deploy task changes.
+8. **Deploy with GitHub Pages via a GitHub Actions workflow that builds `dist/`.** Confirmed by the owner on 2026-11-29. The app must keep working when served from a project subpath (`https://<user>.github.io/rojs-fishing-map/`): relative asset paths (`base: './'`), hash routes, and a service worker and manifest scoped to `./`. At cutover, the repo's Pages source must be set to "GitHub Actions".
 
 ## 3. Information architecture
+
+Mock-up approved by the owner on 2026-11-29: https://claude.ai/artifact/YU4ScKRejF1DjtCF6uK6kn (Home light, dark and no-forecast; Spot). Build to it.
 
 One question drives the home screen: **where should I fish, and when?** It covers both "right now on the rocks" and "planning tonight for the week": the time bar defaults to now, and moving it turns the same screen into a planner.
 
