@@ -26,5 +26,5 @@
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^3.2.7"
   },
-  "private": "true"
+  "private": true
 }
