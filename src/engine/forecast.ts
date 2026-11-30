@@ -245,6 +245,8 @@ export type FishDay = {
   date: string;
   /** True when the forecast covers any spot in any half hour of the day's 05:00 to 23:00 (even if every one is Unsafe). */
   covered: boolean;
+  /** False only for today once every one of its half hours from 05:00 to 23:00 is over. */
+  remaining: boolean;
   best: { spot: Spot; utc: number; score: number; level: number } | null;
 };
 
@@ -254,12 +256,13 @@ export type FishDay = {
 export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverride?: TideState | null): FishDay[] {
   const sp = speciesById(fishId);
   return weekDates(nowMs).map(({ y, m, d }): FishDay => {
-    const out: FishDay = { date: isoDate(y, m, d), covered: false, best: null };
+    const out: FishDay = { date: isoDate(y, m, d), covered: false, remaining: false, best: null };
     const whens: When[] = [];
     for (let utc = localMidnight(y, m, d), end = localMidnight(y, m, d + 1); utc < end; utc += HALF) {
       const w = whenAt(utc);
       if (w.t >= 300 && w.t < 1380) whens.push(w);
     }
+    out.remaining = whens.some((w) => w.utc + HALF > nowMs);
     SPOTS.forEach((s, i) => whens.forEach((w) => {
       const c = spotCond(s, i, w, ctx);
       if (!rated(c)) return;

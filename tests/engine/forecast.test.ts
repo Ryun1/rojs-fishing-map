@@ -355,6 +355,21 @@ test('fishWeek says whether the forecast covers each day', () => {
   bad.forEach(d => { expect(d.covered).toBe(true); expect(d.best).toBe(null); });
 });
 
+test('fishWeek marks today when none of its half hours are left', () => {
+  const ctx = live(weekLive());
+  /* 00:00 UTC on the 25th is 23:00 on the 24th in the Azores: the last half hour (22:30 local) has just ended. */
+  const late = fishWeek('sargo', ctx, Date.UTC(2026, 10, 25, 0));
+  expect(late[0].date).toBe('2026-11-24');
+  expect(late[0].remaining).toBe(false);
+  expect(late[0].best).toBe(null);
+  late.slice(1).forEach(d => expect(d.remaining).toBe(true));
+  /* At 22:45 local the 22:30 half hour is in progress. */
+  const lastOne = fishWeek('sargo', ctx, Date.UTC(2026, 10, 24, 23, 45));
+  expect(lastOne[0].remaining).toBe(true);
+  expect(whenAt(lastOne[0].best!.utc).t).toBe(22 * 60 + 30);
+  fishWeek('sargo', ctx, NOW).forEach(d => expect(d.remaining).toBe(true));
+});
+
 test('fishWeek perf', () => {
   const L = weekLive((s, h) => ({ ...CALM, wave: 0.2 + 0.01 * (h % 7) + s * 0.001 }));
   const t0 = performance.now();

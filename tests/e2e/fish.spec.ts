@@ -148,6 +148,15 @@ test.describe('fish', () => {
     await expect(days(page).first().locator('.time')).toHaveText(hmLocal(fd.best.utc));
   });
 
+  test('late in the evening today says "No time left today"', async ({ page }) => {
+    /* 00:00 UTC on the 25th is 23:00 on the 24th in the Azores. */
+    await open(page, 'mid', '#/fish/sargo', '2026-11-25T00:00:00Z');
+    await expect(days(page)).toHaveCount(7);
+    await expect(days(page).first()).toHaveText(/^Tue 24 Nov.*No time left today$/);
+    await expect(days(page).first().getByRole('button')).toHaveCount(0);
+    await expect(days(page).nth(1).getByRole('button')).toHaveCount(1);
+  });
+
   test('tapping a day row opens that spot at that day and time', async ({ page }) => {
     await open(page, 'mid', '#/fish/sargo');
     const fd = fishWeek('sargo', ctxFor('mid'), Date.parse(AT10))[1];

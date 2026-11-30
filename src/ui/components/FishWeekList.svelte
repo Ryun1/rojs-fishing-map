@@ -76,7 +76,7 @@
             {:else}
               <div class="row none">
                 <span class="day">{dayLabel(date(fd.date))}</span>
-                <span class="sr-only">{': '}</span><span class="where">{fd.covered ? 'Not fishable' : 'No forecast'}</span>
+                <span class="sr-only">{': '}</span><span class="where">{!fd.remaining ? 'No time left today' : fd.covered ? 'Not fishable' : 'No forecast'}</span>
               </div>
             {/if}
           </li>
