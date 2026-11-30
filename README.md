@@ -10,7 +10,7 @@ An installable PWA giving a fishing forecast for Pico, Azores: which spot to fis
 | `src/engine/` | The forecast engine, pure TypeScript with no DOM: conditions, ratings, species scores, sun and moon, and the tide calculation for Horta (`tide.ts`) |
 | `src/ui/` | The Svelte app: store, hash routes (`#/`, `#/spot/<id>`, `#/fish`, `#/week`, `#/about`), screens, components and the theme (`theme.css`) |
 | `data/` | Spots, species and the sea temperature normal (see `CLAUDE.md` for which tools generate what) |
-| `img/` | Species photos (crops of own catch photos, location/date metadata removed). The moray has no photo; it is a drawing in the app (`src/ui/components/FishPic.svelte`) |
+| `img/` | Species photos (crops of own catch photos, location/date metadata removed). Six fish have a photo; the others are drawings in the app (`src/ui/fish-drawings.ts`, from the legacy app) |
 | `public/` | Copied into the build as is: the app icons `icon-192.png` and `icon-512.png` |
 | `vite.config.ts` | Build config, including the generated service worker and web manifest (`vite-plugin-pwa`) |
 | `tests/` | Vitest unit tests (`engine/`, `ui/`), Playwright screen tests (`e2e/`), golden outputs from the legacy app (`golden/`) and the legacy app itself (`legacy/index.html`, not shipped) |
@@ -20,8 +20,8 @@ An installable PWA giving a fishing forecast for Pico, Azores: which spot to fis
 
 - **Home** (`#/`): the time bar at the top picks when. Choose a day from the seven-day strip, drag the slider through the day, or press Now, Dawn or Dusk. The "3 h · Any fish" button sets the window length (1 to 6 hours) and the fish to rate for. The map marks each spot's rating for that window, with the wind and sea arrows; **Use my location** under the map draws your position, picks the nearest spot when you are within 30 km, and makes sun times use your position. Below are the verdict and the spots ranked best first, each card with its rating, the best fish and its worst moment.
 - **Spot** (`#/spot/<id>`): one spot's conditions, why it has its rating, the likely fish with each score broken down, and "Through the day": fishability, the chosen fish's best windows, the tide curve, sunrise and sunset, with a slider that moves the shared time.
-- **Week** (`#/week`): every spot for each part of each of the next 7 days. Tap a box to open that day, spot and time.
-- **Fish** (`#/fish`, `#/fish/<id>`): every fish with how much it is in season this month and its best spot at the chosen time; one fish shows its season by month and its best time on each of the next 7 days.
+- **Week** (`#/week`): one row per spot and one column for each of the next 7 days, each box split into morning, afternoon and evening. Tap a box to open that day, spot and time.
+- **Fish** (`#/fish`, `#/fish/<id>`): every fish with how much it is in season this month and its best spot at the chosen time; one fish shows its season by month and its best time on each of the next 7 days. The lizardfish has no landings curve, so its season is a flat guess: it says "No season data" and comes last when fish are ranked by season.
 - **About** (`#/about`): typed what-if values instead of the forecast, the theme, and the sources.
 
 A spot is rated by its worst half hour in the window. An orange or red sea warning makes every spot Unsafe; a yellow sea warning makes spots open to the swell Unsafe and the rest no better than Poor; any wind warning makes every spot no better than Poor. The forecast is saved on the phone, so the app still works offline and shows how old the forecast is.
