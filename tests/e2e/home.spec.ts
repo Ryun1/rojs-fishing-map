@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { SPOTS } from '../../src/engine/data';
 import { LEVELS, spotCond, type CondCtx, type Live } from '../../src/engine/conditions';
 import { rankSpots, summary } from '../../src/engine/forecast';
+import { moonInfo } from '../../src/engine/sky';
 import { summaryParts } from '../../src/engine/text';
 import { whenAt } from '../../src/engine/time';
 import { WARN } from '../engine/fixtures';
@@ -131,12 +132,55 @@ test.describe('home', () => {
     await expect(verdict(page).locator('.eyebrow')).toHaveText('Now · your own values');
   });
 
+  /* Legacy #sunline's moon phase, under the time bar's buttons; one line at 360 px for every phase of a month. */
+  test('the moon phase shows under the time bar, on one line at 360 px through a whole month', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await mockNetwork(page, 'offline');
+    await freeze(page, NOV);
+    await page.goto('./?test');
+    const moon = page.locator('.timebar .moon');
+    await expect(moon).toHaveText(moonInfo(2026, 11, 24));
+    for (let k = 0; k < 30; k++) {
+      const utc = Date.UTC(2026, 11, 1 + k, 12);
+      await page.evaluate(u => { const a = (window as unknown as { pico: { app: { when: number; followNow: boolean } } }).pico.app; a.when = u; a.followNow = false; }, utc);
+      const d = new Date(utc);
+      await expect(moon).toHaveText(moonInfo(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()));
+      const fit = await moon.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().height < 20);
+      expect(fit, await moon.innerText()).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
   test('a yellow sea warning shows the IPMA banner', async ({ page }) => {
     await mockNetwork(page, 'mid', WARN);
     await freeze(page, NOV);
     await page.goto('./');
     await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
     await expect(page.locator('.warnnote')).toHaveCount(0);
+  });
+
+  /* The warnings are app-wide: once each, on the week (under the top bar) and on a spot (top of its content). */
+  test('the IPMA banner and warnings note show on the week and on a spot, once each', async ({ page }) => {
+    await mockNetwork(page, 'mid', WARN);
+    await freeze(page, NOV);
+    await page.goto('./#/week');
+    await expect(page.locator('.warnbanner')).toHaveCount(1);
+    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
+    await page.goto('./#/spot/madalena');
+    await expect(page.locator('.warnbanner')).toHaveCount(1);
+    await expect(page.locator('.spot .body .warnbanner')).toBeVisible();
+    await page.goto('./#/');
+    await expect(page.locator('.warnbanner')).toHaveCount(1);
+  });
+
+  test('the warnings note shows on the week and on a spot when the warnings are missing', async ({ page }) => {
+    await savedForecast(page, 'mid', Date.UTC(2026, 10, 24, 9));
+    await open(page, 'offline', NOV, './#/week');
+    await expect(page.locator('.warnnote')).toHaveCount(1);
+    await expect(page.locator('.warnnote')).toHaveText('Official warnings not checked.');
+    await page.goto('./#/spot/lajes');
+    await expect(page.locator('.spot .body .warnnote')).toHaveText('Official warnings not checked.');
+    await expect(page.locator('.warnnote')).toHaveCount(1);
   });
 
   test('warnings note when the warnings are missing or older than the forecast', async ({ page }) => {

@@ -3,6 +3,7 @@
   import Banner from './components/Banner.svelte';
   import TabBar from './components/TabBar.svelte';
   import TopBar from './components/TopBar.svelte';
+  import Warnings from './components/Warnings.svelte';
   import { route, tabOf } from './router.svelte';
   import About from './screens/About.svelte';
   import FishDetail from './screens/FishDetail.svelte';
@@ -20,6 +21,8 @@
 {#if app.loadMsg}
   <Banner tone={app.loadFailed ? 'warn' : 'info'} ondismiss={() => { app.loadMsg = null; }}>{app.loadMsg}</Banner>
 {/if}
+<!-- The spot screen shows the warnings at the top of its own content. -->
+{#if route.name !== 'spot'}<Warnings />{/if}
 <main>
   <div id="panel" role="tabpanel" aria-labelledby="tab-{tabOf(route)}" tabindex="-1">
     {#if route.name === 'spot'}

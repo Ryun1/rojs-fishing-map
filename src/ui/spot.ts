@@ -4,6 +4,7 @@
 import { limitsFor, type Cond, type Live } from '../engine/conditions';
 import { bft, compass16 } from '../engine/geo';
 import { anomText, ctxFor, signed, type Score, type Unscored } from '../engine/species';
+import { moonInfo } from '../engine/sky';
 import { tideText } from '../engine/text';
 import { fmtWhen, hm, MONTHS, whenAt } from '../engine/time';
 import type { Spot, TideState, When } from '../engine/types';
@@ -28,13 +29,14 @@ export type Tile = { k: string; v: string; s: string };
 
 const rated = (c: Cond): c is RatedCond => !!c.raw && !!c.rating;
 
-/** The conditions as tiles: Here, Wind, Swell, Tide, Sea and Light; only Tide and Light without a forecast. */
+/** The conditions as tiles: Here, Wind, Swell, Tide, Sea and Light; only Tide and Light without a forecast. Light carries
+    the moon phase, as legacy's sun line did (for planning only; it changes no rating). */
 export function condTiles(spot: Spot, c: Cond, when: When, tideOverride: TideState | null): Tile[] {
   const tt = tideText(c.tide), cut = c.tide ? tt.indexOf(', ') : -1;
   const hand = tideOverride ? ' (You set the tide to ' + TIDE_NAME[tideOverride] + ' by hand.)' : '';
   const tide: Tile = cut > 0 ? { k: 'Tide', v: tt.slice(0, cut), s: tt.slice(cut + 2) + hand } : { k: 'Tide', v: '—', s: tt + hand };
   const lightWord = c.night ? 'after dark' : c.phase === 'day' ? 'daylight' : c.phase;
-  const light: Tile = { k: 'Light', v: lightWord[0].toUpperCase() + lightWord.slice(1), s: 'sunrise ' + hm(c.sun.rise) + ', sunset ' + hm(c.sun.set) };
+  const light: Tile = { k: 'Light', v: lightWord[0].toUpperCase() + lightWord.slice(1), s: 'sunrise ' + hm(c.sun.rise) + ', sunset ' + hm(c.sun.set) + ' · ' + moonInfo(when.y, when.month, when.d) };
   if (!rated(c)) return [tide, light];
   const r = c.raw, bw = bft(r.wind);
   const shelter = c.exposure >= 1 ? 'open to this swell' : c.exposure <= 0.2 ? 'sheltered from this swell' : 'partly sheltered from this swell';
@@ -61,6 +63,9 @@ export function forecastEnd(live: Live | null): string | null {
 export function notRated(end: string | null): string {
   return 'No forecast for this time, so this spot is not rated.' + (end ? ' The forecast runs to ' + end + '.' : '');
 }
+
+/** Above the fish list when the spot is not rated (legacy #spotnote). */
+export const SEASON_ALONE = 'No forecast for this time, so the fish are ranked by season alone.';
 
 /** Under the reasons: where the values came from. */
 export function sourceLine(c: Cond, when: When): string {

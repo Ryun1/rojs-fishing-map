@@ -1,13 +1,18 @@
 <!-- One ranked spot (legacy renderRanked row): rank, name, badge, the best fish over the window with its picture, and the
-     worst reason. The whole card is a link to the spot. -->
+     worst reason, and with the phone's position the distance to it (legacy renderSpots). The whole card is a link to the
+     spot. -->
 <script lang="ts">
   import type { RankedSpot } from '../../engine/forecast';
+  import { km } from '../../engine/geo';
   import { cardLine, partial, worstText } from '../home';
   import Badge from './Badge.svelte';
   import FishPic from './FishPic.svelte';
 
-  let { r, rank, selected = false, onopen }: { r: RankedSpot; rank: number; selected?: boolean; onopen: (id: string) => void } = $props();
+  let { r, rank, selected = false, gps = null, onopen }: {
+    r: RankedSpot; rank: number; selected?: boolean; gps?: { lat: number; lon: number } | null; onopen: (id: string) => void;
+  } = $props();
 
+  const dist = $derived(gps ? ' · ' + km(gps, r.spot).toFixed(1) + ' km' : '');
   const line = $derived(cardLine(r));
   const why = $derived(worstText(r));
 
@@ -21,7 +26,7 @@
 <a class="card" class:sel={selected} href="#/spot/{r.spot.id}" data-spot={r.spot.id}
   aria-current={selected ? 'true' : undefined} {onclick}>
   <span class="rk">{rank}</span>
-  <span class="top"><span class="nm">{r.spot.name}</span> <Badge level={r.level} /></span>
+  <span class="top"><span class="nm">{r.spot.name}{#if dist}<span class="dist">{dist}</span>{/if}</span> <Badge level={r.level} /></span>
   <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
   {#if line}
     <span class="line">{#if r.sp}<FishPic id={r.sp.id} />{/if}<span>{line}</span></span>
@@ -41,6 +46,7 @@
   .rk { font-family: var(--font-data); font-size: 14px; color: var(--muted); }
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
   .nm { font-weight: 600; font-size: 16px; }
+  .dist { font-weight: 400; font-size: 14px; color: var(--muted); }
   .chev { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .line, .why { grid-column: 2; }
   .line { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 14px; }

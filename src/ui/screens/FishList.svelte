@@ -1,5 +1,7 @@
 <!-- Every fish (legacy renderGrid, with the Seasons tab's level for the month): its picture and names, how strongly it is
-     in season this month, and its best spot at the chosen time among the spots rated Good or Fair. A row opens the fish. -->
+     in season in the picked month, and its best spot at the chosen time among the spots rated Good or Fair. The month
+     chips (legacy Seasons tab) start at the chosen time's month; picking one changes only the season column. A row opens
+     the fish. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { bestPerFish } from '../../engine/forecast';
@@ -7,13 +9,16 @@
   import { fmtWhen, MONTHS } from '../../engine/time';
   import Badge from '../components/Badge.svelte';
   import FishPic from '../components/FishPic.svelte';
+  import MonthChips from '../components/MonthChips.svelte';
   import { fishReturn, NEEDS_FORECAST, NO_SPOT, seasonOf } from '../fishview';
   import { app } from '../store.svelte';
 
   /* bestPerFish cannot tell "no forecast" from "no Good or Fair spot", so the list checks for any rating itself. */
   const hasForecast = $derived(app.conds.some(c => c.rating));
   const best = $derived(bestPerFish(app.conds, app.at, app.tideOverride));
-  const month = $derived(app.at.month);
+  /* null follows the chosen time's month. */
+  let picked = $state<number | null>(null);
+  const month = $derived(picked ?? app.at.month);
 
   let list: HTMLElement | undefined = $state();
   /* Coming back from a fish puts focus back on its row. */
@@ -34,6 +39,7 @@
       season in {MONTHS[month - 1]}.{:else}How strongly each fish is in season in {MONTHS[month - 1]}.{/if}
     Tap a fish for its season and best days.
   </p>
+  <MonthChips {month} onpick={m => { picked = m; }} label="Season month" />
   <ol class="rows" bind:this={list}>
     {#each best as b (b.sp.id)}
       {@const s = seasonOf(b.sp, month)}

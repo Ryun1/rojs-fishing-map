@@ -3,25 +3,21 @@
 <script lang="ts">
   import { SPOTS } from '../../engine/data';
   import type { WeekDay } from '../../engine/forecast';
-  import { LEVELS } from '../../engine/rating';
-  import { DAYS } from '../../engine/time';
-  import { announce } from '../a11y';
   import WeekGrid from '../components/WeekGrid.svelte';
   import { pickSlot } from '../week';
   import { go } from '../router.svelte';
-    import { app, setPrefs, setWhen, useForecast } from '../store.svelte';
+  import { app, setWhen, useForecast } from '../store.svelte';
 
   const days = $derived((app.week ?? []).filter(d => d.row.some(r => r.some(v => v !== null))));
   const date = $derived(app.at.local.slice(0, 10));
 
-  /* Legacy pickWeek: the part of the day with the best level, the whole part as the window. */
+  /* Legacy pickWeek: the part of the day with the best level, the whole part as the window. The window length is not
+     saved as a preference (legacy did not), and nothing is announced: the spot screen focuses its heading. */
   function pick(day: WeekDay, si: number): void {
     const p = pickSlot(day, si), spot = SPOTS[si];
-    setPrefs({ len: p.len });
+    app.len = p.len;
     app.spot = spot.id;
     setWhen(p.start, false);
-    const word = p.level === null ? 'no forecast' : LEVELS[p.level];
-    announce(spot.name + ', ' + DAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()] + ' ' + day.d + ', ' + p.name + ': ' + word);
     go('/spot/' + spot.id);
   }
 </script>

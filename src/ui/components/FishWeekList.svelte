@@ -6,11 +6,10 @@
   import type { FishDay } from '../../engine/forecast';
   import { labelOf } from '../../engine/species';
   import { hmLocal } from '../../engine/time';
-  import { announce } from '../a11y';
   import { bestWeek, cachedWeek, weekKey } from '../fishview';
   import { go } from '../router.svelte';
   import { app, setWhen } from '../store.svelte';
-  import { dayLabel, windowText } from '../timebar';
+  import { dayLabel } from '../timebar';
   import Badge from './Badge.svelte';
 
   let { fishId }: { fishId: string } = $props();
@@ -47,7 +46,7 @@
   function pick(b: NonNullable<FishDay['best']>): void {
     setWhen(b.utc, false);
     app.spot = b.spot.id;
-    announce('Showing ' + b.spot.name + ', ' + windowText(b.utc, app.len) + '.');
+    /* No announcement: the spot screen focuses its heading. */
     go('/spot/' + b.spot.id);
   }
 </script>

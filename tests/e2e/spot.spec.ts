@@ -40,7 +40,7 @@ test.describe('spot', () => {
     await expect(page.locator('header.top')).toHaveCount(0);
     await expect(page.locator('#status')).toHaveCount(0);
     await expect(head.locator('.badge')).toHaveText('Fair');
-    await expect(head).toContainText('Fishable: Fair');
+    await expect(head).toContainText('Fishability: Fair');
     await expect(head).toContainText('Madalena breakwater · west coast, Faial channel · faces NW');
     const maps = head.getByRole('link', { name: /open in Maps/ });
     await expect(maps).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=38.53622,-28.53302');
@@ -85,7 +85,8 @@ test.describe('spot', () => {
     await open(page);
     await pico(page, p => { p.app.when = Date.UTC(2027, 0, 5, 12); p.app.followNow = false; });
     await expect(page.locator('.spot header .badge')).toHaveText('No forecast');
-    await expect(screen(page)).not.toContainText('Fishable:');
+    await expect(screen(page)).not.toContainText('Fishability:');
+    await expect(page.locator('.spot .fish .fishnote')).toHaveText('No forecast for this time, so the fish are ranked by season alone.');
     await expect(page.locator('.spot .tile .k')).toHaveText(['Tide', 'Light']);
     await expect(screen(page)).toContainText('No forecast for this time, so this spot is not rated. The forecast runs to ');
     await expect(screen(page).getByRole('button', { name: 'Enter conditions by hand' })).toBeVisible();
@@ -285,6 +286,56 @@ test.describe('spot', () => {
     await expect(page.locator('.cards .card[data-spot="lajes"]')).toBeFocused();
     await page.goBack();
     await expect(page).toHaveURL(/#\/spot\/lajes$/);
+  });
+
+  /* Opened from the week or a fish's page, the back link says Back and returns there, without a new history entry. */
+  test('from the week, the back link says Back and steps back to the week', async ({ page }) => {
+    await open(page, 'calm', AT10, '#/week');
+    await expect(page.locator('.week button.wk').first()).toBeVisible();
+    await page.locator('.week button.wk[data-week="2026-11-25|lajes"]').click();
+    await expect(page).toHaveURL(/#\/spot\/lajes$/);
+    const back = page.locator('.spot a.back');
+    await expect(back).toHaveText('Back');
+    await expect(back).toHaveAttribute('href', '#/week');
+    const before = await page.evaluate(() => history.length);
+    await back.click();
+    await expect(page).toHaveURL(/#\/week$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible();
+    expect(await page.evaluate(() => history.length)).toBe(before);
+  });
+
+  test('from a fish page, the back link says Back and steps back to the fish', async ({ page }) => {
+    await open(page, 'mid', AT10, '#/fish/sargo');
+    const row = page.locator('.fishdetail .week li').nth(1).getByRole('button');
+    await row.click();
+    await expect(page).toHaveURL(/#\/spot\//);
+    await expect(page.locator('.spot a.back')).toHaveText('Back');
+    await page.locator('.spot a.back').click();
+    await expect(page).toHaveURL(/#\/fish\/sargo$/);
+    await expect(page.getByRole('heading', { level: 2, name: SPECIES.find(s => s.id === 'sargo')!.name })).toBeVisible();
+  });
+
+  /* The tab bar from a spot: each tab opens its screen, the spot's unknown-id redirect does not fire on the way out, and
+     Back returns to the spot. */
+  test('from a spot, the Fish and Week tabs open their screens with a sane history', async ({ page }) => {
+    await open(page, 'mid', AT10);
+    const h0 = await page.evaluate(() => history.length);
+    await page.getByRole('tab', { name: 'Fish' }).click();
+    await expect(page).toHaveURL(/#\/fish$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Fish' })).toBeVisible();
+    expect(await page.evaluate(() => history.length)).toBe(h0 + 1);
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/spot\/madalena$/);
+    await expect(page.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeVisible();
+    await page.getByRole('tab', { name: 'Week' }).click();
+    await expect(page).toHaveURL(/#\/week$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible();
+    /* Still there a moment later: no redirect went home. */
+    await page.waitForTimeout(300);
+    await expect(page).toHaveURL(/#\/week$/);
+    expect(await page.evaluate(() => history.length)).toBe(h0 + 1);
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/spot\/madalena$/);
   });
 
   /* The redirect replaces the bad entry, so Back does not return to it (and bounce home again). */

@@ -1,5 +1,5 @@
-<!-- The answer first: the engine's summary (legacy renderSummary, the same words from summaryParts), with the IPMA
-     warning banner, the warnings note and the "your own conditions" banner above it.
+<!-- The answer first: the engine's summary (legacy renderSummary, the same words from summaryParts), with the "your own
+     conditions" banner above it. The IPMA warnings are app-wide (Warnings, in App and on the spot screen).
      Inside .sum, sibling tags touch on purpose: the text must join exactly as the legacy markup did. -->
 <script lang="ts">
   import type { Summary } from '../../engine/forecast';
@@ -7,14 +7,10 @@
   import type { When } from '../../engine/types';
   import Badge from './Badge.svelte';
 
-  let { s, when, opts, warning, note, manual, hasLive, onshow, onretry, onmanual, onforecast }: {
+  let { s, when, opts, manual, hasLive, onshow, onretry, onmanual, onforecast }: {
     s: Summary;
     when: When;
     opts: SummaryTextOpts;
-    /** The warnings in force, in words (after "IPMA warning in force:"); null for none. */
-    warning: string | null;
-    /** The warnings note; '' hides it. */
-    note: string;
     /** Typed values are in use. */
     manual: boolean;
     /** A forecast is loaded (the manual banner's button then goes back to it). */
@@ -36,12 +32,6 @@
     <p><strong>Using your own conditions.</strong> Every spot is rated from the values you entered by hand.</p>
     <button type="button" class="ghost" onclick={onforecast}>{hasLive ? 'Use the forecast again' : 'Load the forecast'}</button>
   </div>
-{/if}
-{#if warning}
-  <p class="note-box warnbanner"><strong>IPMA warning in force:</strong> {warning}</p>
-{/if}
-{#if note}
-  <p class="warnnote">{note}</p>
 {/if}
 
 <section class="verdict {tone}" aria-labelledby="h-verdict">
@@ -89,8 +79,4 @@
     border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); font-size: 14px;
   }
   .note-box p { flex: 1 1 200px; }
-  /* As loud as legacy's warning banner: the whole border and a tint in the Unsafe colour. */
-  .warnbanner { display: block; border: 1px solid var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
-  .warnbanner strong { color: var(--bad); }
-  .warnnote { color: var(--muted); font-size: 13.5px; }
 </style>

@@ -164,7 +164,9 @@ test.describe('fish', () => {
     await days(page).nth(1).getByRole('button').click();
     await expect(page).toHaveURL(new RegExp('#/spot/' + fd.best.spot.id + '$'));
     await expect(page.locator('.spot header button.when')).toHaveText(windowText(fd.best.utc, 3));
-    await expect(page.locator('#announce')).toContainText(fd.best.spot.name);
+    /* The spot screen focuses its heading, so nothing is announced on top of it. */
+    await expect(page.getByRole('heading', { level: 1, name: new RegExp('^' + fd.best.spot.name) })).toBeFocused();
+    await expect(page.locator('#announce')).toHaveText('');
     expect(await page.evaluate('window.pico.app.followNow')).toBe(false);
   });
 
@@ -235,10 +237,41 @@ test.describe('fish', () => {
     await expect(page.locator('.fishdetail .months button[aria-pressed="true"]')).toHaveText('Nov');
   });
 
+  /* Legacy Seasons tab: which fish are in season in any month, across all fish. */
+  test('the list has month chips: they start at the chosen month and change the season column only', async ({ page }) => {
+    await open(page, 'mid', '#/fish');
+    const group = page.getByRole('group', { name: 'Season month' });
+    await expect(group.getByRole('button')).toHaveCount(12);
+    await expect(group.locator('button[aria-pressed="true"]')).toHaveText('Nov');
+    expect(await group.getByRole('button').evaluateAll(els => els.filter(e => (e as HTMLElement).tabIndex === 0).length)).toBe(1);
+    const order = await rows(page).evaluateAll(els => els.map(e => e.getAttribute('data-fish')));
+    await group.getByRole('button', { name: 'July' }).click();
+    await expect(group.locator('button[aria-pressed="true"]')).toHaveText('Jul');
+    for (const sp of SPECIES) {
+      await expect(page.locator(`.fishcard[data-fish="${sp.id}"] .season`)).toHaveText(seasonLevel(sp.season[6])[0] + ' in Jul');
+    }
+    await expect(page.locator('.fishlist .intro')).toContainText('in season in July');
+    /* The best spots are still for the chosen time. */
+    expect(await rows(page).evaluateAll(els => els.map(e => e.getAttribute('data-fish')))).toEqual(order);
+    /* Arrow keys move and wrap, as on a fish's page. */
+    await group.locator('button[aria-pressed="true"]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(group.locator('button[aria-pressed="true"]')).toHaveText('Aug');
+    await expect(group.getByRole('button', { name: 'August' })).toBeFocused();
+    await page.keyboard.press('End');
+    await page.keyboard.press('ArrowRight');
+    await expect(group.locator('button[aria-pressed="true"]')).toHaveText('Jan');
+  });
+
   test('the season month follows the chosen time', async ({ page }) => {
     await open(page, 'offline', '#/fish', '2026-07-01T12:00:00Z');
     await expect(page.locator('.fishcard .season').first()).toHaveText(/in Jul$/);
-    await page.locator('.fishcard[data-fish="bonito"]').click();
+    /* The failed load's banner moves the list down when it arrives; wait for it, and bring the row clear of the tab bar,
+       so the tap lands on the row. */
+    await expect(page.locator('.banner')).toBeVisible();
+    const bonito = page.locator('.fishcard[data-fish="bonito"]');
+    await bonito.evaluate(e => e.scrollIntoView({ block: 'center' }));
+    await bonito.click();
     await expect(page.locator('.fishdetail .months button[aria-pressed="true"]')).toHaveText('Jul');
     /* No forecast at all: just that, with nothing about typed values. */
     await expect(page.locator('.fishdetail .week-section .msg')).toHaveText('Needs a forecast.');

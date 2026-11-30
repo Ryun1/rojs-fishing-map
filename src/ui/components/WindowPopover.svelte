@@ -1,10 +1,12 @@
-<!-- The "3 h · Any fish" button and its popover: window length and the fish to rate for, saved to the preferences.
+<!-- The "3 h · Any fish" button and its popover: any date (legacy #f-date; the day strip only covers the forecast's 7
+     days), and the window length and the fish to rate for, saved to the preferences.
      Non-modal: Escape, Done, a tap outside or tabbing away closes it; Escape and Done return focus to the button. -->
 <script lang="ts">
   import { tick } from 'svelte';
   import { SPECIES } from '../../engine/data';
   import type { Len } from '../../engine/live';
-  import { app, setPrefs } from '../store.svelte';
+  import { app, setPrefs, setWhen } from '../store.svelte';
+  import { sameTimeOn } from '../timebar';
 
   const LENS: Len[] = [1, 2, 3, 4, 6];
   const uid = 'wp' + Math.random().toString(36).slice(2, 8);
@@ -13,6 +15,16 @@
   let wrap: HTMLElement | undefined = $state();
   let trigger: HTMLButtonElement | undefined = $state();
   let panel: HTMLElement | undefined = $state();
+
+  /* The chosen date, kept as the same time of day when another date is typed. Outside the forecast nothing is rated
+     ("No forecast"); the tide, sun, moon and season still show, and typed values rate any date. */
+  const dateValue = $derived(app.at.local.slice(0, 10));
+  function pickDate(e: Event): void {
+    const v = (e.currentTarget as HTMLInputElement).value;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return;
+    setWhen(sameTimeOn(+m[1], +m[2], +m[3], app.when));
+  }
 
   const fishName = $derived(SPECIES.filter(s => s.id === app.fish)[0]?.name ?? 'Any fish');
 
@@ -52,7 +64,11 @@
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </button>
   {#if open}
-    <div bind:this={panel} id={uid} class="pop" role="dialog" aria-label="Window and fish" tabindex="-1">
+    <div bind:this={panel} id={uid} class="pop" role="dialog" aria-label="Date, window and fish" tabindex="-1">
+      <div class="date">
+        <label for="{uid}-date">Date</label>
+        <input id="{uid}-date" type="date" value={dateValue} onchange={pickDate} />
+      </div>
       <fieldset>
         <legend>Length</legend>
         <div class="opts lens">
@@ -92,8 +108,14 @@
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
   .opts { display: flex; flex-wrap: wrap; gap: 6px; }
-  label { position: relative; }
-  input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .date { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .date label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .date input {
+    position: static; opacity: 1; min-height: 44px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--fg); font: 500 14px var(--font-data); cursor: pointer;
+  }
+  .opts label { position: relative; }
+  .opts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
   label span {
     display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--bg); font-size: 14px; font-weight: 500;

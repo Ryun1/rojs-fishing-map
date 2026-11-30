@@ -2,7 +2,6 @@
      At 900 px and wider the map and verdict sit beside the list. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { activeWarnings } from '../../engine/conditions';
   import { SPOTS } from '../../engine/data';
   import { summary } from '../../engine/forecast';
   import MapView from '../components/MapView.svelte';
@@ -10,15 +9,13 @@
   import TimeBar from '../components/TimeBar.svelte';
   import TimeRow from '../components/TimeRow.svelte';
   import Verdict from '../components/Verdict.svelte';
-  import { homeReturn, rankMsg, rankedHeading, warnBanner, warnNote } from '../home';
+  import { homeReturn, rankMsg, rankedHeading } from '../home';
   import { go } from '../router.svelte';
   import { app, locate, refresh, useForecast } from '../store.svelte';
 
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
   const sum = $derived(summary(app.at, app.conds, app.ctx, { followNow: app.followNow, fish: app.fish, spot: chosen, tideOverride: app.tideOverride }));
   const textOpts = $derived({ followNow: app.followNow, manual: app.source === 'manual', loading: app.loading, live: !!app.live });
-  const warning = $derived(warnBanner(activeWarnings(app.warn, app.at)));
-  const note = $derived(warnNote(app.warnAt, app.live));
   const heading = $derived(rankedHeading(app.at, app.len));
   /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */
   const msg = $derived(app.loading && !app.live ? null : rankMsg(app.ranked, !!app.live));
@@ -75,7 +72,7 @@
   <div class="main">
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
       onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} onlocate={locate} />
-    <Verdict s={sum} when={app.at} opts={textOpts} {warning} {note} manual={app.source === 'manual'} hasLive={!!app.live}
+    <Verdict s={sum} when={app.at} opts={textOpts} manual={app.source === 'manual'} hasLive={!!app.live}
       onshow={id => open(id, `.cards .card[data-spot="${id}"]`)} onretry={() => void refresh(true)} onmanual={() => go('/about')} onforecast={useForecast} />
   </div>
   <section class="ranked" aria-labelledby="h-rank">
@@ -83,7 +80,7 @@
     {#if msg}<p class="msg">{msg}</p>{/if}
     <ol class="cards">
       {#each app.ranked as r, k (r.spot.id)}
-        <li><SpotCard {r} rank={k + 1} selected={r.spot.id === app.spot} onopen={id => open(id, `.cards .card[data-spot="${id}"]`)} /></li>
+        <li><SpotCard {r} rank={k + 1} selected={r.spot.id === app.spot} gps={app.gps} onopen={id => open(id, `.cards .card[data-spot="${id}"]`)} /></li>
       {/each}
     </ol>
   </section>

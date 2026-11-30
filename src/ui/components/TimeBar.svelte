@@ -10,7 +10,7 @@
   import { announce } from '../a11y';
   import { app, setNow, setPrefs, setWhen } from '../store.svelte';
   import { cellIndex, dayParts, HALF, monthShort, sameTimeOn, sunStart, valueText, weekDates, windowText, weekday, type DayChip } from '../timebar';
-  import { sunTimes } from '../../engine/sky';
+  import { moonInfo, sunTimes } from '../../engine/sky';
   import DayStrip from './DayStrip.svelte';
   import Scrubber from './Scrubber.svelte';
   import WindowPopover from './WindowPopover.svelte';
@@ -56,6 +56,9 @@
   })));
 
   const readout = $derived(windowText(app.when, app.len));
+  /* Home shows the moon phase for the chosen day under the buttons (legacy #sunline; planning only, it rates nothing).
+     The spot screen has it in its Light tile instead. */
+  const moon = $derived(moonInfo(y, m, d));
 
   /* The slider's value in words, as its aria-valuetext reads it. */
   const spoken = $derived.by(() => {
@@ -110,6 +113,7 @@
       {#if !split}<WindowPopover />{/if}
     </div>
   </div>
+  {#if split}<p class="moon">{moon}</p>{/if}
 </section>
 
 <style>
@@ -130,5 +134,9 @@
   }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .readout { margin: 0; font-family: var(--font-data); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .moon {
+    margin: -4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 12px; color: var(--muted);
+  }
   .quick { display: flex; gap: 8px 6px; min-width: 0; max-width: 100%; flex-wrap: wrap; }
 </style>

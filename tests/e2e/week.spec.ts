@@ -66,7 +66,12 @@ test.describe('week', () => {
     const st = await page.evaluate(`(() => { const a = window.pico.app; return { spot: a.spot, len: a.len, follow: a.followNow, when: a.when }; })()`) as { spot: string; len: number; follow: boolean; when: number };
     expect(st).toEqual({ spot: 'madalena', len: 6, follow: false, when: Date.parse('2026-11-25T07:00:00Z') });
     await expect(page.locator('.spot header button.when')).toContainText('Wed 25 Nov · 06:00–12:00');
-    await expect(page.locator('#announce')).toContainText('Madalena, Wed 25, morning: Good');
+    /* The spot screen focuses its heading, so nothing is announced on top of it. */
+    await expect(page.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeFocused();
+    await expect(page.locator('#announce')).toHaveText('');
+    /* The window length is used, not saved (legacy pickWeek did not save it). */
+    const prefs = await page.evaluate(() => localStorage.getItem('pico-prefs-v1'));
+    expect(prefs === null || JSON.parse(prefs).len !== 6).toBe(true);
   });
 
   /* Legacy 'week view says when typed values are in use'. */

@@ -30,6 +30,11 @@ test.describe('use my location', () => {
       await expect(page.locator('.banner')).toContainText(`Nearest spot: São Roque, ${d.toFixed(1)} km away.`);
       await expect(page.locator('.map .me')).toHaveCount(1);
       await expect(page.locator('.map .mk.sel')).toHaveAttribute('data-spot', 'saoroque');
+      /* Each card says how far the spot is, as legacy renderSpots did. */
+      for (const s of SPOTS) {
+        const dk = km({ lat: HERE.latitude, lon: HERE.longitude }, s).toFixed(1);
+        await expect(page.locator(`.cards .card[data-spot="${s.id}"] .nm`)).toHaveText(`${s.name} · ${dk} km`);
+      }
     });
   });
 
@@ -42,6 +47,7 @@ test.describe('use my location', () => {
       await button(page).click();
       await expect(page.locator('.banner')).toContainText('Location permission was declined. Allow location for this site in the browser settings, or pick a spot on the map.');
       await expect(page.locator('.map .me')).toHaveCount(0);
+      await expect(page.locator('.cards .card .dist')).toHaveCount(0);
     });
   });
 });

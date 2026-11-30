@@ -11,10 +11,11 @@
   import DayTimeline from '../components/DayTimeline.svelte';
   import FishRow from '../components/FishRow.svelte';
   import TimeBar from '../components/TimeBar.svelte';
+  import Warnings from '../components/Warnings.svelte';
   import WhyCard from '../components/WhyCard.svelte';
   import { homeReturn } from '../home';
   import { cameFrom, go, route } from '../router.svelte';
-  import { condTiles, fishNote, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine } from '../spot';
+  import { condTiles, fishNote, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine, SEASON_ALONE } from '../spot';
   import { app } from '../store.svelte';
   import { windowText } from '../timebar';
 
@@ -51,11 +52,15 @@
     app.openFish[id] = !app.openFish[id];
   }
 
-  /* Back to Home, with focus on what opened this spot (or its card). Steps back in history when Home is the entry
+  /* Opened from the week or a fish's page, the back link says "Back" and steps back to that screen. Otherwise it goes
+     back to Home, with focus on what opened this spot (or its card), stepping back in history when Home is the entry
      before this one, so the back link and the browser's Back leave the same history. */
+  const from = cameFrom();
+  const backToPrev = from === 'week' || from === 'fish';
   function back(e: MouseEvent): void {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    if (backToPrev) { history.back(); return; }
     if (spot && !homeReturn.sel) homeReturn.sel = `.cards .card[data-spot="${spot.id}"]`;
     if (cameFrom() === 'home') history.back(); else go('/');
   }
@@ -71,8 +76,8 @@
   <article class="spot" aria-labelledby="spot-name">
     <header class="head">
       <div class="toprow">
-        <a class="back" href="#/" onclick={back}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>Best spots</a>
+        <a class="back" href={backToPrev ? '#/' + from : '#/'} onclick={back}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>{backToPrev ? 'Back' : 'Best spots'}</a>
         <button type="button" class="when" bind:this={pill} aria-expanded={sheet} aria-controls="spot-time"
           aria-label={readout + ', change the time'} onclick={() => { sheet = !sheet; }} {onkeydown}>
           <span>{readout}</span>
@@ -81,7 +86,7 @@
       </div>
       <h1 id="spot-name" class="name" tabindex="-1" bind:this={heading}>
         {spot.name}
-        {#if rated}<span class="sr-only">{'Fishable: '}</span>{/if}<Badge level={rated && c.rating ? c.rating.level : null} />
+        {#if rated}<span class="sr-only">{'Fishability: '}</span>{/if}<Badge level={rated && c.rating ? c.rating.level : null} />
       </h1>
       <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
       {#if sheet}
@@ -91,6 +96,7 @@
     </header>
 
     <div class="body">
+      <Warnings inline />
       <section class="cond" aria-labelledby="h-cond">
         <h2 id="h-cond">Conditions</h2>
         <CondTiles {tiles} />
@@ -103,6 +109,7 @@
         {#if note}
           <p class="fishnote" class:unsafe={note.unsafe}>{#if note.unsafe}<strong>Stay off the rocks.</strong>{' '}{/if}{note.text}</p>
         {/if}
+        {#if !rated}<p class="fishnote">{SEASON_ALONE}</p>{/if}
         <ol class="fishlist">
           {#each fish as x (x.sp.id)}
             <FishRow sp={x.sp} r={x.r} month={app.at.month} open={!!app.openFish[x.sp.id]} ontoggle={() => toggleFish(x.sp.id)} />

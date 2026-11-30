@@ -3,6 +3,7 @@ import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond, type CondCtx, type ManualValues } from '../../src/engine/conditions';
 import { rankAt, sstNormal } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
+import { moonInfo } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 import { breakdownNote, condTiles, dayNote, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
 
@@ -28,7 +29,9 @@ test('conditions tiles carry the legacy condition lines', () => {
   expect(by.Tide).toMatch(/^(Rising|Falling|Slack high|Slack low) about \d\.\d m\./);
   /* 19 °C against a normal of 18.7 °C. */
   expect(by.Sea).toBe('19.0 °C about normal for the date');
-  expect(by.Light).toMatch(/^Daylight sunrise \d\d:\d\d, sunset \d\d:\d\d$/);
+  /* The moon phase, as legacy #sunline showed it (planning only). 24 Nov 2026 is a full moon. */
+  expect(by.Light).toMatch(/^Daylight sunrise \d\d:\d\d, sunset \d\d:\d\d · Full moon, \d+% lit, (spring|neap|mid-range) tides/);
+  expect(by.Light.endsWith(moonInfo(2026, 11, 24))).toBe(true);
 });
 
 test('tide set by hand is said, with the legacy option text', () => {
