@@ -4,7 +4,7 @@ import { spotCond, type CondCtx, type ManualValues } from '../../src/engine/cond
 import { rankAt, sstNormal } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
-import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
+import { breakdownNote, condTiles, dayNote, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
 
 const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -78,4 +78,10 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(fishNote(MAD, uc)).toEqual({ unsafe: true, text: 'Madalena is rated Unsafe at this time, so species scores are capped.' });
   expect(fishNote(MAD, c)).toBeNull();
   expect(SPECIES.length).toBe(7);
+});
+
+test('day note: with no fish picked it says how to pick another; a picked fish keeps the engine text', () => {
+  const eng = 'Fishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.';
+  expect(dayNote(eng, 'White seabream', false)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. Pick another fish from the time button above. Tap the timeline, or use the arrow keys on it, to pick a time.');
+  expect(dayNote(eng, 'White seabream', true)).toBe(eng);
 });

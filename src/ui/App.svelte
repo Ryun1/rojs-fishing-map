@@ -14,7 +14,8 @@
   $effect(() => { if (app.loadMsg) announce(app.loadMsg); });
 </script>
 
-<TopBar />
+<!-- The spot screen has its own header (approved mock): no app top bar there. -->
+{#if route.name !== 'spot'}<TopBar />{/if}
 {#if app.loadMsg}
   <Banner tone={app.loadFailed ? 'warn' : 'info'} ondismiss={() => { app.loadMsg = null; }}>{app.loadMsg}</Banner>
 {/if}

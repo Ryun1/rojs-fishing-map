@@ -7,7 +7,7 @@
   import { cellIndex, HALF, keyStep, touchIntent, valueText } from '../timebar';
 
   let {
-    cells, value, onchange, len = 3, spotName = '', tide = [], sun = null, nowMs = null, label = 'Time', bars = null, valuetext,
+    cells, value, onchange, len = 3, spotName = '', tide = [], sun = null, nowMs = null, label = 'Time', bars = null, valuetext, stripLabel, barsLabel,
   }: {
     /** One per half hour of the local day (46, 48 or 50). */
     cells: Cell[];
@@ -29,6 +29,9 @@
     bars?: (number | null)[] | null;
     /** The spoken value, replacing the default "Tue 24 Nov 07:30, Fair at Madalena". */
     valuetext?: string;
+    /** Summaries of the strip and the bars (legacy role="img" labels); without them both are hidden from screen readers. */
+    stripLabel?: string;
+    barsLabel?: string;
   } = $props();
 
   const n = $derived(cells.length);
@@ -122,17 +125,17 @@
   {#if nowAt !== null}<div class="now" style:left={pct(nowAt)}></div>{/if}
   <div class="handle" style:left={pct(left)}></div>
   {#if bars}
-    <div class="bars" aria-hidden="true">
+    <div class="bars" role={barsLabel ? 'img' : undefined} aria-label={barsLabel} aria-hidden={barsLabel ? undefined : 'true'}>
       {#each cells as c, k (c.utc)}
         {@const sc = bars[k]}
-        <span class="bar {sc === null || sc === undefined ? 'lx' : labelOf(sc)[0]}" class:inwin={c.utc + HALF > value && c.utc < winEnd}
+        <span aria-hidden="true" class="bar {sc === null || sc === undefined ? 'lx' : labelOf(sc)[0]}" class:inwin={c.utc + HALF > value && c.utc < winEnd}
           style:height={(sc === null || sc === undefined ? 6 : Math.max(6, Math.round(sc))) + '%'}></span>
       {/each}
     </div>
   {/if}
-  <div class="cells" aria-hidden="true">
+  <div class="cells" role={stripLabel ? 'img' : undefined} aria-label={stripLabel} aria-hidden={stripLabel ? undefined : 'true'}>
     {#each cells as c, k (c.utc)}
-      <span class="cell {c.level === null ? 'lx' : 'l' + c.level}" class:sel={k === idx} class:inwin={c.utc + HALF > value && c.utc < winEnd}></span>
+      <span aria-hidden="true" class="cell {c.level === null ? 'lx' : 'l' + c.level}" class:sel={k === idx} class:inwin={c.utc + HALF > value && c.utc < winEnd}></span>
     {/each}
   </div>
 </div>

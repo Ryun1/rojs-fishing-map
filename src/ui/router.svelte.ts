@@ -30,10 +30,22 @@ function sync(): void {
   route.id = r.id;
 }
 
-/** Go to a path such as '/spot/madalena' or '/'. Only the hash changes, so the page's own path is kept. */
-export function go(path: string): void {
+/** Go to a path such as '/spot/madalena' or '/'. Only the hash changes, so the page's own path is kept. With `replace`
+    the current history entry is replaced (a redirect), keeping its record of where it was opened from, so Back does
+    not return to the path being left. */
+export function go(path: string, opts: { replace?: boolean } = {}): void {
   const next = '#' + (path.startsWith('/') ? path : '/' + path);
   if (location.hash === next) return;
+  if (opts.replace) {
+    try {
+      history.replaceState(history.state ?? { from: null }, '', next);
+    } catch {
+      location.replace(next);
+      return;
+    }
+    sync();
+    return;
+  }
   location.hash = next;
 }
 

@@ -17,12 +17,12 @@
 
 <section class="why-card" aria-labelledby="h-why">
   {#if rt}
-    <h3 id="h-why">Why {rt.label}</h3>
+    <h2 id="h-why">Why {rt.label}</h2>
     <ul class="reasons">
-      {#each rt.why.length ? rt.why : [rt.ok] as w (w)}<li>{w}</li>{/each}
+      {#each rt.why.length ? rt.why : [rt.ok] as w, k (k)}<li>{w}</li>{/each}
     </ul>
   {:else}
-    <h3 id="h-why">Not rated</h3>
+    <h2 id="h-why">Not rated</h2>
     <p class="msg">{notRated(end)} <button type="button" class="linkbtn" onclick={onmanual}>Enter conditions by hand</button></p>
   {/if}
   {#if spot.hazard}<p class="hazard">{spot.hazard}</p>{/if}
@@ -34,7 +34,7 @@
     display: flex; flex-direction: column; gap: 8px; padding: 14px;
     border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
   }
-  h3 {
+  h2 {
     font: 600 11px/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
   }
   .reasons { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }

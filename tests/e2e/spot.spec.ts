@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond, type CondCtx } from '../../src/engine/conditions';
 import { bestTimes, bestTimesParts } from '../../src/engine/text';
-import { sstNormal } from '../../src/engine/species';
+import { rankAt, sstNormal } from '../../src/engine/species';
 import { hm, whenAt } from '../../src/engine/time';
 import { fixtureFor, freeze, mockNetwork, type NetKind } from './fixtures';
 
@@ -17,7 +17,11 @@ async function open(page: Page, kind: NetKind = 'calm', iso = AT10, hash = '#/sp
   await mockNetwork(page, kind);
   await freeze(page, iso);
   await page.goto('app.html?test' + hash);
-  if (kind !== 'offline') await expect(page.locator('#status')).toContainText('Forecast');
+  /* The spot screen has no status pill; a rated badge (or Home's pill) shows the forecast has loaded. */
+  if (kind !== 'offline') {
+    if (hash.startsWith('#/spot/') && hash !== '#/spot/nowhere') await expect(page.locator('.spot header .badge')).not.toHaveText('No forecast');
+    else await expect(page.locator('#status')).toContainText('Forecast');
+  }
 }
 
 const screen = (page: Page) => page.locator('.spot');
@@ -31,7 +35,10 @@ test.describe('spot', () => {
     await open(page, 'mid');
     const head = page.locator('.spot header');
     await expect(head.getByRole('link', { name: 'Best spots' })).toBeVisible();
-    await expect(head.getByRole('heading', { name: /^Madalena/ })).toBeVisible();
+    await expect(head.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeVisible();
+    /* The approved mock has no app top bar on this screen; the status is on the other screens. */
+    await expect(page.locator('header.top')).toHaveCount(0);
+    await expect(page.locator('#status')).toHaveCount(0);
     await expect(head.locator('.badge')).toHaveText('Fair');
     await expect(head).toContainText('Fishable: Fair');
     await expect(head).toContainText('Madalena breakwater · west coast, Faial channel · faces NW');
@@ -41,7 +48,8 @@ test.describe('spot', () => {
     await expect(maps).toHaveAttribute('rel', /noopener/);
     await expect(head.locator('button.when')).toHaveText(/Tue 24 Nov · 10:00–13:00/);
     /* Sections in order. */
-    await expect(screen(page).locator('h3')).toHaveText(['Conditions', 'Why Fair', 'Likely fish at 10:00', 'Through the day']);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(screen(page).locator('h2')).toHaveText(['Conditions', 'Why Fair', 'Likely fish at 10:00', 'Through the day']);
     await expect(screen(page).locator('.more button')).toHaveText(['About this spot', 'Limits used here']);
   });
 
@@ -101,7 +109,7 @@ test.describe('spot', () => {
       /^Caught from the shore/, /^Season \(measured\)/, /^Time of day/, /^This spot \(estimated\)/, /^Conditions \(mixed\)/]);
     await daySlider(page).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('.spot h3').nth(2)).toHaveText('Likely fish at 10:30');
+    await expect(page.locator('.spot h2').nth(2)).toHaveText('Likely fish at 10:30');
     await expect(fishBtn(page, 'sargo')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#bd-sargo .factors li')).toHaveCount(5);
     await fishBtn(page, 'sargo').click();
@@ -158,35 +166,49 @@ test.describe('spot', () => {
     await expect(day(page).locator('.bars .bar')).toHaveCount(48);
     await expect(day(page).locator('.cells .sel')).toHaveCount(1);
     expect(await day(page).locator('.inwin').count()).toBeGreaterThan(0);
+    /* With any fish, the bars show the top fish here at the chosen time (approved mock). */
     await pico(page, p => { p.app.fish = ''; });
-    await expect(day(page).locator('.bars')).toHaveCount(0);
-    await expect(day(page).locator('.windows')).toContainText('Good');
+    await expect(day(page).locator('.bars .bar')).toHaveCount(48);
+    await expect(day(page).locator('.windows').first()).toContainText('Good');
   });
 
   test('through the day matches the engine text', async ({ page }) => {
     await open(page, 'mid');
     const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
     const w = whenAt(Date.UTC(2026, 10, 24, 11));
-    const bt = bestTimes(w, SPOTS[0], 0, '', ctx, 3, Date.UTC(2026, 10, 24, 11));
+    const top = rankAt(SPOTS[0], spotCond(SPOTS[0], 0, w, ctx), w)[0].sp;
+    const bt = bestTimes(w, SPOTS[0], 0, top.id, ctx, 3, Date.UTC(2026, 10, 24, 11));
     const parts = bestTimesParts(bt);
-    await expect(day(page).locator('.windows li')).toHaveText(bt.stretches.map(s => s.label + ' ' + ['Good', 'Fair', 'Poor', 'Unsafe'][s.level]));
+    await expect(day(page).locator('.windows:not(.fishwin) li')).toHaveText(bt.stretches.map(s => s.label + ' ' + ['Good', 'Fair', 'Poor', 'Unsafe'][s.level]));
     await expect(day(page).locator('.readout')).toHaveText(bt.readout!.time + ' ' + bt.readout!.text);
     await expect(day(page).locator('.keys > *')).toHaveText(bt.keys.map(k => hm(k.m) + ' ' + k.name));
     await expect(day(page).locator('.legend')).toContainText('Now');
-    await expect(day(page).locator('.note')).toHaveText(parts[parts.length - 1]);
+    await expect(day(page).locator('.note')).toHaveText(parts[parts.length - 1].replace('The bars show the ' + top.name + ' score.',
+      'The bars show the ' + top.name + ' score. Pick another fish from the time button above.'));
+    await expect(day(page).locator('.legend')).toContainText(top.name + ' score');
+    /* Legacy summaries of the strip and the bars, for screen readers. */
+    await expect(day(page).locator('.cells')).toHaveAttribute('role', 'img');
+    await expect(day(page).locator('.cells')).toHaveAttribute('aria-label', bt.stripLabel);
+    await expect(day(page).locator('.bars')).toHaveAttribute('role', 'img');
+    await expect(day(page).locator('.bars')).toHaveAttribute('aria-label', bt.barsLabel);
     await expect(day(page).locator('.now')).toHaveCount(1);
     await expect(day(page).locator('svg polyline')).toHaveCount(1);
     expect(spotCond(SPOTS[0], 0, w, ctx).rating).not.toBeNull();
   });
 
-  /* Legacy 'best times note names the picked fish'. */
-  test('through the day note names the picked fish', async ({ page }) => {
+  /* Legacy 'best times note names the picked fish'. With any fish the bars show the top fish here, and the note says how
+     to pick another; a picked fish replaces it. */
+  test('through the day note names the fish the bars show', async ({ page }) => {
     await open(page);
-    await expect(day(page)).toContainText('Pick a fish above');
-    await pico(page, p => { p.app.fish = 'sargo'; });
-    await expect(day(page)).toContainText('The bars show the White seabream score.');
+    const top = await page.locator('.spot .fishrow .sname').first().evaluate(e => e.firstChild?.textContent?.trim() ?? '');
+    await expect(day(page).locator('.note')).toContainText('The bars show the ' + top + ' score. Pick another fish from the time button above.');
     await expect(day(page)).not.toContainText('Pick a fish above');
-    await expect(day(page).locator('.legend')).toContainText('White seabream score');
+    await expect(day(page).locator('.legend')).toContainText(top + ' score');
+    await pico(page, p => { p.app.fish = 'veja'; });
+    await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score.');
+    await expect(day(page).locator('.note')).not.toContainText('Pick another fish');
+    await expect(day(page).locator('.legend')).toContainText('Parrotfish score');
+    await expect(day(page).locator('.readout')).toContainText('Parrotfish');
   });
 
   /* Legacy 'the best-times timeline moves the time with the arrow keys'. */
@@ -196,7 +218,7 @@ test.describe('spot', () => {
     await s.focus();
     await page.keyboard.press('ArrowRight');
     await expect(day(page).locator('.readout b')).toHaveText('10:30–11:00');
-    await expect(s).toHaveAttribute('aria-valuetext', /^10:30–11:00: (Good|Fair|Poor|Unsafe)$/);
+    await expect(s).toHaveAttribute('aria-valuetext', /^10:30–11:00: (Good|Fair|Poor|Unsafe), [A-Za-z /]+ \d+$/);
     await expect(page.locator('.spot header button.when')).toHaveText(/10:30–13:30/);
     await page.keyboard.press('Home');
     await expect(day(page).locator('.readout b')).toHaveText('00:00–00:30');
@@ -217,7 +239,7 @@ test.describe('spot', () => {
     await expect(page.locator('#announce')).toHaveText(/^Tue 24 Nov \d\d:\d\d, /);
     const t = norm(await pill.innerText());
     expect(t).not.toContain('10:00–13:00');
-    await expect(page.locator('.spot h3').nth(2)).toHaveText('Likely fish at ' + t.slice(t.indexOf('· ') + 2, t.indexOf('· ') + 7));
+    await expect(page.locator('.spot h2').nth(2)).toHaveText('Likely fish at ' + t.slice(t.indexOf('· ') + 2, t.indexOf('· ') + 7));
     await page.keyboard.press('Escape');
     await expect(pill).toHaveAttribute('aria-expanded', 'false');
     await expect(pill).toBeFocused();
@@ -254,17 +276,27 @@ test.describe('spot', () => {
     await expect(page.locator('.timerow .readout')).toHaveText(readout);
   });
 
+  /* Opened directly (a shared link), there is no Home entry behind the spot, so the back link adds one (go('/')) rather
+     than leaving the app: browser Back from Home then returns to the spot. */
   test('the back link from a spot opened directly goes home with focus on its card', async ({ page }) => {
     await open(page, 'mid', AT10, '#/spot/lajes');
     await page.locator('.spot a.back').click();
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('.cards .card[data-spot="lajes"]')).toBeFocused();
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/spot\/lajes$/);
   });
 
-  test('an unknown spot id goes home', async ({ page }) => {
+  /* The redirect replaces the bad entry, so Back does not return to it (and bounce home again). */
+  test('an unknown spot id goes home without trapping Back', async ({ page }) => {
+    await page.goto('about:blank');
+    const before = await page.evaluate(() => history.length);
     await open(page, 'mid', AT10, '#/spot/nowhere');
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('.cards .card')).toHaveCount(5);
+    expect(await page.evaluate(() => history.length)).toBe(before + 1);
+    await page.goBack();
+    await expect(page).toHaveURL('about:blank');
   });
 
   test('about this spot and limits are collapsed disclosures', async ({ page }) => {

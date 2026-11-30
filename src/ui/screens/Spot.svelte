@@ -22,7 +22,7 @@
   const spot = $derived(i >= 0 ? SPOTS[i] : null);
 
   $effect(() => {
-    if (!spot) go('/');
+    if (!spot) go('/', { replace: true });
     else if (app.spot !== spot.id) app.spot = spot.id;
   });
 
@@ -79,10 +79,10 @@
           <svg class:open={sheet} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </button>
       </div>
-      <h2 id="spot-name" class="name" tabindex="-1" bind:this={heading}>
+      <h1 id="spot-name" class="name" tabindex="-1" bind:this={heading}>
         {spot.name}
         {#if rated}<span class="sr-only">{'Fishable: '}</span>{/if}<Badge level={rated && c.rating ? c.rating.level : null} />
-      </h2>
+      </h1>
       <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
       {#if sheet}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -92,14 +92,14 @@
 
     <div class="body">
       <section class="cond" aria-labelledby="h-cond">
-        <h3 id="h-cond">Conditions</h3>
+        <h2 id="h-cond">Conditions</h2>
         <CondTiles {tiles} />
       </section>
 
       <WhyCard {spot} {c} when={app.at} {end} onmanual={() => go('/about')} />
 
       <section class="fish" aria-labelledby="h-fish">
-        <h3 id="h-fish">Likely fish at {hm(app.at.t)}</h3>
+        <h2 id="h-fish">Likely fish at {hm(app.at.t)}</h2>
         {#if note}
           <p class="fishnote" class:unsafe={note.unsafe}>{#if note.unsafe}<strong>Stay off the rocks.</strong>{' '}{/if}{note.text}</p>
         {/if}
@@ -110,7 +110,7 @@
         </ol>
       </section>
 
-      <DayTimeline {spot} {i} />
+      <DayTimeline {spot} {i} fishId={app.fish || (fish[0]?.sp.id ?? '')} picked={!!app.fish} />
 
       <section class="more" aria-label={'More about ' + spot.name}>
         <button type="button" aria-expanded={aboutOpen} aria-controls="spot-about" onclick={() => { aboutOpen = !aboutOpen; }}>
@@ -162,7 +162,7 @@
 
   .body { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
   .cond, .fish { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  h3 { font-size: 22px; line-height: 1; }
+  h2 { font-size: 22px; line-height: 1; }
   .fishnote { margin: 0; padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--warn); background: var(--surface); font-size: 14px; }
   .fishnote.unsafe { border: 1px solid var(--bad); border-left-width: 3px; background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
   .fishnote strong { color: var(--bad); }
