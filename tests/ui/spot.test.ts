@@ -1,0 +1,81 @@
+import { expect, test } from 'vitest';
+import { SPECIES, SPOTS } from '../../src/engine/data';
+import { spotCond, type CondCtx, type ManualValues } from '../../src/engine/conditions';
+import { rankAt, sstNormal } from '../../src/engine/species';
+import { whenAt } from '../../src/engine/time';
+import { FIXTURES, liveFixture } from '../engine/fixtures';
+import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
+
+const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
+const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
+const MAD = SPOTS[0];
+/* 12:00 UTC is 11:00 in the Azores in November. */
+const when = whenAt(Date.UTC(2026, 10, 24, 12));
+const c = spotCond(MAD, 0, when, ctx);
+
+test('header: place line and the Maps link as legacy detailHtml builds them', () => {
+  expect(placeLine(MAD)).toBe('west coast, Faial channel · faces NW');
+  expect(mapsUrl(MAD)).toBe('https://www.google.com/maps/search/?api=1&query=38.53622,-28.53302');
+});
+
+test('conditions tiles carry the legacy condition lines', () => {
+  const t = condTiles(MAD, c, when, null);
+  expect(t.map(x => x.k)).toEqual(['Here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
+  const by = Object.fromEntries(t.map(x => [x.k, x.v + ' ' + x.s]));
+  expect(by.Here).toBe('about 0.9 m at the spot (partly sheltered from this swell)');
+  expect(by.Wind).toBe('Force 5 from SW fresh breeze, cross-shore, gusts force 6 · 30–45 km/h');
+  expect(by.Swell).toBe('1.0 m from NW 9 s');
+  expect(by.Tide).toMatch(/^(Rising|Falling|Slack high|Slack low) about \d\.\d m\./);
+  /* 19 °C against a normal of 18.7 °C. */
+  expect(by.Sea).toBe('19.0 °C about normal for the date');
+  expect(by.Light).toMatch(/^Daylight sunrise \d\d:\d\d, sunset \d\d:\d\d$/);
+});
+
+test('tide set by hand is said, with the legacy option text', () => {
+  const t = condTiles(MAD, c, when, 'high').filter(x => x.k === 'Tide')[0];
+  expect(t.s).toMatch(/ \(You set the tide to slack high by hand\.\)$/);
+});
+
+test('sea temperature: warmer than normal, and unknown', () => {
+  const man = (sst: number | null): ManualValues => ({ sst, waveH: 0.5, waveDir: 315, wavePer: 8, windF: 2, windDir: 90 });
+  const mctx = (sst: number | null): CondCtx => ({ ...ctx, source: 'manual', live: null, manual: man(sst) });
+  const warm = sstNormal(2026, 11, 24) + 1.5;
+  const sea = (sst: number | null) => condTiles(MAD, spotCond(MAD, 0, when, mctx(sst)), when, null).filter(x => x.k === 'Sea')[0];
+  expect(sea(warm).s).toBe('1.5 °C warmer than normal');
+  expect(sea(null).s).toBe('temperature unknown');
+});
+
+test('with no forecast only the tide and light show, and the not-rated line names the forecast end', () => {
+  const none = spotCond(MAD, 0, whenAt(Date.UTC(2027, 0, 5, 12)), ctx);
+  expect(condTiles(MAD, none, when, null).map(x => x.k)).toEqual(['Tide', 'Light']);
+  expect(forecastEnd(live)).toBe('Wed 25 Nov, 22:00');
+  expect(notRated('Wed 25 Nov, 22:00')).toBe('No forecast for this time, so this spot is not rated. The forecast runs to Wed 25 Nov, 22:00.');
+  expect(notRated(null)).toBe('No forecast for this time, so this spot is not rated.');
+});
+
+test('source line', () => {
+  expect(sourceLine(c, when)).toBe('Forecast for Tue 24 Nov, 11:00. The rating describes the forecast, not the rocks on the day.');
+});
+
+test('limits used here', () => {
+  expect(limitsLines(MAD)).toEqual([
+    'Unsafe: waves 2 m (1.5 m if swell period 12 s or more), wind force 7, gusts force 8.',
+    'Poor: waves 1.2 m, wind force 6 (5 onshore), gusts force 7.',
+    'Fair: waves 0.7 m, wind force 5 (4 onshore), gusts force 6.',
+    'After dark every wave limit is 0.3 m lower.',
+  ]);
+});
+
+test('breakdown footnote is legacy factorsHtml', () => {
+  const rows = rankAt(MAD, c, when);
+  const veja = rows.filter(x => x.sp.id === 'veja')[0];
+  expect(breakdownNote(veja.r, 11)).toMatch(/^The score is these multiplied together, so one weak part pulls it down\. Conditions: sea about normal for the date \([-+−]?\d+, estimated\); swell [-+−]?\d+ and tide [-+−]?\d+ \(angler lore\)\.$/);
+  const none = rankAt(MAD, spotCond(MAD, 0, whenAt(Date.UTC(2027, 0, 5, 12)), ctx), when)[0];
+  expect(breakdownNote(none.r, 11)).toBe('Without a forecast only how often it is caught from the shore and the season count, for November.');
+  const rough = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough);
+  const uc = spotCond(MAD, 0, when, { ...ctx, live: rough });
+  expect(breakdownNote(rankAt(MAD, uc, when)[0].r, 11)).toMatch(/ Capped at 15 because the spot is Unsafe\.$/);
+  expect(fishNote(MAD, uc)).toEqual({ unsafe: true, text: 'Madalena is rated Unsafe at this time, so species scores are capped.' });
+  expect(fishNote(MAD, c)).toBeNull();
+  expect(SPECIES.length).toBe(7);
+});

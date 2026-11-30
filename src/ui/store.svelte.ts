@@ -42,6 +42,8 @@ class AppState {
   loadFailed = $state(false);
   gps = $state.raw<{ lat: number; lon: number } | null>(null);
   theme = $state<Theme>('system');
+  /** Which fish have their score breakdown open on the spot screen, by species id (legacy state.openFish). */
+  openFish = $state<Record<string, boolean>>({});
   /** Wall clock, refreshed by the 20 s tick; drives the status age and the week view's first day. */
   now = $state(Date.now());
 

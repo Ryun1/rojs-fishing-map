@@ -3,10 +3,11 @@
      window start; it moves in half hours by key, tap or drag. -->
 <script lang="ts">
   import type { Cell } from '../../engine/forecast';
+  import { labelOf } from '../../engine/species';
   import { cellIndex, HALF, keyStep, touchIntent, valueText } from '../timebar';
 
   let {
-    cells, value, onchange, len = 3, spotName = '', tide = [], sun = null, nowMs = null, label = 'Time',
+    cells, value, onchange, len = 3, spotName = '', tide = [], sun = null, nowMs = null, label = 'Time', bars = null, valuetext,
   }: {
     /** One per half hour of the local day (46, 48 or 50). */
     cells: Cell[];
@@ -24,6 +25,10 @@
     /** The current time, UTC ms; the Now line shows when it falls on this day. */
     nowMs?: number | null;
     label?: string;
+    /** A fish's score (0-100) for each cell, drawn as bars above the strip (the spot screen); null for a cell with no forecast. */
+    bars?: (number | null)[] | null;
+    /** The spoken value, replacing the default "Tue 24 Nov 07:30, Fair at Madalena". */
+    valuetext?: string;
   } = $props();
 
   const n = $derived(cells.length);
@@ -34,9 +39,10 @@
 
   const idx = $derived(cellIndex(cells, value));
   const level = $derived(idx >= 0 ? cells[idx].level : null);
-  const text = $derived(valueText(value, level, spotName));
+  const text = $derived(valuetext ?? valueText(value, level, spotName));
   const left = $derived(frac(value));
   const width = $derived(Math.min(len * 3600000 / span, 1 - left));
+  const winEnd = $derived(value + len * 3600000);
   const nowAt = $derived(nowMs !== null && nowMs >= start && nowMs < start + span ? frac(nowMs) : null);
 
   const night = 'color-mix(in srgb, var(--fg) 12%, transparent)';
@@ -104,7 +110,7 @@
   const end = (): void => { dragIdx = -1; touch = null; };
 </script>
 
-<div class="scrub" role="slider" tabindex="0" aria-label={label} aria-valuemin={0} aria-valuemax={Math.max(0, n - 1)}
+<div class="scrub" class:tall={!!bars} role="slider" tabindex="0" aria-label={label} aria-valuemin={0} aria-valuemax={Math.max(0, n - 1)}
   aria-valuenow={Math.max(0, idx)} aria-valuetext={text} style:background={shade}
   {onkeydown} {onpointerdown} {onpointermove} {onpointerup} onpointercancel={end} onlostpointercapture={end}>
   {#if points}
@@ -115,9 +121,18 @@
   <div class="win" style:left={pct(left)} style:width={pct(width)}></div>
   {#if nowAt !== null}<div class="now" style:left={pct(nowAt)}></div>{/if}
   <div class="handle" style:left={pct(left)}></div>
+  {#if bars}
+    <div class="bars" aria-hidden="true">
+      {#each cells as c, k (c.utc)}
+        {@const sc = bars[k]}
+        <span class="bar {sc === null || sc === undefined ? 'lx' : labelOf(sc)[0]}" class:inwin={c.utc + HALF > value && c.utc < winEnd}
+          style:height={(sc === null || sc === undefined ? 6 : Math.max(6, Math.round(sc))) + '%'}></span>
+      {/each}
+    </div>
+  {/if}
   <div class="cells" aria-hidden="true">
-    {#each cells as c (c.utc)}
-      <span class="cell {c.level === null ? 'lx' : 'l' + c.level}"></span>
+    {#each cells as c, k (c.utc)}
+      <span class="cell {c.level === null ? 'lx' : 'l' + c.level}" class:sel={k === idx} class:inwin={c.utc + HALF > value && c.utc < winEnd}></span>
     {/each}
   </div>
 </div>
@@ -147,6 +162,19 @@
   }
   .cells { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; gap: 1px; height: 12px; padding: 0 2px; pointer-events: none; }
   .cell { flex: 1; min-width: 0; border-radius: 2px; }
+  /* With a fish's bars (the spot screen): taller, the bars above the strip, and the chosen half hour outlined. */
+  .scrub.tall { height: 120px; }
+  .tall .handle, .tall .now { z-index: 1; }
+  .tall .cell.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
+  .bars {
+    position: absolute; left: 0; right: 0; top: 6px; bottom: 20px; display: flex; align-items: flex-end; gap: 1px; padding: 0 2px;
+    pointer-events: none;
+  }
+  .bar { flex: 1; min-width: 0; border-radius: 2px 2px 0 0; }
+  .bar.lk2 { background: var(--accent); }
+  .bar.lk1 { background: color-mix(in srgb, var(--accent) 50%, var(--muted)); }
+  .bar.lk0 { background: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
+  .bar.lx { background: color-mix(in srgb, var(--line) 80%, var(--surface)); }
   .l0 { background: color-mix(in srgb, var(--good) 80%, var(--surface)); }
   .l1 { background: color-mix(in srgb, var(--warn) 80%, var(--surface)); }
   .l2 { background: color-mix(in srgb, var(--bad) 80%, var(--surface)); }

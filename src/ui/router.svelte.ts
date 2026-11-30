@@ -18,8 +18,14 @@ export function parse(hash: string): Route {
 
 export const route: Route = $state(parse(typeof location === 'undefined' ? '' : location.hash));
 
+/* Each history entry the app adds by a hash change remembers which screen it was added from (in history.state), so
+   that a back link can step back in history when the entry before it is that screen, instead of adding another entry.
+   The first page of a visit has no such record. */
 function sync(): void {
   const r = parse(location.hash);
+  if (history.state == null) {
+    try { history.replaceState({ from: route.name }, ''); } catch { /* not allowed: the back link then adds an entry */ }
+  }
   route.name = r.name;
   route.id = r.id;
 }
@@ -31,7 +37,19 @@ export function go(path: string): void {
   location.hash = next;
 }
 
-if (typeof window !== 'undefined') window.addEventListener('hashchange', sync);
+if (typeof window !== 'undefined') {
+  /* The first page of a visit is marked too, so coming back to it later is not mistaken for a new entry. */
+  if (history.state == null) {
+    try { history.replaceState({ from: null }, ''); } catch { /* ignore */ }
+  }
+  window.addEventListener('hashchange', sync);
+}
+
+/** The screen the current history entry was opened from, or null (the first page of a visit, or unknown). */
+export function cameFrom(): RouteName | null {
+  const st: unknown = typeof history === 'undefined' ? null : history.state;
+  return st && typeof st === 'object' && 'from' in st ? (st as { from: RouteName | null }).from : null;
+}
 
 export type TabId = 'home' | 'fish' | 'week' | 'about';
 /** The tab a route belongs to: a spot is pushed on top of Forecast. */

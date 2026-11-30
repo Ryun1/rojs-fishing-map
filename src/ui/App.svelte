@@ -37,8 +37,9 @@
 <div id={ANNOUNCE_ID} class="sr-only" aria-live="polite"></div>
 
 <style>
+  /* overflow-x: clip keeps a screen sliding in from adding a sideways scroll, without making main a scroll container. */
   main {
-    max-width: 880px; margin: 0 auto;
+    max-width: 880px; margin: 0 auto; overflow-x: clip;
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
   }

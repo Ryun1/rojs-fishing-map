@@ -228,6 +228,15 @@ test.describe('time bar', () => {
       for (let k = 1; k <= 6; k++) await touch('touchMove', x(30) + 1, y - k * 8);
       await touch('touchEnd', 0, 0);
       await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–12:00');
+      /* The swipe scrolled the page (pan-y), with momentum: wait for it to stop and put the page back, so the slider is
+         where `box` says it is. */
+      await expect.poll(async () => {
+        const a = await page.evaluate(() => scrollY);
+        await page.waitForTimeout(150);
+        return a === await page.evaluate(() => scrollY);
+      }).toBe(true);
+      await page.evaluate(() => scrollTo(0, 0));
+      await expect.poll(async () => (await slider(page).boundingBox())?.y).toBe(box.y);
       /* A tap on 06:00 sets it. */
       await page.touchscreen.tap(x(12), y);
       await expect(readout(page)).toHaveText('Tue 24 Nov · 06:00–09:00');

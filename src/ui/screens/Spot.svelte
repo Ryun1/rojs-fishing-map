@@ -1,11 +1,190 @@
-<!-- Placeholder; built in a later task. -->
-<script lang="ts"></script>
+<!-- One spot (legacy detailHtml, renderRank and renderBest): the header with the back link, the time pill and the rating,
+     then the conditions, why it has that rating, the likely fish, the day, and the spot notes and limits. An unknown
+     spot id goes home. -->
+<script lang="ts">
+  import { onMount, tick } from 'svelte';
+  import { SPOTS } from '../../engine/data';
+  import { rankAt } from '../../engine/species';
+  import { hm } from '../../engine/time';
+  import Badge from '../components/Badge.svelte';
+  import CondTiles from '../components/CondTiles.svelte';
+  import DayTimeline from '../components/DayTimeline.svelte';
+  import FishRow from '../components/FishRow.svelte';
+  import TimeBar from '../components/TimeBar.svelte';
+  import WhyCard from '../components/WhyCard.svelte';
+  import { homeReturn } from '../home';
+  import { cameFrom, go, route } from '../router.svelte';
+  import { condTiles, fishNote, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine } from '../spot';
+  import { app } from '../store.svelte';
+  import { windowText } from '../timebar';
 
-<section class="screen">
-  <h2>Spot</h2>
-</section>
+  const i = $derived(SPOTS.findIndex(s => s.id === route.id));
+  const spot = $derived(i >= 0 ? SPOTS[i] : null);
+
+  $effect(() => {
+    if (!spot) go('/');
+    else if (app.spot !== spot.id) app.spot = spot.id;
+  });
+
+  const c = $derived(i >= 0 ? app.conds[i] : null);
+  const rated = $derived(!!c && !!c.raw && !!c.rating);
+  const tiles = $derived(spot && c ? condTiles(spot, c, app.at, app.tideOverride) : []);
+  const fish = $derived(spot && c ? rankAt(spot, c, app.at, app.tideOverride) : []);
+  const note = $derived(spot && c ? fishNote(spot, c) : null);
+  const end = $derived(app.live && app.source !== 'manual' ? forecastEnd(app.live) : null);
+  const readout = $derived(windowText(app.when, app.len));
+
+  /* The time pill opens the full time bar for this spot below the header. */
+  let sheet = $state(false);
+  let pill: HTMLButtonElement | undefined = $state();
+  function onkeydown(e: KeyboardEvent): void {
+    if (e.key !== 'Escape' || !sheet) return;
+    e.preventDefault();
+    sheet = false;
+    pill?.focus();
+  }
+
+  let aboutOpen = $state(false);
+  let limitsOpen = $state(false);
+
+  function toggleFish(id: string): void {
+    app.openFish[id] = !app.openFish[id];
+  }
+
+  /* Back to Home, with focus on what opened this spot (or its card). Steps back in history when Home is the entry
+     before this one, so the back link and the browser's Back leave the same history. */
+  function back(e: MouseEvent): void {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (spot && !homeReturn.sel) homeReturn.sel = `.cards .card[data-spot="${spot.id}"]`;
+    if (cameFrom() === 'home') history.back(); else go('/');
+  }
+
+  let heading: HTMLElement | undefined = $state();
+  onMount(() => {
+    window.scrollTo(0, 0);
+    void tick().then(() => heading?.focus({ preventScroll: true }));
+  });
+</script>
+
+{#if spot && c}
+  <article class="spot" aria-labelledby="spot-name">
+    <header class="head">
+      <div class="toprow">
+        <a class="back" href="#/" onclick={back}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>Best spots</a>
+        <button type="button" class="when" bind:this={pill} aria-expanded={sheet} aria-controls="spot-time"
+          aria-label={readout + ', change the time'} onclick={() => { sheet = !sheet; }} {onkeydown}>
+          <span>{readout}</span>
+          <svg class:open={sheet} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </div>
+      <h2 id="spot-name" class="name" tabindex="-1" bind:this={heading}>
+        {spot.name}
+        {#if rated}<span class="sr-only">{'Fishable: '}</span>{/if}<Badge level={rated && c.rating ? c.rating.level : null} />
+      </h2>
+      <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
+      {#if sheet}
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div id="spot-time" class="sheet" {onkeydown}><TimeBar spotId={spot.id} /></div>
+      {/if}
+    </header>
+
+    <div class="body">
+      <section class="cond" aria-labelledby="h-cond">
+        <h3 id="h-cond">Conditions</h3>
+        <CondTiles {tiles} />
+      </section>
+
+      <WhyCard {spot} {c} when={app.at} {end} onmanual={() => go('/about')} />
+
+      <section class="fish" aria-labelledby="h-fish">
+        <h3 id="h-fish">Likely fish at {hm(app.at.t)}</h3>
+        {#if note}
+          <p class="fishnote" class:unsafe={note.unsafe}>{#if note.unsafe}<strong>Stay off the rocks.</strong>{' '}{/if}{note.text}</p>
+        {/if}
+        <ol class="fishlist">
+          {#each fish as x (x.sp.id)}
+            <FishRow sp={x.sp} r={x.r} month={app.at.month} open={!!app.openFish[x.sp.id]} ontoggle={() => toggleFish(x.sp.id)} />
+          {/each}
+        </ol>
+      </section>
+
+      <DayTimeline {spot} {i} />
+
+      <section class="more" aria-label={'More about ' + spot.name}>
+        <button type="button" aria-expanded={aboutOpen} aria-controls="spot-about" onclick={() => { aboutOpen = !aboutOpen; }}>
+          About this spot<svg class:open={aboutOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+        {#if aboutOpen}
+          <div id="spot-about" class="panel"><p>{spot.note} {spot.depth}</p></div>
+        {/if}
+        <button type="button" aria-expanded={limitsOpen} aria-controls="spot-limits" onclick={() => { limitsOpen = !limitsOpen; }}>
+          Limits used here<svg class:open={limitsOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+        {#if limitsOpen}
+          <div id="spot-limits" class="panel">
+            <p>{#each limitsLines(spot) as l, k (k)}{#if k}<br />{/if}{l}{/each}</p>
+            <p class="fine">{LIMITS_NOTE}</p>
+          </div>
+        {/if}
+      </section>
+    </div>
+  </article>
+{/if}
 
 <style>
-  .screen { padding: 16px; }
-  h2 { font-size: 22px; }
+  .head {
+    display: flex; flex-direction: column; gap: 6px; padding: 8px 16px 12px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .toprow { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .back {
+    display: flex; align-items: center; gap: 4px; min-height: 44px; flex: none;
+    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px;
+  }
+  .back svg { width: 18px; height: 18px; }
+  .when {
+    position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; padding: 0 12px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+    font: 500 13px var(--font-data);
+  }
+  .when span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .when svg { width: 12px; height: 12px; flex: none; }
+  svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  svg.open { transform: rotate(180deg); }
+  .name {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+    font-size: 36px; line-height: 1;
+  }
+  .name:focus { outline: none; }
+  .name :global(.badge) { font-size: 14px; padding: 2px 12px; }
+  .place { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .sheet { margin: 4px -16px -12px; border-top: 1px solid var(--line); }
+
+  .body { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+  .cond, .fish { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  h3 { font-size: 22px; line-height: 1; }
+  .fishnote { margin: 0; padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--warn); background: var(--surface); font-size: 14px; }
+  .fishnote.unsafe { border: 1px solid var(--bad); border-left-width: 3px; background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+  .fishnote strong { color: var(--bad); }
+  .fishlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+
+  .more { display: flex; flex-direction: column; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+  .more button {
+    display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 14px;
+    border: 0; background: none; color: var(--fg); font: 600 14.5px var(--font-body); cursor: pointer; text-align: left;
+  }
+  .more .panel + button, .more button + button { border-top: 1px solid var(--line); }
+  .more button svg { width: 16px; height: 16px; stroke: var(--muted); stroke-width: 2; flex: none; }
+  .panel { padding: 0 14px 12px; font-size: 14px; }
+  .panel p { margin: 0 0 6px; }
+  .fine { font-size: 12.5px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spot { animation: slide-in 0.2s ease-out; }
+    svg { transition: transform 0.2s ease; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
 </style>
