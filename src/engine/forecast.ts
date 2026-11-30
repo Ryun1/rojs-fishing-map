@@ -241,15 +241,20 @@ export function bestPerFish(conds: Cond[], when: When, tideOverride?: TideState 
 }
 
 /* ---------- Each fish's best week (new) ---------- */
-export type FishDay = { date: string; best: { spot: Spot; utc: number; score: number; level: number } | null };
+export type FishDay = {
+  date: string;
+  /** True when the forecast covers any spot in any half hour of the day's 05:00 to 23:00 (even if every one is Unsafe). */
+  covered: boolean;
+  best: { spot: Spot; utc: number; score: number; level: number } | null;
+};
 
 /** For each of the 7 local days from nowMs: the best score for the fish at any spot in any half hour from 05:00 to
-    23:00 local (cells starting 05:00 to 22:30) that has a forecast and is not Unsafe. Ties keep the earlier spot, then time. */
+    23:00 local (cells starting 05:00 to 22:30) that has a forecast and is not Unsafe. Half hours that are over by nowMs
+    are left out (the one in progress counts). Ties keep the earlier spot, then time. */
 export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverride?: TideState | null): FishDay[] {
   const sp = speciesById(fishId);
   return weekDates(nowMs).map(({ y, m, d }): FishDay => {
-    const out: FishDay = { date: isoDate(y, m, d), best: null };
-    if (!sp) return out;
+    const out: FishDay = { date: isoDate(y, m, d), covered: false, best: null };
     const whens: When[] = [];
     for (let utc = localMidnight(y, m, d), end = localMidnight(y, m, d + 1); utc < end; utc += HALF) {
       const w = whenAt(utc);
@@ -257,7 +262,9 @@ export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverri
     }
     SPOTS.forEach((s, i) => whens.forEach((w) => {
       const c = spotCond(s, i, w, ctx);
-      if (!rated(c) || c.rating.level === 3) return;
+      if (!rated(c)) return;
+      out.covered = true;
+      if (!sp || c.rating.level === 3 || w.utc + HALF <= nowMs) return;
       const sc = scoreFor(sp, s, ctxFor(w, c, tideOverride)).score;
       if (!out.best || sc > out.best.score) out.best = { spot: s, utc: w.utc, score: sc, level: c.rating.level };
     }));

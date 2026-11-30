@@ -7,16 +7,17 @@ export type NetKind = 'calm' | 'mid' | 'rough' | 'long' | 'offline';
 /* Hourly series from the start of 2026-11-23 UTC until 8 days past the real clock, so frozen dates from that day on and
    the real "now" are both covered. */
 const START = Date.UTC(2026, 10, 23);
-export function fixtureFor(kind: Exclude<NetKind, 'offline'>): Live {
-  const hours = Math.ceil((Math.max(Date.now(), START) + 8 * 864e5 - START) / 3600000);
+export function fixtureFor(kind: Exclude<NetKind, 'offline'>, until?: number): Live {
+  const hours = Math.ceil(((until ?? Math.max(Date.now(), START) + 8 * 864e5) - START) / 3600000);
   return liveFixture(START, hours, () => FIXTURES[kind]);
 }
 
 /* Serves Open-Meteo marine and weather and the IPMA warnings from the engine fixtures, shaped like the real responses
    (one object per spot, each with an `hourly` block). 'offline' fails every request. With `gate`, Open-Meteo answers
-   only once it resolves, so a test can act while a load is in flight. `hits` counts the Open-Meteo marine requests. */
-export async function mockNetwork(page: Page, kind: NetKind, warnings: Warning[] = [], opts: { gate?: Promise<unknown> } = {}): Promise<{ hits: () => number }> {
-  const fx = kind === 'offline' ? null : fixtureFor(kind);
+   only once it resolves, so a test can act while a load is in flight. With `until` (UTC ms) the forecast ends then.
+   `hits` counts the Open-Meteo marine requests. */
+export async function mockNetwork(page: Page, kind: NetKind, warnings: Warning[] = [], opts: { gate?: Promise<unknown>; until?: number } = {}): Promise<{ hits: () => number }> {
+  const fx = kind === 'offline' ? null : fixtureFor(kind, opts.until);
   let marine = 0;
   const serve = (body: unknown, gated = true) => async (route: Route) => {
     if (route.request().url().includes('marine-api')) marine++;

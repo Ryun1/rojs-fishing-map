@@ -2,8 +2,8 @@ import { expect, test } from 'vitest';
 import golden from '../golden/forecast.json';
 import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
-import type { CondCtx, Live, ManualValues, Warning } from '../../src/engine/conditions';
-import { anomText, signed, sstNormal } from '../../src/engine/species';
+import type { CondCtx, Live, ManualValues, RatedCond, Warning } from '../../src/engine/conditions';
+import { anomText, ctxFor, scoreFor, signed, sstNormal } from '../../src/engine/species';
 import { bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
 import { bestTimes, bestTimesParts, summaryParts } from '../../src/engine/text';
 import { whenAt, whenLocal } from '../../src/engine/time';
@@ -311,6 +311,48 @@ test('fishWeek', () => {
   const bad = fishWeek('sargo', live(weekLive(), [{ ...redWarn(), endTime: '2026-12-02T00:00:00', startTime: '2026-11-23T00:00:00' }]), NOW);
   expect(bad.length).toBe(7);
   bad.forEach((d) => expect(d.best).toBe(null));
+});
+
+test('fishWeek skips the half hours of today that are over, but counts the one in progress', () => {
+  const L = weekLive(), ctx = live(L);
+  const morning = fishWeek('sargo', ctx, Date.UTC(2026, 10, 24, 1))[0].best;
+  /* 17:10 UTC is 16:10 in the Azores: the half hour from 17:00 UTC is in progress. */
+  const now = Date.UTC(2026, 10, 24, 17, 10), from = Date.UTC(2026, 10, 24, 17);
+  const today = fishWeek('sargo', ctx, now)[0];
+  expect(morning && morning.utc < from).toBe(true);
+  /* The best over the cells from 17:00 UTC to the 23:00 local cut-off, worked out cell by cell. */
+  let want: { utc: number; score: number } | null = null;
+  const sargo = SPECIES.find(x => x.id === 'sargo')!;
+  for (let utc = from; whenAt(utc).t < 1380 && whenAt(utc).d === 24; utc += 1800000) {
+    const w = whenAt(utc);
+    SPOTS.forEach((sp, i) => {
+      const c = spotCond(sp, i, w, ctx);
+      if (!c.raw || !c.rating || c.rating.level === 3) return;
+      const sc = scoreFor(sargo, sp, ctxFor(w, c as RatedCond)).score;
+      if (!want || sc > want.score) want = { utc, score: sc };
+    });
+  }
+  expect(want).not.toBe(null);
+  expect(today.best && { utc: today.best.utc, score: today.best.score }).toEqual(want);
+  expect(today.best!.utc).toBeGreaterThanOrEqual(from);
+  /* A half hour that ended exactly now is over. */
+  const atEnd = fishWeek('sargo', ctx, from + 1800000)[0].best;
+  expect(atEnd!.utc).toBeGreaterThanOrEqual(from + 1800000);
+  /* Later days are whole. */
+  expect(fishWeek('sargo', ctx, now)[1]).toEqual(fishWeek('sargo', ctx, Date.UTC(2026, 10, 24, 1))[1]);
+});
+
+test('fishWeek says whether the forecast covers each day', () => {
+  const w = fishWeek('sargo', live(weekLive()), NOW);
+  w.forEach(d => expect(d.covered).toBe(true));
+  /* A forecast of only two days: the rest are not covered, and have no best time. */
+  const short = liveFixture(Date.UTC(2026, 10, 23, 0), 72, () => FIXTURES.calm);
+  const s = fishWeek('sargo', live(short), NOW);
+  expect(s.map(d => d.covered)).toEqual([true, true, false, false, false, false, false]);
+  s.slice(2).forEach(d => expect(d.best).toBe(null));
+  /* All Unsafe is covered, with no best time. */
+  const bad = fishWeek('sargo', live(weekLive(), [{ ...redWarn(), endTime: '2026-12-02T00:00:00', startTime: '2026-11-23T00:00:00' }]), NOW);
+  bad.forEach(d => { expect(d.covered).toBe(true); expect(d.best).toBe(null); });
 });
 
 test('fishWeek perf', () => {

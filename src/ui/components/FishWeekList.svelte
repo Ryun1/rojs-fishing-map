@@ -55,10 +55,11 @@
 <section class="week-section" aria-labelledby="h-week" aria-busy={busy}>
   <h3 id="h-week">Best time each day</h3>
   {#if !usable}
-    <p class="msg">Needs a forecast. The best days come from the 7-day forecast, so they are not worked out from typed values.</p>
+    <p class="msg">Needs a forecast.{#if app.source === 'manual'}{' '}The best days come from the 7-day forecast, so they are not worked out from typed values.{/if}</p>
   {:else}
     <p class="msg">The best half hour from 05:00 to 23:00 at any spot that is not Unsafe. Tap a day to open that spot then.</p>
-    {#if busy}<p class="loading" role="status">Finding the best time each day…</p>{/if}
+    <!-- One live region that stays in place, so the change of text is read out. -->
+    <p class="loading" class:idle={!busy} role="status">{busy ? 'Finding the best time each day…' : ''}</p>
     {#if week}
       <ol class="week">
         {#each week as fd (fd.date)}
@@ -75,7 +76,7 @@
             {:else}
               <div class="row none">
                 <span class="day">{dayLabel(date(fd.date))}</span>
-                <span class="sr-only">{': '}</span><span class="where">Not fishable</span>
+                <span class="sr-only">{': '}</span><span class="where">{fd.covered ? 'Not fishable' : 'No forecast'}</span>
               </div>
             {/if}
           </li>
@@ -89,6 +90,7 @@
   .week-section { display: flex; flex-direction: column; gap: 8px; }
   h3 { font-size: 20px; }
   .msg, .loading { margin: 0; font-size: 14px; color: var(--muted); }
+  .loading.idle { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
   .week { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .row {
     width: 100%; min-height: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto;

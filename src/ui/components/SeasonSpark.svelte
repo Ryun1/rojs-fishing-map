@@ -13,6 +13,13 @@
   const i = $derived(month - 1);
   const cur = $derived(seasonOf(sp, month));
   let chips: HTMLElement | undefined = $state();
+  let bars: HTMLElement | undefined = $state();
+
+  /* The bars' tab stop is owned here and by the roving action only: it goes back to the chosen month whenever that changes. */
+  $effect(() => {
+    const k = i;
+    bars?.querySelectorAll<HTMLElement>('button').forEach((b, j) => { b.tabIndex = j === k ? 0 : -1; });
+  });
 
   async function onkeydown(e: KeyboardEvent): Promise<void> {
     const to = ({ ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: 11 } as Record<string, number>)[e.key];
@@ -32,9 +39,9 @@
     {/each}
   </div>
   <p class="reading {cur.cls}"><span class="mo">{MONTHS[i]}</span><span class="num">{cur.value}</span><span class="word">{cur.word}</span></p>
-  <div class="spark" role="group" aria-label="{sp.name} by month; arrow keys to move" use:roving={{ items: 'button', cols: 0 }}>
+  <div class="spark" role="group" aria-label="{sp.name} by month; arrow keys to move" bind:this={bars} use:roving={{ items: 'button', cols: 0 }}>
     {#each sp.season as v, k (k)}
-      <button type="button" class:on={k === i} aria-pressed={k === i} tabindex={k === i ? 0 : -1}
+      <button type="button" class:on={k === i} aria-pressed={k === i}
         aria-label="{sp.name}, {MONTHS[k]}: {Math.round(v * 100)}" onclick={() => onpick(k + 1)}>
         <span style:height={Math.max(4, Math.round(v * 100)) + '%'}></span>
       </button>
