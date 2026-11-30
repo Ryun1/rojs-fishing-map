@@ -1,6 +1,6 @@
-import spotsFile from '../../data/spots.json';
-import speciesFile from '../../data/species.json';
-import sstFile from '../../data/sst-normal.json';
+import spotsFile from '../../data/spots.json' with { type: 'json' };
+import speciesFile from '../../data/species.json' with { type: 'json' };
+import sstFile from '../../data/sst-normal.json' with { type: 'json' };
 import type { Limits, Species, Spot } from './types';
 
 /* The JSON imports infer number[] for tuples and string for unions, so each is narrowed once here. */

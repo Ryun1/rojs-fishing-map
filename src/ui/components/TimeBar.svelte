@@ -26,6 +26,11 @@
     return top && top.level !== null ? top.i : chosen;
   });
   const spot = $derived(SPOTS[best]);
+  /* Home: the strip follows the best-ranked spot, so say which one (or that nothing is rated). */
+  const stripAt = $derived.by(() => {
+    const top = app.ranked[0];
+    return top && top.level !== null ? 'at ' + spot.name : 'no forecast';
+  });
 
   /* The chosen day as primitives, so moving the time within a day doesn't redo the day's cells. */
   const y = $derived(app.at.y);
@@ -85,7 +90,11 @@
 
 <section class="timebar" aria-label="When">
   <DayStrip {days} selected={date} onpick={pickDay} />
-  <div>
+  <div class="scrubwrap">
+    {#if fixed < 0}
+      <!-- Which spot the strip shows; the slider's own value text already says it, so this is for the eye only. -->
+      <span class="strip-at" aria-hidden="true">{stripAt}</span>
+    {/if}
     <Scrubber {cells} value={app.when} len={app.len} spotName={spot.name} {tide} {sun} nowMs={app.now} onchange={u => setWhen(u)} />
     <div class="axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
   </div>
@@ -106,6 +115,12 @@
   .timebar {
     position: relative; display: flex; flex-direction: column; gap: 10px; padding: 6px 16px 14px;
     background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .scrubwrap { position: relative; }
+  .strip-at {
+    position: absolute; top: 3px; right: 4px; z-index: 1; padding: 0 5px; border-radius: 4px; pointer-events: none;
+    background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--muted);
+    font-size: 11px; font-weight: 600; line-height: 16px;
   }
   .axis {
     display: flex; justify-content: space-between; margin-top: 4px;
