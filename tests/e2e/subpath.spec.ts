@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SPOTS } from '../../src/engine/data';
 import { freeze, mockNetwork } from './fixtures';
 
 /* The build as GitHub Pages serves it, under /rojs-fishing-map/ (tests/e2e/serve-dist.mjs, the 'subpath' project).
@@ -43,7 +44,7 @@ test('under /rojs-fishing-map/: loads, routes, loads images and fonts, registers
   await context.setOffline(true);
   await page.goto('./');
   await expect(firstBadge(page)).toHaveText(RATED);
-  await expect(page.locator('.cards .card')).toHaveCount(5);
+  await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
   expect(failed).toEqual([]);
 });
 

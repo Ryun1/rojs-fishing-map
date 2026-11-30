@@ -50,7 +50,7 @@ const MEMO_MAX = 16;
 /** The cached best week for a key, if it has been worked out. */
 export function cachedWeek(key: string): FishDay[] | undefined { return memo.get(key); }
 
-/** The best week for a fish (engine fishWeek, about 125 ms the first time), remembered under `weekKey`. */
+/** The best week for a fish (engine fishWeek, about 140 ms the first time with 13 spots), remembered under `weekKey`. */
 export function bestWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverride: TideState | null): FishDay[] {
   const key = weekKey(fishId, ctx, nowMs, tideOverride), hit = memo.get(key);
   if (hit) return hit;

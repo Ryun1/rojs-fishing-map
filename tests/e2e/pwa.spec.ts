@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SPOTS } from '../../src/engine/data';
 import { fixtureFor, mockNetwork } from './fixtures';
 
 /* The installed app: offline use through the generated service worker, the upgrade from the legacy app, and the manifest. */
@@ -30,7 +31,7 @@ test.describe('pwa', () => {
     await context.setOffline(true);
     await page.reload();
     await expect(firstBadge(page)).toHaveText(RATED);
-    await expect(page.locator('.cards .card')).toHaveCount(5);
+    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
     await page.evaluate(() => document.fonts.ready);
     const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
     expect(fonts.map(strip)).toEqual(expect.arrayContaining(['Barlow Condensed', 'IBM Plex Sans']));
@@ -79,7 +80,7 @@ test.describe('upgrade from the legacy app', () => {
     await page.goto('./');
 
     await expect(firstBadge(page)).toHaveText(RATED);
-    await expect(page.locator('.cards .card')).toHaveCount(5);
+    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
     expect(answered).toEqual([]);
     await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('pico-fc-')))).toEqual([]);
   });

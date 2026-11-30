@@ -52,7 +52,7 @@ test.describe('about: what-if', () => {
     await rate(page).click();
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('.manual')).toContainText('Using your own conditions');
-    await expect(badges(page)).toHaveCount(5);
+    await expect(badges(page)).toHaveCount(SPOTS.length);
     /* Each card's badge is the engine's window level for exactly the typed values (3 hours from 10:00 UTC, tide rising). */
     const ctx: CondCtx = { source: 'manual', live: null, warnings: [], gps: null,
       manual: { sst: 19, waveH: 3, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 } };
@@ -98,7 +98,7 @@ test.describe('about: what-if', () => {
     await open(page, 'offline');
     await page.getByLabel('Sea temp °C').fill('');
     await rate(page).click();
-    await expect(badges(page)).toHaveCount(5);
+    await expect(badges(page)).toHaveCount(SPOTS.length);
     for (const b of await badges(page).all()) await expect(b).not.toHaveText('No forecast');
     await page.locator('.cards .card').first().click();
     await expect(page.locator('main')).toContainText('temperature unknown');

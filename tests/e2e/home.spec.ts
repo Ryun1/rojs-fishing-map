@@ -45,7 +45,7 @@ test.describe('home', () => {
     await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, live, { followNow: true }));
     const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
     const order = rankSpots(T10, 3, '', ctx).map(r => r.spot.name);
-    await expect(cards(page)).toHaveCount(5);
+    await expect(cards(page)).toHaveCount(SPOTS.length);
     await expect(cards(page).locator('.nm')).toHaveText(order);
 
     /* Four half hours on: 11:00 local, 12:00 UTC, the golden summary and ranking for that case. */
@@ -56,15 +56,15 @@ test.describe('home', () => {
     const g = GF.mid.rankSpots['2026-11-24T12:00Z|3|'];
     await expect(cards(page).locator('.nm')).toHaveText(g.map(r => SPOTS.find(s => s.id === r.spot)!.name));
     await expect(cards(page).locator('.badge')).toHaveText(g.map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
-    await expect(cards(page).first()).toContainText('White seabream 85 at 11:00');
-    await expect(cards(page).first()).toContainText('At worst: Waves about 0.9 m here; Fair from 0.7 m.');
+    await expect(cards(page).first()).toContainText('White seabream 89 at 11:00');
+    await expect(cards(page).first()).toContainText('At worst: Waves about 1.0 m here; Fair from 0.7 m.');
     await expect(cards(page).first().locator('img')).toHaveAttribute('src', /sargo[^/]*\.jpg$/);
     await expect(page.locator('.ranked h3')).toHaveText('Best spots, Tue 24 Nov 11:00–14:00');
   });
 
   test('the map has a marker per spot, its level matching the card badge', async ({ page }) => {
     await open(page);
-    await expect(markers(page)).toHaveCount(5);
+    await expect(markers(page)).toHaveCount(SPOTS.length);
     const n = await cards(page).count();
     for (let k = 0; k < n; k++) {
       const card = cards(page).nth(k);
@@ -81,6 +81,24 @@ test.describe('home', () => {
     await expect(page.locator('.map .dial')).toHaveText(['Wind F5', 'Sea 1.0 m']);
   });
 
+  /* Legacy 'map markers do not overlap', on both colour schemes: each marker's ring (drawn at 80%) clears every other,
+     and a marker moved by label.at has a lead line back to its real position. */
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`map markers do not overlap (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await open(page);
+      const mk = await page.locator('.map .mk .ring').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; }));
+      expect(mk.length).toBe(SPOTS.length);
+      mk.forEach((a, i) => mk.forEach((b, j) => {
+        if (j <= i) return;
+        const dx = (a.l + a.r - b.l - b.r) / 2, dy = (a.t + a.b - b.t - b.b) / 2;
+        expect(Math.sqrt(dx * dx + dy * dy), SPOTS[i].id + ' overlaps ' + SPOTS[j].id).toBeGreaterThanOrEqual((a.w + b.w) / 2);
+      }));
+      await expect(page.locator('.map .lead')).toHaveCount(SPOTS.filter(s => s.label.at && (s.label.at[0] || s.label.at[1])).length);
+      await expect(page.locator('.map .mk .lbl')).toHaveText(SPOTS.map(s => s.short || s.name));
+    });
+  }
+
   test('map markers are one tab stop with arrow keys, and open the spot', async ({ page }) => {
     await open(page);
     await expect(page.locator('.map .mk[tabindex="0"]')).toHaveCount(1);
@@ -96,8 +114,8 @@ test.describe('home', () => {
   test('no forecast and nothing saved: no ratings, and the verdict says so', async ({ page }) => {
     await open(page, 'offline');
     await expect(page.locator('#status')).toContainText('No forecast');
-    await expect(cards(page)).toHaveCount(5);
-    await expect(cards(page).locator('.badge')).toHaveText(Array(5).fill('No forecast'));
+    await expect(cards(page)).toHaveCount(SPOTS.length);
+    await expect(cards(page).locator('.badge')).toHaveText(Array(SPOTS.length).fill('No forecast'));
     for (const m of await markers(page).all()) await expect(m).toHaveAttribute('aria-label', /, no forecast$/);
     await expect(verdict(page).locator('h3')).toHaveText('No forecast for this time');
     await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, null, { followNow: true }));
@@ -118,7 +136,7 @@ test.describe('home', () => {
     await expect(verdict(page).getByRole('button')).toHaveCount(0);
     /* No "No forecast loaded" under a verdict that says it is loading. */
     await expect(page.locator('.ranked .msg')).toHaveCount(0);
-    await expect(cards(page)).toHaveCount(5);
+    await expect(cards(page)).toHaveCount(SPOTS.length);
     release();
     await expect(verdict(page).locator('h3')).not.toHaveText('Loading the forecast…');
   });

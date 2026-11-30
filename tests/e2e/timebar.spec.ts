@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { sunTimes } from '../../src/engine/sky';
+import { SPECIES } from '../../src/engine/data';
 import { freeze, mockNetwork } from './fixtures';
 
 /* Time bar keyboard-step budget in ms (default one 60 Hz frame); override with PERF_STEP_MS. */
@@ -161,7 +162,7 @@ test.describe('time bar', () => {
     const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
     await expect(dlg).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(dlg.getByRole('radio')).toHaveCount(5 + 8);
+    await expect(dlg.getByRole('radio')).toHaveCount(5 + 1 + SPECIES.length);
     await dlg.getByRole('radio', { name: '2 h' }).check();
     await dlg.getByRole('radio', { name: 'White seabream' }).check();
     await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–11:00');

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { SPOTS } from '../../src/engine/data';
 import { createServer, type Server } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -96,7 +97,7 @@ test('a phone running the legacy app (its worker in control) ends up on the new 
   await expect(page.locator('#app #panel')).toHaveCount(1);
   await expect(page.locator('#t-seasons')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1, name: 'Pico Fishing Forecast' })).toBeVisible();
-  await expect(page.locator('.cards .card')).toHaveCount(5);
+  await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
   await expect(page.locator('.cards .card .badge').first()).toHaveText(/^(Good|Fair|Poor|Unsafe)$/);
   /* The legacy cache is gone, and the page is controlled by the new worker (the same sw.js registration). */
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('pico-fc-')))).toEqual([]);

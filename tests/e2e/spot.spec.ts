@@ -344,7 +344,7 @@ test.describe('spot', () => {
     const before = await page.evaluate(() => history.length);
     await open(page, 'mid', AT10, '#/spot/nowhere');
     await expect(page).toHaveURL(/#\/$/);
-    await expect(page.locator('.cards .card')).toHaveCount(5);
+    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
     expect(await page.evaluate(() => history.length)).toBe(before + 1);
     await page.goBack();
     await expect(page).toHaveURL('about:blank');

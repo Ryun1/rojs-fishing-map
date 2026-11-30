@@ -6,6 +6,7 @@ import { LEVELS } from '../../src/engine/rating';
 import { seasonLevel } from '../../src/engine/species';
 import { hmLocal, whenAt } from '../../src/engine/time';
 import { dayLabel, windowText } from '../../src/ui/timebar';
+import { fishOrder, SOURCE } from '../../src/ui/fishview';
 import { fixtureFor, freeze, mockNetwork, type NetKind } from './fixtures';
 
 /* 11:00 UTC on 24 Nov is 10:00 in the Azores. */
@@ -25,10 +26,13 @@ async function open(page: Page, kind: NetKind = 'mid', hash = '#/fish', iso = AT
 function ctxFor(kind: Exclude<NetKind, 'offline'>): CondCtx {
   return { source: 'live', live: fixtureFor(kind), manual: { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 }, warnings: [], gps: null };
 }
-function engineBest(kind: Exclude<NetKind, 'offline'>, iso = AT10) {
+/* The list's rows in order: the engine's best spot per fish, ordered as the list orders them (fishOrder). */
+function engineBest(kind: Exclude<NetKind, 'offline'>, iso = AT10, month?: number) {
   const at = whenAt(Date.parse(iso)), ctx = ctxFor(kind);
-  return bestPerFish(SPOTS.map((s, i) => spotCond(s, i, at, ctx)), at);
+  return fishOrder(bestPerFish(SPOTS.map((s, i) => spotCond(s, i, at, ctx)), at), month ?? at.month);
 }
+const seasonText = (sp: (typeof SPECIES)[number], m: number, mon: string): string =>
+  sp.ev.season === 'estimated' ? 'No season data' : seasonLevel(sp.season[m - 1])[0] + ' in ' + mon;
 
 const rows = (page: Page) => page.locator('.fishlist .fishcard');
 const chips = (page: Page) => page.locator('.fishdetail .months button');
@@ -39,7 +43,7 @@ test.describe('fish', () => {
   test('the list has one row per fish with its season and best spot, best score first', async ({ page }) => {
     await open(page);
     await expect(page.getByRole('heading', { level: 2, name: 'Fish' })).toBeVisible();
-    await expect(rows(page)).toHaveCount(7);
+    await expect(rows(page)).toHaveCount(SPECIES.length);
     const want = engineBest('mid');
     await expect(rows(page)).toHaveCount(SPECIES.length);
     for (const [k, b] of want.entries()) {
@@ -47,7 +51,7 @@ test.describe('fish', () => {
       await expect(row).toHaveAttribute('data-fish', b.sp.id);
       await expect(row).toHaveAttribute('href', '#/fish/' + b.sp.id);
       await expect(row.locator('.sname')).toHaveText(norm(b.sp.name + ' ' + b.sp.pt));
-      await expect(row.locator('.season')).toHaveText(seasonLevel(b.sp.season[10])[0] + ' in Nov');
+      await expect(row.locator('.season')).toHaveText(seasonText(b.sp, 11, 'Nov'));
       if (!b.spot || b.level === null) throw new Error('mid should rate every fish');
       await expect(row.locator('.best .spotname')).toHaveText(b.spot.name);
       await expect(row.locator('.best .badge')).toHaveText(LEVELS[b.level]);
@@ -63,25 +67,39 @@ test.describe('fish', () => {
     const at = whenAt(Date.parse(AT10)), ctx = ctxFor('long');
     expect(spotCond(SPOTS[0], 0, at, ctx).rating?.level).toBe(2);
     await open(page, 'long');
-    await expect(rows(page)).toHaveCount(7);
+    await expect(rows(page)).toHaveCount(SPECIES.length);
     await expect(page.locator('.fishlist .best .spotname', { hasText: 'Madalena' })).toHaveCount(0);
     const badges = await page.locator('.fishlist .best .badge').allTextContents();
-    expect(badges.length).toBe(7);
+    expect(badges.length).toBe(SPECIES.length);
     for (const b of badges) expect(['Good', 'Fair']).toContain(b);
-    await expect(page.locator('.fishcard[data-fish="sargo"] .best .spotname')).toHaveText('Ponta da Ilha');
+    const sargo = engineBest('long').find(b => b.sp.id === 'sargo')!;
+    expect(sargo.spot?.id).not.toBe('madalena');
+    await expect(page.locator('.fishcard[data-fish="sargo"] .best .spotname')).toHaveText(sargo.spot!.name);
   });
 
   test('a row with no Good or Fair spot says so', async ({ page }) => {
     await open(page, 'rough');
-    await expect(rows(page)).toHaveCount(7);
-    await expect(page.locator('.fishlist .nospot')).toHaveText(Array(7).fill('No Good or Fair spot'));
+    await expect(rows(page)).toHaveCount(SPECIES.length);
+    await expect(page.locator('.fishlist .nospot')).toHaveText(Array(SPECIES.length).fill('No Good or Fair spot'));
     await expect(page.locator('.fishlist .best')).toHaveCount(0);
+  });
+
+  /* Legacy 'a fish with no landings curve says its season is estimated': last, with no season level. */
+  test('a fish with no landings curve is last without a forecast and says it has no season data', async ({ page }) => {
+    await open(page, 'offline');
+    await expect(rows(page)).toHaveCount(SPECIES.length);
+    await expect(rows(page).last()).toHaveAttribute('data-fish', 'lizardfish');
+    await expect(rows(page).last().locator('.season')).toHaveText('No season data');
+    await rows(page).last().click();
+    await expect(page.locator('.fishdetail .peak')).toHaveText('No season data, a flat guess');
+    await expect(page.locator('.fishdetail .reading .num')).toHaveText('–');
+    await expect(page.locator('.fishdetail .reading .word')).toHaveText('No data');
   });
 
   test('with no forecast every row needs one', async ({ page }) => {
     await open(page, 'offline');
-    await expect(rows(page)).toHaveCount(7);
-    await expect(page.locator('.fishlist .nospot')).toHaveText(Array(7).fill('Needs a forecast for this time.'));
+    await expect(rows(page)).toHaveCount(SPECIES.length);
+    await expect(page.locator('.fishlist .nospot')).toHaveText(Array(SPECIES.length).fill('Needs a forecast for this time.'));
   });
 
   test('tapping a row opens that fish, with the Fish tab still selected', async ({ page }) => {
@@ -93,7 +111,7 @@ test.describe('fish', () => {
     /* The Fish tab goes back to the list from a fish. */
     await page.locator('#tab-fish').click();
     await expect(page).toHaveURL(/#\/fish$/);
-    await expect(rows(page)).toHaveCount(7);
+    await expect(rows(page)).toHaveCount(SPECIES.length);
   });
 
   test('the sargo page shows 12 month bars, the caveat and source line, and 7 day rows', async ({ page }) => {
@@ -107,7 +125,8 @@ test.describe('fish', () => {
     await expect(d.locator('.spark button.on')).toHaveAttribute('aria-label', /^White seabream, November: \d+$/);
     await expect(d.locator('.hazard')).toHaveText('Take these with a pinch of salt. They come from commercial boat landings, not shore fishing. Boats fish deeper, further out and for the market, so these curves show roughly when each fish is around, not when it bites from the rocks. Your own catches and local knowledge count for more.');
     await expect(d.locator('.hazard b')).toHaveText('Take these with a pinch of salt.');
-    await expect(d.locator('.source')).toHaveText('From 32 years of monthly fish-auction landings by boats on Pico (SREA, 1994 to 2025), smoothed. The landings also follow quotas, market prices and the days boats can go out. Sargo, veja and moray live on the coast all year, so they never fall below a moderate level.');
+    await expect(d.locator('.source')).toHaveText(SOURCE);
+    await expect(d.locator('.source')).toContainText('Lizardfish is too rarely landed to have a curve, so it is shown as a flat guess.');
     await expect(days(page)).toHaveCount(7);
     const week = fishWeek('sargo', ctxFor('mid'), Date.parse(AT10));
     for (const [k, fd] of week.entries()) {
@@ -238,21 +257,21 @@ test.describe('fish', () => {
   });
 
   /* Legacy Seasons tab: which fish are in season in any month, across all fish. */
-  test('the list has month chips: they start at the chosen month and change the season column only', async ({ page }) => {
+  test('the list has month chips: they start at the chosen month and change the season column (and ties in the order)', async ({ page }) => {
     await open(page, 'mid', '#/fish');
     const group = page.getByRole('group', { name: 'Season month' });
     await expect(group.getByRole('button')).toHaveCount(12);
     await expect(group.locator('button[aria-pressed="true"]')).toHaveText('Nov');
     expect(await group.getByRole('button').evaluateAll(els => els.filter(e => (e as HTMLElement).tabIndex === 0).length)).toBe(1);
-    const order = await rows(page).evaluateAll(els => els.map(e => e.getAttribute('data-fish')));
+    expect(await rows(page).evaluateAll(els => els.map(e => e.getAttribute('data-fish')))).toEqual(engineBest('mid').map(b => b.sp.id));
     await group.getByRole('button', { name: 'July' }).click();
     await expect(group.locator('button[aria-pressed="true"]')).toHaveText('Jul');
     for (const sp of SPECIES) {
-      await expect(page.locator(`.fishcard[data-fish="${sp.id}"] .season`)).toHaveText(seasonLevel(sp.season[6])[0] + ' in Jul');
+      await expect(page.locator(`.fishcard[data-fish="${sp.id}"] .season`)).toHaveText(seasonText(sp, 7, 'Jul'));
     }
     await expect(page.locator('.fishlist .intro')).toContainText('in season in July');
-    /* The best spots are still for the chosen time. */
-    expect(await rows(page).evaluateAll(els => els.map(e => e.getAttribute('data-fish')))).toEqual(order);
+    /* The best spots are still for the chosen time; only fish with equal scores reorder by July's season. */
+    expect(await rows(page).evaluateAll(els => els.map(e => e.getAttribute('data-fish')))).toEqual(engineBest('mid', AT10, 7).map(b => b.sp.id));
     /* Arrow keys move and wrap, as on a fish's page. */
     await group.locator('button[aria-pressed="true"]').focus();
     await page.keyboard.press('ArrowRight');
@@ -307,7 +326,7 @@ test.describe('fish', () => {
     const before = await page.evaluate(() => history.length);
     await open(page, 'mid', '#/fish/nowhere');
     await expect(page).toHaveURL(/#\/fish$/);
-    await expect(rows(page)).toHaveCount(7);
+    await expect(rows(page)).toHaveCount(SPECIES.length);
     expect(await page.evaluate(() => history.length)).toBe(before + 1);
   });
 
