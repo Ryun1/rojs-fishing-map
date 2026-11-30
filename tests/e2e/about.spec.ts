@@ -1,0 +1,132 @@
+import { expect, test, type Page } from '@playwright/test';
+import { freeze, mockNetwork, savedForecast } from './fixtures';
+
+const NOV = '2026-11-24T10:00:00Z';
+const BAD = ['Poor', 'Unsafe'];
+
+async function open(page: Page, kind: 'mid' | 'offline', path = 'app.html#/about'): Promise<void> {
+  await mockNetwork(page, kind);
+  await freeze(page, NOV);
+  if (kind !== 'offline') await savedForecast(page, 'mid', Date.UTC(2026, 10, 24, 9, 30));
+  await page.goto(path);
+}
+const rate = (page: Page) => page.getByRole('button', { name: 'Rate the spots with these values' });
+const badges = (page: Page) => page.locator('.cards .card .badge');
+
+test.describe('about: what-if', () => {
+  test('has the legacy fields, defaults, ranges and options', async ({ page }) => {
+    await open(page, 'offline');
+    const f = page.getByRole('region', { name: 'Enter conditions by hand' });
+    const temp = f.getByLabel('Sea temp °C');
+    await expect(temp).toHaveValue('19');
+    await expect(temp).toHaveAttribute('step', '0.1');
+    await expect(temp).toHaveAttribute('min', '8');
+    await expect(temp).toHaveAttribute('max', '30');
+    await expect(temp).toHaveAttribute('inputmode', 'decimal');
+    await expect(f.getByLabel('Swell height m')).toHaveValue('1.8');
+    await expect(f.getByLabel('Swell height m')).toHaveAttribute('max', '12');
+    await expect(f.getByLabel('Swell from')).toHaveValue('315');
+    await expect(f.getByLabel('Swell period s')).toHaveValue('10');
+    await expect(f.getByLabel('Swell period s')).toHaveAttribute('inputmode', 'numeric');
+    await expect(f.getByLabel('Wind (Beaufort)')).toHaveValue('4');
+    await expect(f.getByLabel('Wind from')).toHaveValue('270');
+    await expect(f.getByLabel('Tide')).toHaveValue('rising');
+    await expect(f.getByLabel('Swell from').locator('option')).toHaveText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']);
+    await expect(f.getByLabel('Wind (Beaufort)').locator('option')).toHaveCount(13);
+    await expect(f.getByLabel('Wind (Beaufort)').locator('option').nth(12)).toHaveText('F12');
+    await expect(f.getByLabel('Tide').locator('option')).toHaveText(['Rising', 'Falling', 'Slack high', 'Slack low']);
+  });
+
+  test('a 3.0 m swell, rated, rates the spots (those open to it Poor or worse) and shows the manual banner', async ({ page }) => {
+    await open(page, 'mid');
+    await page.getByLabel('Swell height m').fill('3.0');
+    /* Typing alone does not switch the app. */
+    await page.getByRole('tab', { name: 'Forecast' }).click();
+    await expect(page.locator('.manual')).toHaveCount(0);
+    await page.getByRole('tab', { name: 'About' }).click();
+    await expect(page.getByLabel('Swell height m')).toHaveValue('3');
+    await rate(page).click();
+    await expect(page).toHaveURL(/#\/$/);
+    await expect(page.locator('.manual')).toContainText('Using your own conditions');
+    await expect(badges(page)).toHaveCount(5);
+    /* Not every spot takes a NW swell (Calheta, facing south-east, is sheltered), so the spots it reaches are Poor or worse. */
+    const levels = (await badges(page).allTextContents()).map(t => t.trim());
+    expect(levels).not.toContain('No forecast');
+    expect(levels.filter(l => BAD.includes(l)).length).toBeGreaterThanOrEqual(2);
+  });
+
+  test('"Use the forecast again" clears the banner, and only shows with a forecast and manual values', async ({ page }) => {
+    await open(page, 'mid');
+    const again = page.getByRole('button', { name: 'Use the forecast again' });
+    await expect(again).toHaveCount(0);
+    await rate(page).click();
+    await expect(page.locator('.manual')).toBeVisible();
+    await page.getByRole('tab', { name: 'About' }).click();
+    await again.click();
+    await page.getByRole('tab', { name: 'Forecast' }).click();
+    await expect(page.locator('.manual')).toHaveCount(0);
+    await page.getByRole('tab', { name: 'About' }).click();
+    await expect(again).toHaveCount(0);
+  });
+
+  test('no forecast loaded: no "Use the forecast again" even when manual', async ({ page }) => {
+    await open(page, 'offline');
+    await rate(page).click();
+    await page.getByRole('tab', { name: 'About' }).click();
+    await expect(page.getByRole('button', { name: 'Use the forecast again' })).toHaveCount(0);
+  });
+
+  test('the tide choice applies at once, and "Use computed tide" clears it', async ({ page }) => {
+    await open(page, 'mid');
+    const computed = page.getByRole('button', { name: 'Use computed tide' });
+    await expect(computed).toHaveCount(0);
+    await page.getByLabel('Tide').selectOption('low');
+    await expect(computed).toBeVisible();
+    await expect(page.locator('.manual')).toHaveCount(0);
+    await computed.click();
+    await expect(computed).toHaveCount(0);
+  });
+
+  test('without a sea temperature the spots are still rated', async ({ page }) => {
+    await open(page, 'offline');
+    await page.getByLabel('Sea temp °C').fill('');
+    await rate(page).click();
+    await expect(badges(page)).toHaveCount(5);
+    for (const b of await badges(page).all()) await expect(b).not.toHaveText('No forecast');
+    await page.locator('.cards .card').first().click();
+    await expect(page.locator('main')).toContainText('temperature unknown');
+  });
+
+  test('stays inside 360 px', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page, 'mid');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    for (const l of await page.locator('input:not([type=radio]), select, button').all()) {
+      if (await l.isVisible()) expect((await l.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+    }
+  });
+});
+
+test.describe('about: how it works and theme', () => {
+  test('lists the ratings, with the multiplied score and no temperature gate', async ({ page }) => {
+    await open(page, 'offline');
+    const how = page.getByRole('region', { name: 'How the ratings and scores work' });
+    await expect(how.getByRole('listitem')).toHaveCount(13);
+    const t = (await how.textContent()) ?? '';
+    expect(t).toContain('multiplied');
+    expect(t).not.toContain('cap the total');
+    await expect(how.locator('#limitsline')).toContainText('Unsafe: waves');
+    await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is');
+    await expect(how.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute('rel', 'noopener');
+    await expect(how.getByRole('link', { name: 'TICON-4' })).toHaveAttribute('target', '_blank');
+  });
+
+  test('theme is a three-way radio group and is saved', async ({ page }) => {
+    await open(page, 'offline');
+    const g = page.getByRole('radiogroup', { name: 'Theme' }).or(page.getByRole('group', { name: 'Theme' }));
+    await expect(g.getByRole('radio')).toHaveCount(3);
+    for (const n of ['System', 'Light', 'Dark']) await expect(g.getByRole('radio', { name: n })).toBeVisible();
+    await page.getByRole('radio', { name: 'Light' }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+});

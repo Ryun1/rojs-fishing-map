@@ -1,14 +1,93 @@
-<!-- Placeholder with the theme choice; the what-if form and how-it-works come in a later task. -->
 <script lang="ts">
   import ThemeChoice from '../components/ThemeChoice.svelte';
+  import { app, useForecast, useManual } from '../store.svelte';
+  import { go } from '../router.svelte';
+  import { LIMITS } from '../../engine/data';
+  import { tideAt } from '../../engine/tide';
+  import type { TideState } from '../../engine/types';
+
+  const COMPASS = [['0', 'N'], ['45', 'NE'], ['90', 'E'], ['135', 'SE'], ['180', 'S'], ['225', 'SW'], ['270', 'W'], ['315', 'NW']] as const;
+  const FORCES = Array.from({ length: 13 }, (_, i) => i);
+  const TIDES: { value: TideState; label: string }[] = [
+    { value: 'rising', label: 'Rising' }, { value: 'falling', label: 'Falling' },
+    { value: 'high', label: 'Slack high' }, { value: 'low', label: 'Slack low' },
+  ];
+
+  /* What the Tide box shows: the typed state, or the computed one at the chosen time. */
+  const tide = $derived(app.tideOverride ?? tideAt(app.when, 0)?.state ?? 'rising');
+
+  const L = LIMITS;
+  const limitsLine = 'The limits used by default: Unsafe: waves ' + L.unsafeWave + ' m (' + L.unsafeWaveLong + ' m if swell period ' + L.longPeriod +
+    ' s or more), wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '. Poor: waves ' + L.poorWave + ' m, wind force ' + L.poorWind +
+    ' (' + L.poorOnshoreWind + ' onshore), gusts force ' + L.poorGust + '. Fair: waves ' + L.fairWave + ' m, wind force ' + L.fairWind +
+    ' (' + L.fairOnshoreWind + ' onshore), gusts force ' + L.fairGust + '. After dark every wave limit is ' + L.nightWaveCut +
+    ' m lower. Each spot can have its own, shown on its screen.';
+
+  function rate(): void { useManual(); go('/'); }
 </script>
 
 <section class="screen">
   <h2>About</h2>
-  <ThemeChoice />
+
+  <section class="card" aria-labelledby="h-manual">
+    <h3 id="h-manual">Enter conditions by hand</h3>
+    <p class="msg">For when there is no connection, or to try "what if". These open-sea values are applied to every spot, then reduced for each spot's shelter. Press "Rate the spots with these values" to use them, until you press "Use the forecast again" or refresh the forecast.</p>
+    <div class="grid">
+      <div class="field"><label for="f-temp">Sea temp &deg;C</label><input type="number" id="f-temp" step="0.1" min="8" max="30" inputmode="decimal" bind:value={app.manual.sst} /></div>
+      <div class="field"><label for="f-wave">Swell height m</label><input type="number" id="f-wave" step="0.1" min="0" max="12" inputmode="decimal" bind:value={app.manual.waveH} /></div>
+      <div class="field"><label for="f-dir">Swell from</label>
+        <select id="f-dir" bind:value={app.manual.waveDir}>{#each COMPASS as [v, n] (v)}<option value={+v}>{n}</option>{/each}</select></div>
+      <div class="field"><label for="f-per">Swell period s</label><input type="number" id="f-per" step="1" min="2" max="25" inputmode="numeric" bind:value={app.manual.wavePer} /></div>
+      <div class="field"><label for="f-wind">Wind (Beaufort)</label>
+        <select id="f-wind" bind:value={app.manual.windF}>{#each FORCES as f (f)}<option value={f}>F{f}</option>{/each}</select></div>
+      <div class="field"><label for="f-wdir">Wind from</label>
+        <select id="f-wdir" bind:value={app.manual.windDir}>{#each COMPASS as [v, n] (v)}<option value={+v}>{n}</option>{/each}</select></div>
+      <div class="field"><label for="f-tide">Tide</label>
+        <select id="f-tide" value={tide} onchange={e => { app.tideOverride = e.currentTarget.value as TideState; }}>
+          {#each TIDES as t (t.value)}<option value={t.value}>{t.label}</option>{/each}
+        </select></div>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick={rate}>Rate the spots with these values</button>
+      {#if app.tideOverride}<button class="btn ghost" type="button" onclick={() => { app.tideOverride = null; }}>Use computed tide</button>{/if}
+      {#if app.source === 'manual' && app.live}<button class="btn ghost" type="button" onclick={useForecast}>Use the forecast again</button>{/if}
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-theme"><h3 id="h-theme" class="sr-only">Appearance</h3><ThemeChoice /></section>
+
+  <section class="how" aria-labelledby="h-how">
+    <h3 id="h-how">How the ratings and scores work</h3>
+    <ul class="howto">
+      <li><b>Fishability</b> (Good, Fair, Poor, Unsafe) describes the forecast for the open sea near each spot, reduced for the spot's shelter. It cannot see a rogue set, a wet ledge or surge in a gully. Look at the sea before you go down, and more so at night.</li>
+      <li>Waves: each spot has the wind and swell directions that reach it from open ocean, and those that only cross a channel to Faial or São Jorge. Swell from the open sector counts in full; swell across a channel counts about a third, and swell from behind the island counts for little, because some always wraps around headlands. Wind waves count a little more across a channel.</li>
+      <li>Wind is called onshore when it blows within 60 degrees of straight at the spot, offshore when it blows from behind, and cross otherwise. Onshore wind has lower limits. Wind is shown on the Beaufort scale (force 0 to 12); the forecast comes in km/h and is converted.</li>
+      <li>Official IPMA warnings for the central group are checked: an orange or red sea warning makes every spot Unsafe; a yellow sea warning makes spots open to the swell Unsafe and the rest no better than Poor; any wind warning makes every spot no better than Poor.</li>
+      <li id="limitsline">{limitsLine}</li>
+      <li>Wind comes from the Open-Meteo forecast over the sea next to each spot. Waves come from the Open-Meteo marine model at a point a few kilometres off the right coast. Both are on grids of about 8 to 9 km, so wind funnelling and shelter behind the mountain are not modelled. Spot positions and facings come from the OpenStreetMap coastline and have not been checked on the ground.</li>
+      <li>Each species gets a score from 0 to 100: how often it is caught from the shore, times how much it is in season, times how active it is at this time of day, times how well this spot suits it, times a small adjustment for the conditions. Because the parts are multiplied, a fish that is rarely caught from the shore, or out of season, or asleep, cannot score high however good the rest is. Each part is labelled. Measured: the season curves, from 32 years of monthly fish-auction landings on Pico (SREA, 1994 to 2025; commercial boat catches, so a rough guide to when each fish is around rather than when it bites from the shore), and the time of day for sargo, veja, bicuda and moray, from tracking studies. Estimated: how often each fish is caught from the shore, how well each spot suits it, the time of day for the others, and whether warmer or cooler water than normal for the date helps; the sea only counts when it is at least 1 °C off its 1991 to 2020 average. Angler lore: swell and tide, which can move a score by a few points at most. Wind is left to the fishability rating.</li>
+      <li>Colours: green, amber and red always mean fishability (Good, Fair, Poor, Unsafe). How likely a fish is uses teal, worded Likely (70 and up), Possible (45 to 69) and Unlikely. Open a spot and tap a fish to see what went into its score.</li>
+      <li>The Week tab shows the worst fishability in each part of each day: morning 06:00 to 12:00, afternoon 12:00 to 18:00 and evening 18:00 to 22:00. Tap a box to look at that time and spot.</li>
+      <li>With no forecast for the chosen time, spots are not rated: the app never fills the gap with made-up values. Tide, light and the fish in season are still shown, and the fish are ranked by season alone.</li>
+      <li>Species pictures are from your own catches, except the moray, which is a drawing. Moon phase is shown for planning only; it does not change any rating or score.</li>
+      <li>Tide is computed on the phone for Horta from published tidal constants, for any date and with no connection, and matches the official Instituto Hidrográfico table to within a few minutes and about 5 cm. It is the astronomical tide only: wind and air pressure can move the real sea level. All five spots use Horta's times. Tidal constants: <a href="https://www.seanoe.org/data/00980/109129/" target="_blank" rel="noopener">TICON-4</a> (Hart-Davis, Dettmering and Seitz, CC BY 4.0).</li>
+      <li>Sources: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (wind and waves), <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a> (warnings), <a href="https://srea.azores.gov.pt/" target="_blank" rel="noopener">SREA</a> (landings), map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</li>
+    </ul>
+  </section>
 </section>
 
 <style>
   .screen { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
   h2 { font-size: 22px; }
+  h3 { font-size: 19px; margin-bottom: 8px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .msg { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  input, select { width: 100%; min-height: 44px; padding: 0 10px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .howto { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; overflow-wrap: anywhere; }
 </style>

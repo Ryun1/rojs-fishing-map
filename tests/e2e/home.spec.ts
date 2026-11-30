@@ -123,8 +123,8 @@ test.describe('home', () => {
   });
 
   test('typed values show the "Using your own conditions" banner', async ({ page }) => {
-    await open(page, 'offline', NOV, 'app.html?test');
-    await page.evaluate(() => (window as unknown as { pico: { useManual(): void } }).pico.useManual());
+    await open(page, 'offline', NOV, 'app.html#/about');
+    await page.getByRole('button', { name: 'Rate the spots with these values' }).click();
     await expect(page.locator('.manual')).toContainText('Using your own conditions. Every spot is rated from the values you entered by hand.');
     await expect(page.locator('.manual').getByRole('button', { name: 'Load the forecast' })).toBeVisible();
     for (const b of await cards(page).locator('.badge').all()) await expect(b).not.toHaveText('No forecast');
