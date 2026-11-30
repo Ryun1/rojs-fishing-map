@@ -25,9 +25,11 @@ test('seasonOf gives the legacy level for a month', () => {
   expect(s.word).toBe(v >= 0.85 ? 'Peak' : v >= 0.6 ? 'High' : v >= 0.35 ? 'Medium' : 'Low');
 });
 
-test('weekKey changes with the forecast, warnings, local day, position and tide, not the time within a day', () => {
+test('weekKey changes with the forecast, warnings, half hour, position and tide, not the time within a half hour', () => {
   const k = weekKey('sargo', ctx, NOW, null);
-  expect(weekKey('sargo', ctx, NOW + 3600000, null)).toBe(k);
+  /* NOW is on a half-hour boundary: the same half hour keeps the key, the next one changes it. */
+  expect(weekKey('sargo', ctx, NOW + 1799999, null)).toBe(k);
+  expect(weekKey('sargo', ctx, NOW + 1800000, null)).not.toBe(k);
   expect(weekKey('veja', ctx, NOW, null)).not.toBe(k);
   expect(weekKey('sargo', { ...ctx, live: { ...live, at: live.at + 1 } }, NOW, null)).not.toBe(k);
   expect(weekKey('sargo', { ...ctx, warnings: [{ awarenessLevelID: 'red', awarenessTypeName: 'Agitação Marítima', idAreaAviso: 'ACE', startTime: '', endTime: '' }] }, NOW, null)).not.toBe(k);
@@ -43,4 +45,16 @@ test('bestWeek is the engine fishWeek, remembered', () => {
   expect(a).toEqual(fishWeek('moray', ctx, NOW, null));
   expect(cachedWeek(key)).toBe(a);
   expect(bestWeek('moray', ctx, NOW, null)).toBe(a);
+});
+
+test('bestWeek recomputes each half hour, so today drops a half hour once it is over', () => {
+  /* Today's best half hour seen from early morning; while it is in progress it stays, once over it must be gone. */
+  const a = bestWeek('veja', ctx, Date.UTC(2026, 10, 24, 6), null)[0].best;
+  if (!a) throw new Error('veja should have a best time on the 24th');
+  const slot = a.utc;
+  const inProgress = slot + 600000;
+  expect(bestWeek('veja', ctx, inProgress, null)[0].best?.utc).toBe(slot);
+  const later = bestWeek('veja', ctx, slot + 1800000, null);
+  expect(later).not.toBe(bestWeek('veja', ctx, inProgress, null));
+  expect(later[0].best?.utc ?? Infinity).toBeGreaterThanOrEqual(slot + 1800000);
 });

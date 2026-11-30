@@ -21,10 +21,12 @@ export function seasonOf(sp: Species, month: number): { value: number; word: str
   return { value: Math.round(v * 100), word: lv[0], cls: lv[1] };
 }
 
-/** What a fish's best week depends on: the fish, the forecast and warnings, the local day, the position and any typed tide. */
+/** What a fish's best week depends on: the fish, the forecast and warnings, the local day and the half hour (today leaves
+    out the half hours that are over), the position and any typed tide. */
 export function weekKey(fishId: string, ctx: CondCtx, nowMs: number, tideOverride: TideState | null): string {
   const w = whenAt(nowMs);
   return [fishId, ctx.live ? ctx.live.at : 0, JSON.stringify(ctx.warnings), w.y + '-' + w.month + '-' + w.d,
+    Math.floor(nowMs / 1800000),
     ctx.gps ? ctx.gps.lat + ',' + ctx.gps.lon : '', tideOverride ?? ''].join('|');
 }
 
