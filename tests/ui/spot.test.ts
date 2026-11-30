@@ -80,7 +80,7 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(breakdownNote(rankAt(MAD, uc, when)[0].r, 11)).toMatch(/ Capped at 15 because the spot is Unsafe\.$/);
   expect(fishNote(MAD, uc)).toEqual({ unsafe: true, text: 'Madalena is rated Unsafe at this time, so species scores are capped.' });
   expect(fishNote(MAD, c)).toBeNull();
-  expect(SPECIES.length).toBe(7);
+  expect(rows.length).toBe(SPECIES.length);
 });
 
 test('day note: with no fish picked it says how to pick another; a picked fish keeps the engine text', () => {

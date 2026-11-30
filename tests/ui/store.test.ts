@@ -1,6 +1,7 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { app, condCtx, DEFAULT_MANUAL, io, refresh, restore, setNow, setPrefs, setWhen, shortStatus, useForecast, useManual } from '../../src/ui/store.svelte';
 import { LIVE_KEY, PREFS_KEY, WARN_KEY } from '../../src/engine/live';
+import { SPOTS } from '../../src/engine/data';
 import { FIXTURES, liveFixture, WARN } from '../engine/fixtures';
 
 function memStorage(init: Record<string, string> = {}): Storage & { data: Record<string, string> } {
@@ -80,7 +81,7 @@ test('restored red warning makes every spot unsafe', () => {
   restore(T12);
   expect(app.live).not.toBeNull();
   expect(app.warn).toHaveLength(1);
-  expect(app.ranked).toHaveLength(5);
+  expect(app.ranked).toHaveLength(SPOTS.length);
   app.ranked.forEach(x => expect(x.level).toBe(3));
   app.conds.forEach(c => expect(c.rating?.level).toBe(3));
 });

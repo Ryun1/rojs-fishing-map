@@ -26,7 +26,7 @@ beforeEach(() => {
     removeEventListener: (t, f) => { listeners.get(t)?.delete(f); },
   };
   cacheDelete = vi.fn(() => Promise.resolve(true));
-  const caches = { keys: () => Promise.resolve(['pico-fc-v12', 'pico-fc-v13', 'workbox-precache-v2', 'other-pico-fc-x']), delete: cacheDelete };
+  const caches = { keys: () => Promise.resolve(['pico-fc-v34', 'pico-fc-v41', 'workbox-precache-v2', 'other-pico-fc-x']), delete: cacheDelete };
   vi.stubGlobal('document', doc);
   vi.stubGlobal('navigator', { onLine: true });
   vi.stubGlobal('caches', caches);
@@ -56,7 +56,7 @@ test('boot restores, loads when online and deletes only the old app caches', asy
   expect(app.when).toBe(NOW);
   expect(marineCalls()).toBe(1);
   await vi.waitFor(() => expect(cacheDelete).toHaveBeenCalledTimes(2));
-  expect(cacheDelete.mock.calls.map(c => c[0]).sort()).toEqual(['pico-fc-v12', 'pico-fc-v13']);
+  expect(cacheDelete.mock.calls.map(c => c[0]).sort()).toEqual(['pico-fc-v34', 'pico-fc-v41']);
   expect(boot()).toBe(stop);
 });
 

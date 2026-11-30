@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { mockNetwork } from './fixtures';
 
-/* The real upgrade on a phone: the legacy app (tests/legacy/index.html with its own sw.js, pico-fc-v34) is installed
+/* The real upgrade on a phone: the legacy app (tests/legacy/index.html with its own sw.js, pico-fc-v41) is installed
    under /rojs-fishing-map/ and its worker controls the page; then the site switches to the new build (dist/), as a
    GitHub Pages deploy does. Reloading (at most twice) must end on the new app, with the legacy cache gone. The server
    here is the test's own, so it can switch what it serves mid-test. */
@@ -18,7 +18,7 @@ const TYPES: Record<string, string> = {
 };
 
 /** Where a path under the subpath comes from in the legacy app: the frozen page and worker, and the data, photos and
-    icons, which are unchanged since (tests/legacy/sw.js and manifest.webmanifest are `git show 790caed:<file>`). */
+    icons, which are unchanged since (tests/legacy/sw.js and manifest.webmanifest are `git show 2690382:<file>`, the last legacy release with 13 spots). */
 function legacyFile(rel: string): string | null {
   if (rel === '' || rel === 'index.html') return 'tests/legacy/index.html';
   if (rel === 'sw.js' || rel === 'manifest.webmanifest') return 'tests/legacy/' + rel;
@@ -69,7 +69,7 @@ test('a phone running the legacy app (its worker in control) ends up on the new 
   /* The legacy page: its tab bar has a Seasons tab, which the new app does not. */
   await expect(page.locator('#t-seasons')).toHaveCount(1);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 20000 }).toBe(true);
-  await expect.poll(() => page.evaluate(async () => caches.keys()), { timeout: 20000 }).toContain('pico-fc-v34');
+  await expect.poll(() => page.evaluate(async () => caches.keys()), { timeout: 20000 }).toContain('pico-fc-v41');
   const oldScript = await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL);
   expect(oldScript).toBe(origin + BASE + 'sw.js');
 

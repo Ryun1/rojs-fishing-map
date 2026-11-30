@@ -26,8 +26,9 @@ test('ranked heading: a window across midnight says next day (legacy renderRanke
 
 test('card text: best fish, worst reason and the unsafe line', () => {
   const r = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', ctx);
-  expect(cardLine(r[0])).toBe('White seabream 85 at 11:00');
-  expect(worstText(r[0])).toBe('At worst: Waves about 0.9 m here; Fair from 0.7 m.');
+  const mad = r.find((x) => x.spot.id === 'madalena')!;
+  expect(cardLine(mad)).toBe('White seabream 85 at 11:00');
+  expect(worstText(mad)).toBe('At worst: Waves about 0.9 m here; Fair from 0.7 m.');
   const rough = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough);
   const u = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', { ...ctx, live: rough })[0];
   expect(cardLine(u)).toBe('No species score: unsafe for the whole window');

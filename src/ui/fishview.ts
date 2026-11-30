@@ -10,10 +10,10 @@ import type { Species, TideState } from '../engine/types';
 export const NEEDS_FORECAST = 'Needs a forecast for this time.';
 export const NO_SPOT = 'No Good or Fair spot';
 
-/* Legacy Seasons tab (index.html:367-369), verbatim. */
+/* Legacy Seasons tab (tests/legacy/index.html, the Seasons section), verbatim. */
 export const CAVEAT_LEAD = 'Take these with a pinch of salt.';
 export const CAVEAT = 'They come from commercial boat landings, not shore fishing. Boats fish deeper, further out and for the market, so these curves show roughly when each fish is around, not when it bites from the rocks. Your own catches and local knowledge count for more.';
-export const SOURCE = 'From 32 years of monthly fish-auction landings by boats on Pico (SREA, 1994 to 2025), smoothed. The landings also follow quotas, market prices and the days boats can go out. Sargo, veja and moray live on the coast all year, so they never fall below a moderate level.';
+export const SOURCE = 'From 32 years of monthly fish-auction landings by boats on Pico (SREA, 1994 to 2025), smoothed. The landings also follow quotas, market prices and the days boats can go out. Reef fish that live on the coast all year (sargo, veja, moray, comber, two-banded seabream, scorpionfish, grouper and bogue) never fall below a moderate level. Lizardfish is too rarely landed to have a curve, so it is shown as a flat guess.';
 
 /** A fish's season strength for a month (1 to 12): 0 to 100, with its word and shade class. */
 export function seasonOf(sp: Species, month: number): { value: number; word: string; cls: string } {

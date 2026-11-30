@@ -57,19 +57,19 @@ test.describe('pwa', () => {
 });
 
 test.describe('upgrade from the legacy app', () => {
-  test('a phone with the v34 cache and saved forecast: the old cache goes, and Home rates spots from the saved forecast', async ({ page }) => {
-    /* What the legacy app (sw.js pico-fc-v34) leaves behind: its cache, and the forecast in the same localStorage key and
+  test('a phone with the v41 cache and saved forecast: the old cache goes, and Home rates spots from the saved forecast', async ({ page }) => {
+    /* What the legacy app (sw.js pico-fc-v41) leaves behind: its cache, and the forecast in the same localStorage key and
        shape. Seeded from a blank page on the same origin and awaited, so it is all there before the app boots. */
     const live = JSON.stringify({ ...fixtureFor('mid'), at: Date.now() - 3600000 });
     await page.route('**/seed.html', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>seed</title>' }));
     await page.goto('./seed.html');
     const seeded = await page.evaluate(async v => {
       localStorage.setItem('pico-live-v1', v);
-      const c = await caches.open('pico-fc-v34');
+      const c = await caches.open('pico-fc-v41');
       await c.put('index.html', new Response('<!doctype html><title>legacy</title>'));
       return caches.keys();
     }, live);
-    expect(seeded).toContain('pico-fc-v34');
+    expect(seeded).toContain('pico-fc-v41');
     /* Boot starts a background load when online; hold every Open-Meteo request unanswered, so the ratings can only come
        from the saved forecast. */
     const answered: string[] = [];
