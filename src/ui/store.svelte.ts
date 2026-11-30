@@ -44,6 +44,8 @@ class AppState {
   theme = $state<Theme>('system');
   /** Which fish have their score breakdown open on the spot screen, by species id (legacy state.openFish). */
   openFish = $state<Record<string, boolean>>({});
+  /** The month picked on a fish's page (1 to 12); null follows `when`. Only that page uses it, and it resets on leaving. */
+  smonth = $state<number | null>(null);
   /** Wall clock, refreshed by the 20 s tick; drives the status age and the week view's first day. */
   now = $state(Date.now());
 

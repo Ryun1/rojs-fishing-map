@@ -5,6 +5,7 @@
   import TopBar from './components/TopBar.svelte';
   import { route, tabOf } from './router.svelte';
   import About from './screens/About.svelte';
+  import FishDetail from './screens/FishDetail.svelte';
   import FishList from './screens/FishList.svelte';
   import Home from './screens/Home.svelte';
   import Spot from './screens/Spot.svelte';
@@ -23,6 +24,8 @@
   <div id="panel" role="tabpanel" aria-labelledby="tab-{tabOf(route)}" tabindex="-1">
     {#if route.name === 'spot'}
       <Spot />
+    {:else if route.name === 'fish' && route.id}
+      <FishDetail />
     {:else if route.name === 'fish'}
       <FishList />
     {:else if route.name === 'week'}

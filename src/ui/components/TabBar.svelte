@@ -19,7 +19,7 @@
   });
 
   function open(t: Tab): void {
-    if (t.id === active && route.name === t.id) return;
+    if (t.id === active && route.name === t.id && !route.id) return;
     go(t.path);
     window.scrollTo(0, 0);
   }
