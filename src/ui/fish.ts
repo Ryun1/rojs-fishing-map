@@ -1,5 +1,5 @@
 /* Fish pictures, shared by the home cards and the fish screens. Six are photos of the owner's own catches (EXIF and GPS
-   stripped); the moray has no photo and is drawn by FishPic from the legacy FISH.moray SVG. Each URL is built with
+   stripped); the other fish have no photo and FishPic draws them from the legacy FISH table (fish-drawings.ts). Each URL is built with
    import.meta.url so Vite bundles the file and the path stays relative (the app may live under a subpath). */
 
 const PHOTOS: Record<string, string> = {
@@ -11,7 +11,7 @@ const PHOTOS: Record<string, string> = {
   veja: new URL('../../img/veja.jpg', import.meta.url).href,
 };
 
-/** The photo's URL for a species id, or null when there is none (the moray, or an unknown id). */
+/** The photo's URL for a species id, or null when there is none (a drawn fish, or an unknown id). */
 export function fishPhoto(id: string): string | null {
   return PHOTOS[id] ?? null;
 }

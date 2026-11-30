@@ -24,7 +24,7 @@
 
 <div class="season">
   <MonthChips {month} {onpick} />
-  <p class="reading {cur.cls}"><span class="mo">{MONTHS[i]}</span><span class="num">{cur.value}</span><span class="word">{cur.word}</span></p>
+  <p class="reading {cur.cls}"><span class="mo">{MONTHS[i]}</span><span class="num">{cur.value ?? '–'}</span><span class="word">{cur.word}</span></p>
   <div class="spark" role="group" aria-label="{sp.name} by month; arrow keys to move" bind:this={bars} use:roving={{ items: 'button', cols: 0 }}>
     {#each sp.season as v, k (k)}
       <button type="button" class:on={k === i} aria-pressed={k === i}

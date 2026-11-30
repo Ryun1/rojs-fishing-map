@@ -71,7 +71,7 @@ function whyOf(sp: Species, spot: Spot, c: ScoreInput, f: Factors, fit: Fit, adj
   if (worst === null && f.base * f.season * f.time * f.habitat * f.cond < 0.7) {
     (['season', 'time', 'habitat', 'base'] as PartKey[]).forEach((k) => { if (worst === null || f[k] < f[worst]) worst = k; });
   }
-  /* Resident fish (season never below 0.4: sargo, veja, moray) are here all year, just quieter in some months. */
+  /* Resident fish (season never below 0.4: sargo, veja, moray and the other reef fish) are here all year, just quieter in some months. */
   if (worst === 'season') return (Math.min(...sp.season) >= 0.4 ? 'Here all year, but quieter in ' : 'Out of its usual season in ') + MONTHS[c.month - 1] + ' (' + (sp.ev.season || 'measured') + ').';
   if (worst === 'time') return (f.time === 0 ? 'Does not feed ' : 'Weaker ') + PHASE_TEXT[c.phase] + ' (' + sp.ev.time + ').';
   if (worst === 'habitat') {

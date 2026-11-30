@@ -1,7 +1,7 @@
 <!-- Every fish (legacy renderGrid, with the Seasons tab's level for the month): its picture and names, how strongly it is
      in season in the picked month, and its best spot at the chosen time among the spots rated Good or Fair. The month
-     chips (legacy Seasons tab) start at the chosen time's month; picking one changes only the season column. A row opens
-     the fish. -->
+     chips (legacy Seasons tab) start at the chosen time's month; picking one changes the season column and, among fish
+     with the same score (all of them without a forecast), the order (fishOrder). A row opens the fish. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { bestPerFish } from '../../engine/forecast';
@@ -10,15 +10,16 @@
   import Badge from '../components/Badge.svelte';
   import FishPic from '../components/FishPic.svelte';
   import MonthChips from '../components/MonthChips.svelte';
-  import { fishReturn, NEEDS_FORECAST, NO_SPOT, seasonOf } from '../fishview';
+  import { fishOrder, fishReturn, NEEDS_FORECAST, NO_SPOT, seasonOf } from '../fishview';
   import { app } from '../store.svelte';
 
   /* bestPerFish cannot tell "no forecast" from "no Good or Fair spot", so the list checks for any rating itself. */
   const hasForecast = $derived(app.conds.some(c => c.rating));
-  const best = $derived(bestPerFish(app.conds, app.at, app.tideOverride));
   /* null follows the chosen time's month. */
   let picked = $state<number | null>(null);
   const month = $derived(picked ?? app.at.month);
+  const scored = $derived(bestPerFish(app.conds, app.at, app.tideOverride));
+  const best = $derived(fishOrder(scored, month));
 
   let list: HTMLElement | undefined = $state();
   /* Coming back from a fish puts focus back on its row. */
@@ -48,7 +49,7 @@
           <FishPic id={b.sp.id} width={64} height={32} />
           <span class="text">
             <span class="sname">{b.sp.name} <span class="pt">{b.sp.pt}</span></span>
-            <span class="season {s.cls}">{s.word} in {MONTHS[month - 1].slice(0, 3)}</span>
+            <span class="season {s.cls}">{s.value === null ? 'No season data' : s.word + ' in ' + MONTHS[month - 1].slice(0, 3)}</span>
           </span>
           {#if b.score !== null}
             <span class="score {labelOf(b.score)[0]}"><span class="sr-only">{'Score '}</span><span class="num">{b.score}</span><small>{labelOf(b.score)[1]}</small></span>

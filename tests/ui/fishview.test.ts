@@ -4,7 +4,7 @@ import type { CondCtx } from '../../src/engine/conditions';
 import { SPECIES } from '../../src/engine/data';
 import { fishWeek } from '../../src/engine/forecast';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
-import { bestWeek, cachedWeek, CAVEAT, CAVEAT_LEAD, NEEDS_FORECAST, seasonOf, SOURCE, weekKey } from '../../src/ui/fishview';
+import { bestWeek, cachedWeek, CAVEAT, CAVEAT_LEAD, fishOrder, NEEDS_FORECAST, seasonOf, SOURCE, weekKey } from '../../src/ui/fishview';
 
 const live = { ...liveFixture(Date.UTC(2026, 10, 23), 24 * 10, () => FIXTURES.mid), at: Date.UTC(2026, 10, 24, 9) };
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -57,4 +57,20 @@ test('bestWeek recomputes each half hour, so today drops a half hour once it is 
   const later = bestWeek('veja', ctx, slot + 1800000, null);
   expect(later).not.toBe(bestWeek('veja', ctx, inProgress, null));
   expect(later[0].best?.utc ?? Infinity).toBeGreaterThanOrEqual(slot + 1800000);
+});
+
+/* Legacy 'a fish with no landings curve says its season is estimated': last in the season ranking, 'No data', no number. */
+test('a fish with no landings curve says its season is estimated', () => {
+  const liz = SPECIES.find(s => s.id === 'lizardfish')!;
+  expect(seasonOf(liz, 11)).toEqual({ value: null, word: 'No data', cls: '' });
+  for (let m = 1; m <= 12; m++) {
+    const order = fishOrder(SPECIES.map(sp => ({ sp, score: null })), m).map(x => x.sp.id);
+    expect(order[order.length - 1]).toBe('lizardfish');
+    /* The rest as legacy renderSeasons: season strength for the month, then name. */
+    const rest = SPECIES.filter(s => s.id !== 'lizardfish').sort((a, b) => b.season[m - 1] - a.season[m - 1] || a.name.localeCompare(b.name)).map(s => s.id);
+    expect(order.slice(0, -1)).toEqual(rest);
+  }
+  /* A score still comes first. */
+  const scored = fishOrder(SPECIES.map(sp => ({ sp, score: sp.id === 'lizardfish' ? 50 : null })), 11);
+  expect(scored[0].sp.id).toBe('lizardfish');
 });
