@@ -9,12 +9,21 @@
 
   const PARTS = ['morning', 'afternoon', 'evening'];
   const stop = $derived(days.some(d => d.date === selected) ? selected : days[0]?.date);
+  /* One owner of the tab stop: whenever the pressed day changes (or a chip is picked), only its chip is tabbable.
+     The roving action moves focus and the stop between picks. */
+  let group: HTMLElement | undefined = $state();
+  function resetStop(): void {
+    group?.querySelectorAll<HTMLButtonElement>('button').forEach(b => { b.tabIndex = b.dataset.date === stop ? 0 : -1; });
+  }
+  $effect(() => { void stop; void days.length; resetStop(); });
+  function pick(date: string): void { onpick(date); resetStop(); }
+
   const said = (d: DayChip): string => ' ' + d.mon + ', ' + d.parts.map((p, k) => PARTS[k] + ' ' + (p === null ? 'no forecast' : LEVELS[p])).join(', ');
 </script>
 
-<div class="days" role="group" aria-label="Day" use:roving={{ items: 'button', cols: 0 }}>
+<div bind:this={group} class="days" role="group" aria-label="Day" use:roving={{ items: 'button', cols: 0 }}>
   {#each days as d (d.date)}
-    <button type="button" aria-pressed={d.date === selected} tabindex={d.date === stop ? 0 : -1} onclick={() => onpick(d.date)}>
+    <button type="button" data-date={d.date} aria-pressed={d.date === selected} onclick={() => pick(d.date)}>
       <span class="wd">{d.name}</span>
       <span class="n">{' '}{d.n}</span>
       <span class="sr-only">{said(d)}</span>
@@ -26,9 +35,9 @@
 </div>
 
 <style>
-  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
   button {
-    display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 58px; padding: 6px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; min-height: 58px; padding: 6px 3px;
     border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer;
   }
   button[aria-pressed='true'] {

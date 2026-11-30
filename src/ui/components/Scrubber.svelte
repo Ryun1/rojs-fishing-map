@@ -3,7 +3,7 @@
      window start; it moves in half hours by key, tap or drag. -->
 <script lang="ts">
   import type { Cell } from '../../engine/forecast';
-  import { cellIndex, HALF, keyStep, valueText } from '../timebar';
+  import { cellIndex, HALF, keyStep, touchIntent, valueText } from '../timebar';
 
   let {
     cells, value, onchange, len = 3, spotName = '', tide = [], sun = null, nowMs = null, label = 'Time',
@@ -66,31 +66,47 @@
   }
 
   /* Drag: the pointer is captured so the drag carries on outside the box; the time changes only when the pointer
-     crosses into another half hour. touch-action: pan-y leaves vertical page scrolling to the browser. */
+     crosses into another half hour. touch-action: pan-y leaves vertical page scrolling to the browser. A mouse or pen
+     commits at once; a finger waits (touchIntent) so that scrolling the page over the scrubber never moves the time. */
   let dragIdx = -1;
+  let touch: { x: number; y: number } | null = null;
   const at = (e: PointerEvent, el: HTMLElement): number => {
     const r = el.getBoundingClientRect();
     return Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n)));
   };
-  function onpointerdown(e: PointerEvent): void {
-    if (e.button !== 0 || !n) return;
-    const el = e.currentTarget as HTMLElement;
+  function grab(e: PointerEvent, el: HTMLElement): void {
+    touch = null;
     el.setPointerCapture?.(e.pointerId);
     el.focus({ preventScroll: true });
     dragIdx = at(e, el);
     go(dragIdx);
   }
+  function onpointerdown(e: PointerEvent): void {
+    if (e.button !== 0 || !n) return;
+    if (e.pointerType === 'touch') { touch = { x: e.clientX, y: e.clientY }; return; }
+    grab(e, e.currentTarget as HTMLElement);
+  }
   function onpointermove(e: PointerEvent): void {
+    const el = e.currentTarget as HTMLElement;
+    if (touch) {
+      const i = touchIntent(e.clientX - touch.x, e.clientY - touch.y, false);
+      if (i === 'commit') grab(e, el); else if (i === 'drop') touch = null;
+      return;
+    }
     if (dragIdx < 0) return;
-    const k = at(e, e.currentTarget as HTMLElement);
+    const k = at(e, el);
     if (k !== dragIdx) { dragIdx = k; go(k); }
   }
-  const end = (): void => { dragIdx = -1; };
+  function onpointerup(e: PointerEvent): void {
+    if (touch && touchIntent(e.clientX - touch.x, e.clientY - touch.y, true) === 'commit') go(at(e, e.currentTarget as HTMLElement));
+    end();
+  }
+  const end = (): void => { dragIdx = -1; touch = null; };
 </script>
 
 <div class="scrub" role="slider" tabindex="0" aria-label={label} aria-valuemin={0} aria-valuemax={Math.max(0, n - 1)}
   aria-valuenow={Math.max(0, idx)} aria-valuetext={text} style:background={shade}
-  {onkeydown} {onpointerdown} {onpointermove} onpointerup={end} onpointercancel={end} onlostpointercapture={end}>
+  {onkeydown} {onpointerdown} {onpointermove} {onpointerup} onpointercancel={end} onlostpointercapture={end}>
   {#if points}
     <svg viewBox="0 0 {n} 62" preserveAspectRatio="none" aria-hidden="true">
       <polyline {points} />

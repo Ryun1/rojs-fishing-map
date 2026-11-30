@@ -76,6 +76,7 @@ test.describe('time bar', () => {
     await page.keyboard.press('ArrowRight');
     await chips.nth(2).click();
     await expect(readout(page)).toHaveText('Thu 26 Nov · 09:30–12:30');
+    await expect(page.locator('#announce')).toHaveText(/^Thu 26 Nov 09:30, /);
     await expect(chips.nth(2)).toHaveAttribute('aria-pressed', 'true');
     await expect(chips.first()).toHaveAttribute('aria-pressed', 'false');
     /* Arrow keys move between the chips; the pressed one is the single tab stop. */
@@ -83,6 +84,18 @@ test.describe('time bar', () => {
     await chips.nth(2).focus();
     await page.keyboard.press('ArrowRight');
     await expect(chips.nth(3)).toBeFocused();
+    /* Arrow to the fourth chip, then pick the sixth: only the sixth is a tab stop. */
+    await page.keyboard.press('ArrowRight');
+    await expect(chips.nth(4)).toBeFocused();
+    await chips.nth(5).click();
+    await expect(chips.nth(5)).toHaveAttribute('aria-pressed', 'true');
+    await expect(bar(page).locator('.days [tabindex="0"]')).toHaveCount(1);
+    await expect(chips.nth(5)).toHaveAttribute('tabindex', '0');
+    /* Now returns to the current time and says so. */
+    await bar(page).getByRole('button', { name: 'Now', exact: true }).click();
+    await expect(page.locator('#announce')).toHaveText(/^Tue 24 Nov 09:00, /);
+    await expect(chips.first()).toHaveAttribute('tabindex', '0');
+    await expect(bar(page).locator('.days [tabindex="0"]')).toHaveCount(1);
   });
 
   test('day chips show the best level per part of the day; neutral with no forecast', async ({ page }) => {
@@ -128,6 +141,9 @@ test.describe('time bar', () => {
     const dawn = Math.max(0, Math.floor((sun.rise - 60) / 15) * 15), dusk = Math.max(0, Math.floor((sun.set - 120) / 15) * 15);
     await bar(page).getByRole('button', { name: 'Dawn' }).click();
     await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dawn)}–${hhmm(dawn + 180)}`);
+    /* Buttons say where the time went, in the slider's words. */
+    await expect(page.locator('#announce')).toHaveText(new RegExp(`^Tue 24 Nov ${hhmm(dawn)}, (Good|Fair|Poor|Unsafe) at [A-Z]`));
+    await expect(page.locator('#announce')).toHaveText(await slider(page).getAttribute('aria-valuetext') ?? 'x');
     await expect(bar(page).getByRole('button', { name: 'Now', exact: true })).toBeVisible();
     await bar(page).getByRole('button', { name: 'Dusk' }).click();
     await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dusk)}–${hhmm(dusk + 180)}`);
@@ -149,6 +165,13 @@ test.describe('time bar', () => {
     await expect(dlg).toHaveCount(0);
     const t2 = bar(page).getByRole('button', { name: /2 h · White seabream/ });
     await expect(t2).toBeFocused();
+    /* Escape also closes it while focus is on the trigger. */
+    await t2.click();
+    await expect(dlg).toBeVisible();
+    await t2.focus();
+    await page.keyboard.press('Escape');
+    await expect(dlg).toHaveCount(0);
+    await expect(t2).toBeFocused();
     await page.reload();
     await expect(bar(page).getByRole('button', { name: /2 h · White seabream/ })).toBeVisible();
   });
@@ -167,6 +190,9 @@ test.describe('time bar', () => {
       });
       expect(hit, name).toEqual([36, true, true]);
     }
+    const chipBoxes = await bar(page).getByRole('group', { name: 'Day' }).getByRole('button').evaluateAll(els => els.map(e => e.getBoundingClientRect()).map(r => [r.width, r.height]));
+    expect(chipBoxes).toHaveLength(7);
+    for (const [w, h] of chipBoxes) { expect(w).toBeGreaterThanOrEqual(44); expect(h).toBeGreaterThanOrEqual(44); }
     const trig = await bar(page).getByRole('button', { name: /3 h/ }).boundingBox();
     expect(trig && trig.x + trig.width).toBeLessThanOrEqual(360);
   });
@@ -183,6 +209,33 @@ test.describe('time bar', () => {
     await expect(readout(page)).toHaveText('Tue 24 Nov · 15:00–18:00');
     await page.mouse.up();
     await expect(slider(page)).toHaveCSS('touch-action', 'pan-y');
+  });
+
+  test.describe('on a touch screen', () => {
+    test.use({ hasTouch: true });
+    test('a tap sets the time; a vertical swipe over the scrubber does not', async ({ page }) => {
+      await open(page);
+      const box = await slider(page).boundingBox();
+      if (!box) throw new Error('no slider');
+      const x = (k: number) => box.x + box.width * (k + 0.5) / 48, y = box.y + box.height / 2;
+      const cdp = await page.context().newCDPSession(page);
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', px: number, py: number) => cdp.send('Input.dispatchTouchEvent', {
+        type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py }],
+      });
+      /* A vertical swipe starting on 15:00 leaves the time at 09:00. */
+      await touch('touchStart', x(30), y);
+      for (let k = 1; k <= 6; k++) await touch('touchMove', x(30) + 1, y - k * 8);
+      await touch('touchEnd', 0, 0);
+      await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–12:00');
+      /* A tap on 06:00 sets it. */
+      await page.touchscreen.tap(x(12), y);
+      await expect(readout(page)).toHaveText('Tue 24 Nov · 06:00–09:00');
+      /* A sideways drag moves it. */
+      await touch('touchStart', x(12), y);
+      for (let k = 1; k <= 6; k++) await touch('touchMove', x(12) + k * (x(20) - x(12)) / 6, y + 1);
+      await touch('touchEnd', 0, 0);
+      await expect(readout(page)).toHaveText('Tue 24 Nov · 10:00–13:00');
+    });
   });
 
   test('20 keyboard steps on the mid forecast take under 16 ms each on average', async ({ page }) => {

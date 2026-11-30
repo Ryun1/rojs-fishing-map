@@ -103,3 +103,14 @@ export type DayChip = {
   /** Morning, afternoon and evening levels; null is no forecast. */
   parts: (number | null)[];
 };
+
+/** A touch on the scrubber: what to do with it so far. `dx`, `dy` are the movement since the finger went down; `ended`
+    is true on lift. A move that is mainly sideways (and over 6 px) starts a drag; a mainly vertical one is a page
+    scroll and is dropped; a lift without vertical movement is a tap. */
+export function touchIntent(dx: number, dy: number, ended: boolean): 'commit' | 'wait' | 'drop' {
+  const ax = Math.abs(dx), ay = Math.abs(dy);
+  if (ended) return ay <= 6 ? 'commit' : 'drop';
+  if (ax > 6 && ax > ay) return 'commit';
+  if (ay > 6 && ay >= ax) return 'drop';
+  return 'wait';
+}

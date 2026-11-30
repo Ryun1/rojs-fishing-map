@@ -25,20 +25,23 @@
     open = false;
     if (refocus) trigger?.focus();
   }
-  function onkeydown(e: KeyboardEvent): void {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
-  }
   function onfocusout(e: FocusEvent): void {
     const to = e.relatedTarget;
     if (open && to instanceof Node && wrap && !wrap.contains(to)) close(false);
   }
 
-  /* A tap anywhere outside closes it. */
+  /* While open: a tap anywhere outside closes it, and Escape anywhere inside (the trigger too) closes it and returns
+     focus to the trigger. */
   $effect(() => {
-    if (!open) return;
-    const away = (e: PointerEvent): void => { if (wrap && e.target instanceof Node && !wrap.contains(e.target)) close(false); };
+    if (!open || !wrap) return;
+    const box = wrap;
+    const away = (e: PointerEvent): void => { if (e.target instanceof Node && !box.contains(e.target)) close(false); };
+    const esc = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+    };
     document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
+    box.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); box.removeEventListener('keydown', esc); };
   });
 </script>
 
@@ -49,7 +52,7 @@
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </button>
   {#if open}
-    <div bind:this={panel} id={uid} class="pop" role="dialog" aria-label="Window and fish" tabindex="-1" {onkeydown}>
+    <div bind:this={panel} id={uid} class="pop" role="dialog" aria-label="Window and fish" tabindex="-1">
       <fieldset>
         <legend>Length</legend>
         <div class="opts lens">

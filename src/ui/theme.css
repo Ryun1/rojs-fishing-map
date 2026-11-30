@@ -44,8 +44,10 @@ a { color: var(--accent); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Small rounded buttons (the time bar's Now, Dawn and Dusk). 36 px tall as drawn; ::after makes the hit area 44 px
-   (it is placed from the padding box, inside the 1 px border, hence 5 px). Keep 8 px between wrapped rows. */
+/* Small rounded buttons (the time bar's Now, Dawn and Dusk). 36 px tall as drawn; ::after makes the hit area 44 px.
+   It is placed from the padding box, inside the 1 px border, so -5px reaches 4 px past the border above and below
+   (and -1px exactly to the border at the sides). Rows of pills 8 px apart therefore have hit areas that meet without
+   overlapping; keep wrapped rows at least 8 px apart. */
 .pill {
   position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px;
   border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg);

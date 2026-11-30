@@ -3,7 +3,7 @@ import { SPOTS } from '../../src/engine/data';
 import type { WeekDay } from '../../src/engine/forecast';
 import { sunTimes } from '../../src/engine/sky';
 import { hmLocal, whenAt, whenLocal } from '../../src/engine/time';
-import { cellIndex, dayLabel, dayParts, halfHours, keyStep, sameTimeOn, sunStart, valueText, weekDates } from '../../src/ui/timebar';
+import { cellIndex, dayLabel, dayParts, halfHours, keyStep, sameTimeOn, touchIntent, sunStart, valueText, weekDates } from '../../src/ui/timebar';
 
 const at = (date: string, time: string): number => whenLocal(date, time).utc;
 
@@ -67,4 +67,14 @@ test('sunStart ports legacy setTimeFor', () => {
 test('valueText reads the date, time and level', () => {
   expect(valueText(at('2026-11-24', '07:30'), 1, 'Madalena')).toBe('Tue 24 Nov 07:30, Fair at Madalena');
   expect(valueText(at('2026-11-24', '07:30'), null, 'Madalena')).toBe('Tue 24 Nov 07:30, no forecast');
+});
+
+test('touchIntent: sideways moves drag, vertical moves scroll, a still lift taps', () => {
+  expect(touchIntent(3, 2, false)).toBe('wait');
+  expect(touchIntent(8, 3, false)).toBe('commit');
+  expect(touchIntent(-8, 3, false)).toBe('commit');
+  expect(touchIntent(4, 12, false)).toBe('drop');
+  expect(touchIntent(7, 7, false)).toBe('drop');
+  expect(touchIntent(2, 4, true)).toBe('commit');
+  expect(touchIntent(0, 20, true)).toBe('drop');
 });

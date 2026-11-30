@@ -82,7 +82,7 @@ test.describe('status pill', () => {
     await expect(s).toHaveAttribute('aria-label', 'Forecast 30 h old. Forecast from Mon 10:00, 30 h old. Refresh the forecast');
     await expect(s).toHaveAttribute('title', 'Forecast from Mon 10:00, 30 h old');
     await expect(s).toHaveClass(/\bstale\b/);
-    await expect(page.getByText('Could not reach Open-Meteo, so the forecast saved on this phone 30 h ago is shown.')).toBeVisible();
+    await expect(page.locator('.banner').getByText('Could not reach Open-Meteo, so the forecast saved on this phone 30 h ago is shown.')).toBeVisible();
     await expect(page.locator('.banner')).toHaveClass(/\bwarn\b/);
   });
 
@@ -91,7 +91,7 @@ test.describe('status pill', () => {
     await page.goto('app.html');
     await expect(page.locator('#status .st')).toHaveText('No forecast');
     await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast. Refresh the forecast');
-    await expect(page.getByText('Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.')).toBeVisible();
+    await expect(page.locator('.banner').getByText('Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.')).toBeVisible();
   });
 
   test('keeps focus while the store refreshes', async ({ page }) => {
@@ -102,7 +102,7 @@ test.describe('status pill', () => {
     await expect(s.locator('.st')).toHaveText('Forecast 09:00');
     await s.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByText('Forecast updated: wind and waves for the next 7 days.')).toBeVisible();
+    await expect(page.locator('.banner').getByText('Forecast updated: wind and waves for the next 7 days.')).toBeVisible();
     await expect(s).toBeFocused();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe('status');
   });

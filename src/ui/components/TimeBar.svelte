@@ -6,8 +6,10 @@
   import { dayTimeline } from '../../engine/forecast';
   import { tideAt } from '../../engine/tide';
   import { hm, hmLocal, whenLocal } from '../../engine/time';
+  import { tick } from 'svelte';
+  import { announce } from '../a11y';
   import { app, setNow, setPrefs, setWhen } from '../store.svelte';
-  import { dayLabel, dayParts, HALF, monthShort, sameTimeOn, sunStart, weekDates, weekday, type DayChip } from '../timebar';
+  import { cellIndex, dayLabel, dayParts, HALF, monthShort, sameTimeOn, sunStart, valueText, weekDates, weekday, type DayChip } from '../timebar';
   import { sunTimes } from '../../engine/sky';
   import DayStrip from './DayStrip.svelte';
   import Scrubber from './Scrubber.svelte';
@@ -49,9 +51,27 @@
 
   const readout = $derived(dayLabel({ y, m, d }) + ' · ' + hmLocal(app.when) + '–' + hmLocal(app.when + app.len * 3600000));
 
+  /* The slider's value in words, as its aria-valuetext reads it. */
+  const spoken = $derived.by(() => {
+    const k = cellIndex(cells, app.when);
+    return valueText(app.when, k >= 0 ? cells[k].level : null, spot.name);
+  });
+
+  /* Buttons that move the time say where it went; the slider's own keys and drags are read by its aria-valuetext. */
+  async function said(): Promise<void> {
+    await tick();
+    announce(spoken);
+  }
+
   function pickDay(iso: string): void {
     const [py, pm, pd] = iso.split('-').map(Number);
     setWhen(sameTimeOn(py, pm, pd, app.when));
+    void said();
+  }
+
+  function now(): void {
+    setNow();
+    void said();
   }
 
   /* Legacy setTimeFor: the sun at the phone's position, else the chosen spot; a 3 h window. */
@@ -59,6 +79,7 @@
     const mins = sunStart(y, m, d, app.gps ?? SPOTS[chosen], which);
     setPrefs({ len: 3 });
     setWhen(whenLocal(date, hm(mins)).utc);
+    void said();
   }
 </script>
 
@@ -72,7 +93,7 @@
     <p class="readout">{readout}</p>
     <div class="quick">
       {#if !app.followNow}
-        <button type="button" class="pill" onclick={() => setNow()}>Now</button>
+        <button type="button" class="pill" onclick={now}>Now</button>
       {/if}
       <button type="button" class="pill" onclick={() => sunAt('dawn')}>Dawn</button>
       <button type="button" class="pill" onclick={() => sunAt('dusk')}>Dusk</button>
