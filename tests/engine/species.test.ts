@@ -41,7 +41,7 @@ test('every golden score case matches ctxFor and scoreFor', () => {
       });
     }
   }
-  expect(n).toBe(150);
+  expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length);
 });
 
 test('tide override', () => {
@@ -194,3 +194,21 @@ test('labels and season words', () => {
   expect(peakText(S('veja')).startsWith('Peaks ')).toBe(true);
 });
 /* Skipped (pure DOM, ported in the UI tasks): 'sea line says normal', 'how-to has no temperature gate'. */
+
+/* Legacy 'a fish with no landings curve says its season is estimated' (engine part; the list order is in tests/e2e/fish.spec.ts). */
+test('a fish with no landings curve says its season is estimated', () => {
+  const liz = S('lizardfish');
+  expect(liz.ev.season).toBe('estimated');
+  expect(peakText(liz)).toBe('No season data, a flat guess');
+  expect(peakText({ ...S('sargo'), season: Array(12).fill(0.7) })).toBe('Same all year');
+  expect(peakText(S('sargo'))).toMatch(/^Peaks /);
+  const c = calmCond();
+  const rk = rankAt(SPOTS[0], c, when24);
+  const rows = (id: string) => { const x = rk.filter((y) => y.sp.id === id)[0]; return factorRows(x.r, 11, x.sp); };
+  expect(rows('lizardfish')[1].evidence).toBe('estimated');
+  expect(rows('sargo')[1].evidence).toBe('measured');
+  /* With a (made-up) weak season the reason names the season evidence. */
+  const lowLiz = { ...liz, season: Array(12).fill(0.1) };
+  expect(scoreFor(lowLiz, P('ponta'), cx({ month: 11, phase: 'day' })).why).toBe('Out of its usual season in November (estimated).');
+  expect(scoreFor({ ...S('bonito'), season: Array(12).fill(0.1) }, P('ponta'), cx({ month: 11, phase: 'day' })).why).toBe('Out of its usual season in November (measured).');
+});

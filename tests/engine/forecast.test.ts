@@ -93,7 +93,7 @@ test('golden summary and best-times text', () => {
       });
     }
   }
-  expect(n).toBe(300);
+  expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length * 2);
 });
 
 /* ---------- Ported from tests/forecast.test.js ---------- */
@@ -113,8 +113,9 @@ const MANUAL: ManualValues = { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, w
 test('ranks by fishability then score', () => {
   const ctx = live(calmLive((s) => (s === 2 ? unsafeFor(2) : s === 0 ? { wave: 0.2, waveDir: 315, per: 8, wind: 45, windDir: 90, gust: 55, sst: 19 } : null)));
   const r = rankSpots(T12, 3, '', ctx);
-  expect(r.length).toBe(5);
-  expect(r[4].spot.id).toBe(SPOTS[2].id); expect(r[4].level).toBe(3); expect(r[4].score).toBe(null);
+  expect(r.length).toBe(SPOTS.length);
+  const last = r[r.length - 1];
+  expect(last.spot.id).toBe(SPOTS[2].id); expect(last.level).toBe(3); expect(last.score).toBe(null);
   expect(r.filter((x) => x.spot.id === SPOTS[0].id)[0].level).toBe(2);
   expect(r[0].level === 0 && r[1].level === 0 && r[2].level === 0).toBe(true);
   expect((r[0].score as number) >= (r[1].score as number) && (r[1].score as number) >= (r[2].score as number)).toBe(true);
@@ -140,13 +141,13 @@ test('partial window', () => {
 
 test('all unsafe under a red warning', () => {
   const r = rankSpots(T12, 3, '', live(calmLive(), [redWarn()]));
-  expect(r.length).toBe(5);
+  expect(r.length).toBe(SPOTS.length);
   r.forEach((x) => { expect(x.level).toBe(3); expect(x.score).toBe(null); });
 });
 
 test('manual mode', () => {
   const r = rankSpots(T12, 3, '', live(null, [], 'manual', MANUAL));
-  expect(r.length).toBe(5);
+  expect(r.length).toBe(SPOTS.length);
   r.forEach((x) => expect(x.level).not.toBe(null));
 });
 
@@ -277,11 +278,11 @@ test('best spot for each fish leaves out Poor and Unsafe spots', () => {
 const weekLive = (fn?: (s: number, h: number) => FixtureVals | null): Live =>
   liveFixture(Date.UTC(2026, 10, 23, 0), 24 * 9, (s, h) => (fn ? fn(s, h) || CALM : CALM));
 
-test('week view: 7 days by 5 spots, worst hour per part of the day', () => {
+test('week view: 7 days by every spot, worst hour per part of the day', () => {
   const days = weekData(live(weekLive((s) => (s === 2 ? unsafeFor(2) : null))), NOW);
   expect(days.length).toBe(7);
   days.forEach((d) => {
-    expect(d.row.length).toBe(5);
+    expect(d.row.length).toBe(SPOTS.length);
     d.row.forEach((r) => expect(r.length).toBe(3));
     expect(d.row[2]).toEqual([3, 3, 3]);
   });

@@ -30,7 +30,7 @@ test('every golden cond case matches spotCond', () => {
       });
     }
   }
-  expect(n).toBe(150);
+  expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length);
 });
 
 const when = whenAt(Date.UTC(2026, 10, 24, 10));

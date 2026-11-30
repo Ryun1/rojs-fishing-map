@@ -1,11 +1,12 @@
 import type { Live, MarineHourly, WeatherHourly, Warning } from '../../src/engine/conditions';
+import { SPOTS } from '../../src/engine/data';
 
 export type FixtureVals = { wave: number; waveDir: number; per: number; wind: number; windDir: number; gust: number; sst: number };
 
-/* Port of legacy liveFixture (tests/forecast.test.js): five spots, hourly from startUtcMs. `at` is fixed for determinism. */
+/* Port of legacy liveFixture (tests/forecast.test.js): one entry per spot, hourly from startUtcMs. `at` is fixed for determinism. */
 export function liveFixture(startUtcMs: number, hours: number, fn: (spot: number, hour: number) => FixtureVals): Live {
   const m: MarineHourly[] = [], w: WeatherHourly[] = [], t0 = startUtcMs / 1000;
-  for (let s = 0; s < 5; s++) {
+  for (let s = 0; s < SPOTS.length; s++) {
     const mm: MarineHourly = { time: [], wave_height: [], wave_direction: [], wave_period: [], swell_wave_height: [], swell_wave_direction: [], swell_wave_period: [], wind_wave_height: [], wind_wave_direction: [], sea_surface_temperature: [] };
     const ww: WeatherHourly = { time: [], wind_speed_10m: [], wind_direction_10m: [], wind_gusts_10m: [] };
     for (let h = 0; h < hours; h++) {

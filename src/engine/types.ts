@@ -56,7 +56,8 @@ export type Spot = {
   depth: string;
   note: string;
   hazard: string | null;
-  label: { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' };
+  /** Map label offset from the marker; `at` moves the marker itself off a crowded stretch of coast (map units). */
+  label: { dx: number; dy: number; anchor: 'start' | 'middle' | 'end'; at?: [number, number] };
   /** Per-spot overrides of the global limits. */
   limits?: Partial<Limits>;
 };
@@ -77,6 +78,6 @@ export type Species = {
   base: number;
   deep: number;
   warm: number;
-  /** Evidence quality notes, e.g. { time: 'measured' }. */
-  ev: Record<string, string>;
+  /** Evidence quality notes, e.g. { time: 'measured' }; season is only set when it is not measured (lizardfish: 'estimated'). */
+  ev: { time: string; season?: string };
 };

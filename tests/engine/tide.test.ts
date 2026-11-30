@@ -8,7 +8,7 @@ const tideGolden = (golden as unknown as { _tide: Record<string, { tideLag: numb
 
 test('tide matches the golden clock-change captures', () => {
   const keys = Object.keys(tideGolden);
-  expect(keys.length).toBe(10);
+  expect(keys.length).toBe(2 * SPOTS.length);
   for (const key of keys) {
     const id = key.split('|')[1];
     const spot = SPOTS.find((s) => s.id === id)!;

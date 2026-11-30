@@ -79,15 +79,15 @@ test('legacy saved data restores', () => {
   const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => ({ wave: 1, waveDir: 315, per: 9, wind: 10, windDir: 90, gust: 15, sst: 19 }));
   // Exact v34 format: JSON.stringify(state.live) under pico-live-v1.
   const s = memStorage({ 'pico-live-v1': JSON.stringify({ at: live.at, m: live.m, w: live.w }) });
-  expect(restoreLive(s, 5, live.at + 1000)).toEqual(live);
-  expect(restoreLive(s, 4, live.at + 1000)).toBeNull();
-  expect(restoreLive(s, 5, live.at + 7 * 864e5)).toBeNull();
-  expect(restoreLive(s, 5, live.at + 7 * 864e5 - 1)).toEqual(live);
+  expect(restoreLive(s, live.m.length, live.at + 1000)).toEqual(live);
+  expect(restoreLive(s, live.m.length - 1, live.at + 1000)).toBeNull();
+  expect(restoreLive(s, live.m.length, live.at + 7 * 864e5)).toBeNull();
+  expect(restoreLive(s, live.m.length, live.at + 7 * 864e5 - 1)).toEqual(live);
   const t = memStorage(); saveLive(t, live);
-  expect(restoreLive(t, 5, live.at)).toEqual(live);
-  expect(restoreLive(memStorage({ 'pico-live-v1': 'null' }), 5, 0)).toBeNull();
+  expect(restoreLive(t, live.m.length, live.at)).toEqual(live);
+  expect(restoreLive(memStorage({ 'pico-live-v1': 'null' }), live.m.length, 0)).toBeNull();
   expect(() => saveLive(brokenStorage(), live)).not.toThrow();
-  expect(restoreLive(brokenStorage(), 5, 0)).toBeNull();
+  expect(restoreLive(brokenStorage(), live.m.length, 0)).toBeNull();
 });
 
 /* Expected URLs: pieces copied literally from index.html loadLive. */
