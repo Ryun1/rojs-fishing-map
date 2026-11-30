@@ -56,24 +56,17 @@ test.describe('week', () => {
     expect(r).toBeLessThanOrEqual(360);
   });
 
-  /* Legacy 'tapping a week box picks that day, spot and part of the day'. */
+  /* Legacy 'tapping a week box picks that day, spot and part of the day'. Calm sea: every part is Good, so the morning wins. */
   test('tapping a box opens that spot at that day and part of the day', async ({ page }) => {
-    await open(page);
-    const b = boxes(page).nth(7);
-    const [date, id] = (await b.getAttribute('data-week'))!.split('|');
+    await open(page, 'calm');
+    const b = page.locator('.week button.wk[data-week="2026-11-25|madalena"]');
+    await expect(b).toHaveAttribute('aria-label', 'Wed 25, Madalena: morning Good, afternoon Good, evening Good');
     await b.click();
-    await expect(page).toHaveURL(new RegExp('#/spot/' + id + '$'));
+    await expect(page).toHaveURL(/#\/spot\/madalena$/);
     const st = await page.evaluate(`(() => { const a = window.pico.app; return { spot: a.spot, len: a.len, follow: a.followNow, when: a.when }; })()`) as { spot: string; len: number; follow: boolean; when: number };
-    expect(st.spot).toBe(id);
-    expect(st.follow).toBe(false);
-    expect([6, 4]).toContain(st.len);
-    /* The day and the start of a part of the day, in Azores time. */
-    const local = new Date(st.when).toLocaleString('sv', { timeZone: 'Atlantic/Azores' });
-    expect(local.slice(0, 10)).toBe(date);
-    expect(['06:00:00', '12:00:00', '18:00:00']).toContain(local.slice(11));
-    expect(st.len).toBe(({ '06': 6, '12': 6, '18': 4 } as Record<string, number>)[local.slice(11, 13)]);
-    await expect(page.locator('.spot header button.when')).toContainText(/\d\d:00–\d\d:00/);
-    await expect(page.locator('#announce')).toContainText(SPOTS.find(s => s.id === id)!.name);
+    expect(st).toEqual({ spot: 'madalena', len: 6, follow: false, when: Date.parse('2026-11-25T07:00:00Z') });
+    await expect(page.locator('.spot header button.when')).toContainText('Wed 25 Nov · 06:00–12:00');
+    await expect(page.locator('#announce')).toContainText('Madalena, Wed 25, morning: Good');
   });
 
   /* Legacy 'week view says when typed values are in use'. */

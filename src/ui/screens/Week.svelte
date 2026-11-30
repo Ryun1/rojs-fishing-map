@@ -2,29 +2,26 @@
      values or without a forecast (legacy renderWeek). -->
 <script lang="ts">
   import { SPOTS } from '../../engine/data';
-  import { SLOTS, type WeekDay } from '../../engine/forecast';
+  import type { WeekDay } from '../../engine/forecast';
   import { LEVELS } from '../../engine/rating';
-  import { DAYS, localMidnight, pad } from '../../engine/time';
+  import { DAYS } from '../../engine/time';
   import { announce } from '../a11y';
   import WeekGrid from '../components/WeekGrid.svelte';
+  import { pickSlot } from '../week';
   import { go } from '../router.svelte';
-  import type { Len } from '../../engine/live';
-  import { app, setPrefs, setWhen, useForecast } from '../store.svelte';
+    import { app, setPrefs, setWhen, useForecast } from '../store.svelte';
 
   const days = $derived((app.week ?? []).filter(d => d.row.some(r => r.some(v => v !== null))));
-  const date = $derived(app.at.y + '-' + pad(app.at.month) + '-' + pad(app.at.d));
+  const date = $derived(app.at.local.slice(0, 10));
 
-  /* Legacy pickWeek: the part of the day with the best level (the earliest on a tie), the whole part as the window. */
+  /* Legacy pickWeek: the part of the day with the best level, the whole part as the window. */
   function pick(day: WeekDay, si: number): void {
-    const lv = day.row[si];
-    let best = 0;
-    lv.forEach((x, n) => { if (x !== null && (lv[best] === null || x < (lv[best] as number))) best = n; });
-    const sl = SLOTS[best], spot = SPOTS[si];
-    setPrefs({ len: (sl[1] - sl[0]) as Len });
+    const p = pickSlot(day, si), spot = SPOTS[si];
+    setPrefs({ len: p.len });
     app.spot = spot.id;
-    setWhen(localMidnight(day.y, day.m, day.d) + sl[0] * 3600000, false);
-    const word = lv[best] === null ? 'no forecast' : LEVELS[lv[best] as number];
-    announce(spot.name + ', ' + DAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()] + ' ' + day.d + ', ' + sl[2] + ': ' + word);
+    setWhen(p.start, false);
+    const word = p.level === null ? 'no forecast' : LEVELS[p.level];
+    announce(spot.name + ', ' + DAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()] + ' ' + day.d + ', ' + p.name + ': ' + word);
     go('/spot/' + spot.id);
   }
 </script>
