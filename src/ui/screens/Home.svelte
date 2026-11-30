@@ -12,7 +12,7 @@
   import Verdict from '../components/Verdict.svelte';
   import { homeReturn, rankMsg, rankedHeading, warnBanner, warnNote } from '../home';
   import { go } from '../router.svelte';
-  import { app, refresh, useForecast } from '../store.svelte';
+  import { app, locate, refresh, useForecast } from '../store.svelte';
 
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
   const sum = $derived(summary(app.at, app.conds, app.ctx, { followNow: app.followNow, fish: app.fish, spot: chosen, tideOverride: app.tideOverride }));
@@ -74,7 +74,7 @@
 <div class="home">
   <div class="main">
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
-      onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} />
+      onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} onlocate={locate} />
     <Verdict s={sum} when={app.at} opts={textOpts} {warning} {note} manual={app.source === 'manual'} hasLive={!!app.live}
       onshow={id => open(id, `.cards .card[data-spot="${id}"]`)} onretry={() => void refresh(true)} onmanual={() => go('/about')} onforecast={useForecast} />
   </div>

@@ -10,15 +10,21 @@ An installable PWA giving a fishing forecast for Pico, Azores: which spot to fis
 | `src/engine/` | The forecast engine, pure TypeScript with no DOM: conditions, ratings, species scores, sun and moon, and the tide calculation for Horta (`tide.ts`) |
 | `src/ui/` | The Svelte app: store, hash routes (`#/`, `#/spot/<id>`, `#/fish`, `#/week`, `#/about`), screens, components and the theme (`theme.css`) |
 | `data/` | Spots, species and the sea temperature normal (see `CLAUDE.md` for which tools generate what) |
-| `img/` | Species photos (crops of own catch photos, location/date metadata removed; the moray is a drawing) |
+| `img/` | Species photos (crops of own catch photos, location/date metadata removed). The moray has no photo; it is a drawing in the app (`src/ui/components/FishPic.svelte`) |
 | `public/` | Copied into the build as is: the app icons `icon-192.png` and `icon-512.png` |
 | `vite.config.ts` | Build config, including the generated service worker and web manifest (`vite-plugin-pwa`) |
 | `tests/` | Vitest unit tests (`engine/`, `ui/`), Playwright screen tests (`e2e/`), golden outputs from the legacy app (`golden/`) and the legacy app itself (`legacy/index.html`, not shipped) |
 | `.github/workflows/deploy.yml` | Builds and publishes to GitHub Pages |
 
-## Ranking and best times
+## Screens
 
-In the When panel, pick a start time, a length (1 to 6 hours, or the Dawn and Dusk buttons) and a fish, and "Best spots" ranks the five spots for that window. A spot is rated by its worst half hour. An orange or red sea warning makes every spot Unsafe; a yellow sea warning makes spots open to the swell Unsafe and the rest no better than Poor; any wind warning makes every spot no better than Poor. "Best times" shows fishability and the chosen fish through the day, with sunrise, sunset and the tides marked. The forecast is saved on the phone, so it still works offline and shows how old it is.
+- **Home** (`#/`): the time bar at the top picks when. Choose a day from the seven-day strip, drag the slider through the day, or press Now, Dawn or Dusk. The "3 h · Any fish" button sets the window length (1 to 6 hours) and the fish to rate for. The map marks each spot's rating for that window, with the wind and sea arrows; **Use my location** under the map draws your position, picks the nearest spot when you are within 30 km, and makes sun times use your position. Below are the verdict and the five spots ranked best first, each card with its rating, the best fish and its worst moment.
+- **Spot** (`#/spot/<id>`): one spot's conditions, why it has its rating, the likely fish with each score broken down, and "Through the day": fishability, the chosen fish's best windows, the tide curve, sunrise and sunset, with a slider that moves the shared time.
+- **Week** (`#/week`): every spot for each part of each of the next 7 days. Tap a box to open that day, spot and time.
+- **Fish** (`#/fish`, `#/fish/<id>`): every fish with how much it is in season this month and its best spot at the chosen time; one fish shows its season by month and its best time on each of the next 7 days.
+- **About** (`#/about`): typed what-if values instead of the forecast, the theme, and the sources.
+
+A spot is rated by its worst half hour in the window. An orange or red sea warning makes every spot Unsafe; a yellow sea warning makes spots open to the swell Unsafe and the rest no better than Poor; any wind warning makes every spot no better than Poor. The forecast is saved on the phone, so the app still works offline and shows how old the forecast is.
 
 ## Species scores
 
@@ -47,7 +53,7 @@ See `tests/README.md`.
 
 The site is GitHub Pages at https://ryun1.github.io/rojs-fishing-map/. On every push to `main`, `.github/workflows/deploy.yml` runs `npm ci`, `npm test` and `npm run build`, and publishes `dist/`. In the repo's Settings > Pages, set the source to **GitHub Actions** (once). The app is served from the `/rojs-fishing-map/` subpath, so asset URLs stay relative and routes stay hash-based.
 
-Install on Android: open the page in Chrome → menu → **Add to Home screen** / **Install app**. Open from the home screen, tap **Use my location** and allow location.
+Install on Android: open the page in Chrome → menu → **Add to Home screen** / **Install app**. Open from the home screen; on Home, tap **Use my location** under the map and allow location.
 
 For a real APK (Play Store or sideloading): give the hosted URL to pwabuilder.com, or wrap the build with Capacitor.
 

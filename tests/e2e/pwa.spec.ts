@@ -45,8 +45,10 @@ test.describe('pwa', () => {
     const url = new URL(href!, page.url());
     const res = await request.get(url.href);
     expect(res.ok()).toBe(true);
-    const m = await res.json() as { name: string; short_name: string; start_url: string; scope: string; display: string; icons: { src: string }[] };
-    expect(m).toMatchObject({ name: 'Pico Fishing Forecast', short_name: 'Pico Fish', start_url: './', scope: './', display: 'standalone' });
+    const m = await res.json() as { id: string; name: string; short_name: string; start_url: string; scope: string; display: string; icons: { src: string }[] };
+    /* The id keeps the legacy app's identity (its start_url, ./index.html), so installed copies update in place. */
+    expect(new URL(m.id, url).pathname).toBe(new URL('index.html', url).pathname);
+    expect(m).toMatchObject({ id: './index.html', name: 'Pico Fishing Forecast', short_name: 'Pico Fish', start_url: './', scope: './', display: 'standalone' });
     expect(m.icons.length).toBeGreaterThanOrEqual(2);
     for (const icon of m.icons) expect((await request.get(new URL(icon.src, url).href)).ok(), icon.src).toBe(true);
   });
@@ -54,15 +56,18 @@ test.describe('pwa', () => {
 
 test.describe('upgrade from the legacy app', () => {
   test('a phone with the v34 cache and saved forecast: the old cache goes, and Home rates spots from the saved forecast', async ({ page }) => {
-    /* What the legacy app (sw.js pico-fc-v34) leaves behind: its cache, and the forecast in the same localStorage key and shape. */
+    /* What the legacy app (sw.js pico-fc-v34) leaves behind: its cache, and the forecast in the same localStorage key and
+       shape. Seeded from a blank page on the same origin and awaited, so it is all there before the app boots. */
     const live = JSON.stringify({ ...fixtureFor('mid'), at: Date.now() - 3600000 });
-    await page.addInitScript(v => {
-      if (sessionStorage.getItem('seeded')) return;
-      sessionStorage.setItem('seeded', '1');
+    await page.route('**/seed.html', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>seed</title>' }));
+    await page.goto('./seed.html');
+    const seeded = await page.evaluate(async v => {
       localStorage.setItem('pico-live-v1', v);
-      (window as unknown as { seeded: Promise<string[]> }).seeded = caches.open('pico-fc-v34')
-        .then(c => c.put('index.html', new Response('<!doctype html><title>legacy</title>'))).then(() => caches.keys());
+      const c = await caches.open('pico-fc-v34');
+      await c.put('index.html', new Response('<!doctype html><title>legacy</title>'));
+      return caches.keys();
     }, live);
+    expect(seeded).toContain('pico-fc-v34');
     /* Boot starts a background load when online; hold every Open-Meteo request unanswered, so the ratings can only come
        from the saved forecast. */
     const answered: string[] = [];
@@ -74,7 +79,6 @@ test.describe('upgrade from the legacy app', () => {
     await expect(firstBadge(page)).toHaveText(RATED);
     await expect(page.locator('.cards .card')).toHaveCount(5);
     expect(answered).toEqual([]);
-    expect(await page.evaluate(() => (window as unknown as { seeded: Promise<string[]> }).seeded)).toContain('pico-fc-v34');
     await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('pico-fc-')))).toEqual([]);
   });
 });

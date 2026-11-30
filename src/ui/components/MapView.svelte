@@ -11,7 +11,7 @@
   import { dials, markerLabel } from '../home';
   import { FAIAL, PICO, SAO_JORGE, SEA, VIEWBOX } from '../map-paths';
 
-  let { conds, ranked, selected, gps, onpick }: {
+  let { conds, ranked, selected, gps, onpick, onlocate }: {
     /** Every spot at the chosen moment, in SPOTS order (for the dials). */
     conds: Cond[];
     /** Every spot over the window (for the markers). */
@@ -20,6 +20,8 @@
     selected: string;
     gps: { lat: number; lon: number } | null;
     onpick: (id: string) => void;
+    /** With this, the legend row has a "Use my location" button. */
+    onlocate?: () => void;
   } = $props();
 
   type Key = 0 | 1 | 2 | 3 | 'x';
@@ -98,6 +100,7 @@
       <span><svg viewBox="-12 -12 24 24" aria-hidden="true">{@render shape(k as Key)}</svg>{k === 'x' ? 'No forecast' : LEVELS[k as number]}</span>
     {/each}
     <span><svg viewBox="-12 -12 24 24" aria-hidden="true"><path class="key-arrow" d="M-8 8 L7 -7 M-1 -7 L7 -7 L7 1" /></svg>Wind and sea heading</span>
+    {#if onlocate}<button class="pill gps" type="button" onclick={onlocate}>Use my location</button>{/if}
     <span class="credit">© OpenStreetMap contributors</span>
   </div>
 </div>
@@ -145,4 +148,6 @@
   .legend svg { width: 12px; height: 12px; }
   .key-arrow { stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .legend .credit { margin-left: auto; font-size: 11px; }
+  /* 36 px drawn, 44 px to touch (.pill::after); the legend's 8 px padding leaves room for the extra 4 px each side. */
+  .legend .gps { color: var(--fg); }
 </style>

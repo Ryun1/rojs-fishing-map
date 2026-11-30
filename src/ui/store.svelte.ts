@@ -8,6 +8,7 @@ import {
   fetchLive, fetchWarnings, loadFailMessage, loadPrefs, restoreLive, restoreWarn, saveLive, savePrefs, saveWarn, statusText,
   type Len, type Prefs,
 } from '../engine/live';
+import { km } from '../engine/geo';
 import { hmLocal, whenAt } from '../engine/time';
 import type { TideState, When } from '../engine/types';
 
@@ -101,6 +102,28 @@ export function useForecast(): void {
   app.source = 'live';
   app.tideOverride = null;
   if (!app.live) void refresh(true);
+}
+
+/** Use the phone's position (legacy b-gps): it draws the dot on the map, sun times follow it, and within 30 km the
+    nearest spot is chosen. The outcome goes in the message banner, with legacy's wording. */
+export function locate(): void {
+  const geo = typeof navigator !== 'undefined' ? navigator.geolocation : undefined;
+  app.loadFailed = false;
+  if (!geo) { app.loadFailed = true; app.loadMsg = 'This browser cannot share a location.'; return; }
+  app.loadMsg = 'Finding your position…';
+  geo.getCurrentPosition(pos => {
+    const gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    app.gps = gps;
+    const best = SPOTS.slice().sort((a, b) => km(gps, a) - km(gps, b))[0];
+    const d = km(gps, best);
+    if (d > 30) app.loadMsg = 'You are ' + Math.round(d) + ' km from the nearest spot (' + best.name + '). Sun times use your position.';
+    else { app.spot = best.id; app.loadMsg = 'Nearest spot: ' + best.name + ', ' + d.toFixed(1) + ' km away.'; }
+  }, err => {
+    app.loadFailed = true;
+    app.loadMsg = err && err.code === 1
+      ? 'Location permission was declined. Allow location for this site in the browser settings, or pick a spot on the map.'
+      : 'Could not get a position. Move to open sky and try again.';
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 }
 
 export function applyTheme(theme: Theme): void {

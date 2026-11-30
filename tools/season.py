@@ -15,7 +15,7 @@ For each species:
      floor of 0.4. Visiting pelagics get 0.1.
 
 Usage (from the repository root): python3 -I tools/season.py
-Then bump CACHE in sw.js.
+Then rebuild (npm run build).
 """
 import json
 import os

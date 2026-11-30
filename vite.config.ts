@@ -14,9 +14,12 @@ export default defineConfig({
       /* The legacy app registered ./sw.js; keeping the name makes the new worker an update of that registration. */
       filename: 'sw.js',
       scope: './',
-      /* The icons are already matched by globPatterns. */
+      /* The icons are already matched by globPatterns; the plugin adds the manifest itself. */
       includeManifestIcons: false,
       manifest: {
+        /* The legacy manifest had no id, so its identity was its start_url, ./index.html. Keeping that id keeps
+           installed copies the same app. */
+        id: './index.html',
         name: 'Pico Fishing Forecast',
         short_name: 'Pico Fish',
         start_url: './',
@@ -30,7 +33,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,jpg,woff2,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,jpg,woff2,json}'],
         navigateFallback: 'index.html',
         /* autoUpdate: a new worker (including the first one, replacing the legacy sw.js) takes over at once. */
         skipWaiting: true,
