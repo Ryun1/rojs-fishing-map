@@ -18,5 +18,7 @@
   }
   .name { display: flex; flex-direction: column; min-width: 0; }
   .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  /* Shrinks on narrow phones so it never runs under the status pill. */
   h1 { font-size: 26px; line-height: 1; white-space: nowrap; }
+  @media (max-width: 380px) { h1 { font-size: 22px; } }
 </style>
