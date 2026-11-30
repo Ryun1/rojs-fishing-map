@@ -215,6 +215,19 @@ test.describe('home', () => {
     await expect(page.locator('.strip-at')).toHaveText('at ' + rankSpots(T10, 3, '', ctx)[0].spot.name);
   });
 
+  test('the scrubber follows the spot the verdict names, when the window ranking puts another first', async ({ page }) => {
+    /* At 18:00 UTC on 24 Nov the 'mid' forecast's verdict (right now) is Madalena, while the 3 h window ranks Ponta first. */
+    const T = Date.UTC(2026, 10, 24, 18);
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
+    const w = whenAt(T), s = summary(w, SPOTS.map((sp, i) => spotCond(sp, i, w, ctx)), ctx, { followNow: true, fish: '', spot: 0 });
+    expect(s.kind).toBe('best');
+    if (s.kind !== 'best') return;
+    expect(rankSpots(T, 3, '', ctx)[0].i).not.toBe(s.i);
+    await open(page, 'mid', '2026-11-24T18:00:00Z');
+    await expect(page.locator('#h-verdict')).toContainText(s.spot.name);
+    await expect(page.locator('.strip-at')).toHaveText('at ' + s.spot.name);
+  });
+
   test('only a compact time row sticks; tapping it brings back the time bar', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);

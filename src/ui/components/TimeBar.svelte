@@ -1,6 +1,6 @@
 <!-- When to fish: the day strip, the scrubber over the chosen day, and Now, Dawn, Dusk and the window popover.
-     On Home (no spotId) the strip follows the best spot for the window and the day bars the best spot per part of the
-     day; with a spotId (the Spot screen) both are for that spot. -->
+     On Home (no spotId) the strip follows the spot the verdict names (`follow`), else the best spot for the window, and the
+     day bars the best spot per part of the day; with a spotId (the Spot screen) both are for that spot. -->
 <script lang="ts">
   import { SPOTS } from '../../engine/data';
   import { dayTimeline } from '../../engine/forecast';
@@ -16,21 +16,24 @@
   import WindowPopover from './WindowPopover.svelte';
 
   /* `split` (Home): the readout and the window popover are left out, for the page to show in a compact sticky row (TimeRow). */
-  let { spotId, split = false }: { spotId?: string; split?: boolean } = $props();
+  /* `follow` (Home): the spot the verdict names, so the strip under it never shows a different spot (the verdict rates
+     right now, the ranking the whole window, so their first spots can differ). */
+  let { spotId, split = false, follow }: { spotId?: string; split?: boolean; follow?: number } = $props();
 
   const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
-  /* The best-ranked spot for the window, when any spot has a forecast for it; else the chosen spot. */
+  /* The verdict's spot; else the best-ranked spot for the window, when any spot has a forecast for it; else the chosen spot. */
   const best = $derived.by(() => {
     if (fixed >= 0) return fixed;
+    if (follow !== undefined) return follow;
     const top = app.ranked[0];
     return top && top.level !== null ? top.i : chosen;
   });
   const spot = $derived(SPOTS[best]);
-  /* Home: the strip follows the best-ranked spot, so say which one (or that nothing is rated). */
+  /* Home: say which spot the strip shows (or that nothing is rated). */
   const stripAt = $derived.by(() => {
     const top = app.ranked[0];
-    return top && top.level !== null ? 'at ' + spot.name : 'no forecast';
+    return follow !== undefined || (top && top.level !== null) ? 'at ' + spot.name : 'no forecast';
   });
 
   /* The chosen day as primitives, so moving the time within a day doesn't redo the day's cells. */

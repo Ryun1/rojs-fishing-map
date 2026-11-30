@@ -66,7 +66,7 @@
 </script>
 
 <h2 class="sr-only">Forecast</h2>
-<div bind:this={tb}><TimeBar split /></div>
+<div bind:this={tb}><TimeBar split follow={sum.kind === 'best' ? sum.i : undefined} /></div>
 <div class="bar" bind:offsetHeight={barH}><TimeRow onreadout={toBar} /></div>
 <div class="home">
   <div class="main">
