@@ -1,5 +1,5 @@
-<!-- The week: days down, spots across, each box split into morning, afternoon and evening and rated by its worst hour
-     (legacy renderWeek). Arrow keys move over the grid (one tab stop); a tap picks that day, spot and part of the day. -->
+<!-- The week: spots down, days across (legacy renderWeek, so it stays readable on a phone however many spots there are),
+     each box split into morning, afternoon and evening, top to bottom, and rated by its worst hour. Arrow keys move over the grid (one tab stop); a tap picks that day, spot and part of the day. -->
 <script lang="ts">
   import { SPOTS } from '../../engine/data';
   import { SLOTS, type WeekDay } from '../../engine/forecast';
@@ -26,18 +26,20 @@
   $effect(() => { void stop; void days; resetStop(); });
 </script>
 
-<table bind:this={table} class="week" use:roving={{ items: 'button.wk', cols: SPOTS.length }}>
+<table bind:this={table} class="week" use:roving={{ items: 'button.wk', cols: days.length }}>
   <thead>
     <tr>
-      <td></td>
-      {#each SPOTS as s (s.id)}<th scope="col" class:sel={s.id === spot}>{s.short || s.name}</th>{/each}
+      <td class="corner"></td>
+      {#each days as d (d.date)}
+        <th scope="col" class:today={d.k === 0}>{#if d.k === 0}Today{:else}{wd(d)}<br />{d.d}{/if}</th>
+      {/each}
     </tr>
   </thead>
   <tbody>
-    {#each days as d (d.date)}
+    {#each SPOTS as s, si (s.id)}
       <tr>
-        <th scope="row" class:today={d.k === 0}>{#if d.k === 0}Today{:else}{wd(d)}<br />{d.d}{/if}</th>
-        {#each SPOTS as s, si (s.id)}
+        <th scope="row" class:sel={s.id === spot}>{s.short || s.name}</th>
+        {#each days as d (d.date)}
           <td>
             <button type="button" class="wk" class:sel={d.date === date && s.id === spot} data-week={key(d, si)}
               aria-label={said(d, si)} onclick={() => onpick(d, si)}>
@@ -55,13 +57,15 @@
 <style>
   .week { width: 100%; min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 12.5px; }
   th, td { padding: 0; border: 0; text-align: center; }
-  thead th { font-weight: 600; font-size: 11.5px; color: var(--muted); line-height: 1.15; padding-bottom: 4px; vertical-align: bottom; overflow-wrap: anywhere; }
-  thead th.sel { color: var(--accent); }
-  thead td, tbody th { width: 3.4em; }
-  tbody th { text-align: left; font-family: var(--font-data); font-weight: 500; font-size: 12px; line-height: 1.15; }
-  tbody th.today { color: var(--accent); }
-  .wk { width: 100%; display: flex; gap: 1px; padding: 2px; border: 1px solid transparent; border-radius: 6px; background: none; min-height: 44px; cursor: pointer; }
+  thead th { font-family: var(--font-data); font-weight: 500; font-size: 11.5px; color: var(--muted); line-height: 1.15; padding-bottom: 4px; vertical-align: bottom; }
+  thead th.today { color: var(--accent); }
+  .corner { width: 5.2rem; }
+  tbody th { text-align: left; font-weight: 600; font-size: 12px; line-height: 1.15; overflow-wrap: anywhere; padding-right: 2px; }
+  tbody th.sel { color: var(--accent); }
+  /* The boxes are narrow with seven days across, so the three parts of the day stack. */
+  .wk { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 2px; border: 1px solid transparent; border-radius: 6px; background: none; min-height: 44px; cursor: pointer; }
   .wk.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .seg :global(svg) { width: 10px; height: 10px; }
   .seg { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 3px; min-width: 0; }
   .l0 { background: color-mix(in srgb, var(--good) 24%, var(--surface)); }
   .l1 { background: color-mix(in srgb, var(--warn) 24%, var(--surface)); }

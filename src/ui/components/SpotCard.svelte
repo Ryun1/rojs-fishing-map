@@ -37,13 +37,14 @@
 
 <style>
   .card {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+    display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
     min-height: 44px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
     color: var(--fg); text-decoration: none;
   }
   .card.sel { border-color: var(--accent); }
   .card:hover { border-color: var(--accent); }
-  .rk { font-family: var(--font-data); font-size: 14px; color: var(--muted); }
+  /* Two digits wide in the data font, so every card lines up with 10 or more spots. */
+  .rk { font-family: var(--font-data); font-size: 14px; color: var(--muted); text-align: right; }
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
   .nm { font-weight: 600; font-size: 16px; }
   .dist { font-weight: 400; font-size: 14px; color: var(--muted); }

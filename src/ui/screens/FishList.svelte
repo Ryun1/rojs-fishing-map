@@ -49,7 +49,7 @@
           <FishPic id={b.sp.id} width={64} height={32} />
           <span class="text">
             <span class="sname">{b.sp.name} <span class="pt">{b.sp.pt}</span></span>
-            <span class="season {s.cls}">{s.value === null ? 'No season data' : s.word + ' in ' + MONTHS[month - 1].slice(0, 3)}</span>
+            <span class="season {s.cls || 'lk0'}">{s.value === null ? 'No season data' : s.word + ' in ' + MONTHS[month - 1].slice(0, 3)}</span>
           </span>
           {#if b.score !== null}
             <span class="score {labelOf(b.score)[0]}"><span class="sr-only">{'Score '}</span><span class="num">{b.score}</span><small>{labelOf(b.score)[1]}</small></span>

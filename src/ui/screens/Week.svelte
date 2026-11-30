@@ -33,7 +33,7 @@
     <p class="msg">The saved forecast does not reach today. Refresh it.</p>
   {:else}
     <div class="card"><WeekGrid {days} {date} spot={app.spot} onpick={pick} /></div>
-    <p class="fine">Each box is morning, afternoon and evening (06–12, 12–18, 18–22), rated by its worst hour. Tap one to look at that spot and time.</p>
+    <p class="fine">Each box is morning, afternoon and evening, top to bottom (06–12, 12–18, 18–22), rated by its worst hour. Tap one to look at that spot and time.</p>
   {/if}
 </section>
 

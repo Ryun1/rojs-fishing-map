@@ -20,31 +20,47 @@ async function open(page: Page, kind: NetKind = 'mid', iso = AT10): Promise<void
 const boxes = (page: Page) => page.locator('.week button.wk');
 
 test.describe('week', () => {
-  /* Legacy 'week view: 7 days by 5 spots, worst hour per part of the day'. */
-  test('7 days by 5 spots, three parts each, rated by the worst hour', async ({ page }) => {
+  /* Legacy 'week view: 7 days by every spot, worst hour per part of the day'. */
+  test('7 days by every spot, three parts each, rated by the worst hour', async ({ page }) => {
     await open(page, 'rough');
     await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible();
-    await expect(boxes(page)).toHaveCount(35);
-    await expect(page.locator('.week thead th')).toHaveText(SPOTS.map(s => s.short));
+    await expect(boxes(page)).toHaveCount(7 * SPOTS.length);
     /* Every box says the engine's levels, and has three segments with an icon each. */
     const ctx = { source: 'live' as const, live: fixtureFor('rough'), manual: null, warnings: [], gps: null };
     const days = weekData(ctx, new Date(AT10).getTime());
     const names: string[] = [];
-    for (const d of days) {
-      const wd = DAYS[new Date(Date.UTC(d.y, d.m - 1, d.d)).getUTCDay()];
-      SPOTS.forEach((s, i) => names.push(`${wd} ${d.d}, ${s.name}: ` + ['morning', 'afternoon', 'evening'].map((p, n) => p + ' ' + (d.row[i][n] === null ? 'no forecast' : LEVELS[d.row[i][n] as number])).join(', ')));
-    }
+    SPOTS.forEach((s, i) => {
+      for (const d of days) {
+        const wd = DAYS[new Date(Date.UTC(d.y, d.m - 1, d.d)).getUTCDay()];
+        names.push(`${wd} ${d.d}, ${s.name}: ` + ['morning', 'afternoon', 'evening'].map((p, n) => p + ' ' + (d.row[i][n] === null ? 'no forecast' : LEVELS[d.row[i][n] as number])).join(', '));
+      }
+    });
     expect(await boxes(page).evaluateAll(els => els.map(e => e.getAttribute('aria-label')))).toEqual(names);
     expect(names[0]).toMatch(/^Tue 24, /);
-    await expect(page.locator('.week .wk .seg')).toHaveCount(105);
-    await expect(page.locator('.week .wk svg')).toHaveCount(105);
-    await expect(page.locator('.week tbody th.today')).toHaveText('Today');
+    await expect(page.locator('.week .wk .seg')).toHaveCount(21 * SPOTS.length);
+    await expect(page.locator('.week .wk svg')).toHaveCount(21 * SPOTS.length);
+    await expect(page.locator('.week thead th.today')).toHaveText('Today');
     /* Rough sea: nothing is Good. */
     expect(await page.locator('.week .seg.l0').count()).toBe(0);
     expect(await page.locator('.week .seg.l2, .week .seg.l3').count()).toBeGreaterThan(0);
     /* One tab stop. */
     expect(await boxes(page).evaluateAll(els => els.filter(e => (e as HTMLElement).tabIndex === 0).length)).toBe(1);
-    await expect(page.locator('.week .fine')).toHaveText(/^Each box is morning, afternoon and evening \(06–12, 12–18, 18–22\), rated by its worst hour\. Tap one to look at that spot and time\.$/);
+    await expect(page.locator('.week .fine')).toHaveText(/^Each box is morning, afternoon and evening, top to bottom \(06–12, 12–18, 18–22\), rated by its worst hour\. Tap one to look at that spot and time\.$/);
+  });
+
+  /* Legacy 'week view lists one row per spot and one column per day'. */
+  test('one row per spot, by its short name, and one column per day', async ({ page }) => {
+    await open(page);
+    const rows = page.locator('.week tbody tr');
+    await expect(rows).toHaveCount(SPOTS.length);
+    await expect(page.locator('.week tbody th')).toHaveText(SPOTS.map(s => s.short || s.name));
+    for (let i = 0; i < SPOTS.length; i++) {
+      await expect(rows.nth(i).locator('button.wk')).toHaveCount(7);
+      expect(await rows.nth(i).locator('button.wk').evaluateAll(els => els.map(e => (e.getAttribute('data-week') as string).split('|')[1]))).toEqual(Array(7).fill(SPOTS[i].id));
+    }
+    await expect(page.locator('.week thead th')).toHaveText(['Today', 'Wed25', 'Thu26', 'Fri27', 'Sat28', 'Sun29', 'Mon30']);
+    /* The chosen spot's row heading is marked. */
+    await expect(page.locator('.week tbody th.sel')).toHaveText(SPOTS[0].short);
   });
 
   test('boxes are at least 44 px tall and the page does not scroll sideways at 360 px', async ({ page }) => {
@@ -81,7 +97,7 @@ test.describe('week', () => {
     await expect(boxes(page)).toHaveCount(0);
     await expect(page.locator('.week')).toContainText('The week comes from the live forecast, and you are using your own values.');
     await page.getByRole('button', { name: 'Use the forecast again' }).click();
-    await expect(boxes(page)).toHaveCount(35);
+    await expect(boxes(page)).toHaveCount(7 * SPOTS.length);
   });
 
   test('says there is no forecast when none is loaded', async ({ page }) => {
@@ -104,7 +120,9 @@ test.describe('week', () => {
     await page.keyboard.press('ArrowRight');
     await expect(boxes(page).nth(1)).toBeFocused();
     await page.keyboard.press('ArrowDown');
-    await expect(boxes(page).nth(1 + SPOTS.length)).toBeFocused();
+    await expect(boxes(page).nth(1 + 7)).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(boxes(page).nth(1)).toBeFocused();
     await page.keyboard.press('End');
     await expect(boxes(page).last()).toBeFocused();
     await page.keyboard.press('Home');

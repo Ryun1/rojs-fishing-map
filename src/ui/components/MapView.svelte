@@ -27,10 +27,12 @@
   type Key = 0 | 1 | 2 | 3 | 'x';
   const KEYS: Key[] = [0, 1, 2, 3, 'x'];
 
+  /* Markers are drawn at 80% size so neighbouring spots stay apart; label.at moves a marker off a crowded stretch of
+     coast, with a thin lead line back to the real position (legacy drawMap). */
   const marks = $derived(SPOTS.map((s, i) => {
     const r = ranked.find(x => x.i === i), level = r ? r.level : null;
-    const [x, y] = mapXY(s.lat, s.lon);
-    return { s, x, y, level, key: (level === null ? 'x' : level) as Key };
+    const [px, py] = mapXY(s.lat, s.lon), at = s.label.at ?? [0, 0];
+    return { s, px, py, x: px + at[0], y: py + at[1], moved: !!(at[0] || at[1]), level, key: (level === null ? 'x' : level) as Key };
   }));
   const anyX = $derived(marks.some(m => m.level === null));
   const d = $derived(dials(conds));
@@ -68,22 +70,25 @@
     <text class="iname small" x="546" y="126" text-anchor="end" aria-hidden="true">São Jorge ↑</text>
     <text class="iname" x="305" y="228" text-anchor="middle" aria-hidden="true">PICO</text>
     {#if d.wind}
-      <g class="dial" transform="translate(98 312)">
+      <g class="dial" transform="translate(428 166)">
         <circle class="disc" r="17" /><path class="arrow" d={arrow(d.wind.from)} />
         <text class="alab" y="33">{d.wind.label}</text>
       </g>
     {/if}
     {#if d.sea}
-      <g class="dial" transform="translate(176 312)">
+      <g class="dial" transform="translate(500 166)">
         <circle class="disc" r="17" /><path class="arrow swell" d={arrow(d.sea.from)} />
         <text class="alab" y="33">{d.sea.label}</text>
       </g>
     {/if}
+    {#each marks as m (m.s.id)}
+      {#if m.moved}<path class="lead" d="M{m.px.toFixed(1)} {m.py.toFixed(1)} L{m.x.toFixed(1)} {m.y.toFixed(1)}" />{/if}
+    {/each}
     {#if me}<circle class="me" cx={me[0].toFixed(1)} cy={me[1].toFixed(1)} r="7"><title>You</title></circle>{/if}
     {#each marks as m (m.s.id)}
       <g class="mk" class:sel={m.s.id === selected} data-spot={m.s.id} data-level={m.key} role="button"
         aria-current={m.s.id === selected ? 'true' : undefined} tabindex={m.s.id === selected ? 0 : -1} aria-label={markerLabel(m.s.name, m.level)}
-        transform="translate({m.x.toFixed(1)} {m.y.toFixed(1)})"
+        transform="translate({m.x.toFixed(1)} {m.y.toFixed(1)}) scale(0.8)"
         onclick={() => onpick(m.s.id)} onkeydown={e => onkeydown(e, m.s.id)}>
         <circle class="hit" r="22" />
         <circle class="ring" r="15" />
@@ -91,7 +96,7 @@
         {#each KEYS as k (k)}
           <g class="shape s{k}" class:on={k === m.key}>{@render shape(k)}</g>
         {/each}
-        <text class="lbl" x={m.s.label.dx} y={m.s.label.dy} text-anchor={m.s.label.anchor} aria-hidden="true">{m.s.short}</text>
+        <text class="lbl" x={m.s.label.dx} y={m.s.label.dy} text-anchor={m.s.label.anchor} aria-hidden="true">{m.s.short || m.s.name}</text>
       </g>
     {/each}
   </svg>
@@ -138,6 +143,7 @@
   .disc { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
   .arrow { stroke: var(--fg); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .arrow.swell { stroke: var(--accent); }
+  .lead { stroke: var(--muted); stroke-width: 1.2; fill: none; }
   .alab { font-family: var(--font-data); font-size: 12px; fill: var(--fg); text-anchor: middle; }
   .me { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
   .legend {
