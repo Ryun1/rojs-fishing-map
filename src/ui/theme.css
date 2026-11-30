@@ -43,3 +43,12 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Small rounded buttons (the time bar's Now, Dawn and Dusk). 36 px tall as drawn; ::after makes the hit area 44 px
+   (it is placed from the padding box, inside the 1 px border, hence 5 px). Keep 8 px between wrapped rows. */
+.pill {
+  position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+  font: 500 12.5px var(--font-body); white-space: nowrap; cursor: pointer;
+}
+.pill::after { content: ''; position: absolute; left: -1px; right: -1px; top: -5px; bottom: -5px; }

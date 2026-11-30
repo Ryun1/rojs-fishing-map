@@ -1,0 +1,96 @@
+<!-- When to fish: the day strip, the scrubber over the chosen day, and Now, Dawn, Dusk and the window popover.
+     On Home (no spotId) the strip follows the best spot for the window and the day bars the best spot per part of the
+     day; with a spotId (the Spot screen) both are for that spot. -->
+<script lang="ts">
+  import { SPOTS } from '../../engine/data';
+  import { dayTimeline } from '../../engine/forecast';
+  import { tideAt } from '../../engine/tide';
+  import { hm, hmLocal, whenLocal } from '../../engine/time';
+  import { app, setNow, setPrefs, setWhen } from '../store.svelte';
+  import { dayLabel, dayParts, HALF, monthShort, sameTimeOn, sunStart, weekDates, weekday, type DayChip } from '../timebar';
+  import { sunTimes } from '../../engine/sky';
+  import DayStrip from './DayStrip.svelte';
+  import Scrubber from './Scrubber.svelte';
+  import WindowPopover from './WindowPopover.svelte';
+
+  let { spotId }: { spotId?: string } = $props();
+
+  const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);
+  const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
+  /* The best-ranked spot for the window, when any spot has a forecast for it; else the chosen spot. */
+  const best = $derived.by(() => {
+    if (fixed >= 0) return fixed;
+    const top = app.ranked[0];
+    return top && top.level !== null ? top.i : chosen;
+  });
+  const spot = $derived(SPOTS[best]);
+
+  /* The chosen day as primitives, so moving the time within a day doesn't redo the day's cells. */
+  const y = $derived(app.at.y);
+  const m = $derived(app.at.month);
+  const d = $derived(app.at.d);
+  const date = $derived(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
+
+  const cells = $derived(dayTimeline(spot, best, y, m, d, '', app.ctx, app.tideOverride));
+  const tide = $derived.by(() => {
+    const lag = spot.tideLag;
+    if (!cells.length) return [];
+    return [...cells.map(c => c.utc), cells[cells.length - 1].utc + HALF].map(u => tideAt(u, lag)?.level ?? null);
+  });
+  const sun = $derived.by(() => {
+    const s = sunTimes(y, m, d, spot.lat, spot.lon);
+    return { rise: whenLocal(date, hm(s.rise)).utc, set: whenLocal(date, hm(s.set)).utc };
+  });
+
+  const days: DayChip[] = $derived(weekDates(app.now).map((x, k) => ({
+    date: x.date, name: k === 0 ? 'Today' : weekday(x.y, x.m, x.d), n: x.d, mon: monthShort(x.m),
+    parts: dayParts(app.week, x.date, fixed >= 0 ? fixed : undefined),
+  })));
+
+  const readout = $derived(dayLabel({ y, m, d }) + ' · ' + hmLocal(app.when) + '–' + hmLocal(app.when + app.len * 3600000));
+
+  function pickDay(iso: string): void {
+    const [py, pm, pd] = iso.split('-').map(Number);
+    setWhen(sameTimeOn(py, pm, pd, app.when));
+  }
+
+  /* Legacy setTimeFor: the sun at the phone's position, else the chosen spot; a 3 h window. */
+  function sunAt(which: 'dawn' | 'dusk'): void {
+    const mins = sunStart(y, m, d, app.gps ?? SPOTS[chosen], which);
+    setPrefs({ len: 3 });
+    setWhen(whenLocal(date, hm(mins)).utc);
+  }
+</script>
+
+<section class="timebar" aria-label="When">
+  <DayStrip {days} selected={date} onpick={pickDay} />
+  <div>
+    <Scrubber {cells} value={app.when} len={app.len} spotName={spot.name} {tide} {sun} nowMs={app.now} onchange={u => setWhen(u)} />
+    <div class="axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+  </div>
+  <div class="row">
+    <p class="readout">{readout}</p>
+    <div class="quick">
+      {#if !app.followNow}
+        <button type="button" class="pill" onclick={() => setNow()}>Now</button>
+      {/if}
+      <button type="button" class="pill" onclick={() => sunAt('dawn')}>Dawn</button>
+      <button type="button" class="pill" onclick={() => sunAt('dusk')}>Dusk</button>
+      <WindowPopover />
+    </div>
+  </div>
+</section>
+
+<style>
+  .timebar {
+    position: relative; display: flex; flex-direction: column; gap: 10px; padding: 6px 16px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .axis {
+    display: flex; justify-content: space-between; margin-top: 4px;
+    font-family: var(--font-data); font-size: 11px; color: var(--muted);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .readout { margin: 0; font-family: var(--font-data); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .quick { display: flex; gap: 8px 6px; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+</style>

@@ -1,0 +1,214 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { sunTimes } from '../../src/engine/sky';
+import { freeze, mockNetwork } from './fixtures';
+
+const bar = (page: Page) => page.getByRole('region', { name: 'When' });
+const readout = (page: Page) => bar(page).locator('.readout');
+const slider = (page: Page) => bar(page).getByRole('slider');
+const hhmm = (m: number): string => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+
+/* 10:00 UTC on 24 Nov is 09:00 in the Azores (UTC-1 in winter). */
+const NOV = '2026-11-24T10:00:00Z';
+
+async function open(page: Page, iso = NOV, kind: 'mid' | 'offline' = 'mid'): Promise<void> {
+  await mockNetwork(page, kind);
+  await freeze(page, iso);
+  await page.goto('app.html');
+  if (kind !== 'offline') await expect(page.locator('#status')).toContainText('Forecast');
+}
+
+for (const tz of ['Europe/London', 'America/New_York']) {
+  test.describe(`Azores time on a phone set to ${tz}`, () => {
+    test.use({ timezoneId: tz });
+    test('winter is UTC-1 and summer UTC+0', async ({ page }) => {
+      await open(page, NOV, 'offline');
+      await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–12:00');
+      await page.clock.setSystemTime(new Date('2026-07-01T10:00:00Z'));
+      await page.reload();
+      await expect(readout(page)).toHaveText('Wed 1 Jul · 10:00–13:00');
+    });
+  });
+}
+
+test.describe('time bar', () => {
+  test('following now hides Now until the time changes', async ({ page }) => {
+    await open(page);
+    const now = bar(page).getByRole('button', { name: 'Now', exact: true });
+    await expect(now).toHaveCount(0);
+    await slider(page).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(now).toBeVisible();
+    await now.click();
+    await expect(now).toHaveCount(0);
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–12:00');
+  });
+
+  test('arrow keys move the time by 30 min, PageUp by 3 h, Home and End to the day ends', async ({ page }) => {
+    await open(page);
+    const s = slider(page);
+    await expect(s).toHaveAttribute('aria-valuemin', '0');
+    await expect(s).toHaveAttribute('aria-valuemax', '47');
+    await expect(s).toHaveAttribute('aria-valuenow', '18');
+    await s.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 09:30–12:30');
+    await expect(s).toHaveAttribute('aria-valuenow', '19');
+    await expect(s).toHaveAttribute('aria-valuetext', /^Tue 24 Nov 09:30, (Good|Fair|Poor|Unsafe) at [A-Z]/);
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 08:30–11:30');
+    await page.keyboard.press('PageUp');
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 11:30–14:30');
+    await page.keyboard.press('Home');
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 00:00–03:00');
+    await page.keyboard.press('End');
+    await expect(readout(page)).toHaveText(/^Tue 24 Nov · 23:30–02:30$/);
+  });
+
+  test('tapping a day chip keeps the time of day', async ({ page }) => {
+    await open(page);
+    const chips = bar(page).getByRole('group', { name: 'Day' }).getByRole('button');
+    await expect(chips).toHaveCount(7);
+    await expect(chips.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(chips.first()).toContainText('Today');
+    await slider(page).focus();
+    await page.keyboard.press('ArrowRight');
+    await chips.nth(2).click();
+    await expect(readout(page)).toHaveText('Thu 26 Nov · 09:30–12:30');
+    await expect(chips.nth(2)).toHaveAttribute('aria-pressed', 'true');
+    await expect(chips.first()).toHaveAttribute('aria-pressed', 'false');
+    /* Arrow keys move between the chips; the pressed one is the single tab stop. */
+    await expect(bar(page).locator('.days [tabindex="0"]')).toHaveCount(1);
+    await chips.nth(2).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(chips.nth(3)).toBeFocused();
+  });
+
+  test('day chips show the best level per part of the day; neutral with no forecast', async ({ page }) => {
+    await open(page);
+    const segs = bar(page).locator('.days .seg');
+    await expect(segs).toHaveCount(21);
+    await expect(bar(page).locator('.days .seg.lx')).toHaveCount(0);
+    await expect(bar(page).locator('.cells .cell.lx')).toHaveCount(0);
+    await expect(bar(page).getByRole('group', { name: 'Day' }).getByRole('button').first()).toHaveAccessibleName(/^Today 24 Nov, morning (Good|Fair|Poor|Unsafe), afternoon/);
+  });
+
+  test('with no forecast the bars and the strip are neutral', async ({ page }) => {
+    await open(page, NOV, 'offline');
+    await expect(bar(page).locator('.days .seg.lx')).toHaveCount(21);
+    await expect(bar(page).locator('.cells .cell')).toHaveCount(48);
+    await expect(bar(page).locator('.cells .cell.lx')).toHaveCount(48);
+    await expect(slider(page)).toHaveAttribute('aria-valuetext', 'Tue 24 Nov 09:00, no forecast');
+  });
+
+  test('25 October has 50 steps, and 00:00 and 00:30 come twice', async ({ page }) => {
+    await open(page, '2026-10-25T12:00:00Z', 'offline');
+    const s = slider(page);
+    await expect(s).toHaveAttribute('aria-valuemax', '49');
+    await s.focus();
+    await page.keyboard.press('Home');
+    const seen: string[] = [];
+    for (let k = 0; k < 5; k++) {
+      const v = await s.getAttribute('aria-valuetext');
+      seen.push((v ?? '').replace(/^Sun 25 Oct (\d\d:\d\d), no forecast$/, '$1'));
+      await page.keyboard.press('ArrowRight');
+    }
+    /* The Azores go from UTC+0 to UTC-1 at 01:00 UTC, which is 01:00 local, so the clock goes back to 00:00. */
+    expect(seen).toEqual(['00:00', '00:30', '00:00', '00:30', '01:00']);
+    await page.keyboard.press('End');
+    await expect(s).toHaveAttribute('aria-valuenow', '49');
+    await expect(s).toHaveAttribute('aria-valuetext', 'Sun 25 Oct 23:30, no forecast');
+  });
+
+  test('Dawn and Dusk start a 3 h window before sunrise and sunset, as legacy', async ({ page }) => {
+    await open(page);
+    const spots = JSON.parse(readFileSync('data/spots.json', 'utf8')).spots as { id: string; lat: number; lon: number }[];
+    const m = spots.filter(s => s.id === 'madalena')[0], sun = sunTimes(2026, 11, 24, m.lat, m.lon);
+    const dawn = Math.max(0, Math.floor((sun.rise - 60) / 15) * 15), dusk = Math.max(0, Math.floor((sun.set - 120) / 15) * 15);
+    await bar(page).getByRole('button', { name: 'Dawn' }).click();
+    await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dawn)}–${hhmm(dawn + 180)}`);
+    await expect(bar(page).getByRole('button', { name: 'Now', exact: true })).toBeVisible();
+    await bar(page).getByRole('button', { name: 'Dusk' }).click();
+    await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dusk)}–${hhmm(dusk + 180)}`);
+  });
+
+  test('the window popover sets length and fish, closes on Escape, and the fish survives a reload', async ({ page }) => {
+    await open(page);
+    const trigger = bar(page).getByRole('button', { name: /3 h · Any fish/ });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await trigger.click();
+    const dlg = page.getByRole('dialog', { name: 'Window and fish' });
+    await expect(dlg).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(dlg.getByRole('radio')).toHaveCount(5 + 8);
+    await dlg.getByRole('radio', { name: '2 h' }).check();
+    await dlg.getByRole('radio', { name: 'White seabream' }).check();
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–11:00');
+    await page.keyboard.press('Escape');
+    await expect(dlg).toHaveCount(0);
+    const t2 = bar(page).getByRole('button', { name: /2 h · White seabream/ });
+    await expect(t2).toBeFocused();
+    await page.reload();
+    await expect(bar(page).getByRole('button', { name: /2 h · White seabream/ })).toBeVisible();
+  });
+
+  test('no horizontal scroll at 360 px, and touch targets are 44 px', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page);
+    await bar(page).getByRole('button', { name: 'Dawn' }).click();
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(sw).toBeLessThanOrEqual(360);
+    /* The pills are 36 px as drawn, with a 44 px hit area that reaches 4 px above and below. */
+    for (const name of ['Now', 'Dawn', 'Dusk']) {
+      const hit = await bar(page).getByRole('button', { name, exact: true }).evaluate(el => {
+        const r = el.getBoundingClientRect(), cx = r.left + r.width / 2;
+        return [Math.round(r.height), el.contains(document.elementFromPoint(cx, r.top - 3)), el.contains(document.elementFromPoint(cx, r.bottom + 3))];
+      });
+      expect(hit, name).toEqual([36, true, true]);
+    }
+    const trig = await bar(page).getByRole('button', { name: /3 h/ }).boundingBox();
+    expect(trig && trig.x + trig.width).toBeLessThanOrEqual(360);
+  });
+
+  test('dragging the scrubber moves the time on half-hour boundaries', async ({ page }) => {
+    await open(page);
+    const box = await slider(page).boundingBox();
+    if (!box) throw new Error('no slider');
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * (12 / 48 + 0.01), y);
+    await page.mouse.down();
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 06:00–09:00');
+    await page.mouse.move(box.x + box.width * (30 / 48 + 0.01), y, { steps: 8 });
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 15:00–18:00');
+    await page.mouse.up();
+    await expect(slider(page)).toHaveCSS('touch-action', 'pan-y');
+  });
+
+  test('20 keyboard steps on the mid forecast take under 16 ms each on average', async ({ page }) => {
+    await open(page);
+    await expect(bar(page).locator('.cells .cell.lx')).toHaveCount(0);
+    const avg = await page.evaluate(async () => {
+      const s = document.querySelector<HTMLElement>('[role=slider]');
+      if (!s) throw new Error('no slider');
+      s.focus();
+      /* A macrotask yield that browsers don't clamp, so Svelte's microtask flush and the layout are both counted. */
+      const yieldTask = () => new Promise<void>(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
+      const start = +(s.getAttribute('aria-valuenow') ?? 0);
+      s.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+      await yieldTask();
+      let total = 0;
+      for (let k = 1; k <= 20; k++) {
+        const t0 = performance.now();
+        s.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        await yieldTask();
+        void document.body.getBoundingClientRect();
+        total += performance.now() - t0;
+        if (s.getAttribute('aria-valuenow') !== String(k)) throw new Error('step ' + k + ' not applied (from ' + start + ')');
+      }
+      return total / 20;
+    });
+    console.log(`time bar: ${avg.toFixed(2)} ms per keyboard step`);
+    expect(avg).toBeLessThan(16);
+  });
+});

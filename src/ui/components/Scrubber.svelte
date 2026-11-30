@@ -1,0 +1,139 @@
+<!-- The day as a slider: dark hours shaded, the tide as a dashed curve, the chosen window boxed with a handle at its
+     start, a line at the current time and a fishability cell for every half hour along the bottom. The value is the
+     window start; it moves in half hours by key, tap or drag. -->
+<script lang="ts">
+  import type { Cell } from '../../engine/forecast';
+  import { cellIndex, HALF, keyStep, valueText } from '../timebar';
+
+  let {
+    cells, value, onchange, len = 3, spotName = '', tide = [], sun = null, nowMs = null, label = 'Time',
+  }: {
+    /** One per half hour of the local day (46, 48 or 50). */
+    cells: Cell[];
+    /** The window start, UTC ms. */
+    value: number;
+    onchange: (utc: number) => void;
+    /** Window length in hours. */
+    len?: number;
+    /** The spot the cell levels are for, read out with the value. */
+    spotName?: string;
+    /** Tide level at each cell start and at the day's end (cells.length + 1 values); empty hides the curve. */
+    tide?: (number | null)[];
+    /** Sunrise and sunset, UTC ms; null leaves the day unshaded. */
+    sun?: { rise: number; set: number } | null;
+    /** The current time, UTC ms; the Now line shows when it falls on this day. */
+    nowMs?: number | null;
+    label?: string;
+  } = $props();
+
+  const n = $derived(cells.length);
+  const start = $derived(n ? cells[0].utc : 0);
+  const span = $derived(n * HALF || 1);
+  const frac = (utc: number): number => Math.min(1, Math.max(0, (utc - start) / span));
+  const pct = (x: number): string => (x * 100).toFixed(2) + '%';
+
+  const idx = $derived(cellIndex(cells, value));
+  const level = $derived(idx >= 0 ? cells[idx].level : null);
+  const text = $derived(valueText(value, level, spotName));
+  const left = $derived(frac(value));
+  const width = $derived(Math.min(len * 3600000 / span, 1 - left));
+  const nowAt = $derived(nowMs !== null && nowMs >= start && nowMs < start + span ? frac(nowMs) : null);
+
+  const night = 'color-mix(in srgb, var(--fg) 12%, transparent)';
+  const shade = $derived(sun
+    ? `linear-gradient(90deg, ${night} 0 ${pct(frac(sun.rise))}, transparent ${pct(frac(sun.rise))} ${pct(frac(sun.set))}, ${night} ${pct(frac(sun.set))} 100%), var(--bg)`
+    : 'var(--bg)');
+
+  /* The curve sits above the cell strip: y from 6 (highest of the day) to 40 (lowest) in a 62-tall box. */
+  const points = $derived.by(() => {
+    const hs = tide.filter((h): h is number => h !== null);
+    if (hs.length < 2 || tide.length !== n + 1) return '';
+    const lo = Math.min(...hs), rng = Math.max(...hs) - lo || 1;
+    return tide.map((h, k) => (h === null ? null : k + ',' + (40 - (h - lo) / rng * 34).toFixed(1))).filter(Boolean).join(' ');
+  });
+
+  function go(k: number): void {
+    if (!n) return;
+    const utc = cells[Math.min(n - 1, Math.max(0, k))].utc;
+    if (utc !== value) onchange(utc);
+  }
+
+  function onkeydown(e: KeyboardEvent): void {
+    const k = keyStep(e.key, Math.max(0, idx), n);
+    if (k === null) return;
+    e.preventDefault();
+    go(k);
+  }
+
+  /* Drag: the pointer is captured so the drag carries on outside the box; the time changes only when the pointer
+     crosses into another half hour. touch-action: pan-y leaves vertical page scrolling to the browser. */
+  let dragIdx = -1;
+  const at = (e: PointerEvent, el: HTMLElement): number => {
+    const r = el.getBoundingClientRect();
+    return Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n)));
+  };
+  function onpointerdown(e: PointerEvent): void {
+    if (e.button !== 0 || !n) return;
+    const el = e.currentTarget as HTMLElement;
+    el.setPointerCapture?.(e.pointerId);
+    el.focus({ preventScroll: true });
+    dragIdx = at(e, el);
+    go(dragIdx);
+  }
+  function onpointermove(e: PointerEvent): void {
+    if (dragIdx < 0) return;
+    const k = at(e, e.currentTarget as HTMLElement);
+    if (k !== dragIdx) { dragIdx = k; go(k); }
+  }
+  const end = (): void => { dragIdx = -1; };
+</script>
+
+<div class="scrub" role="slider" tabindex="0" aria-label={label} aria-valuemin={0} aria-valuemax={Math.max(0, n - 1)}
+  aria-valuenow={Math.max(0, idx)} aria-valuetext={text} style:background={shade}
+  {onkeydown} {onpointerdown} {onpointermove} onpointerup={end} onpointercancel={end} onlostpointercapture={end}>
+  {#if points}
+    <svg viewBox="0 0 {n} 62" preserveAspectRatio="none" aria-hidden="true">
+      <polyline {points} />
+    </svg>
+  {/if}
+  <div class="win" style:left={pct(left)} style:width={pct(width)}></div>
+  {#if nowAt !== null}<div class="now" style:left={pct(nowAt)}></div>{/if}
+  <div class="handle" style:left={pct(left)}></div>
+  <div class="cells" aria-hidden="true">
+    {#each cells as c (c.utc)}
+      <span class="cell {c.level === null ? 'lx' : 'l' + c.level}"></span>
+    {/each}
+  </div>
+</div>
+
+<style>
+  .scrub {
+    position: relative; height: 62px; border-radius: 6px; cursor: pointer;
+    touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  polyline {
+    fill: none; stroke: var(--fg); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 4 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .win {
+    position: absolute; top: 0; bottom: 0; border-radius: 4px; pointer-events: none;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .handle {
+    position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; border-radius: 2px;
+    background: var(--fg); pointer-events: none;
+  }
+  .now {
+    position: absolute; top: 0; bottom: 0; width: 0; margin-left: -1px; pointer-events: none;
+    border-left: 2px dotted color-mix(in srgb, var(--fg) 70%, transparent);
+  }
+  .cells { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; gap: 1px; height: 12px; padding: 0 2px; pointer-events: none; }
+  .cell { flex: 1; min-width: 0; border-radius: 2px; }
+  .l0 { background: color-mix(in srgb, var(--good) 80%, var(--surface)); }
+  .l1 { background: color-mix(in srgb, var(--warn) 80%, var(--surface)); }
+  .l2 { background: color-mix(in srgb, var(--bad) 80%, var(--surface)); }
+  .l3 { background: repeating-linear-gradient(45deg, var(--bad) 0 3px, var(--surface) 3px 6px); }
+  .lx { background: color-mix(in srgb, var(--line) 80%, var(--surface)); }
+</style>
