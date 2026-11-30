@@ -4,7 +4,7 @@ import { freeze, mockNetwork, savedForecast } from './fixtures';
 const TABS = [
   { name: 'Forecast', hash: '#/', heading: 'Forecast' },
   { name: 'Fish', hash: '#/fish', heading: 'Fish' },
-  { name: 'Week', hash: '#/week', heading: 'Week' },
+  { name: 'Week', hash: '#/week', heading: 'This week' },
   { name: 'About', hash: '#/about', heading: 'About' },
 ];
 
