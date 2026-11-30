@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SPOTS } from '../../src/engine/data';
+import { LEVELS, type CondCtx } from '../../src/engine/conditions';
+import { rankSpots } from '../../src/engine/forecast';
 import { freeze, mockNetwork, savedForecast } from './fixtures';
 
 const NOV = '2026-11-24T10:00:00Z';
-const BAD = ['Poor', 'Unsafe'];
 
 async function open(page: Page, kind: 'mid' | 'offline', path = 'app.html#/about'): Promise<void> {
   await mockNetwork(page, kind);
@@ -37,9 +39,11 @@ test.describe('about: what-if', () => {
     await expect(f.getByLabel('Tide').locator('option')).toHaveText(['Rising', 'Falling', 'Slack high', 'Slack low']);
   });
 
-  test('a 3.0 m swell, rated, rates the spots (those open to it Poor or worse) and shows the manual banner', async ({ page }) => {
+  test('a 3.0 m swell, rated, rates each spot as the engine does for those values and shows the manual banner', async ({ page }) => {
     await open(page, 'mid');
     await page.getByLabel('Swell height m').fill('3.0');
+    await page.getByLabel('Tide').selectOption('falling');
+    await page.getByLabel('Tide').selectOption('rising');
     /* Typing alone does not switch the app. */
     await page.getByRole('tab', { name: 'Forecast' }).click();
     await expect(page.locator('.manual')).toHaveCount(0);
@@ -49,10 +53,13 @@ test.describe('about: what-if', () => {
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('.manual')).toContainText('Using your own conditions');
     await expect(badges(page)).toHaveCount(5);
-    /* Not every spot takes a NW swell (Calheta, facing south-east, is sheltered), so the spots it reaches are Poor or worse. */
-    const levels = (await badges(page).allTextContents()).map(t => t.trim());
-    expect(levels).not.toContain('No forecast');
-    expect(levels.filter(l => BAD.includes(l)).length).toBeGreaterThanOrEqual(2);
+    /* Each card's badge is the engine's window level for exactly the typed values (3 hours from 10:00 UTC, tide rising). */
+    const ctx: CondCtx = { source: 'manual', live: null, warnings: [], gps: null,
+      manual: { sst: 19, waveH: 3, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 } };
+    const want = rankSpots(Date.UTC(2026, 10, 24, 10), 3, '', ctx, 'rising');
+    expect(want.some(r => r.level !== null && r.level >= 2)).toBe(true);
+    await expect(page.locator('.cards .card .nm')).toHaveText(want.map(r => SPOTS.find(s => s.id === r.spot.id)!.name));
+    await expect(badges(page)).toHaveText(want.map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
   });
 
   test('"Use the forecast again" clears the banner, and only shows with a forecast and manual values', async ({ page }) => {
@@ -97,6 +104,15 @@ test.describe('about: what-if', () => {
     await expect(page.locator('main')).toContainText('temperature unknown');
   });
 
+  test('an empty swell height disables Rate and says why', async ({ page }) => {
+    await open(page, 'offline');
+    await page.getByLabel('Swell height m').fill('');
+    await expect(rate(page)).toBeDisabled();
+    await expect(page.getByRole('status').filter({ hasText: 'Enter a swell height to rate the spots.' })).toBeVisible();
+    await page.getByLabel('Swell height m').fill('1.2');
+    await expect(rate(page)).toBeEnabled();
+  });
+
   test('stays inside 360 px', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await open(page, 'mid');
@@ -117,6 +133,7 @@ test.describe('about: how it works and theme', () => {
     expect(t).not.toContain('cap the total');
     await expect(how.locator('#limitsline')).toContainText('Unsafe: waves');
     await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is');
+    await expect(how.locator('#limitsline')).toContainText('wind force from 7');
     await expect(how.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute('rel', 'noopener');
     await expect(how.getByRole('link', { name: 'TICON-4' })).toHaveAttribute('target', '_blank');
   });

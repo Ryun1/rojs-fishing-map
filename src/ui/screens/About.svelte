@@ -2,7 +2,7 @@
   import ThemeChoice from '../components/ThemeChoice.svelte';
   import { app, useForecast, useManual } from '../store.svelte';
   import { go } from '../router.svelte';
-  import { LIMITS } from '../../engine/data';
+  import { LIMITS, SPOTS } from '../../engine/data';
   import { tideAt } from '../../engine/tide';
   import type { TideState } from '../../engine/types';
 
@@ -14,15 +14,19 @@
   ];
 
   /* What the Tide box shows: the typed state, or the computed one at the chosen time. */
-  const tide = $derived(app.tideOverride ?? tideAt(app.when, 0)?.state ?? 'rising');
+  /* The chosen spot's tide lag, so it agrees with that spot's own screen. */
+  const lag = $derived(SPOTS.find(s => s.id === app.spot)?.tideLag ?? 0);
+  const tide = $derived(app.tideOverride ?? tideAt(app.when, lag)?.state ?? 'rising');
 
   const L = LIMITS;
-  const limitsLine = 'The limits used by default: Unsafe: waves ' + L.unsafeWave + ' m (' + L.unsafeWaveLong + ' m if swell period ' + L.longPeriod +
-    ' s or more), wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '. Poor: waves ' + L.poorWave + ' m, wind force ' + L.poorWind +
-    ' (' + L.poorOnshoreWind + ' onshore), gusts force ' + L.poorGust + '. Fair: waves ' + L.fairWave + ' m, wind force ' + L.fairWind +
-    ' (' + L.fairOnshoreWind + ' onshore), gusts force ' + L.fairGust + '. After dark every wave limit is ' + L.nightWaveCut +
+  /* Each limit applies from that value up, as the spot screen's "Limits used here" says. */
+  const limitsLine = 'The limits used by default: Unsafe: waves from ' + L.unsafeWave + ' m (from ' + L.unsafeWaveLong + ' m if swell period ' + L.longPeriod +
+    ' s or more), wind force from ' + L.unsafeWind + ', gusts force from ' + L.unsafeGust + '. Poor: waves from ' + L.poorWave + ' m, wind force from ' + L.poorWind +
+    ' (' + L.poorOnshoreWind + ' onshore), gusts force from ' + L.poorGust + '. Fair: waves from ' + L.fairWave + ' m, wind force from ' + L.fairWind +
+    ' (' + L.fairOnshoreWind + ' onshore), gusts force from ' + L.fairGust + '. After dark every wave limit is ' + L.nightWaveCut +
     ' m lower. Each spot can have its own, shown on its screen.';
 
+  const noSwell = $derived(app.manual.waveH === null);
   function rate(): void { useManual(); go('/'); }
 </script>
 
@@ -48,10 +52,11 @@
         </select></div>
     </div>
     <div class="actions">
-      <button class="btn" type="button" onclick={rate}>Rate the spots with these values</button>
+      <button class="btn" type="button" onclick={rate} disabled={noSwell}>Rate the spots with these values</button>
       {#if app.tideOverride}<button class="btn ghost" type="button" onclick={() => { app.tideOverride = null; }}>Use computed tide</button>{/if}
       {#if app.source === 'manual' && app.live}<button class="btn ghost" type="button" onclick={useForecast}>Use the forecast again</button>{/if}
     </div>
+    <p class="hint" role="status">{#if noSwell}Enter a swell height to rate the spots.{/if}</p>
   </section>
 
   <section class="card" aria-labelledby="h-theme"><h3 id="h-theme" class="sr-only">Appearance</h3><ThemeChoice /></section>
@@ -89,5 +94,8 @@
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
   .btn.ghost { background: transparent; color: var(--accent); }
+  .hint { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  .hint:empty { display: none; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .howto { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; overflow-wrap: anywhere; }
 </style>
