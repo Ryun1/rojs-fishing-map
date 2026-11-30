@@ -12,7 +12,7 @@ test.describe('tabs', () => {
   test.beforeEach(async ({ page }) => { await mockNetwork(page, 'offline'); });
 
   test('show one screen at a time and set the hash', async ({ page }) => {
-    await page.goto('app.html');
+    await page.goto('./');
     const tabs = page.getByRole('tab');
     await expect(tabs).toHaveCount(4);
     for (const t of [...TABS.slice(1), TABS[0]]) {
@@ -27,7 +27,7 @@ test.describe('tabs', () => {
   });
 
   test('arrow keys, Home and End move focus and open the tab, as legacy', async ({ page }) => {
-    await page.goto('app.html');
+    await page.goto('./');
     const tab = (name: string) => page.getByRole('tab', { name });
     const opened = async (name: string, hash: RegExp) => {
       await expect(tab(name)).toBeFocused();
@@ -50,7 +50,7 @@ test.describe('tabs', () => {
   });
 
   test('back returns to the previous tab, and old hashes still open their screen', async ({ page }) => {
-    await page.goto('app.html#about');
+    await page.goto('./#about');
     await expect(page.getByRole('tabpanel').getByRole('heading', { level: 2 })).toHaveText('About');
     await page.getByRole('tab', { name: 'Week' }).click();
     await expect(page).toHaveURL(/#\/week$/);
@@ -63,7 +63,7 @@ test.describe('status pill', () => {
   test('reads Forecast loaded HH:MM when fresh', async ({ page }) => {
     await freeze(page, '2026-11-24T10:00:00Z');
     await mockNetwork(page, 'calm');
-    await page.goto('app.html');
+    await page.goto('./');
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Forecast 09:00');
     await expect(s).toHaveAttribute('aria-label', 'Forecast 09:00. Forecast loaded 09:00. Refresh the forecast');
@@ -76,7 +76,7 @@ test.describe('status pill', () => {
     await freeze(page, '2026-11-24T17:00:00Z');
     await savedForecast(page, 'calm', Date.UTC(2026, 10, 23, 11));
     await mockNetwork(page, 'offline');
-    await page.goto('app.html');
+    await page.goto('./');
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Forecast 30 h old');
     await expect(s).toHaveAttribute('aria-label', 'Forecast 30 h old. Forecast from Mon 10:00, 30 h old. Refresh the forecast');
@@ -88,7 +88,7 @@ test.describe('status pill', () => {
 
   test('says there is no forecast when offline with nothing saved', async ({ page }) => {
     await mockNetwork(page, 'offline');
-    await page.goto('app.html');
+    await page.goto('./');
     await expect(page.locator('#status .st')).toHaveText('No forecast');
     await expect(page.locator('#status')).toHaveAttribute('aria-label', 'No forecast. Refresh the forecast');
     await expect(page.locator('.banner').getByText('Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.')).toBeVisible();
@@ -97,7 +97,7 @@ test.describe('status pill', () => {
   test('keeps focus while the store refreshes', async ({ page }) => {
     await freeze(page, '2026-11-24T10:00:00Z');
     await mockNetwork(page, 'calm');
-    await page.goto('app.html');
+    await page.goto('./');
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Forecast 09:00');
     await s.focus();
@@ -114,7 +114,7 @@ test.describe('status pill during a load', () => {
     let release = (): void => {};
     const gate = new Promise<void>(r => { release = r; });
     const net = await mockNetwork(page, 'calm', [], { gate });
-    await page.goto('app.html');
+    await page.goto('./');
     const s = page.locator('#status');
     await expect(s.locator('.st')).toHaveText('Loading…');
     await expect(s).toHaveAttribute('aria-disabled', 'true');
@@ -137,7 +137,7 @@ test.describe('top bar', () => {
       await page.setViewportSize({ width, height: 800 });
       await freeze(page, '2026-11-24T10:00:00Z');
       await mockNetwork(page, 'calm');
-      await page.goto('app.html');
+      await page.goto('./');
       await expect(page.locator('#status .st')).toHaveText('Forecast 09:00');
       const h1 = await page.locator('header h1').boundingBox();
       const pill = await page.locator('#status').boundingBox();
@@ -154,7 +154,7 @@ test.describe('theme', () => {
   test.beforeEach(async ({ page }) => { await mockNetwork(page, 'offline'); });
 
   test('Dark in About applies data-theme and survives a reload', async ({ page }) => {
-    await page.goto('app.html#/about');
+    await page.goto('./#/about');
     await page.getByRole('radio', { name: 'Dark' }).check();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.reload();
@@ -168,7 +168,7 @@ test.describe('theme', () => {
   test.describe('System follows a dark colour scheme', () => {
     test.use({ colorScheme: 'dark' });
     test('dark', async ({ page }) => {
-      await page.goto('app.html#/about');
+      await page.goto('./#/about');
       await expect(page.getByRole('radio', { name: 'System' })).toBeChecked();
       await expect(page.locator('html')).not.toHaveAttribute('data-theme');
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(12, 24, 30)');
@@ -178,7 +178,7 @@ test.describe('theme', () => {
   test.describe('System follows a light colour scheme', () => {
     test.use({ colorScheme: 'light' });
     test('light', async ({ page }) => {
-      await page.goto('app.html#/about');
+      await page.goto('./#/about');
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(237, 241, 242)');
     });
   });

@@ -15,7 +15,7 @@ const NOV = '2026-11-24T10:00:00Z';
 async function open(page: Page, iso = NOV, kind: 'mid' | 'offline' = 'mid'): Promise<void> {
   await mockNetwork(page, kind);
   await freeze(page, iso);
-  await page.goto('app.html');
+  await page.goto('./');
   if (kind !== 'offline') await expect(page.locator('#status')).toContainText('Forecast');
 }
 

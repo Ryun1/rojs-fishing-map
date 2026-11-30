@@ -6,7 +6,7 @@ import { freeze, mockNetwork, savedForecast } from './fixtures';
 
 const NOV = '2026-11-24T10:00:00Z';
 
-async function open(page: Page, kind: 'mid' | 'offline', path = 'app.html#/about'): Promise<void> {
+async function open(page: Page, kind: 'mid' | 'offline', path = './#/about'): Promise<void> {
   await mockNetwork(page, kind);
   await freeze(page, NOV);
   if (kind !== 'offline') await savedForecast(page, 'mid', Date.UTC(2026, 10, 24, 9, 30));

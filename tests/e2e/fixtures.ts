@@ -1,4 +1,4 @@
-import type { Page, Route } from '@playwright/test';
+import type { BrowserContext, Page, Route } from '@playwright/test';
 import type { Live, Warning } from '../../src/engine/conditions';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 
@@ -15,8 +15,9 @@ export function fixtureFor(kind: Exclude<NetKind, 'offline'>, until?: number): L
 /* Serves Open-Meteo marine and weather and the IPMA warnings from the engine fixtures, shaped like the real responses
    (one object per spot, each with an `hourly` block). 'offline' fails every request. With `gate`, Open-Meteo answers
    only once it resolves, so a test can act while a load is in flight. With `until` (UTC ms) the forecast ends then.
-   `hits` counts the Open-Meteo marine requests. */
-export async function mockNetwork(page: Page, kind: NetKind, warnings: Warning[] = [], opts: { gate?: Promise<unknown>; until?: number } = {}): Promise<{ hits: () => number }> {
+   `hits` counts the Open-Meteo marine requests. Pass the context rather than the page when a service worker is
+   running, since only context routes see the worker's requests. */
+export async function mockNetwork(page: Page | BrowserContext, kind: NetKind, warnings: Warning[] = [], opts: { gate?: Promise<unknown>; until?: number } = {}): Promise<{ hits: () => number }> {
   const fx = kind === 'offline' ? null : fixtureFor(kind, opts.until);
   let marine = 0;
   const serve = (body: unknown, gated = true) => async (route: Route) => {

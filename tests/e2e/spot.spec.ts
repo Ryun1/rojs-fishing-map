@@ -16,7 +16,7 @@ const pico = (page: Page, fn: (p: Pico) => void) => page.evaluate(`(${fn.toStrin
 async function open(page: Page, kind: NetKind = 'calm', iso = AT10, hash = '#/spot/madalena'): Promise<void> {
   await mockNetwork(page, kind);
   await freeze(page, iso);
-  await page.goto('app.html?test' + hash);
+  await page.goto('./?test' + hash);
   /* The spot screen has no status pill; a rated badge (or Home's pill) shows the forecast has loaded. */
   if (kind !== 'offline') {
     if (hash.startsWith('#/spot/') && hash !== '#/spot/nowhere') await expect(page.locator('.spot header .badge')).not.toHaveText('No forecast');
@@ -248,7 +248,7 @@ test.describe('spot', () => {
   test('back button pops to home with the time unchanged', async ({ page }) => {
     await mockNetwork(page, 'mid');
     await freeze(page, AT10);
-    await page.goto('app.html');
+    await page.goto('./');
     await expect(page.locator('#status')).toContainText('Forecast');
     const hs = page.getByRole('region', { name: 'When' }).getByRole('slider');
     await hs.focus();
@@ -336,8 +336,8 @@ test.describe('spot', () => {
     await open(page, 'mid');
     expect(await screen(page).evaluate(e => getComputedStyle(e).animationDuration)).toBe('0.2s');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('app.html?test#/');
-    await page.goto('app.html?test#/spot/madalena');
+    await page.goto('./?test#/');
+    await page.goto('./?test#/spot/madalena');
     await expect(screen(page)).toBeVisible();
     expect(await screen(page).evaluate(e => getComputedStyle(e).animationName)).toBe('none');
   });

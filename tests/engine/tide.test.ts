@@ -43,7 +43,7 @@ import { readFileSync } from 'node:fs';
 import { tideCacheSize } from '../../src/engine/tide';
 
 function legacyTideAt(): (utc: number, lag: number) => unknown {
-  const html = readFileSync('index.html', 'utf8');
+  const html = readFileSync('tests/legacy/index.html', 'utf8');
   const code = html.slice(html.indexOf('/* TIDE START'), html.indexOf('/* TIDE END */'));
   return new Function(code + '\nreturn tideAt;')() as (utc: number, lag: number) => unknown;
 }

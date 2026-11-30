@@ -18,7 +18,7 @@ const pico = (page: Page, fn: (p: Pico) => void) => page.evaluate(`(${fn.toStrin
 async function open(page: Page, kind: NetKind = 'mid', hash = '#/fish', iso = AT10, until?: number): Promise<void> {
   await mockNetwork(page, kind, [], { until });
   await freeze(page, iso);
-  await page.goto('app.html?test' + hash);
+  await page.goto('./?test' + hash);
   if (kind !== 'offline') await expect(page.locator('#status')).toContainText('Forecast');
 }
 

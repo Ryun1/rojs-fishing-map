@@ -11,7 +11,7 @@ const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: nu
 const NOW = Date.UTC(2026, 10, 24, 11);
 
 test('the caveat, source line and no-forecast note are the legacy text', () => {
-  const html = readFileSync('index.html', 'utf8');
+  const html = readFileSync('tests/legacy/index.html', 'utf8');
   expect(html).toContain('<p class="hazard"><b>' + CAVEAT_LEAD + '</b> ' + CAVEAT + '</p>');
   expect(html).toContain('<p class="fine">' + SOURCE + '</p>');
   expect(html).toContain("'" + NEEDS_FORECAST + "'");

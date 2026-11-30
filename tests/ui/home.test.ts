@@ -13,7 +13,7 @@ const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
 
 test('the map paths are the legacy ones, unchanged', () => {
-  const html = readFileSync('index.html', 'utf8');
+  const html = readFileSync('tests/legacy/index.html', 'utf8');
   expect(html).toContain('viewBox="' + VIEWBOX + '"');
   for (const d of [FAIAL, SAO_JORGE, PICO]) expect(html).toContain('d="' + d + '"');
 });

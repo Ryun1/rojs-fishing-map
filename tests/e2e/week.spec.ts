@@ -13,7 +13,7 @@ const pico = (page: Page, fn: (p: Pico) => void) => page.evaluate(`(${fn.toStrin
 async function open(page: Page, kind: NetKind = 'mid', iso = AT10): Promise<void> {
   await mockNetwork(page, kind);
   await freeze(page, iso);
-  await page.goto('app.html?test#/week');
+  await page.goto('./?test#/week');
   if (kind !== 'offline') await expect(page.locator('.week .wk').first()).toBeVisible();
 }
 
@@ -89,7 +89,7 @@ test.describe('week', () => {
     await mockNetwork(page, 'offline');
     await savedForecast(page, 'mid', new Date('2027-03-01T10:00:00Z').getTime());
     await freeze(page, '2027-03-01T11:00:00Z');
-    await page.goto('app.html?test#/week');
+    await page.goto('./?test#/week');
     await expect(page.locator('.week')).toContainText('The saved forecast does not reach today. Refresh it.');
   });
 

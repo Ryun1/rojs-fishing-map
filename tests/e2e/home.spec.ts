@@ -22,7 +22,7 @@ const markers = (page: Page) => page.locator('.map .mk');
 const slider = (page: Page) => page.getByRole('region', { name: 'When' }).getByRole('slider');
 const textOf = async (page: Page, sel: string): Promise<string> => norm(await page.locator(sel).evaluate(e => e.textContent ?? ''));
 
-async function open(page: Page, kind: 'mid' | 'offline' = 'mid', iso = NOV, path = 'app.html'): Promise<void> {
+async function open(page: Page, kind: 'mid' | 'offline' = 'mid', iso = NOV, path = './'): Promise<void> {
   await mockNetwork(page, kind);
   await freeze(page, iso);
   await page.goto(path);
@@ -111,7 +111,7 @@ test.describe('home', () => {
     const gate = new Promise<void>(r => { release = r; });
     await mockNetwork(page, 'mid', [], { gate });
     await freeze(page, NOV);
-    await page.goto('app.html');
+    await page.goto('./');
     await expect(verdict(page).locator('h3')).toHaveText('Loading the forecast…');
     await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, null, { followNow: true, loading: true }));
     await expect(verdict(page).getByRole('button')).toHaveCount(0);
@@ -123,7 +123,7 @@ test.describe('home', () => {
   });
 
   test('typed values show the "Using your own conditions" banner', async ({ page }) => {
-    await open(page, 'offline', NOV, 'app.html#/about');
+    await open(page, 'offline', NOV, './#/about');
     await page.getByRole('button', { name: 'Rate the spots with these values' }).click();
     await expect(page.locator('.manual')).toContainText('Using your own conditions. Every spot is rated from the values you entered by hand.');
     await expect(page.locator('.manual').getByRole('button', { name: 'Load the forecast' })).toBeVisible();
@@ -134,7 +134,7 @@ test.describe('home', () => {
   test('a yellow sea warning shows the IPMA banner', async ({ page }) => {
     await mockNetwork(page, 'mid', WARN);
     await freeze(page, NOV);
-    await page.goto('app.html');
+    await page.goto('./');
     await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
     await expect(page.locator('.warnnote')).toHaveCount(0);
   });
@@ -161,7 +161,7 @@ test.describe('home', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
     await page.goBack();
-    await expect(page).toHaveURL(/#\/$|app\.html$/);
+    await expect(page).toHaveURL(/#\/$|:4173\/$/);
     await expect(page.locator(`.cards .card[data-spot="${id}"]`)).toBeFocused();
   });
 
@@ -209,7 +209,7 @@ test.describe('home', () => {
   });
 
   test('a focused card keeps focus when the ranking re-orders', async ({ page }) => {
-    await open(page, 'mid', NOV, 'app.html?test');
+    await open(page, 'mid', NOV, './?test');
     const order = (live: Live) => rankSpots(T10, 3, '', { source: 'live', live, manual: null, warnings: [], gps: null }).map(r => r.spot.id);
     /* The card that moves furthest (Madalena, first to last), so the keyed list has to move the focused card itself. */
     const before = order(fixtureFor('mid')), after = order(fixtureFor('long'));
@@ -226,7 +226,7 @@ test.describe('home', () => {
   test('the IPMA banner is loud: Unsafe colour border, tint and label', async ({ page }) => {
     await mockNetwork(page, 'mid', WARN);
     await freeze(page, NOV);
-    await page.goto('app.html');
+    await page.goto('./');
     const b = page.locator('.warnbanner');
     await expect(b).toBeVisible();
     const st = await b.evaluate(e => {

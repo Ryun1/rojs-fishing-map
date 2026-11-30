@@ -27,7 +27,7 @@ test('sun, moon and phase', () => {
 import { readFileSync } from 'node:fs';
 
 test('sunTimes and moonInfo match the legacy code and goldens', () => {
-  const html = readFileSync('index.html', 'utf8');
+  const html = readFileSync('tests/legacy/index.html', 'utf8');
   const code = html.slice(html.indexOf('var AZF'), html.indexOf('function km('));
   const legacy = new Function('clamp', code + '\nreturn { sunTimes: sunTimes, moonInfo: moonInfo };')(
     (x: number, a: number, b: number) => Math.min(b, Math.max(a, x)),
