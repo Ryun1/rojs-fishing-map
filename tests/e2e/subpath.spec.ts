@@ -46,3 +46,13 @@ test('under /rojs-fishing-map/: loads, routes, loads images and fonts, registers
   await expect(page.locator('.cards .card')).toHaveCount(5);
   expect(failed).toEqual([]);
 });
+
+test('under /rojs-fishing-map/ the manifest start_url resolves to /rojs-fishing-map/index.html, the legacy identity', async ({ page, context, request }) => {
+  await mockNetwork(context, 'offline');
+  await page.goto('./');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const manifestUrl = new URL(href!, page.url());
+  const m = await (await request.get(manifestUrl.href)).json() as { id?: string; start_url: string };
+  expect(m).not.toHaveProperty('id');
+  expect(new URL(m.start_url, manifestUrl).pathname).toBe('/rojs-fishing-map/index.html');
+});

@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { sunTimes } from '../../src/engine/sky';
 import { freeze, mockNetwork } from './fixtures';
 
+/* Time bar keyboard-step budget in ms (default one 60 Hz frame); override with PERF_STEP_MS. */
+const STEP_BUDGET_MS = Number(process.env.PERF_STEP_MS) || 16;
+
 /* The time bar, and on Home the compact sticky row under it that holds the readout and the window popover. */
 const bar = (page: Page) => page.locator('.timebar, .timerow');
 const readout = (page: Page) => bar(page).locator('.readout');
@@ -155,7 +158,7 @@ test.describe('time bar', () => {
     const trigger = bar(page).getByRole('button', { name: /3 h · Any fish/ });
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await trigger.click();
-    const dlg = page.getByRole('dialog', { name: 'Window and fish' });
+    const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
     await expect(dlg).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(dlg.getByRole('radio')).toHaveCount(5 + 8);
@@ -175,6 +178,49 @@ test.describe('time bar', () => {
     await expect(t2).toBeFocused();
     await page.reload();
     await expect(bar(page).getByRole('button', { name: /2 h · White seabream/ })).toBeVisible();
+  });
+
+  /* Legacy #f-date: any date, not only the forecast's 7 days. */
+  test('the popover picks any date: outside the forecast nothing is rated, but tide, sun, moon and fish still show', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page);
+    await bar(page).getByRole('button', { name: /3 h · Any fish/ }).click();
+    const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
+    const date = dlg.getByLabel('Date');
+    await expect(date).toHaveValue('2026-11-24');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    const db = (await dlg.boundingBox())!;
+    expect(db.x + db.width).toBeLessThanOrEqual(360);
+    const box = await date.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await date.fill('2027-03-15');
+    await expect(readout(page)).toHaveText('Mon 15 Mar · 09:00–12:00');
+    /* No day chip is pressed: the strip still shows the forecast's 7 days. */
+    const chips = bar(page).getByRole('group', { name: 'Day' }).getByRole('button');
+    await expect(chips).toHaveCount(7);
+    await expect(bar(page).getByRole('group', { name: 'Day' }).locator('button[aria-pressed="true"]')).toHaveCount(0);
+    await expect(chips.first()).toHaveAttribute('tabindex', '0');
+    /* Every spot says No forecast; nothing is made up. */
+    for (const b of await page.locator('.cards .card .badge').all()) await expect(b).toHaveText('No forecast');
+    /* The spot still has its tide, light (with the moon) and fish ranked by season. */
+    await page.keyboard.press('Escape');
+    await page.locator('.cards .card[data-spot="madalena"]').click();
+    await expect(page.locator('.spot .tile .k')).toHaveText(['Tide', 'Light']);
+    await expect(page.locator('.spot .tile').filter({ hasText: 'Light' })).toContainText('% lit');
+    await expect(page.locator('.spot .fish .fishnote')).toHaveText('No forecast for this time, so the fish are ranked by season alone.');
+    await expect(page.locator('.spot .fishrow')).not.toHaveCount(0);
+  });
+
+  test('typed values rate a date outside the forecast', async ({ page }) => {
+    await mockNetwork(page, 'mid');
+    await freeze(page, NOV);
+    await page.goto('./?test');
+    await expect(page.locator('#status')).toContainText('Forecast');
+    await page.evaluate(`window.pico.useManual()`);
+    await bar(page).getByRole('button', { name: /3 h · Any fish/ }).click();
+    await page.getByRole('dialog', { name: 'Date, window and fish' }).getByLabel('Date').fill('2027-03-15');
+    await expect(readout(page)).toHaveText('Mon 15 Mar · 09:00–12:00');
+    for (const b of await page.locator('.cards .card .badge').all()) await expect(b).not.toHaveText('No forecast');
   });
 
   test('no horizontal scroll at 360 px, and touch targets are 44 px', async ({ page }) => {
@@ -248,7 +294,8 @@ test.describe('time bar', () => {
     });
   });
 
-  test('20 keyboard steps on the mid forecast take under 16 ms each on average', async ({ page }) => {
+  /* The budget can be raised on a slow or loaded machine with PERF_STEP_MS (see tests/README.md); 16 ms is one frame. */
+  test(`20 keyboard steps on the mid forecast take under ${STEP_BUDGET_MS} ms each on average`, async ({ page }) => {
     await open(page);
     await expect(bar(page).locator('.cells .cell.lx')).toHaveCount(0);
     const avg = await page.evaluate(async () => {
@@ -272,6 +319,6 @@ test.describe('time bar', () => {
       return total / 20;
     });
     console.log(`time bar: ${avg.toFixed(2)} ms per keyboard step`);
-    expect(avg).toBeLessThan(16);
+    expect(avg).toBeLessThan(STEP_BUDGET_MS);
   });
 });

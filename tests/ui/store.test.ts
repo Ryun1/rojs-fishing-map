@@ -180,3 +180,10 @@ test('the pill has a short form of the status', () => {
   app.live = { ...calm(), at };
   expect(app.statusShort).toBe(shortStatus('live', app.live, app.now, false));
 });
+
+test('a fetch that throws synchronously cannot leave the load stuck', async () => {
+  io.fetch = (() => { throw new Error('blocked'); }) as typeof fetch;
+  await expect(refresh(true)).resolves.toBeUndefined();
+  expect(app.loading).toBe(false);
+  expect(app.loadFailed).toBe(true);
+});

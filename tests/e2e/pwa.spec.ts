@@ -45,10 +45,12 @@ test.describe('pwa', () => {
     const url = new URL(href!, page.url());
     const res = await request.get(url.href);
     expect(res.ok()).toBe(true);
-    const m = await res.json() as { id: string; name: string; short_name: string; start_url: string; scope: string; display: string; icons: { src: string }[] };
-    /* The id keeps the legacy app's identity (its start_url, ./index.html), so installed copies update in place. */
-    expect(new URL(m.id, url).pathname).toBe(new URL('index.html', url).pathname);
-    expect(m).toMatchObject({ id: './index.html', name: 'Pico Fishing Forecast', short_name: 'Pico Fish', start_url: './', scope: './', display: 'standalone' });
+    const m = await res.json() as { id?: string; name: string; short_name: string; start_url: string; scope: string; display: string; icons: { src: string }[] };
+    /* No id, as in the legacy manifest, so the computed id is the resolved start_url, ./index.html: the legacy app's
+       identity, and installed copies update in place. */
+    expect(m).not.toHaveProperty('id');
+    expect(m).toMatchObject({ name: 'Pico Fishing Forecast', short_name: 'Pico Fish', start_url: './index.html', scope: './', display: 'standalone' });
+    expect(new URL(m.start_url, url).pathname).toBe(new URL('index.html', url).pathname);
     expect(m.icons.length).toBeGreaterThanOrEqual(2);
     for (const icon of m.icons) expect((await request.get(new URL(icon.src, url).href)).ok(), icon.src).toBe(true);
   });

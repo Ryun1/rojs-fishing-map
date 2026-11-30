@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { VitePWA } from 'vite-plugin-pwa';
 
-/* Everything is relative (base './', scope './', start_url './') and routes are hash-based, so the build works from
+/* Everything is relative (base './', scope './', start_url './index.html') and routes are hash-based, so the build works from
    any path, including GitHub Pages' /rojs-fishing-map/. */
 export default defineConfig({
   base: './',
@@ -17,12 +17,11 @@ export default defineConfig({
       /* The icons are already matched by globPatterns; the plugin adds the manifest itself. */
       includeManifestIcons: false,
       manifest: {
-        /* The legacy manifest had no id, so its identity was its start_url, ./index.html. Keeping that id keeps
-           installed copies the same app. */
-        id: './index.html',
+        /* No id, as in the legacy manifest: the identity is then the resolved start_url, ./index.html, the same as the
+           legacy app's, so installed copies stay the same app. index.html is precached and is the navigate fallback. */
         name: 'Pico Fishing Forecast',
         short_name: 'Pico Fish',
-        start_url: './',
+        start_url: './index.html',
         scope: './',
         display: 'standalone',
         background_color: '#0C181E',

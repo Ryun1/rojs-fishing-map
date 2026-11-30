@@ -159,8 +159,9 @@ export async function refresh(explicit: boolean): Promise<void> {
   if (app.loading) return;
   if (explicit) { app.loadMsg = 'Loading the forecast for every spot…'; app.loadFailed = false; }
   app.loading = true;
-  /* Warnings come separately; if IPMA can't be reached the last saved list stays. */
-  fetchWarnings(io.fetch).then(list => {
+  /* Warnings come separately; if IPMA can't be reached the last saved list stays. Started inside a promise so that even a
+     fetch that throws at once becomes a rejection and cannot leave `loading` stuck. */
+  Promise.resolve().then(() => fetchWarnings(io.fetch)).then(list => {
     const at = Date.now();
     app.warn = list; app.warnAt = at;
     const s = io.storage();

@@ -1,6 +1,6 @@
 # Builds the app and publishes dist/ to GitHub Pages (https://ryun1.github.io/rojs-fishing-map/).
 # Needs the repo's Pages source set to "GitHub Actions" (Settings > Pages).
-# Only the Vitest suite runs here; the Playwright screen tests are too heavy for every push, so run
+# Only the Vitest suite and svelte-check run here; the Playwright screen tests are too heavy for every push, so run
 # `npm run e2e -- --workers=1` locally before merging.
 name: Deploy
 
@@ -29,6 +29,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run check
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
