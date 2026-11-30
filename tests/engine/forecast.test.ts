@@ -21,6 +21,13 @@ const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 /* textContent of the parts as the DOM would give it: concatenated with nothing between them. */
 const text = (parts: string[]): string => norm(parts.join(''));
 const NOW = Date.UTC(2026, 10, 24, 9);
+/* The new app changed exactly two phrases of the legacy summary on purpose, because the panels they pointed at left
+   Home (Task 11 fix round). The legacy golden strings are mapped through these, and nothing else. */
+const COPY: [string, string][] = [
+  ['Look at This week below for a better day.', 'Look at the Week tab for a better day.'],
+  ['are still shown below.', 'are still shown for each spot.'],
+];
+const newCopy = (s: string): string => COPY.reduce((t, [a, b]) => t.split(a).join(b), s);
 const T12 = Date.UTC(2026, 10, 24, 12);
 const live = (l: Live | null, warnings: Warning[] = [], source: 'live' | 'manual' = 'live', manual: ManualValues | null = null): CondCtx =>
   ({ source, live: l, manual, warnings, gps: null });
@@ -78,7 +85,7 @@ test('golden summary and best-times text', () => {
         for (const fish of ['', 'sargo']) {
           const key = iso(u) + '|' + s.id + '|' + fish;
           const sm = summary(when, conds, ctx, { followNow: false, fish, spot: i });
-          expect(text(summaryParts(sm, when, { followNow: false, manual: false, loading: false, live: true })), name + ' summary ' + key).toBe(g.summary[key]);
+          expect(text(summaryParts(sm, when, { followNow: false, manual: false, loading: false, live: true })), name + ' summary ' + key).toBe(newCopy(g.summary[key]));
           const bt = bestTimes(when, s, i, fish, ctx, 3, NOW);
           expect(text(bestTimesParts(bt)), name + ' besttimes ' + key).toBe(g.besttimes[key]);
           n++;

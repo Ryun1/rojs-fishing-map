@@ -100,7 +100,7 @@ test.describe('home', () => {
     for (const m of await markers(page).all()) await expect(m).toHaveAttribute('aria-label', /, no forecast$/);
     await expect(verdict(page).locator('h3')).toHaveText('No forecast for this time');
     await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, null, { followNow: true }));
-    await expect(verdict(page)).toContainText('The forecast could not be loaded. Tide, light and the fish in season are still shown below.');
+    await expect(verdict(page)).toContainText('The forecast could not be loaded. Tide, light and the fish in season are still shown for each spot.');
     await expect(verdict(page).getByRole('button', { name: 'Try the forecast again' })).toBeVisible();
     await expect(page.locator('.ranked .msg')).toHaveText('No forecast loaded. Refresh the forecast, or enter conditions by hand under About.');
     await expect(page.locator('.strip-at')).toHaveText('no forecast');
@@ -115,6 +115,9 @@ test.describe('home', () => {
     await expect(verdict(page).locator('h3')).toHaveText('Loading the forecast…');
     await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, null, { followNow: true, loading: true }));
     await expect(verdict(page).getByRole('button')).toHaveCount(0);
+    /* No "No forecast loaded" under a verdict that says it is loading. */
+    await expect(page.locator('.ranked .msg')).toHaveCount(0);
+    await expect(cards(page)).toHaveCount(5);
     release();
     await expect(verdict(page).locator('h3')).not.toHaveText('Loading the forecast…');
   });
@@ -168,18 +171,74 @@ test.describe('home', () => {
     await expect(page.locator('.strip-at')).toHaveText('at ' + rankSpots(T10, 3, '', ctx)[0].spot.name);
   });
 
-  test('the time bar sticks under the top bar and the content scrolls under it', async ({ page }) => {
+  test('only a compact time row sticks; tapping it brings back the time bar', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
-    const bar = page.getByRole('region', { name: 'When' });
-    const b0 = (await bar.boundingBox())!, m0 = (await page.locator('.mapbox').boundingBox())!;
-    expect(m0.y).toBeGreaterThanOrEqual(b0.y + b0.height - 1);
+    const row = page.locator('.timerow'), bar = page.getByRole('region', { name: 'When' });
+    const r0 = (await row.boundingBox())!, m0 = (await page.locator('.mapbox').boundingBox())!;
+    expect(m0.y).toBeGreaterThanOrEqual(r0.y + r0.height - 1);
     await page.mouse.wheel(0, 600);
-    await expect.poll(async () => (await bar.boundingBox())!.y).toBeLessThanOrEqual(1);
-    /* The last card scrolls into view below the bar, not under it, when focused. */
+    await expect.poll(async () => (await row.boundingBox())!.y).toBeLessThanOrEqual(1);
+    const r = (await row.boundingBox())!;
+    expect(r.height).toBeLessThanOrEqual(60);
+    /* The day strip and scrubber have scrolled away; the cards show under the row. */
+    expect((await bar.boundingBox())!.y + (await bar.boundingBox())!.height).toBeLessThanOrEqual(r.y + 1);
+    const visible = await cards(page).evaluateAll((els, bottom) => els.filter(e => {
+      const b = e.getBoundingClientRect();
+      return b.top >= bottom - 1 && b.top < window.innerHeight;
+    }).length, r.y + r.height);
+    expect(visible).toBeGreaterThan(0);
+    /* A focused card is kept below the row (scroll-padding-top follows its height). */
     const last = cards(page).last();
     await last.focus();
-    const bb = (await bar.boundingBox())!, lb = (await last.boundingBox())!;
-    expect(lb.y).toBeGreaterThanOrEqual(bb.y + bb.height - 1);
+    const rb = (await row.boundingBox())!, lb = (await last.boundingBox())!;
+    expect(lb.y).toBeGreaterThanOrEqual(rb.y + rb.height - 1);
+    /* The readout brings the full bar back and focuses the slider. */
+    await row.getByRole('button', { name: /^Tue 24 Nov · 09:00–12:00, change the time$/ }).click();
+    await expect(slider(page)).toBeFocused();
+    await expect.poll(async () => (await bar.boundingBox())!.y).toBeGreaterThanOrEqual(-1);
+    expect((await slider(page).boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  });
+
+  test('the chosen spot is marked current on the map and in the list', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('.map .mk[aria-current="true"]')).toHaveCount(1);
+    await expect(page.locator('.map .mk[data-spot="madalena"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('.cards .card[aria-current="true"]')).toHaveCount(1);
+    await expect(page.locator('.cards .card[data-spot="madalena"]')).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('a focused card keeps focus when the ranking re-orders', async ({ page }) => {
+    await open(page, 'mid', NOV, 'app.html?test');
+    const order = (live: Live) => rankSpots(T10, 3, '', { source: 'live', live, manual: null, warnings: [], gps: null }).map(r => r.spot.id);
+    /* The card that moves furthest (Madalena, first to last), so the keyed list has to move the focused card itself. */
+    const before = order(fixtureFor('mid')), after = order(fixtureFor('long'));
+    const id = before.reduce((a, x) => (Math.abs(after.indexOf(x) - before.indexOf(x)) > Math.abs(after.indexOf(a) - before.indexOf(a)) ? x : a));
+    expect(Math.abs(after.indexOf(id) - before.indexOf(id))).toBeGreaterThanOrEqual(3);
+    await expect(cards(page).nth(before.indexOf(id))).toHaveAttribute('data-spot', id);
+    await page.locator(`.cards .card[data-spot="${id}"]`).focus();
+    await mockNetwork(page, 'long');
+    await page.evaluate(() => (window as unknown as { pico: { refresh(e: boolean): Promise<void> } }).pico.refresh(true));
+    await expect(cards(page).nth(after.indexOf(id))).toHaveAttribute('data-spot', id);
+    await expect(page.locator(`.cards .card[data-spot="${id}"]`)).toBeFocused();
+  });
+
+  test('the IPMA banner is loud: Unsafe colour border, tint and label', async ({ page }) => {
+    await mockNetwork(page, 'mid', WARN);
+    await freeze(page, NOV);
+    await page.goto('app.html');
+    const b = page.locator('.warnbanner');
+    await expect(b).toBeVisible();
+    const st = await b.evaluate(e => {
+      const cs = getComputedStyle(e), bad = getComputedStyle(document.documentElement).getPropertyValue('--bad').trim();
+      const probe = document.createElement('i'); probe.style.color = bad; document.body.appendChild(probe);
+      const badRgb = getComputedStyle(probe).color; probe.remove();
+      return { top: cs.borderTopColor, left: cs.borderLeftColor, bg: cs.backgroundColor, strong: getComputedStyle(e.querySelector('strong')!).color, badRgb };
+    });
+    expect(st.top).toBe(st.badRgb);
+    expect(st.left).toBe(st.badRgb);
+    expect(st.strong).toBe(st.badRgb);
+    expect(st.bg).not.toBe('rgba(0, 0, 0, 0)');
   });
 
   test('no horizontal scroll at 360 px, and cards are 44 px targets', async ({ page }) => {

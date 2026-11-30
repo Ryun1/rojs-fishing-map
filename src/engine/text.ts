@@ -33,7 +33,7 @@ export function summaryParts(s: Summary, when: When, o: SummaryTextOpts): string
   if (s.kind === 'none') {
     const why = o.loading ? '' : o.live ? 'The forecast runs to ' + (s.end ? fmtWhen(s.end) : '') + '.' : 'The forecast could not be loaded.';
     const out = [head, o.loading ? 'Loading the forecast…' : 'No forecast for this time'];
-    if (why) out.push(why + ' Tide, light and the fish in season are still shown below.');
+    if (why) out.push(why + ' Tide, light and the fish in season are still shown for each spot.');
     out.push('Tide at ' + s.chosen.name + ':', ' ' + tideText(s.tide), 'Most in season:', ' ' + s.inSeason.map((sp) => sp.name).join(' and '));
     if (!o.loading) {
       if (!o.live) out.push('Try the forecast again');
@@ -42,7 +42,7 @@ export function summaryParts(s: Summary, when: When, o: SummaryTextOpts): string
     return out;
   }
   if (s.kind === 'unsafe') {
-    return [head, 'Stay off the rocks', 'Every spot is rated Unsafe ' + at + '.' + (s.why ? ' ' + s.why : ''), 'Look at This week below for a better day.'];
+    return [head, 'Stay off the rocks', 'Every spot is rated Unsafe ' + at + '.' + (s.why ? ' ' + s.why : ''), 'Look at the Week tab for a better day.'];
   }
   const out = [head, s.spot.name + ' ', LEVELS[s.level],
     (s.level === 0 ? 'The best spot ' : 'The least bad spot ') + at + (s.level === 2 ? ': every spot is Poor or worse.' : '.'),

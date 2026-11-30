@@ -18,7 +18,8 @@
   }
 </script>
 
-<a class="card" class:sel={selected} href="#/spot/{r.spot.id}" data-spot={r.spot.id} {onclick}>
+<a class="card" class:sel={selected} href="#/spot/{r.spot.id}" data-spot={r.spot.id}
+  aria-current={selected ? 'true' : undefined} {onclick}>
   <span class="rk">{rank}</span>
   <span class="top"><span class="nm">{r.spot.name}</span> <Badge level={r.level} /></span>
   <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>

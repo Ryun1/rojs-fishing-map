@@ -80,7 +80,7 @@
     {#if me}<circle class="me" cx={me[0].toFixed(1)} cy={me[1].toFixed(1)} r="7"><title>You</title></circle>{/if}
     {#each marks as m (m.s.id)}
       <g class="mk" class:sel={m.s.id === selected} data-spot={m.s.id} data-level={m.key} role="button"
-        tabindex={m.s.id === selected ? 0 : -1} aria-label={markerLabel(m.s.name, m.level)}
+        aria-current={m.s.id === selected ? 'true' : undefined} tabindex={m.s.id === selected ? 0 : -1} aria-label={markerLabel(m.s.name, m.level)}
         transform="translate({m.x.toFixed(1)} {m.y.toFixed(1)})"
         onclick={() => onpick(m.s.id)} onkeydown={e => onkeydown(e, m.s.id)}>
         <circle class="hit" r="22" />

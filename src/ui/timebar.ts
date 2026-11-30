@@ -30,6 +30,12 @@ export function dayLabel(x: { y: number; m: number; d: number }): string {
   return weekday(x.y, x.m, x.d) + ' ' + x.d + ' ' + monthShort(x.m);
 }
 
+/** The chosen window in words: "Tue 24 Nov · 11:00–14:00". */
+export function windowText(utc: number, len: number): string {
+  const w = whenAt(utc);
+  return dayLabel({ y: w.y, m: w.month, d: w.d }) + ' · ' + hmLocal(utc) + '–' + hmLocal(utc + len * 3600000);
+}
+
 /** Every half hour of a local day, as UTC ms: 48, or 46 and 50 on the days the clocks change. */
 export function halfHours(y: number, m: number, d: number): { utc: number }[] {
   const start = localMidnight(y, m, d), end = localMidnight(y, m, d + 1), out: { utc: number }[] = [];

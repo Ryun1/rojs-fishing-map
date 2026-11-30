@@ -89,6 +89,8 @@
     border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); font-size: 14px;
   }
   .note-box p { flex: 1 1 200px; }
-  .warnbanner { display: block; border-left-color: var(--bad); }
+  /* As loud as legacy's warning banner: the whole border and a tint in the Unsafe colour. */
+  .warnbanner { display: block; border: 1px solid var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+  .warnbanner strong { color: var(--bad); }
   .warnnote { color: var(--muted); font-size: 13.5px; }
 </style>

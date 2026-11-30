@@ -5,17 +5,18 @@
   import { SPOTS } from '../../engine/data';
   import { dayTimeline } from '../../engine/forecast';
   import { tideAt } from '../../engine/tide';
-  import { hm, hmLocal, whenLocal } from '../../engine/time';
+  import { hm, whenLocal } from '../../engine/time';
   import { tick } from 'svelte';
   import { announce } from '../a11y';
   import { app, setNow, setPrefs, setWhen } from '../store.svelte';
-  import { cellIndex, dayLabel, dayParts, HALF, monthShort, sameTimeOn, sunStart, valueText, weekDates, weekday, type DayChip } from '../timebar';
+  import { cellIndex, dayParts, HALF, monthShort, sameTimeOn, sunStart, valueText, weekDates, windowText, weekday, type DayChip } from '../timebar';
   import { sunTimes } from '../../engine/sky';
   import DayStrip from './DayStrip.svelte';
   import Scrubber from './Scrubber.svelte';
   import WindowPopover from './WindowPopover.svelte';
 
-  let { spotId }: { spotId?: string } = $props();
+  /* `split` (Home): the readout and the window popover are left out, for the page to show in a compact sticky row (TimeRow). */
+  let { spotId, split = false }: { spotId?: string; split?: boolean } = $props();
 
   const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
@@ -54,7 +55,7 @@
     parts: dayParts(app.week, x.date, fixed >= 0 ? fixed : undefined),
   })));
 
-  const readout = $derived(dayLabel({ y, m, d }) + ' · ' + hmLocal(app.when) + '–' + hmLocal(app.when + app.len * 3600000));
+  const readout = $derived(windowText(app.when, app.len));
 
   /* The slider's value in words, as its aria-valuetext reads it. */
   const spoken = $derived.by(() => {
@@ -88,7 +89,7 @@
   }
 </script>
 
-<section class="timebar" aria-label="When">
+<section class="timebar" class:split aria-label="When">
   <DayStrip {days} selected={date} onpick={pickDay} />
   <div class="scrubwrap">
     {#if fixed < 0}
@@ -99,14 +100,14 @@
     <div class="axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
   </div>
   <div class="row">
-    <p class="readout">{readout}</p>
+    {#if !split}<p class="readout">{readout}</p>{/if}
     <div class="quick">
       {#if !app.followNow}
         <button type="button" class="pill" onclick={now}>Now</button>
       {/if}
       <button type="button" class="pill" onclick={() => sunAt('dawn')}>Dawn</button>
       <button type="button" class="pill" onclick={() => sunAt('dusk')}>Dusk</button>
-      <WindowPopover />
+      {#if !split}<WindowPopover />{/if}
     </div>
   </div>
 </section>
@@ -116,6 +117,7 @@
     position: relative; display: flex; flex-direction: column; gap: 10px; padding: 6px 16px 14px;
     background: var(--surface); border-bottom: 1px solid var(--line);
   }
+  .timebar.split { padding-bottom: 8px; border-bottom: 0; }
   .scrubwrap { position: relative; }
   .strip-at {
     position: absolute; top: 3px; right: 4px; z-index: 1; padding: 0 5px; border-radius: 4px; pointer-events: none;

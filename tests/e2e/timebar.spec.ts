@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { sunTimes } from '../../src/engine/sky';
 import { freeze, mockNetwork } from './fixtures';
 
-const bar = (page: Page) => page.getByRole('region', { name: 'When' });
+/* The time bar, and on Home the compact sticky row under it that holds the readout and the window popover. */
+const bar = (page: Page) => page.locator('.timebar, .timerow');
 const readout = (page: Page) => bar(page).locator('.readout');
 const slider = (page: Page) => bar(page).getByRole('slider');
 const hhmm = (m: number): string => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');

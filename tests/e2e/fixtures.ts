@@ -2,7 +2,7 @@ import type { Page, Route } from '@playwright/test';
 import type { Live, Warning } from '../../src/engine/conditions';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 
-export type NetKind = 'calm' | 'mid' | 'rough' | 'offline';
+export type NetKind = 'calm' | 'mid' | 'rough' | 'long' | 'offline';
 
 /* Hourly series from the start of 2026-11-23 UTC until 8 days past the real clock, so frozen dates from that day on and
    the real "now" are both covered. */

@@ -8,6 +8,7 @@
   import MapView from '../components/MapView.svelte';
   import SpotCard from '../components/SpotCard.svelte';
   import TimeBar from '../components/TimeBar.svelte';
+  import TimeRow from '../components/TimeRow.svelte';
   import Verdict from '../components/Verdict.svelte';
   import { homeReturn, rankMsg, rankedHeading, warnBanner, warnNote } from '../home';
   import { go } from '../router.svelte';
@@ -19,7 +20,8 @@
   const warning = $derived(warnBanner(activeWarnings(app.warn, app.at)));
   const note = $derived(warnNote(app.warnAt, app.live));
   const heading = $derived(rankedHeading(app.at, app.len));
-  const msg = $derived(rankMsg(app.ranked, !!app.live));
+  /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */
+  const msg = $derived(app.loading && !app.live ? null : rankMsg(app.ranked, !!app.live));
 
   /* Open a spot; Home puts focus back on what opened it when it shows again. */
   function open(id: string, sel: string): void {
@@ -28,7 +30,31 @@
     go('/spot/' + id);
   }
 
-  /* The sticky bar's height keeps focused content from scrolling under it. */
+  /* The compact row's readout: bring the full time bar back and put focus on its slider. */
+  let tb: HTMLElement | undefined = $state();
+  function toBar(): void {
+    if (!tb) return;
+    tb.scrollIntoView({ block: 'start' });
+    tb.querySelector<HTMLElement>('[role=slider]')?.focus({ preventScroll: true });
+  }
+
+  /* The ranking can re-order under a focused card (a refresh, the clock): the keyed list moves the cards, which drops
+     focus, so it is put back on the same spot's card. */
+  let keep: string | null = null;
+  $effect.pre(() => {
+    void app.ranked;
+    const a = document.activeElement;
+    keep = a instanceof HTMLElement && a.matches('.cards .card') ? a.dataset.spot ?? null : null;
+  });
+  $effect(() => {
+    void app.ranked;
+    if (!keep) return;
+    const el = document.querySelector<HTMLElement>(`.cards .card[data-spot="${keep}"]`);
+    if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+    keep = null;
+  });
+
+  /* The sticky row's height keeps focused content from scrolling under it. */
   let barH = $state(0);
   $effect(() => {
     document.documentElement.style.scrollPaddingTop = barH + 'px';
@@ -43,7 +69,8 @@
 </script>
 
 <h2 class="sr-only">Forecast</h2>
-<div class="bar" bind:offsetHeight={barH}><TimeBar /></div>
+<div bind:this={tb}><TimeBar split /></div>
+<div class="bar" bind:offsetHeight={barH}><TimeRow onreadout={toBar} /></div>
 <div class="home">
   <div class="main">
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
