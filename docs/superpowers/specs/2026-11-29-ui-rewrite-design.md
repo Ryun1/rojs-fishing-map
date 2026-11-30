@@ -1,6 +1,6 @@
 # Pico Fishing Forecast: UI rewrite design
 
-Date: 2026-11-29. Status: draft for the owner to review. Builds on `2026-11-22-spot-forecast-design.md` (phases 1 to 4 are done).
+Date: 2026-11-29. Status: implemented on the `ui-rewrite` branch (all 16 plan tasks); the owner switches Pages to GitHub Actions and checks the upgrade on a phone before merging. Builds on `2026-11-22-spot-forecast-design.md` (phases 1 to 4 are done).
 
 ## 1. Why
 

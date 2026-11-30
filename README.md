@@ -1,16 +1,20 @@
 # Pico Fishing Forecast
 
-A static, installable PWA (no build step) giving a fishing forecast for Pico, Azores: current conditions, a spot selector, ranked species per spot and a species-by-spot grid.
+An installable PWA giving a fishing forecast for Pico, Azores: which spot to fish and when, with the conditions, tides and the fish most likely at each spot. Built with Vite, Svelte 5 and TypeScript; it works offline once loaded.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole app: markup, CSS and JS, including the tide calculation for Horta |
-| `manifest.webmanifest` | PWA manifest (name, icons, theme) |
-| `sw.js` | Service worker: caches app files for offline use; Open-Meteo requests always go to network |
-| `icon-192.png`, `icon-512.png` | App icons |
+| `index.html` | The entry page |
+| `src/engine/` | The forecast engine, pure TypeScript with no DOM: conditions, ratings, species scores, sun and moon, and the tide calculation for Horta (`tide.ts`) |
+| `src/ui/` | The Svelte app: store, hash routes (`#/`, `#/spot/<id>`, `#/fish`, `#/week`, `#/about`), screens, components and the theme (`theme.css`) |
+| `data/` | Spots, species and the sea temperature normal (see `CLAUDE.md` for which tools generate what) |
 | `img/` | Species photos (crops of own catch photos, location/date metadata removed; the moray is a drawing) |
+| `public/` | Copied into the build as is: the app icons `icon-192.png` and `icon-512.png` |
+| `vite.config.ts` | Build config, including the generated service worker and web manifest (`vite-plugin-pwa`) |
+| `tests/` | Vitest unit tests (`engine/`, `ui/`), Playwright screen tests (`e2e/`), golden outputs from the legacy app (`golden/`) and the legacy app itself (`legacy/index.html`, not shipped) |
+| `.github/workflows/deploy.yml` | Builds and publishes to GitHub Pages |
 
 ## Ranking and best times
 
@@ -23,26 +27,33 @@ Each fish's score (0 to 100) is how often it is caught from the shore × how muc
 ## Run locally
 
 ```sh
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Open http://localhost:8000. `localhost` counts as a secure context, so the service worker and geolocation work there.
+Open the address Vite prints. To try the built app, including the service worker and offline use: `npm run build && npm run preview`, then open http://localhost:4173. `localhost` counts as a secure context, so the service worker and geolocation work there.
 
 ## Tests
 
-Open the app with `?test` on the end of the address (for example http://localhost:8000/?test) to run the browser tests. See `tests/README.md`.
+```sh
+npm test                      # engine and UI unit tests (Vitest)
+npm run e2e -- --workers=1    # screen tests in Chromium (Playwright), against a fresh build
+npm run check                 # type and Svelte checks
+```
+
+See `tests/README.md`.
 
 ## Deploy
 
-Host the folder on any HTTPS static host (GitHub Pages, Netlify, Cloudflare Pages). HTTPS is required for GPS and install.
+The site is GitHub Pages at https://ryun1.github.io/rojs-fishing-map/. On every push to `main`, `.github/workflows/deploy.yml` runs `npm ci`, `npm test` and `npm run build`, and publishes `dist/`. In the repo's Settings > Pages, set the source to **GitHub Actions** (once). The app is served from the `/rojs-fishing-map/` subpath, so asset URLs stay relative and routes stay hash-based.
 
 Install on Android: open the page in Chrome → menu → **Add to Home screen** / **Install app**. Open from the home screen, tap **Use my location** and allow location.
 
-For a real APK (Play Store or sideloading): give the hosted URL to pwabuilder.com, or wrap the folder with Capacitor.
+For a real APK (Play Store or sideloading): give the hosted URL to pwabuilder.com, or wrap the build with Capacitor.
 
 ## Updating
 
-After changing **any** file, bump `CACHE` in `sw.js` (e.g. `pico-fc-v8` → `pico-fc-v9`), or installed copies keep serving the old version. If you add a file under `img/`, add it to `FILES` in `sw.js` too.
+The service worker is generated at build time with a precache of every built file, so there is no cache version to bump: deploy and installed copies update themselves on their next visit.
 
 ## Data sources
 
