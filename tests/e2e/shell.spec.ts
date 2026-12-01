@@ -4,8 +4,6 @@ import { freeze, mockNetwork, savedForecast } from './fixtures';
 const TABS = [
   { name: 'Forecast', hash: '#/', heading: 'Forecast' },
   { name: 'Fish', hash: '#/fish', heading: 'Fish' },
-  { name: 'Week', hash: '#/week', heading: 'This week' },
-  { name: 'About', hash: '#/about', heading: 'About' },
 ];
 
 test.describe('tabs', () => {
@@ -14,7 +12,7 @@ test.describe('tabs', () => {
   test('show one screen at a time and set the hash', async ({ page }) => {
     await page.goto('./');
     const tabs = page.getByRole('tab');
-    await expect(tabs).toHaveCount(4);
+    await expect(tabs).toHaveCount(2);
     for (const t of [...TABS.slice(1), TABS[0]]) {
       await page.getByRole('tab', { name: t.name }).click();
       await expect(page).toHaveURL(new RegExp(t.hash.replace('/', '\\/') + '$'));
@@ -40,22 +38,40 @@ test.describe('tabs', () => {
     await page.keyboard.press('ArrowRight');
     await opened('Fish', /#\/fish$/);
     await page.keyboard.press('End');
-    await opened('About', /#\/about$/);
+    await opened('Fish', /#\/fish$/);
     await page.keyboard.press('ArrowRight');
     await opened('Forecast', /#\/$/);
     await page.keyboard.press('ArrowLeft');
-    await opened('About', /#\/about$/);
+    await opened('Fish', /#\/fish$/);
     await page.keyboard.press('Home');
     await opened('Forecast', /#\/$/);
   });
 
-  test('back returns to the previous tab, and old hashes still open their screen', async ({ page }) => {
+  test('About opens from the top bar link and Week has no tab', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.getByRole('tab')).toHaveCount(2);
+    const link = page.getByRole('link', { name: 'About and settings' });
+    expect((await link.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    await link.click();
+    await expect(page).toHaveURL(/#\/about$/);
+    const panel = page.getByRole('tabpanel');
+    await expect(panel.getByRole('heading', { level: 2 })).toHaveText('About');
+    await expect(panel).toHaveAttribute('aria-label', 'About');
+    await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(0);
+    await expect(page.locator('[role=tab][tabindex="0"]')).toHaveCount(1);
+    await expect(page.getByRole('tab', { name: 'Forecast' })).toHaveAttribute('tabindex', '0');
+    await page.goto('./#/week');
+    await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-label', 'This week');
+    await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(0);
+  });
+
+  test('back returns to the previous screen, and old hashes still open their screen', async ({ page }) => {
     await page.goto('./#about');
     await expect(page.getByRole('tabpanel').getByRole('heading', { level: 2 })).toHaveText('About');
-    await page.getByRole('tab', { name: 'Week' }).click();
-    await expect(page).toHaveURL(/#\/week$/);
+    await page.goto('./#seasons');
+    await expect(page.getByRole('tab', { name: 'Fish' })).toHaveAttribute('aria-selected', 'true');
     await page.goBack();
-    await expect(page.getByRole('tab', { name: 'About' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tabpanel').getByRole('heading', { level: 2 })).toHaveText('About');
   });
 });
 
@@ -144,7 +160,11 @@ test.describe('top bar', () => {
       /* 26 px type at line-height 1: one line is 26 px tall. */
       expect(h1!.height).toBeLessThanOrEqual(27);
       expect(pill!.height).toBeLessThanOrEqual(46);
-      expect(h1!.x + h1!.width).toBeLessThanOrEqual(pill!.x);
+      const about = await page.getByRole('link', { name: 'About and settings' }).boundingBox();
+      expect(about!.width).toBeGreaterThanOrEqual(44);
+      expect(about!.height).toBeGreaterThanOrEqual(44);
+      expect(h1!.x + h1!.width).toBeLessThanOrEqual(about!.x);
+      expect(about!.x + about!.width).toBeLessThanOrEqual(pill!.x);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     });
   }

@@ -20,9 +20,9 @@ An installable PWA giving a fishing forecast for Pico, Azores: which spot to fis
 
 - **Home** (`#/`): the time bar at the top picks when. Choose a day from the seven-day strip, drag the slider through the day, or press Now, Dawn or Dusk. The "3 h" button sets the date and the window length (1 to 6 hours); spots are always ranked for any fish. The map marks each spot's rating for that window, with the wind and sea arrows; **Use my location** under the map draws your position, picks the nearest spot when you are within 30 km, and makes sun times use your position. Below are the verdict and the spots ranked best first, each card with its rating, the best fish and its worst moment.
 - **Spot** (`#/spot/<id>`): one spot's conditions, why it has its rating, the likely fish with each score broken down, and "Through the day": fishability, the top fish's best windows, the tide curve, sunrise and sunset, with a slider that moves the shared time.
-- **Week** (`#/week`): one row per spot and one column for each of the next 7 days, each box split into morning, afternoon and evening. Tap a box to open that day, spot and time.
+- **Week** (`#/week`): one row per spot and one column for each of the next 7 days, each box split into morning, afternoon and evening. Tap a box to open that day, spot and time. It has no tab: open it by its address, with a "‹ Forecast" link back.
 - **Fish** (`#/fish`, `#/fish/<id>`): every fish with how much it is in season this month and its best spot at the chosen time; one fish shows its season by month and its best time on each of the next 7 days. The lizardfish has no landings curve, so its season is a flat guess: it says "No season data" and comes last when fish are ranked by season.
-- **About** (`#/about`): typed what-if values instead of the forecast, the theme, and the sources.
+- **About** (`#/about`, the "i" icon in the top bar): typed what-if values instead of the forecast, the theme, and the sources.
 
 A spot is rated by its worst half hour in the window. An orange or red sea warning makes every spot Unsafe; a yellow sea warning makes spots open to the swell Unsafe and the rest no better than Poor; any wind warning makes every spot no better than Poor. The forecast is saved on the phone, so the app still works offline and shows how old the forecast is.
 

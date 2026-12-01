@@ -19,6 +19,17 @@ async function open(page: Page, kind: NetKind = 'mid', iso = AT10): Promise<void
 
 const boxes = (page: Page) => page.locator('.week button.wk');
 
+test.describe('week: back link', () => {
+  test('goes to the forecast and has no tab selected', async ({ page }) => {
+    await open(page, 'mid');
+    await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(0);
+    const back = page.getByRole('link', { name: 'Forecast' }).and(page.locator('.week a.back'));
+    expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await back.click();
+    await expect(page).toHaveURL(/#\/$/);
+  });
+});
+
 test.describe('week', () => {
   /* Legacy 'week view: 7 days by every spot, worst hour per part of the day'. */
   test('7 days by every spot, three parts each, rated by the worst hour', async ({ page }) => {

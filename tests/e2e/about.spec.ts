@@ -47,7 +47,7 @@ test.describe('about: what-if', () => {
     /* Typing alone does not switch the app. */
     await page.getByRole('tab', { name: 'Forecast' }).click();
     await expect(page.locator('.manual')).toHaveCount(0);
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await expect(page.getByLabel('Swell height m')).toHaveValue('3');
     await rate(page).click();
     await expect(page).toHaveURL(/#\/$/);
@@ -68,18 +68,18 @@ test.describe('about: what-if', () => {
     await expect(again).toHaveCount(0);
     await rate(page).click();
     await expect(page.locator('.manual')).toBeVisible();
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await again.click();
     await page.getByRole('tab', { name: 'Forecast' }).click();
     await expect(page.locator('.manual')).toHaveCount(0);
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await expect(again).toHaveCount(0);
   });
 
   test('no forecast loaded: no "Use the forecast again" even when manual', async ({ page }) => {
     await open(page, 'offline');
     await rate(page).click();
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await expect(page.getByRole('button', { name: 'Use the forecast again' })).toHaveCount(0);
   });
 

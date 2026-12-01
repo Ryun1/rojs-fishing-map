@@ -336,7 +336,7 @@ test.describe('spot', () => {
 
   /* The tab bar from a spot: each tab opens its screen, the spot's unknown-id redirect does not fire on the way out, and
      Back returns to the spot. */
-  test('from a spot, the Fish and Week tabs open their screens with a sane history', async ({ page }) => {
+  test('from a spot, the Fish tab and the Week address open their screens with a sane history', async ({ page }) => {
     await open(page, 'mid', AT10);
     const h0 = await page.evaluate(() => history.length);
     await page.getByRole('tab', { name: 'Fish' }).click();
@@ -346,7 +346,7 @@ test.describe('spot', () => {
     await page.goBack();
     await expect(page).toHaveURL(/#\/spot\/madalena$/);
     await expect(page.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeVisible();
-    await page.getByRole('tab', { name: 'Week' }).click();
+    await page.evaluate(() => { location.hash = '#/week'; });
     await expect(page).toHaveURL(/#\/week$/);
     await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible();
     /* Still there a moment later: no redirect went home. */
