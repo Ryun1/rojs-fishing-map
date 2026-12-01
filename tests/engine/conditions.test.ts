@@ -77,12 +77,12 @@ test('outside the loaded hours there is no forecast', () => {
 function seaCtx(idx: number, v: { total: number; sw: number; swDir: number; swPer: number; s2?: [number, number, number]; ww?: number }): CondCtx {
   const live = fixtureLive('calm').live;
   const m = live.m[idx];
+  if (v.s2) { m.secondary_swell_wave_height = []; m.secondary_swell_wave_direction = []; m.secondary_swell_wave_period = []; }
   for (let h = 0; h < m.time.length; h++) {
     m.wave_height[h] = v.total; m.swell_wave_height[h] = v.sw; m.swell_wave_direction[h] = v.swDir; m.swell_wave_period[h] = v.swPer;
-    m.wind_wave_height[h] = v.ww ?? 0;
+    m.wind_wave_height[h] = v.ww ?? 0; m.wind_wave_direction[h] = 228;
     if (v.s2) {
-      m.secondary_swell_wave_height = (m.secondary_swell_wave_height || []); m.secondary_swell_wave_direction = (m.secondary_swell_wave_direction || []); m.secondary_swell_wave_period = (m.secondary_swell_wave_period || []);
-      m.secondary_swell_wave_height[h] = v.s2[0]; m.secondary_swell_wave_direction[h] = v.s2[1]; m.secondary_swell_wave_period[h] = v.s2[2];
+      m.secondary_swell_wave_height![h] = v.s2[0]; m.secondary_swell_wave_direction![h] = v.s2[1]; m.secondary_swell_wave_period![h] = v.s2[2];
     }
   }
   return { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -95,7 +95,28 @@ test('secondary swell into an open sector raises eff', () => {
   const f1 = exposure(sp, 276, false), f2 = exposure(sp, 228, false);
   const want = Math.sqrt((1.08 * f1) ** 2 + (0.44 * f2) ** 2 + (1.44 - 1.1664 - 0.1936) * 0.36);
   expect(c.eff).toBeCloseTo(want, 9);
-  expect(c.effPer).toBe(0.44 * f2 > 1.08 * f1 ? 11 : 6);
+  /* Lajes is open 175 to 275: 276 degrees is 1 degree outside (exposure 44/45), 228 is dead centre. The primary still leads. */
+  expect(f2).toBe(1);
+  expect(f1).toBeCloseTo(44 / 45, 12);
+  expect(c.effPer).toBe(6);
+});
+
+test('effPer is the secondary period when it clearly leads', () => {
+  const sp = SPOTS[LAJES];
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.1, sw: 1.0, swDir: 90, swPer: 6, s2: [0.5, 228, 11] })) as RatedCond;
+  expect(c.effPer).toBe(11);
+});
+
+test('effPer is null when wind sea leads', () => {
+  const sp = SPOTS[LAJES];
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 0.9, sw: 0.3, swDir: 90, swPer: 8, ww: 0.8 })) as RatedCond;
+  expect(c.effPer).toBeNull();
+});
+
+test('the residual never goes negative when the parts exceed the total', () => {
+  const sp = SPOTS[LAJES];
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.0, sw: 1.0, swDir: 228, swPer: 8, s2: [0.5, 228, 11] })) as RatedCond;
+  expect(c.eff ** 2).toBeCloseTo(1.0 + 0.25, 12);
 });
 
 test('unexplained energy counts at 0.6', () => {
