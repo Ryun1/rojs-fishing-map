@@ -50,7 +50,7 @@ export function sectorDist(d: number, s: Sector): number {
   return off <= w ? 0 : Math.min(off - w, 360 - off);
 }
 /* Share of open-sea wave height that reaches the spot from direction d. Swell longer than 8 s bends round headlands:
-   the fade-out widens (45 to 75 degrees) and the floor behind the island rises (0.15 to 0.4) with period. Wind sea
+   the fade-out widens (45 to 75 degrees) and the floor behind the island rises (0.15 to 0.25) with period. Wind sea
    and swell of 8 s or less are unchanged. */
 export function exposure(spot: Spot, d: number | null | undefined, windWave: boolean, per?: number | null): number {
   if (d == null || isNaN(d)) return 0.6;
@@ -60,7 +60,7 @@ export function exposure(spot: Spot, d: number | null | undefined, windWave: boo
   const inCh = spot.channel.some((s) => sectorDist(d, s) <= 5);
   const T = windWave || per == null || isNaN(per) ? 8 : per;
   const fade = Math.min(75, Math.max(45, 45 + 5 * (T - 8)));
-  const floor = Math.min(0.4, Math.max(0.15, 0.15 + (T - 8) * 0.25 / 6));
+  const floor = Math.min(0.25, Math.max(0.15, 0.15 + (T - 8) * 0.1 / 6));
   return Math.max(1 - dOpen / fade, inCh ? (windWave ? 0.5 : 0.3) : 0, floor);
 }
 export function windRel(spot: Spot, from: number | null | undefined): string {

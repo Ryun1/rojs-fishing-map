@@ -56,7 +56,12 @@ test('exposure of long swell bends round headlands, short swell and wind sea do 
   expect(exposure(m, 90, false, 8)).toBe(today);
   expect(exposure(m, 90, false, 5)).toBe(today);
   expect(exposure(m, 90, false, null)).toBe(today);
-  expect(exposure(m, 90, false, 14)).toBeGreaterThanOrEqual(0.4);
+  /* Behind the island the floor rises from 0.15 at 8 s to 0.25 at 14 s and stays there. */
+  expect(exposure(m, 150, false, 8)).toBe(0.15);
+  expect(exposure(m, 150, false, 11)).toBeCloseTo(0.2, 12);
+  expect(exposure(m, 150, false, 14)).toBeCloseTo(0.25, 12);
+  expect(exposure(m, 150, false, 18)).toBeCloseTo(0.25, 12);
+  expect(exposure(m, 90, false, 14)).toBeCloseTo(1 - 55 / 75, 12);
   for (let p = 8; p < 16; p++) expect(exposure(m, 90, false, p + 1)).toBeGreaterThanOrEqual(exposure(m, 90, false, p));
   expect(exposure(m, 90, false, 14)).toBeGreaterThan(today);
   expect(exposure(m, 340, false, 14)).toBe(1);
