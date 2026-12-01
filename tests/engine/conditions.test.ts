@@ -76,13 +76,15 @@ test('outside the loaded hours there is no forecast', () => {
 });
 
 /* Live data for one spot where every hour has the given sea state. */
-function seaCtx(idx: number, v: { total: number; sw: number; swDir: number; swPer: number; s2?: [number, number, number]; ww?: number }): CondCtx {
+function seaCtx(idx: number, v: { total: number; sw: number; swDir: number; swPer: number; s2?: [number, number, number]; ww?: number; dir?: number | null; per?: number }): CondCtx {
   const live = fixtureLive('calm').live;
   const m = live.m[idx];
   if (v.s2) { m.secondary_swell_wave_height = []; m.secondary_swell_wave_direction = []; m.secondary_swell_wave_period = []; }
   for (let h = 0; h < m.time.length; h++) {
     m.wave_height[h] = v.total; m.swell_wave_height[h] = v.sw; m.swell_wave_direction[h] = v.swDir; m.swell_wave_period[h] = v.swPer;
     m.wind_wave_height[h] = v.ww ?? 0; m.wind_wave_direction[h] = 228;
+    if (v.dir !== undefined) m.wave_direction[h] = v.dir;
+    if (v.per !== undefined) m.wave_period[h] = v.per;
     if (v.s2) {
       m.secondary_swell_wave_height![h] = v.s2[0]; m.secondary_swell_wave_direction![h] = v.s2[1]; m.secondary_swell_wave_period![h] = v.s2[2];
     }
@@ -93,9 +95,9 @@ const LAJES = SPOTS.findIndex(s => s.id === 'lajes');
 
 test('secondary swell into an open sector raises eff', () => {
   const sp = SPOTS[LAJES];
-  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.2, sw: 1.08, swDir: 276, swPer: 6, s2: [0.44, 228, 11] })) as RatedCond;
-  const f1 = exposure(sp, 276, false), f2 = exposure(sp, 228, false);
-  const want = Math.sqrt((1.08 * f1) ** 2 + (0.44 * f2) ** 2 + (1.44 - 1.1664 - 0.1936) * 0.36);
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.2, sw: 1.08, swDir: 276, swPer: 6, s2: [0.44, 228, 11], dir: 270, per: 8 })) as RatedCond;
+  const f1 = exposure(sp, 276, false), f2 = exposure(sp, 228, false), fr = exposure(sp, 270, false, 8);
+  const want = Math.sqrt((1.08 * f1) ** 2 + (0.44 * f2) ** 2 + (1.44 - 1.1664 - 0.1936) * fr * fr);
   expect(c.eff).toBeCloseTo(want, 9);
   /* Lajes is open 175 to 275: 276 degrees is 1 degree outside (exposure 44/45), 228 is dead centre. The primary still leads. */
   expect(f2).toBe(1);
@@ -116,11 +118,23 @@ test('the residual never goes negative when the parts exceed the total', () => {
   expect(c.eff ** 2).toBeCloseTo(1.0 + 0.25, 12);
 });
 
-test('unexplained energy counts at 0.6', () => {
+test('unexplained energy counts at 0.6 when the mean wave direction is missing', () => {
   const sp = SPOTS[LAJES];
-  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.5, sw: 1.0, swDir: 276, swPer: 8 })) as RatedCond;
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.5, sw: 1.0, swDir: 276, swPer: 8, dir: null })) as RatedCond;
   const fs = exposure(sp, 276, false);
   expect(c.eff ** 2).toBeCloseTo((1.0 * fs) ** 2 + (1.5 ** 2 - 1.0 ** 2) * 0.36, 9);
+});
+
+/* The model's swell parts can leave a large share of the energy unexplained (MFWAM at Calheta on 2026-12-01: total
+   2.24 m against 1.76 m from the parts). It comes from the mean wave direction, not from everywhere. */
+test('unexplained energy follows the mean wave direction', () => {
+  const sp = SPOTS[LAJES];
+  const behind = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.5, sw: 1.0, swDir: 276, swPer: 8, dir: 60, per: 8 })) as RatedCond;
+  const open = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.5, sw: 1.0, swDir: 276, swPer: 8, dir: 228, per: 8 })) as RatedCond;
+  const fs = exposure(sp, 276, false);
+  expect(exposure(sp, 60, false, 8)).toBe(0.15);
+  expect(behind.eff ** 2).toBeCloseTo((1.0 * fs) ** 2 + 1.25 * 0.15 ** 2, 9);
+  expect(open.eff ** 2).toBeCloseTo((1.0 * fs) ** 2 + 1.25, 9);
 });
 
 test('a long swell from a sheltered side still surges under a bigger wind sea', () => {
