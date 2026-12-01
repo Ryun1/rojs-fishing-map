@@ -3,7 +3,7 @@ import golden from '../golden/cond.json';
 import { activeWarnings, condSummary, rawFor, spotCond } from '../../src/engine/conditions';
 import type { CondCtx, ManualValues, RatedCond } from '../../src/engine/conditions';
 import { SPOTS } from '../../src/engine/data';
-import { bftKmh } from '../../src/engine/geo';
+import { bftKmh, exposure } from '../../src/engine/geo';
 import { sunTimes } from '../../src/engine/sky';
 import { whenAt } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
@@ -71,4 +71,48 @@ test('noTide skips the tide; condSummary reads', () => {
 test('outside the loaded hours there is no forecast', () => {
   const live = liveFixture(Date.UTC(2026, 10, 24, 0), 2, () => ({ wave: 1, waveDir: 0, per: 8, wind: 8, windDir: 90, gust: 12, sst: 19 }));
   expect(rawFor(SPOTS[0], 0, Date.UTC(2026, 10, 25), liveCtx({ live }))).toBeNull();
+});
+
+/* Live data for one spot where every hour has the given sea state. */
+function seaCtx(idx: number, v: { total: number; sw: number; swDir: number; swPer: number; s2?: [number, number, number]; ww?: number }): CondCtx {
+  const live = fixtureLive('calm').live;
+  const m = live.m[idx];
+  for (let h = 0; h < m.time.length; h++) {
+    m.wave_height[h] = v.total; m.swell_wave_height[h] = v.sw; m.swell_wave_direction[h] = v.swDir; m.swell_wave_period[h] = v.swPer;
+    m.wind_wave_height[h] = v.ww ?? 0;
+    if (v.s2) {
+      m.secondary_swell_wave_height = (m.secondary_swell_wave_height || []); m.secondary_swell_wave_direction = (m.secondary_swell_wave_direction || []); m.secondary_swell_wave_period = (m.secondary_swell_wave_period || []);
+      m.secondary_swell_wave_height[h] = v.s2[0]; m.secondary_swell_wave_direction[h] = v.s2[1]; m.secondary_swell_wave_period[h] = v.s2[2];
+    }
+  }
+  return { source: 'live', live, manual: null, warnings: [], gps: null };
+}
+const LAJES = SPOTS.findIndex(s => s.id === 'lajes');
+
+test('secondary swell into an open sector raises eff', () => {
+  const sp = SPOTS[LAJES];
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.2, sw: 1.08, swDir: 276, swPer: 6, s2: [0.44, 228, 11] })) as RatedCond;
+  const f1 = exposure(sp, 276, false), f2 = exposure(sp, 228, false);
+  const want = Math.sqrt((1.08 * f1) ** 2 + (0.44 * f2) ** 2 + (1.44 - 1.1664 - 0.1936) * 0.36);
+  expect(c.eff).toBeCloseTo(want, 9);
+  expect(c.effPer).toBe(0.44 * f2 > 1.08 * f1 ? 11 : 6);
+});
+
+test('unexplained energy counts at 0.6', () => {
+  const sp = SPOTS[LAJES];
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.5, sw: 1.0, swDir: 276, swPer: 8 })) as RatedCond;
+  const fs = exposure(sp, 276, false);
+  expect(c.eff ** 2).toBeCloseTo((1.0 * fs) ** 2 + (1.5 ** 2 - 1.0 ** 2) * 0.36, 9);
+  expect(c.effPer).toBe(8);
+});
+
+test('old saved forecast without secondary swell still rates', () => {
+  const sp = SPOTS[LAJES];
+  const ctx = seaCtx(LAJES, { total: 1.2, sw: 1.2, swDir: 276, swPer: 7 });
+  const m = ctx.live!.m[LAJES] as unknown as Record<string, unknown>;
+  delete m.secondary_swell_wave_height; delete m.secondary_swell_wave_direction; delete m.secondary_swell_wave_period;
+  const c = spotCond(sp, LAJES, when, ctx) as RatedCond;
+  expect(c.rating).not.toBeNull();
+  expect(c.raw?.swell2H).toBeNull();
+  expect(c.eff).toBeCloseTo(1.2 * exposure(sp, 276, false), 9);
 });

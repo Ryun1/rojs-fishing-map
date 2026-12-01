@@ -7,12 +7,13 @@ export type FixtureVals = { wave: number; waveDir: number; per: number; wind: nu
 export function liveFixture(startUtcMs: number, hours: number, fn: (spot: number, hour: number) => FixtureVals): Live {
   const m: MarineHourly[] = [], w: WeatherHourly[] = [], t0 = startUtcMs / 1000;
   for (let s = 0; s < SPOTS.length; s++) {
-    const mm: MarineHourly = { time: [], wave_height: [], wave_direction: [], wave_period: [], swell_wave_height: [], swell_wave_direction: [], swell_wave_period: [], wind_wave_height: [], wind_wave_direction: [], sea_surface_temperature: [] };
+    const mm: MarineHourly = { time: [], wave_height: [], wave_direction: [], wave_period: [], swell_wave_height: [], swell_wave_direction: [], swell_wave_period: [], wind_wave_height: [], wind_wave_direction: [], secondary_swell_wave_height: [], secondary_swell_wave_direction: [], secondary_swell_wave_period: [], sea_surface_temperature: [] };
     const ww: WeatherHourly = { time: [], wind_speed_10m: [], wind_direction_10m: [], wind_gusts_10m: [] };
     for (let h = 0; h < hours; h++) {
       const v = fn(s, h), t = t0 + h * 3600;
       mm.time.push(t); mm.wave_height.push(v.wave); mm.wave_direction.push(v.waveDir); mm.wave_period.push(v.per);
       mm.swell_wave_height.push(v.wave); mm.swell_wave_direction.push(v.waveDir); mm.swell_wave_period.push(v.per);
+      mm.secondary_swell_wave_height!.push(null); mm.secondary_swell_wave_direction!.push(null); mm.secondary_swell_wave_period!.push(null);
       mm.wind_wave_height.push(0); mm.wind_wave_direction.push(v.windDir); mm.sea_surface_temperature.push(v.sst);
       ww.time.push(t); ww.wind_speed_10m.push(v.wind); ww.wind_direction_10m.push(v.windDir); ww.wind_gusts_10m.push(v.gust);
     }

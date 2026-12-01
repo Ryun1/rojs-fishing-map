@@ -15,6 +15,10 @@ export type MarineHourly = {
   swell_wave_period: (number | null)[];
   wind_wave_height: (number | null)[];
   wind_wave_direction: (number | null)[];
+  /* Absent in forecasts saved before the secondary swell was requested. */
+  secondary_swell_wave_height?: (number | null)[];
+  secondary_swell_wave_direction?: (number | null)[];
+  secondary_swell_wave_period?: (number | null)[];
   sea_surface_temperature: (number | null)[];
 };
 export type WeatherHourly = {
@@ -50,6 +54,9 @@ export type Raw = {
   swellPer: number | null;
   windWaveH: number | null;
   windWaveDir: number | null;
+  swell2H: number | null;
+  swell2Dir: number | null;
+  swell2Per: number | null;
   sst: number | null;
   wind: number;
   windDir: number | null;
@@ -71,9 +78,16 @@ export type Cond = {
   exposure?: number;
   rel?: string;
   eff?: number;
+  /* Period of the component (primary swell, secondary swell) contributing most; null when wind sea leads. */
+  effPer?: number | null;
 };
 /* A Cond that has a forecast behind it. */
-export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number };
+export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number; effPer: number | null };
+
+/* An hourly value, or null when the series is missing (old saved forecast) or has no entry. */
+function at(a: (number | null)[] | undefined, i: number): number | null {
+  return a && a[i] != null ? a[i] : null;
+}
 
 export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | null {
   const L = ctx.live;
@@ -84,7 +98,8 @@ export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | 
     if (mi >= 0 && mi < m.time.length && wi >= 0 && wi < w.time.length && wave != null && wind != null) {
       return { src: 'live', waveH: wave, waveDir: m.wave_direction[mi], wavePer: m.wave_period[mi],
         swellH: m.swell_wave_height[mi], swellDir: m.swell_wave_direction[mi], swellPer: m.swell_wave_period[mi],
-        windWaveH: m.wind_wave_height[mi], windWaveDir: m.wind_wave_direction[mi], sst: m.sea_surface_temperature[mi],
+        windWaveH: m.wind_wave_height[mi], windWaveDir: m.wind_wave_direction[mi],
+        swell2H: at(m.secondary_swell_wave_height, mi), swell2Dir: at(m.secondary_swell_wave_direction, mi), swell2Per: at(m.secondary_swell_wave_period, mi), sst: m.sea_surface_temperature[mi],
         wind, windDir: w.wind_direction_10m[wi], gust: w.wind_gusts_10m[wi] };
     }
   }
@@ -94,6 +109,7 @@ export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | 
   if (mv.waveH == null) return null;
   return { src: 'manual', waveH: mv.waveH, waveDir: mv.waveDir, wavePer: mv.wavePer,
     swellH: mv.waveH, swellDir: mv.waveDir, swellPer: mv.wavePer, windWaveH: 0, windWaveDir: null,
+    swell2H: null, swell2Dir: null, swell2Per: null,
     sst: mv.sst, wind: bftKmh(mv.windF), windDir: mv.windDir, gust: bftKmh(Math.min(12, mv.windF + 1)) };
 }
 
@@ -117,7 +133,14 @@ export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: 
   const sP = r.swellH != null ? (r.swellPer || r.wavePer) : r.wavePer;
   const fs = exposure(spot, sD, false), fw = exposure(spot, r.windWaveDir, true);
   c.swellH = sH; c.swellDir = sD; c.swellPer = sP; c.exposure = fs; c.rel = windRel(spot, r.windDir);
-  c.eff = Math.sqrt(Math.pow(sH * fs, 2) + Math.pow((r.windWaveH || 0) * fw, 2));
+  /* Energy adds in squares: primary swell, secondary swell and wind sea each by their own exposure. Wave height the
+     components do not explain is counted at 0.6 (the shore's average exposure) rather than dropped. */
+  const s2H = r.swell2H || 0, wwH = r.windWaveH || 0, f2 = exposure(spot, r.swell2Dir, false);
+  const parts = [{ v: sH * fs, per: sP }, { v: s2H * f2, per: r.swell2Per }, { v: wwH * fw, per: null as number | null }];
+  const resid = Math.max(0, (r.waveH as number) ** 2 - sH ** 2 - s2H ** 2 - wwH ** 2) * 0.36;
+  c.eff = Math.sqrt(parts.reduce((a, p) => a + p.v * p.v, 0) + resid);
+  const top = parts.reduce((a, p) => (p.v > a.v ? p : a), parts[0]);
+  c.effPer = top.v > 0 ? top.per : sP;
   c.rating = rate(spot, c as RatedCond, activeWarnings(ctx.warnings, when));
   return c;
 }
