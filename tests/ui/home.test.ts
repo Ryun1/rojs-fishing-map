@@ -49,6 +49,7 @@ test('warning banner (legacy renderWarnBanner)', () => {
     { awarenessLevelID: 'orange', awarenessTypeName: 'Vento', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: 'soon' }];
   expect(warnBanner(w)).toBe('sea state (yellow) until Wed 25 Nov, 23:00; wind (orange).');
   expect(warnBanner([])).toBeNull();
+  expect(warnBanner([{ ...w[0], awarenessTypeName: 'Trovoada', awarenessLevelID: 'orange' }])).toBe('thunderstorm (orange) until Wed 25 Nov, 23:00.');
 });
 
 test('warnings note (legacy test "warnings note")', () => {
