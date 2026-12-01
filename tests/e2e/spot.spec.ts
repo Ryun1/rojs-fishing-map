@@ -362,7 +362,7 @@ test.describe('spot', () => {
     await expect(screen(page)).toContainText('Shallow rocky shelf: 20 m about 735 m out');
     await lim.click();
     await expect(lim).toHaveAttribute('aria-expanded', 'true');
-    await expect(screen(page)).toContainText('Unsafe: waves 2 m (1.5 m if swell period 12 s or more), wind force 7, gusts force 8.');
+    await expect(screen(page)).toContainText('Unsafe: waves 2 m, wind force 7, gusts force 8.');
     await expect(screen(page)).toContainText('These are cautious starting numbers, to be tuned as days out show what is really too rough.');
   });
 

@@ -8485,10 +8485,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.2 m here, counted as 2.5 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.2 m here (counted as 2.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8542,9 +8542,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.5 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8766,9 +8766,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8990,9 +8990,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9046,9 +9046,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9157,10 +9157,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.5 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.5 m here, counted as 2.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.5 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.5 m here (counted as 2.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9213,10 +9213,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.2 m here, counted as 2.5 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.2 m here (counted as 2.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9270,9 +9270,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.5 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9494,9 +9494,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9718,9 +9718,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9774,9 +9774,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9885,10 +9885,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.5 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.5 m here, counted as 2.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.5 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.5 m here (counted as 2.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9941,10 +9941,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.2 m here, counted as 2.5 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.2 m here (counted as 2.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -9998,9 +9998,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.5 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.5 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10220,9 +10220,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10442,9 +10442,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -10498,9 +10498,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10608,10 +10608,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.5 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.5 m here, counted as 2.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.5 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.5 m here (counted as 2.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -10664,10 +10664,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here; the Unsafe limit is 2.0 m.",
+     "Waves about 2.2 m here, counted as 2.5 m for the 10 s swell; the Unsafe limit is 2.0 m.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here and wind force 7 are under every limit."
+    "ok": "Waves about 2.2 m here (counted as 2.5 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -10721,9 +10721,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.5 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.5 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -10943,9 +10943,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11165,9 +11165,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11221,9 +11221,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11331,10 +11331,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.5 m here; the Unsafe limit is 2.0 m.",
+     "Waves about 2.5 m here, counted as 2.8 m for the 10 s swell; the Unsafe limit is 2.0 m.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.5 m here and wind force 7 are under every limit."
+    "ok": "Waves about 2.5 m here (counted as 2.8 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11387,10 +11387,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here; the Unsafe limit is 2.0 m.",
+     "Waves about 2.2 m here, counted as 2.5 m for the 10 s swell; the Unsafe limit is 2.0 m.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here and wind force 7 are under every limit."
+    "ok": "Waves about 2.2 m here (counted as 2.5 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11444,9 +11444,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.5 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.5 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11666,9 +11666,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11888,9 +11888,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11944,9 +11944,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12054,10 +12054,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.5 m here; the Unsafe limit is 2.0 m.",
+     "Waves about 2.5 m here, counted as 2.8 m for the 10 s swell; the Unsafe limit is 2.0 m.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.5 m here and wind force 7 are under every limit."
+    "ok": "Waves about 2.5 m here (counted as 2.8 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12110,10 +12110,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.2 m here, counted as 2.5 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.2 m here (counted as 2.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12167,9 +12167,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.5 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.5 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12391,9 +12391,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12615,9 +12615,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12671,9 +12671,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here; Poor from 0.9 m after dark."
+     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12782,10 +12782,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.5 m here; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.5 m here, counted as 2.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.5 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.5 m here (counted as 2.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12840,9 +12840,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.4 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12895,9 +12895,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.9 m here; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.9 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12950,9 +12950,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13002,10 +13002,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13058,9 +13060,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.2 m here; Fair from 0.2 m after dark."
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.2 m after dark."
     ],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13110,12 +13112,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13165,10 +13167,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13218,10 +13222,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13274,9 +13280,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13326,12 +13332,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13381,12 +13387,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13436,10 +13442,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13492,9 +13500,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.6 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.6 m here, counted as 2.5 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.6 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 2.5 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13547,9 +13555,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.4 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13602,9 +13610,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.9 m here; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.9 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13657,9 +13665,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13709,10 +13717,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13765,9 +13775,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.2 m here; Fair from 0.2 m after dark."
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.2 m after dark."
     ],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13817,12 +13827,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13872,10 +13882,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13925,10 +13937,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -13981,9 +13995,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14033,12 +14047,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14088,12 +14102,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14143,10 +14157,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14199,9 +14215,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.6 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.6 m here, counted as 2.5 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.6 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 2.5 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14254,9 +14270,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.4 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -14306,12 +14322,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.9 m here; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.9 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14361,10 +14377,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14417,7 +14435,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14470,7 +14488,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14523,9 +14541,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14578,7 +14596,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14631,7 +14649,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14684,9 +14702,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -14736,12 +14754,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -14794,9 +14812,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14849,7 +14867,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14902,9 +14920,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.6 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.6 m here, counted as 2.5 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.6 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 2.5 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -14954,12 +14972,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 2.0 m."
     ],
-    "ok": "Waves about 1.4 m here and wind force 2 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15009,12 +15027,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.9 m here; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.9 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15064,10 +15082,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15120,7 +15140,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15173,7 +15193,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15226,9 +15246,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15281,7 +15301,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15334,7 +15354,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15384,10 +15404,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15440,9 +15462,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15495,9 +15517,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15550,7 +15572,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15603,9 +15625,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.6 m here, limit 1.5 m for swell of 12 s or more."
+     "Waves about 1.6 m here, counted as 2.5 m for the 14 s swell; the Unsafe limit is 2.0 m."
     ],
-    "ok": "Waves about 1.6 m here and wind force 2 are under every limit."
+    "ok": "Waves about 1.6 m here (counted as 2.5 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15655,12 +15677,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 2.0 m."
     ],
-    "ok": "Waves about 1.4 m here and wind force 2 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -15710,12 +15732,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.9 m here; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.9 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -15765,10 +15787,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -15821,7 +15845,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -15874,7 +15898,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -15927,9 +15951,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -15982,7 +16006,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16035,7 +16059,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16085,10 +16109,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16141,9 +16167,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16196,9 +16222,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16251,7 +16277,7 @@
     "level": 0,
     "label": "Good",
     "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16304,9 +16330,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.6 m here, limit 1.5 m for swell of 12 s or more."
+     "Waves about 1.6 m here, counted as 2.5 m for the 14 s swell; the Unsafe limit is 2.0 m."
     ],
-    "ok": "Waves about 1.6 m here and wind force 2 are under every limit."
+    "ok": "Waves about 1.6 m here (counted as 2.5 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16359,9 +16385,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.4 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.4 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16414,9 +16440,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.9 m here; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.9 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16469,9 +16495,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16521,10 +16547,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16577,9 +16605,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.2 m here; Fair from 0.2 m after dark."
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.2 m after dark."
     ],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16629,12 +16657,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16684,10 +16712,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16737,10 +16767,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16793,9 +16825,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here, counted as 0.7 m for the 14 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.5 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.5 m here (counted as 0.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16845,12 +16877,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16900,12 +16932,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here; Fair from 0.4 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.7 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -16955,10 +16987,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here and wind force 2 are under every limit after dark."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.2 m here, counted as 0.4 m for the 14 s swell; Fair from 0.4 m after dark."
+    ],
+    "ok": "Waves about 0.2 m here (counted as 0.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17011,9 +17045,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Long swell (14 s) surges up the rocks: 1.6 m here, limit 1.2 m for swell of 12 s or more after dark."
+     "Waves about 1.6 m here, counted as 2.5 m for the 14 s swell; the Unsafe limit is 1.7 m after dark."
     ],
-    "ok": "Waves about 1.6 m here and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 2.5 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",

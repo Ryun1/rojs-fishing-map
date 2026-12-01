@@ -16,8 +16,6 @@ export type LatLon = { lat: number; lon: number };
 /** Fishability limits (waves in metres, wind and gusts as Beaufort forces). */
 export type Limits = {
   unsafeWave: number;
-  unsafeWaveLong: number;
-  longPeriod: number;
   unsafeWind: number;
   unsafeGust: number;
   poorWave: number;
@@ -29,6 +27,9 @@ export type Limits = {
   fairOnshoreWind: number;
   fairGust: number;
   nightWaveCut: number;
+  /* Wave heights are multiplied by period / surgeRefPeriod (at least 1, at most surgeMax). */
+  surgeRefPeriod: number;
+  surgeMax: number;
 };
 
 export type SpotType = 'harbour' | 'rock' | (string & {});

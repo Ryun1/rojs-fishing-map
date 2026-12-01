@@ -76,10 +76,11 @@ export function sourceLine(c: Cond, when: When): string {
 export function limitsLines(spot: Spot): string[] {
   const L = limitsFor(spot);
   return [
-    'Unsafe: waves ' + L.unsafeWave + ' m (' + L.unsafeWaveLong + ' m if swell period ' + L.longPeriod + ' s or more), wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '.',
+    'Unsafe: waves ' + L.unsafeWave + ' m, wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '.',
     'Poor: waves ' + L.poorWave + ' m, wind force ' + L.poorWind + ' (' + L.poorOnshoreWind + ' onshore), gusts force ' + L.poorGust + '.',
     'Fair: waves ' + L.fairWave + ' m, wind force ' + L.fairWind + ' (' + L.fairOnshoreWind + ' onshore), gusts force ' + L.fairGust + '.',
     'After dark every wave limit is ' + L.nightWaveCut + ' m lower.',
+    'Swell longer than ' + L.surgeRefPeriod + ' s counts as higher: wave height is multiplied by period / ' + L.surgeRefPeriod + ', up to ' + L.surgeMax + ' times.',
   ];
 }
 export const LIMITS_NOTE = 'These are cautious starting numbers, to be tuned as days out show what is really too rough.';
