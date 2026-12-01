@@ -4,7 +4,7 @@ import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, Live, ManualValues, RatedCond, Warning } from '../../src/engine/conditions';
 import { anomText, ctxFor, scoreFor, signed, sstNormal, topMean } from '../../src/engine/species';
-import { compareSpots, leadConf, bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
+import { compareRanked, compareSpots, leadConf, bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
 import { bestTimes, bestTimesParts, summaryParts } from '../../src/engine/text';
 import { whenAt, whenLocal } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
@@ -75,15 +75,32 @@ const calmLive = (fn?: (s: number, h: number) => FixtureVals | null): Live =>
 const redWarn = (): Warning => ({ awarenessLevelID: 'red', awarenessTypeName: 'Agitação Marítima', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: '2026-11-25T00:00:00' });
 const MANUAL: ManualValues = { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 };
 
-test('ranks by fishability then score', () => {
+test('ranks by window value, Unsafe spots below, no forecast last', () => {
   const ctx = live(calmLive((s) => (s === 2 ? unsafeFor(2) : s === 0 ? { wave: 0.2, waveDir: 315, per: 8, wind: 45, windDir: 90, gust: 55, sst: 19 } : null)));
   const r = rankSpots(T12, 3, '', ctx);
   expect(r.length).toBe(SPOTS.length);
   const last = r[r.length - 1];
   expect(last.spot.id).toBe(SPOTS[2].id); expect(last.level).toBe(3); expect(last.score).toBe(null);
   expect(r.filter((x) => x.spot.id === SPOTS[0].id)[0].level).toBe(2);
-  expect(r[0].level === 0 && r[1].level === 0 && r[2].level === 0).toBe(true);
-  expect((r[0].score as number) >= (r[1].score as number) && (r[1].score as number) >= (r[2].score as number)).toBe(true);
+  const safe = r.filter((x) => x.level !== 3);
+  for (let k = 1; k < safe.length; k++) expect(safe[k - 1].value as number).toBeGreaterThanOrEqual(safe[k].value as number);
+  const nf = rankSpots(Date.UTC(2031, 0, 1), 3, '', live(calmLive()));
+  nf.forEach((x) => { expect(x.level).toBe(null); expect(x.value).toBe(null); });
+});
+
+test('compareRanked: a Good-and-Fair high scorer beats an all-Good low scorer; Unsafe below all; no forecast last', () => {
+  const w = (name: string, level: number | null, value: number | null) => ({ level, value, spot: { name } as never } as never as Parameters<typeof compareRanked>[0]);
+  const list = [w('nof', null, null), w('unsafeHigh', 3, 90), w('goodLow', 0, 20), w('mixedHigh', 0, 60), w('poorMid', 2, 30)];
+  expect(list.sort(compareRanked).map((x) => x.spot.name)).toEqual(['mixedHigh', 'poorMid', 'goodLow', 'unsafeHigh', 'nof']);
+});
+
+test('value weights levels and counts Unsafe cells as 0 in the mean', () => {
+  const calm = rankSpots(T12, 3, '', live(calmLive()));
+  calm.forEach((x) => { if (x.level === 0) expect(x.value as number).toBeGreaterThan(0); });
+  const mixed = rankSpots(T12, 3, '', live(calmLive((s, h) => (s === 1 && h === 13 ? unsafeFor(1) : null))));
+  const e = mixed.filter((x) => x.i === 1)[0], c = calm.filter((x) => x.i === 1)[0];
+  expect(e.level).toBe(3); expect(e.value as number).toBeLessThan(c.value as number);
+  expect(mixed.indexOf(e)).toBe(mixed.length - 1 - mixed.filter((x) => x.level === 3 && x.i !== 1 && (x.value as number) < (e.value as number)).length);
 });
 
 test('worst half hour wins', () => {

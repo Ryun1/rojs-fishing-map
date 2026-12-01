@@ -127,7 +127,7 @@ test.describe('about: how it works and theme', () => {
   test('lists the ratings, with the multiplied score and no temperature gate', async ({ page }) => {
     await open(page, 'offline');
     const how = page.getByRole('region', { name: 'How the ratings and scores work' });
-    await expect(how.getByRole('listitem')).toHaveCount(13);
+    await expect(how.getByRole('listitem')).toHaveCount(14);
     const t = (await how.textContent()) ?? '';
     expect(t).toContain('multiplied');
     expect(t).not.toContain('cap the total');
