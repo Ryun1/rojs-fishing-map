@@ -12,3 +12,10 @@ export function pickSlot(day: WeekDay, si: number): { start: number; len: Len; n
   const sl = SLOTS[best];
   return { start: whenLocal(day.date, pad(sl[0]) + ':00').utc, len: (sl[1] - sl[0]) as Len, name: sl[2], level: lv[best] };
 }
+
+/** The window for one named part of a day (`slot` indexes SLOTS): its start as UTC ms, read as local date and time,
+    and its length. The better line opens exactly the part it names, not the spot's best part (pickSlot). */
+export function slotWindow(day: WeekDay, slot: number): { start: number; len: Len } {
+  const sl = SLOTS[slot];
+  return { start: whenLocal(day.date, pad(sl[0]) + ':00').utc, len: (sl[1] - sl[0]) as Len };
+}

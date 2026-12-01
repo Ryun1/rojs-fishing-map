@@ -75,6 +75,10 @@ test.describe('home', () => {
     await expect(list.locator('.cards .card .nm')).toHaveText(g.slice(1).map(r => name(r.spot)));
     await expect(list.locator('.cards .card .badge')).toHaveText(g.slice(1).map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
     await expect(list.locator('.cards .card .rk').first()).toHaveText('2');
+    /* The first listed card (the golden ranking's second spot) still has its fish line, worst moment and photo. */
+    await expect(cards(page).first()).toContainText('White seabream 88 at 11:00');
+    await expect(cards(page).first()).toContainText('At worst: Waves about 1.0 m here; Fair from 0.7 m.');
+    await expect(cards(page).first().locator('img')).toHaveAttribute('src', /sargo[^/]*\.jpg$/);
     /* The engine summary (the old verdict) is not shown when there is a forecast. */
     await expect(verdict(page)).toHaveCount(0);
   });
@@ -103,6 +107,22 @@ test.describe('home', () => {
     const st = await page.evaluate(`(() => { const a = window.pico.app; return { spot: a.spot, len: a.len, follow: a.followNow, when: a.when }; })()`) as { spot: string; len: number; follow: boolean; when: number };
     expect(st).toEqual({ spot: 'saoroque', len: 6, follow: false, when: Date.parse('2026-11-26T07:00:00Z') });
     await expect(page.locator('.spot header button.when')).toContainText('Thu 26 Nov · 06:00–12:00');
+    /* Back on Home the window is Thursday morning, so there is no better line to return to: the headline gets focus. */
+    await page.goBack();
+    await expect(page.locator('.better button')).toHaveCount(0);
+    await expect(page.locator('a.headline.go')).toBeFocused();
+  });
+
+  test('the back link from the headline spot, opened directly, returns focus to the headline', async ({ page }) => {
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
+    const id = rankSpots(T10, 3, '', ctx)[0].spot.id;
+    await mockNetwork(page, 'mid');
+    await freeze(page, NOV);
+    await page.goto('./#/spot/' + id);
+    await expect(page.locator('.spot .badge').first()).not.toHaveText('No forecast');
+    await page.locator('.spot a.back').click();
+    await expect(page).toHaveURL(/#\/$/);
+    await expect(page.locator(`a.headline.go[data-spot="${id}"]`)).toBeFocused();
   });
 
   test('all spots unsafe: stay off the rocks, no go-to line', async ({ page }) => {
@@ -115,17 +135,22 @@ test.describe('home', () => {
     await expect(page.getByText('Look at the Week tab')).toHaveCount(0);
     await expect(page.locator('.better')).toContainText('Nothing better later this week');
     await expect(page.locator('.better').getByRole('link', { name: 'See the week' })).toBeVisible();
+    /* The headline names no spot to go to, so the list is every spot from 1, headed "Spots". */
+    await expect(page.locator('.ranked h3')).toHaveText('Spots');
+    await expect(cards(page)).toHaveCount(SPOTS.length);
+    await expect(cards(page).locator('.rk').first()).toHaveText('1');
   });
 
   test('See the week opens the week, and its back link returns to Home', async ({ page }) => {
     await open(page);
     await page.getByRole('link', { name: 'See the week' }).click();
     await expect(page).toHaveURL(/#\/week$/);
+    const len = await page.evaluate(() => history.length);
     await page.locator('.week a.back').click();
     await expect(page).toHaveURL(/#\/$|:4173\/$/);
     await expect(head(page)).toBeVisible();
-    /* history.back(), not a new entry: one more Back leaves the app's first page behind. */
-    expect(await page.evaluate(() => history.length)).toBeLessThanOrEqual(3);
+    /* history.back(), not a new entry. */
+    expect(await page.evaluate(() => history.length)).toBe(len);
   });
 
   test('typed values hide the better line and See the week', async ({ page }) => {
@@ -193,6 +218,7 @@ test.describe('home', () => {
     await expect(page.locator('#status')).toContainText('No forecast');
     await expect(head(page)).toHaveCount(0);
     await expect(page.locator('.better')).toHaveCount(0);
+    await expect(page.locator('.ranked h3')).toHaveText('Spots');
     await expect(cards(page)).toHaveCount(SPOTS.length);
     await expect(cards(page).locator('.badge')).toHaveText(Array(SPOTS.length).fill('No forecast'));
     for (const m of await markers(page).all()) await expect(m).toHaveAttribute('aria-label', /, no forecast$/);

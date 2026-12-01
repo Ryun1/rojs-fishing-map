@@ -1,6 +1,6 @@
 <!-- Home: where should I fish, and when? The time presets (sticky), the typed-values banner, the headline (go here, best
      time, better this week; the engine's verdict only when there is no forecast), the map, then the other spots ranked
-     from 2. At 900 px and wider the headline and map sit beside the list. -->
+     from 2 (every spot from 1 when the headline names none to go to). At 900 px and wider the headline and map sit beside the list. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
@@ -14,7 +14,7 @@
   import { betterSlot, headline, homeReturn, rankMsg, type Better } from '../home';
   import { go } from '../router.svelte';
   import { app, locate, refresh, setWhen, useForecast } from '../store.svelte';
-  import { pickSlot } from '../week';
+  import { slotWindow } from '../week';
 
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
   const sum = $derived(summary(app.at, app.conds, app.ctx, { followNow: app.followNow, fish: '', spot: chosen, tideOverride: app.tideOverride }));
@@ -23,6 +23,8 @@
   /* Week slots against week slots (spec section 5); not with typed values or without a live forecast. */
   const better = $derived(app.source === 'manual' || !app.live ? null : betterSlot(app.week, app.when, app.len, app.ranked[0]?.level ?? null));
   /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */
+  /* With a spot to go to, the list holds the rest from 2; otherwise (no forecast, or every spot turns Unsafe) all of them. */
+  const listed = $derived(h.kind === 'go' ? app.ranked.slice(1) : app.ranked);
   const msg = $derived(app.loading && !app.live ? null : rankMsg(app.ranked, !!app.live));
 
   /* Open a spot; Home puts focus back on what opened it when it shows again. */
@@ -32,9 +34,9 @@
     go('/spot/' + id);
   }
 
-  /* The better line does what a tap on that week box does (Week's pick): that day's best part, that spot. */
+  /* The better line opens exactly the part of the day it names, at that spot, with that part as the window. */
   function onbetter(b: Extract<Better, { kind: 'better' }>): void {
-    const p = pickSlot(b.day, b.si), spot = SPOTS[b.si];
+    const p = slotWindow(b.day, b.slot), spot = SPOTS[b.si];
     homeReturn.sel = '.better button';
     app.len = p.len;
     app.spot = spot.id;
@@ -68,7 +70,8 @@
   onMount(() => {
     const sel = homeReturn.sel;
     homeReturn.sel = null;
-    if (sel) void tick().then(() => document.querySelector<HTMLElement | SVGElement>(sel)?.focus());
+    /* The better line may be gone on return (the window moved to the slot it named): the headline card instead. */
+    if (sel) void tick().then(() => (document.querySelector<HTMLElement | SVGElement>(sel) ?? (sel === '.better button' ? document.querySelector<HTMLElement>('.headline.go') : null))?.focus());
   });
 </script>
 
@@ -78,8 +81,7 @@
   <div class="main">
     {#if app.source === 'manual'}<ManualBanner hasLive={!!app.live} onforecast={useForecast} />{/if}
     {#if h.kind === 'none'}
-      <Verdict s={sum} when={app.at} opts={textOpts}
-        onshow={id => open(id, `.cards .card[data-spot="${id}"]`)} onretry={() => void refresh(true)} onmanual={() => go('/about')} />
+      <Verdict s={sum} when={app.at} opts={textOpts} onretry={() => void refresh(true)} onmanual={() => go('/about')} />
     {:else}
       <Headline {h} {better} onopen={id => open(id, '.headline.go')} {onbetter} />
     {/if}
@@ -87,11 +89,11 @@
       onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} onlocate={locate} />
   </div>
   <section class="ranked" aria-labelledby="h-rank">
-    <h3 id="h-rank">Other spots</h3>
+    <h3 id="h-rank">{h.kind === 'go' ? 'Other spots' : 'Spots'}</h3>
     {#if msg}<p class="msg">{msg}</p>{/if}
     <ol class="cards">
-      {#each app.ranked.slice(h.kind === 'none' ? 0 : 1) as r, k (r.spot.id)}
-        <li><SpotCard {r} rank={k + (h.kind === 'none' ? 1 : 2)} selected={r.spot.id === app.spot} gps={app.gps} onopen={id => open(id, `.cards .card[data-spot="${id}"]`)} /></li>
+      {#each listed as r, k (r.spot.id)}
+        <li><SpotCard {r} rank={k + (h.kind === 'go' ? 2 : 1)} selected={r.spot.id === app.spot} gps={app.gps} onopen={id => open(id, `.cards .card[data-spot="${id}"]`)} /></li>
       {/each}
     </ol>
   </section>

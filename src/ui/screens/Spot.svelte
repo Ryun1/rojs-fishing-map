@@ -53,15 +53,15 @@
   }
 
   /* Opened from the week or a fish's page, the back link says "Back" and steps back to that screen. Otherwise it goes
-     back to Home, with focus on what opened this spot (or its card), stepping back in history when Home is the entry
-     before this one, so the back link and the browser's Back leave the same history. */
+     back to Home, with focus on what opened this spot (or its card, or the headline when it names this spot), stepping
+     back in history when Home is the entry before this one, so the back link and the browser's Back leave the same history. */
   const from = cameFrom();
   const backToPrev = from === 'week' || from === 'fish';
   function back(e: MouseEvent): void {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (backToPrev) { history.back(); return; }
-    if (spot && !homeReturn.sel) homeReturn.sel = `.cards .card[data-spot="${spot.id}"]`;
+    if (spot && !homeReturn.sel) homeReturn.sel = `.cards .card[data-spot="${spot.id}"], .headline.go[data-spot="${spot.id}"]`;
     if (cameFrom() === 'home') history.back(); else go('/');
   }
 
