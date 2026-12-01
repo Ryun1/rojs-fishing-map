@@ -47,19 +47,21 @@ test.describe('about: what-if', () => {
     /* Typing alone does not switch the app. */
     await page.getByRole('tab', { name: 'Forecast' }).click();
     await expect(page.locator('.manual')).toHaveCount(0);
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await expect(page.getByLabel('Swell height m')).toHaveValue('3');
     await rate(page).click();
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('.manual')).toContainText('Using your own conditions');
-    await expect(badges(page)).toHaveCount(SPOTS.length);
+    /* The top spot is the headline; the list holds the rest. */
+    await expect(badges(page)).toHaveCount(SPOTS.length - 1);
     /* Each card's badge is the engine's window level for exactly the typed values (3 hours from 10:00 UTC, tide rising). */
     const ctx: CondCtx = { source: 'manual', live: null, warnings: [], gps: null,
       manual: { sst: 19, waveH: 3, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 } };
     const want = rankSpots(Date.UTC(2026, 10, 24, 10), 3, '', ctx, 'rising');
     expect(want.some(r => r.level !== null && r.level >= 2)).toBe(true);
-    await expect(page.locator('.cards .card .nm')).toHaveText(want.map(r => SPOTS.find(s => s.id === r.spot.id)!.name));
-    await expect(badges(page)).toHaveText(want.map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
+    await expect(page.locator('.headline')).toBeVisible();
+    await expect(page.locator('.cards .card .nm')).toHaveText(want.slice(1).map(r => SPOTS.find(s => s.id === r.spot.id)!.name));
+    await expect(badges(page)).toHaveText(want.slice(1).map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
   });
 
   test('"Use the forecast again" clears the banner, and only shows with a forecast and manual values', async ({ page }) => {
@@ -68,18 +70,18 @@ test.describe('about: what-if', () => {
     await expect(again).toHaveCount(0);
     await rate(page).click();
     await expect(page.locator('.manual')).toBeVisible();
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await again.click();
     await page.getByRole('tab', { name: 'Forecast' }).click();
     await expect(page.locator('.manual')).toHaveCount(0);
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await expect(again).toHaveCount(0);
   });
 
   test('no forecast loaded: no "Use the forecast again" even when manual', async ({ page }) => {
     await open(page, 'offline');
     await rate(page).click();
-    await page.getByRole('tab', { name: 'About' }).click();
+    await page.getByRole('link', { name: 'About and settings' }).click();
     await expect(page.getByRole('button', { name: 'Use the forecast again' })).toHaveCount(0);
   });
 
@@ -98,7 +100,7 @@ test.describe('about: what-if', () => {
     await open(page, 'offline');
     await page.getByLabel('Sea temp °C').fill('');
     await rate(page).click();
-    await expect(badges(page)).toHaveCount(SPOTS.length);
+    await expect(badges(page)).toHaveCount(SPOTS.length - 1);
     for (const b of await badges(page).all()) await expect(b).not.toHaveText('No forecast');
     await page.locator('.cards .card').first().click();
     await expect(page.locator('main')).toContainText('temperature unknown');

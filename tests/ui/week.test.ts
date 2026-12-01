@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WeekDay } from '../../src/engine/forecast';
 import { whenAt } from '../../src/engine/time';
-import { pickSlot } from '../../src/ui/week';
+import { pickSlot, slotWindow } from '../../src/ui/week';
 
 const day = (date: string, row: (number | null)[]): WeekDay => {
   const [y, m, d] = date.split('-').map(Number);
@@ -23,5 +23,21 @@ describe('pickSlot', () => {
   });
   it('and on the day the clock goes forward', () => {
     expect(whenAt(pickSlot(day('2026-03-29', [0, 1, 1]), 0).start).local).toBe('2026-03-29T06:00');
+  });
+});
+
+describe('slotWindow', () => {
+  it('opens the part it is given, even when another part of that day is better', () => {
+    /* Morning is the best part (pickSlot would open it); the evening is named, so the evening opens. */
+    const d = day('2026-11-24', [0, 1, 1]);
+    expect(whenAt(pickSlot(d, 0).start).local).toBe('2026-11-24T06:00');
+    const w = slotWindow(d, 2);
+    expect(w.len).toBe(4);
+    expect(whenAt(w.start).local).toBe('2026-11-24T18:00');
+    expect(slotWindow(d, 1)).toMatchObject({ len: 6 });
+    expect(whenAt(slotWindow(d, 1).start).local).toBe('2026-11-24T12:00');
+  });
+  it('starts at the right local hour on the day the clock goes back', () => {
+    expect(whenAt(slotWindow(day('2026-10-25', [0, 0, 0]), 2).start).local).toBe('2026-10-25T18:00');
   });
 });

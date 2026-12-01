@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SPECIES, SPOTS } from '../../src/engine/data';
+import { spotWindow } from '../../src/engine/forecast';
 import { spotCond, type CondCtx } from '../../src/engine/conditions';
 import { bestTimes, bestTimesParts } from '../../src/engine/text';
 import { rankAt, sstNormal, type Score } from '../../src/engine/species';
@@ -28,13 +29,14 @@ const screen = (page: Page) => page.locator('.spot');
 const day = (page: Page) => page.locator('.spot .day');
 const daySlider = (page: Page) => page.getByRole('slider', { name: 'Time of day at Madalena' });
 const fishBtn = (page: Page, id: string) => page.locator(`.spot .fishrow[data-fish="${id}"]`);
+const openWhy = (page: Page) => page.getByRole('button', { name: 'Why this rating?' }).click();
 const tile = (page: Page, k: string) => page.locator('.spot .tile').filter({ has: page.locator('.k', { hasText: new RegExp('^' + k + '$') }) });
 
 test.describe('spot', () => {
-  test('header: back link, time pill, name with badge, place line and Maps link', async ({ page }) => {
+  test('header: back link, time pill, name with badge, place line, Maps link and the answer line', async ({ page }) => {
     await open(page, 'mid');
     const head = page.locator('.spot header');
-    await expect(head.getByRole('link', { name: 'Best spots' })).toBeVisible();
+    await expect(head.getByRole('link', { name: 'Forecast' })).toBeVisible();
     await expect(head.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeVisible();
     /* The approved mock has no app top bar on this screen; the status is on the other screens. */
     await expect(page.locator('header.top')).toHaveCount(0);
@@ -47,10 +49,11 @@ test.describe('spot', () => {
     await expect(maps).toHaveAttribute('target', '_blank');
     await expect(maps).toHaveAttribute('rel', /noopener/);
     await expect(head.locator('button.when')).toHaveText(/Tue 24 Nov · 10:00–13:00/);
-    /* Sections in order. */
+    await expect(head.locator('.answer')).toHaveText(/^Fishable · /);
+    /* Sections in order: the day, the conditions, the fish, then the folds. */
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(screen(page).locator('h2')).toHaveText(['Conditions', 'Why Fair', 'Likely fish at 10:00', 'Through the day']);
-    await expect(screen(page).locator('.more button')).toHaveText(['About this spot', 'Limits used here']);
+    await expect(screen(page).locator('h2')).toHaveText(['Through the day', 'Conditions', 'Likely fish at 10:00']);
+    await expect(screen(page).locator('.more button')).toHaveText(['Why this rating?', 'About this spot', 'Limits used here']);
   });
 
   test('conditions tiles, why card and the rating line', async ({ page }) => {
@@ -58,9 +61,11 @@ test.describe('spot', () => {
     await expect(page.locator('.spot .tile .k')).toHaveText(['Here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
     await expect(tile(page, 'Wind')).toContainText('Force 5 from SW');
     await expect(tile(page, 'Light')).toContainText('Daylight');
+    await openWhy(page);
     const why = page.locator('.spot .why-card');
     await expect(why.locator('li')).toHaveText(['Waves about 0.9 m here; Fair from 0.7 m.', /^Wind force 5 /]);
-    await expect(why).toContainText('Fishing limits around the Madalena islets.');
+    /* The hazard note is shown above the day instead, not again in here. */
+    await expect(why).not.toContainText('Fishing limits around the Madalena islets.');
     await expect(why).toContainText('Forecast for Tue 24 Nov, 10:00. The rating describes the forecast, not the rocks on the day.');
   });
 
@@ -88,8 +93,16 @@ test.describe('spot', () => {
     await expect(screen(page)).not.toContainText('Fishability:');
     await expect(page.locator('.spot .fish .fishnote')).toHaveText('No forecast for this time, so the fish are ranked by season alone.');
     await expect(page.locator('.spot .tile .k')).toHaveText(['Tide', 'Light']);
+    await expect(page.locator('.spot header .answer')).toHaveText('No forecast for this time');
+    /* The way to rate it by hand shows without opening the fold. */
+    await expect(page.locator('.spot header')).toContainText('The forecast runs to ');
+    await page.locator('.spot header').getByRole('button', { name: 'Enter conditions by hand' }).click();
+    await expect(page).toHaveURL(/#\/about$/);
+    await page.goBack();
+    await expect(page.locator('.spot header .answer')).toHaveText('No forecast for this time');
+    await openWhy(page);
     await expect(screen(page)).toContainText('No forecast for this time, so this spot is not rated. The forecast runs to ');
-    await expect(screen(page).getByRole('button', { name: 'Enter conditions by hand' })).toBeVisible();
+    await expect(page.locator('#spot-why').getByRole('button', { name: 'Enter conditions by hand' })).toBeVisible();
     await expect(day(page)).toContainText('No forecast for this date.');
     /* Fish are ranked by season alone, and the breakdown says so. */
     const first = page.locator('.spot .fishrow').first();
@@ -162,14 +175,11 @@ test.describe('spot', () => {
   /* Legacy 'best times renders strip and bars'. */
   test('through the day renders strip and bars', async ({ page }) => {
     await open(page);
-    await pico(page, p => { p.app.fish = 'sargo'; });
     await expect(day(page).locator('.cells .cell')).toHaveCount(48);
     await expect(day(page).locator('.bars .bar')).toHaveCount(48);
     await expect(day(page).locator('.cells .sel')).toHaveCount(1);
     expect(await day(page).locator('.inwin').count()).toBeGreaterThan(0);
-    /* With any fish, the bars show the top fish here at the chosen time (approved mock). */
-    await pico(page, p => { p.app.fish = ''; });
-    await expect(day(page).locator('.bars .bar')).toHaveCount(48);
+    /* The bars show the top fish here at the chosen time (approved mock). */
     await expect(day(page).locator('.windows').first()).toContainText('Good');
   });
 
@@ -185,8 +195,7 @@ test.describe('spot', () => {
     await expect(day(page).locator('.readout')).toHaveText(bt.readout!.time + ' ' + bt.readout!.text);
     await expect(day(page).locator('.keys > *')).toHaveText(bt.keys.map(k => hm(k.m) + ' ' + k.name));
     await expect(day(page).locator('.legend')).toContainText('Now');
-    await expect(day(page).locator('.note')).toHaveText(parts[parts.length - 1].replace('The bars show the ' + top.name + ' score.',
-      'The bars show the ' + top.name + ' score. Pick another fish from the time button above.'));
+    await expect(day(page).locator('.note')).toHaveText(parts[parts.length - 1]);
     await expect(day(page).locator('.legend')).toContainText(top.name + ' score');
     /* Legacy summaries of the strip and the bars, for screen readers. */
     await expect(day(page).locator('.cells')).toHaveAttribute('role', 'img');
@@ -200,8 +209,8 @@ test.describe('spot', () => {
 
   /* Typed values on 15 July 2027 at 21:00 UTC (21:00 in the Azores, UTC+0 in summer): there sargo is out of season, so
      the top fish at Calheta is one seldom caught from the shore (jackmackerel as the data stand), whose shared and own
-     scores differ. With no fish picked the row, readout and bars all show the shared score; picked, the own score. */
-  test('the default fish shares its row\'s score; a picked fish is rated on its own', async ({ page }) => {
+     scores differ. The row, readout and bars all show the shared score. */
+  test('the top fish shares its row\'s score in the readout and the bars', async ({ page }) => {
     const M = { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 }, U = Date.UTC(2027, 6, 15, 21);
     const i = SPOTS.findIndex(x => x.id === 'calheta'), spot = SPOTS[i], w = whenAt(U);
     const ctx: CondCtx = { source: 'manual', live: null, manual: M, warnings: [], gps: null };
@@ -209,8 +218,7 @@ test.describe('spot', () => {
     /* The case only discriminates if the top fish's shore catch rate is below 1 and the two scores differ. */
     expect(top.sp.base).toBeLessThan(1);
     expect(r.rel).not.toBe(r.score);
-    const shared = bestTimes(w, spot, i, top.sp.id, ctx, 3, U, null, false), own = bestTimes(w, spot, i, top.sp.id, ctx, 3, U);
-    expect(shared.barsLabel).not.toBe(own.barsLabel);
+    const shared = bestTimes(w, spot, i, top.sp.id, ctx, 3, U, null, false);
     await open(page, 'calm', AT10, '#/spot/calheta');
     await page.evaluate(([m, u]) => {
       const p = (window as unknown as { pico: Pico }).pico;
@@ -221,25 +229,16 @@ test.describe('spot', () => {
     await expect(row.locator('.score')).toContainText(String(r.score));
     await expect(day(page).locator('.readout')).toContainText(top.sp.name + ' ' + r.score);
     await expect(day(page).locator('.bars')).toHaveAttribute('aria-label', shared.barsLabel);
-    await page.evaluate(id => { (window as unknown as { pico: Pico }).pico.app.fish = id; }, top.sp.id);
-    await expect(day(page).locator('.readout')).toContainText(top.sp.name + ' ' + r.rel);
-    await expect(day(page).locator('.bars')).toHaveAttribute('aria-label', own.barsLabel);
   });
 
-  /* Legacy 'best times note names the picked fish'. With any fish the bars show the top fish here, and the note says how
-     to pick another; a picked fish replaces it. */
+  /* Legacy 'best times note names the picked fish'. The bars show the top fish here, and the note names it. */
   test('through the day note names the fish the bars show', async ({ page }) => {
     await open(page);
     const top = await page.locator('.spot .fishrow .sname').first().evaluate(e => e.firstChild?.textContent?.trim() ?? '');
-    await expect(day(page).locator('.note')).toContainText('The bars show the ' + top + ' score. Pick another fish from the time button above.');
+    await expect(day(page).locator('.note')).toContainText('The bars show the ' + top + ' score.');
+    await expect(day(page).locator('.note')).not.toContainText('Pick another fish');
     await expect(day(page)).not.toContainText('Pick a fish above');
     await expect(day(page).locator('.legend')).toContainText(top + ' score');
-    await pico(page, p => { p.app.fish = 'veja'; });
-    await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score.');
-    await expect(day(page).locator('.note')).not.toContainText('Pick another fish');
-    await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above.');
-    await expect(day(page).locator('.legend')).toContainText('Parrotfish score');
-    await expect(day(page).locator('.readout')).toContainText('Parrotfish');
   });
 
   /* Legacy 'the best-times timeline moves the time with the arrow keys'. */
@@ -256,21 +255,32 @@ test.describe('spot', () => {
     await expect(s).toBeFocused();
   });
 
-  test('the time pill opens the full time bar for this spot, and it changes the screen live', async ({ page }) => {
+  test('the time pill opens the time presets for this spot, Other time… the full bar, and they change the screen live', async ({ page }) => {
     await open(page, 'mid');
     const pill = page.locator('.spot header button.when');
     await expect(pill).toHaveAttribute('aria-expanded', 'false');
     await expect(page.getByRole('region', { name: 'When' })).toHaveCount(0);
     await pill.click();
     await expect(pill).toHaveAttribute('aria-expanded', 'true');
+    const sheet = page.locator('#spot-time');
+    await expect(sheet.getByRole('button', { name: 'Tomorrow' })).toBeVisible();
     const bar = page.getByRole('region', { name: 'When' });
+    await expect(bar).toHaveCount(0);
+    await sheet.getByRole('button', { name: 'Other time…' }).click();
     await expect(bar).toBeVisible();
     await expect(bar.getByRole('slider')).toHaveAttribute('aria-valuetext', /at Madalena$/);
-    await bar.getByRole('button', { name: 'Dusk' }).click();
+    await sheet.getByRole('button', { name: 'Dusk' }).click();
+    await expect(page.locator('#announce')).toHaveText(await bar.getByRole('slider').getAttribute('aria-valuetext') ?? 'x');
     await expect(page.locator('#announce')).toHaveText(/^Tue 24 Nov \d\d:\d\d, /);
     const t = norm(await pill.innerText());
     expect(t).not.toContain('10:00–13:00');
     await expect(page.locator('.spot h2').nth(2)).toHaveText('Likely fish at ' + t.slice(t.indexOf('· ') + 2, t.indexOf('· ') + 7));
+    /* Escape closes the full bar first (focus back on Other time…), then the sheet (focus back on the pill). */
+    await bar.getByRole('slider').focus();
+    await page.keyboard.press('Escape');
+    await expect(bar).toHaveCount(0);
+    await expect(sheet.getByRole('button', { name: 'Other time…' })).toBeFocused();
+    await expect(pill).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
     await expect(pill).toHaveAttribute('aria-expanded', 'false');
     await expect(pill).toBeFocused();
@@ -281,30 +291,33 @@ test.describe('spot', () => {
     await freeze(page, AT10);
     await page.goto('./');
     await expect(page.locator('#status')).toContainText('Forecast');
+    await page.getByRole('button', { name: 'Other time…' }).click();
     const hs = page.getByRole('region', { name: 'When' }).getByRole('slider');
     await hs.focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    const readout = norm(await page.locator('.timerow .readout').innerText());
-    const card = page.locator('.cards .card[data-spot="madalena"]');
+    const readout = norm(await page.locator('.presets .readout').innerText());
+    /* A listed spot (the top one is the headline, not a card). */
+    const id = await page.locator('.cards .card').first().getAttribute('data-spot');
+    const card = page.locator(`.cards .card[data-spot="${id}"]`);
     await card.focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/spot\/madalena$/);
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
     await expect(page.locator('.spot header button.when')).toHaveText(new RegExp(readout.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     await page.goBack();
     await expect(page).not.toHaveURL(/spot/);
-    await expect(page.locator('.timerow .readout')).toHaveText(readout);
+    await expect(page.locator('.presets .readout')).toHaveText(readout);
     await expect(card).toBeFocused();
 
     /* The back link does the same, without adding a history entry. */
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/spot\/madalena$/);
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
     const before = await page.evaluate(() => history.length);
     await page.locator('.spot a.back').click();
     await expect(page).not.toHaveURL(/spot/);
     await expect(card).toBeFocused();
     expect(await page.evaluate(() => history.length)).toBe(before);
-    await expect(page.locator('.timerow .readout')).toHaveText(readout);
+    await expect(page.locator('.presets .readout')).toHaveText(readout);
   });
 
   /* Opened directly (a shared link), there is no Home entry behind the spot, so the back link adds one (go('/')) rather
@@ -336,7 +349,7 @@ test.describe('spot', () => {
 
   test('from a fish page, the back link says Back and steps back to the fish', async ({ page }) => {
     await open(page, 'mid', AT10, '#/fish/sargo');
-    const row = page.locator('.fishdetail .week li').nth(1).getByRole('button');
+    const row = page.locator('.fishdetail .bestnow a');
     await row.click();
     await expect(page).toHaveURL(/#\/spot\//);
     await expect(page.locator('.spot a.back')).toHaveText('Back');
@@ -347,7 +360,7 @@ test.describe('spot', () => {
 
   /* The tab bar from a spot: each tab opens its screen, the spot's unknown-id redirect does not fire on the way out, and
      Back returns to the spot. */
-  test('from a spot, the Fish and Week tabs open their screens with a sane history', async ({ page }) => {
+  test('from a spot, the Fish tab and the Week address open their screens with a sane history', async ({ page }) => {
     await open(page, 'mid', AT10);
     const h0 = await page.evaluate(() => history.length);
     await page.getByRole('tab', { name: 'Fish' }).click();
@@ -357,7 +370,7 @@ test.describe('spot', () => {
     await page.goBack();
     await expect(page).toHaveURL(/#\/spot\/madalena$/);
     await expect(page.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeVisible();
-    await page.getByRole('tab', { name: 'Week' }).click();
+    await page.evaluate(() => { location.hash = '#/week'; });
     await expect(page).toHaveURL(/#\/week$/);
     await expect(page.getByRole('heading', { level: 2, name: 'This week' })).toBeVisible();
     /* Still there a moment later: no redirect went home. */
@@ -374,10 +387,57 @@ test.describe('spot', () => {
     const before = await page.evaluate(() => history.length);
     await open(page, 'mid', AT10, '#/spot/nowhere');
     await expect(page).toHaveURL(/#\/$/);
-    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
+    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length - 1);
     expect(await page.evaluate(() => history.length)).toBe(before + 1);
     await page.goBack();
     await expect(page).toHaveURL('about:blank');
+  });
+
+  test('the answer line and badge match the Home card that opened the spot', async ({ page }) => {
+    await mockNetwork(page, 'mid');
+    await freeze(page, AT10);
+    await page.goto('./');
+    await expect(page.locator('#status')).toContainText('Forecast');
+    const card = page.locator('a.headline.go[data-spot]');
+    const want = norm(await card.locator('.badge').first().innerText());
+    const id = await card.getAttribute('data-spot');
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
+    await expect(page.locator('.spot header .badge')).toHaveText(want);
+    await expect(page.locator('.spot header .answer')).toHaveText(/^Fishable · /);
+  });
+
+  test('an Unsafe spot says when it is fishable today, or Unsafe for the rest of the day, and why', async ({ page }) => {
+    await open(page, 'rough');
+    await expect(page.locator('.spot header .badge')).toHaveText('Unsafe');
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('rough'), manual: null, warnings: [], gps: null };
+    const why = spotWindow(SPOTS[0], 0, Date.parse(AT10), 3, '', ctx, null).worstWhy;
+    expect(why).toBeTruthy();
+    await expect(page.locator('.spot header .answer')).toHaveText(new RegExp('^Unsafe( for the rest of the day| · fishable from \\d\\d:\\d\\d) · '));
+    await expect(page.locator('.spot header .answer .why')).toHaveText(' · ' + why);
+  });
+
+  test('the spot hazard note shows without opening anything, and only once', async ({ page }) => {
+    await open(page, 'mid');
+    const hazard = SPOTS[0].hazard!;
+    await expect(page.locator('.spot .body > .hazard')).toHaveText(hazard);
+    await expect(page.locator('.spot .body > .hazard')).toBeVisible();
+    await openWhy(page);
+    await expect(page.locator('#spot-why .why-card')).toBeVisible();
+    await expect(page.locator('.spot').getByText(hazard)).toHaveCount(1);
+  });
+
+  test('Why this rating? is collapsed by default', async ({ page }) => {
+    await open(page, 'mid');
+    const why = page.getByRole('button', { name: 'Why this rating?' });
+    await expect(why).toHaveAttribute('aria-expanded', 'false');
+    await expect(why).toHaveAttribute('aria-controls', 'spot-why');
+    await expect(page.locator('.spot .why-card')).toHaveCount(0);
+    await why.click();
+    await expect(why).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#spot-why .why-card h2')).toHaveText('Why Fair at 10:00');
+    await why.click();
+    await expect(page.locator('.spot .why-card')).toHaveCount(0);
   });
 
   test('about this spot and limits are collapsed disclosures', async ({ page }) => {
@@ -399,9 +459,9 @@ test.describe('spot', () => {
   test('no horizontal scroll at 360 px, and 44 px targets', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
     await open(page, 'mid');
-    await pico(page, p => { p.app.fish = 'sargo'; });
     await fishBtn(page, 'sargo').click();
     await page.getByRole('button', { name: 'Limits used here' }).click();
+    await openWhy(page);
     await page.locator('.spot header button.when').click();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);

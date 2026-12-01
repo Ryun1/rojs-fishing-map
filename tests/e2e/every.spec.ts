@@ -11,7 +11,7 @@ test('every spot and every fish opens without errors', async ({ page }) => {
   await mockNetwork(page, 'mid');
   await freeze(page, '2026-11-24T11:00:00Z');
   await page.goto('./?test');
-  await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
+  await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length - 1);
   for (const s of SPOTS) {
     await page.goto('./?test#/spot/' + s.id);
     await expect(page.getByRole('heading', { level: 1, name: new RegExp('^' + s.name) })).toBeVisible();
@@ -21,7 +21,7 @@ test('every spot and every fish opens without errors', async ({ page }) => {
     await page.goto('./?test#/fish/' + sp.id);
     await expect(page.getByRole('heading', { level: 2, name: sp.name })).toBeVisible();
     await expect(page.locator('.fishdetail .pic')).toHaveCount(1);
-    await expect(page.locator('.fishdetail .week li')).toHaveCount(7);
+    await expect(page.locator('.fishdetail .bestnow')).toHaveCount(1);
   }
   expect(errors).toEqual([]);
 });

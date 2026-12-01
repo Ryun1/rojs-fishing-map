@@ -1,11 +1,12 @@
 import { expect, test } from 'vitest';
 import { SPECIES, SPOTS } from '../../src/engine/data';
-import { spotCond, type CondCtx, type ManualValues } from '../../src/engine/conditions';
+import { spotCond, type CondCtx, type ManualValues, type Warning } from '../../src/engine/conditions';
 import { rankAt, sstNormal } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import { moonInfo } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
-import { breakdownNote, condTiles, dayNote, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
+import { rankSpots, spotWindow } from '../../src/engine/forecast';
+import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine, spotAnswer } from '../../src/ui/spot';
 
 const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -84,8 +85,44 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(rows.length).toBe(SPECIES.length);
 });
 
-test('day note: with no fish picked it says how to pick another; for a picked fish it says what the bars leave out', () => {
-  const eng = 'Fishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.';
-  expect(dayNote(eng, 'White seabream', false)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. Pick another fish from the time button above. Tap the timeline, or use the arrow keys on it, to pick a time.');
-  expect(dayNote(eng, 'White seabream', true)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above. Tap the timeline, or use the arrow keys on it, to pick a time.');
+test('spotAnswer: the window level (as Home ranks it) and the best time, with the mid, rough and no-forecast contexts', () => {
+  const at = Date.UTC(2026, 10, 24, 12), w = whenAt(at);
+  const mad = rankSpots(at, 3, '', ctx).find((x) => x.spot.id === 'madalena')!;
+  const a = spotAnswer(MAD, 0, w, 3, ctx, null, at);
+  expect(a.level).toBe(mad.level);
+  expect(a.line.startsWith('Fishable · ')).toBe(true);
+  expect(a.why).toBeNull();
+  const rctx = { ...ctx, live: liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough) };
+  const r = spotAnswer(MAD, 0, w, 3, rctx, null, at);
+  expect(r.level).toBe(3);
+  expect(r.line).toMatch(/^Unsafe( for the rest of the day| · fishable from \d\d:\d\d)$/);
+  /* The window's worst reason, as Home's unsafe card gives it. */
+  expect(r.why).toBe(spotWindow(MAD, 0, at, 3, '', rctx, null).worstWhy);
+  expect(r.why).toMatch(/\S/);
+  expect(spotAnswer(MAD, 0, w, 3, { ...ctx, live: null }, null, at)).toEqual({ level: null, line: 'No forecast for this time', why: null });
+});
+
+test('spotAnswer: a Poor window says Poor, not Fishable', () => {
+  /* A yellow wind warning makes every spot no better than Poor. */
+  const at = Date.UTC(2026, 10, 24, 12);
+  const warnings: Warning[] = [{ awarenessLevelID: 'yellow', awarenessTypeName: 'Vento', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: '2026-11-26T00:00:00' }];
+  const p = spotAnswer(MAD, 0, whenAt(at), 3, { ...ctx, warnings }, null, at);
+  expect(p.level).toBe(2);
+  expect(p.line).toMatch(/^Poor( · |$)/);
+});
+
+test('spotAnswer: an Unsafe window with no fishable cell left says Unsafe for the rest of the day', () => {
+  const at = Date.UTC(2026, 10, 24, 12);
+  const rctx = { ...ctx, live: liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough) };
+  const r = spotAnswer(MAD, 0, whenAt(at), 3, rctx, null, at);
+  expect(r.line).toBe('Unsafe for the rest of the day');
+});
+
+test('spotAnswer: a window across midnight reads its fishable run on past midnight, as Home does', () => {
+  /* Calm to 01:00 UTC on 25 Nov (00:00 Azores), rough after: the 22:00–02:00 local window is fishable until 00:30. */
+  const live2 = liveFixture(Date.UTC(2026, 10, 24, 0), 48, (_s, h) => (h < 26 ? FIXTURES.calm : FIXTURES.rough));
+  const at = Date.UTC(2026, 10, 24, 23);
+  const a = spotAnswer(MAD, 0, whenAt(at), 4, { ...ctx, live: live2 }, null, at);
+  expect(a.level).toBe(3);
+  expect(a.line).toBe('Unsafe · fishable until 00:30');
 });

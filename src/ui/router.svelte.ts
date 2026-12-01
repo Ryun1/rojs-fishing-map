@@ -63,6 +63,10 @@ export function cameFrom(): RouteName | null {
   return st && typeof st === 'object' && 'from' in st ? (st as { from: RouteName | null }).from : null;
 }
 
-export type TabId = 'home' | 'fish' | 'week' | 'about';
-/** The tab a route belongs to: a spot is pushed on top of Forecast. */
-export function tabOf(r: Route): TabId { return r.name === 'spot' ? 'home' : r.name; }
+export type TabId = 'home' | 'fish';
+/** The tab a route belongs to: a spot is pushed on top of Forecast. Week and About are reached from links, not tabs. */
+export function tabOf(r: Route): TabId | null {
+  if (r.name === 'home' || r.name === 'spot') return 'home';
+  if (r.name === 'fish') return 'fish';
+  return null;
+}

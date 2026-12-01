@@ -5,11 +5,18 @@
   import type { WeekDay } from '../../engine/forecast';
   import WeekGrid from '../components/WeekGrid.svelte';
   import { pickSlot } from '../week';
-  import { go } from '../router.svelte';
+  import { cameFrom, go } from '../router.svelte';
   import { app, setWhen, useForecast } from '../store.svelte';
 
   const days = $derived((app.week ?? []).filter(d => d.row.some(r => r.some(v => v !== null))));
   const date = $derived(app.at.local.slice(0, 10));
+
+  /* Back to the forecast. Steps back in history when the forecast opened this page. */
+  function back(e: MouseEvent): void {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (cameFrom() === 'home') history.back(); else go('/');
+  }
 
   /* Legacy pickWeek: the part of the day with the best level, the whole part as the window. The window length is not
      saved as a preference (legacy did not), and nothing is announced: the spot screen focuses its heading. */
@@ -23,6 +30,8 @@
 </script>
 
 <section class="week" aria-labelledby="h-week">
+  <a class="back" href="#/" onclick={back}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>Forecast</a>
   <h2 id="h-week">This week</h2>
   {#if app.source === 'manual'}
     <p class="msg">The week comes from the live forecast, and you are using your own values.
@@ -39,6 +48,11 @@
 
 <style>
   .week { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+  .back {
+    align-self: flex-start; display: flex; align-items: center; gap: 4px; min-height: 44px;
+    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px;
+  }
+  .back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   h2 { margin: 0; font-size: 24px; line-height: 1.05; }
   .card { padding: 6px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
   .msg { margin: 0; color: var(--muted); }

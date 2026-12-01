@@ -31,7 +31,9 @@ test.describe('use my location', () => {
       await expect(page.locator('.map .me')).toHaveCount(1);
       await expect(page.locator('.map .mk.sel')).toHaveAttribute('data-spot', 'saoroque');
       /* Each card says how far the spot is, as legacy renderSpots did. */
-      for (const s of SPOTS) {
+      /* The top spot is the headline, not a card. */
+      const top = await page.locator('a.headline.go').getAttribute('data-spot');
+      for (const s of SPOTS.filter(x => x.id !== top)) {
         const dk = km({ lat: HERE.latitude, lon: HERE.longitude }, s).toFixed(1);
         await expect(page.locator(`.cards .card[data-spot="${s.id}"] .nm`)).toHaveText(`${s.name} · ${dk} km`);
       }

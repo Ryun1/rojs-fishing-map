@@ -13,6 +13,8 @@
   import Week from './screens/Week.svelte';
   import { app } from './store.svelte';
 
+  const panelTab = $derived(tabOf(route));
+
   $effect(() => { if (app.loadMsg) announce(app.loadMsg); });
 </script>
 
@@ -24,7 +26,9 @@
 <!-- The spot screen shows the warnings at the top of its own content. -->
 {#if route.name !== 'spot'}<Warnings />{/if}
 <main>
-  <div id="panel" role="tabpanel" aria-labelledby="tab-{tabOf(route)}" tabindex="-1">
+  <div id="panel" role="tabpanel" tabindex="-1"
+    aria-labelledby={panelTab ? 'tab-' + panelTab : undefined}
+    aria-label={panelTab ? undefined : route.name === 'about' ? 'About' : 'This week'}>
     {#if route.name === 'spot'}
       <Spot />
     {:else if route.name === 'fish' && route.id}

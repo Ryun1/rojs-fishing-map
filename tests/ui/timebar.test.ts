@@ -2,8 +2,8 @@ import { expect, test } from 'vitest';
 import { SPOTS } from '../../src/engine/data';
 import type { WeekDay } from '../../src/engine/forecast';
 import { sunTimes } from '../../src/engine/sky';
-import { hmLocal, whenAt, whenLocal } from '../../src/engine/time';
-import { cellIndex, dayLabel, dayParts, halfHours, keyStep, sameTimeOn, touchIntent, sunStart, valueText, weekDates } from '../../src/ui/timebar';
+import { hm, hmLocal, whenAt, whenLocal } from '../../src/engine/time';
+import { cellIndex, dayLabel, dayParts, halfHours, keyStep, sameTimeOn, touchIntent, spokenAt, stripSpot, sunStart, tomorrowDawn, valueText, weekDates } from '../../src/ui/timebar';
 
 const at = (date: string, time: string): number => whenLocal(date, time).utc;
 
@@ -77,4 +77,25 @@ test('touchIntent: sideways moves drag, vertical moves scroll, a still lift taps
   expect(touchIntent(7, 7, false)).toBe('drop');
   expect(touchIntent(2, 4, true)).toBe('commit');
   expect(touchIntent(0, 20, true)).toBe('drop');
+});
+
+test('tomorrowDawn starts the Dawn window on the next local day', () => {
+  const dawn25 = whenLocal('2026-11-25', hm(sunStart(2026, 11, 25, SPOTS[0], 'dawn'))).utc;
+  expect(tomorrowDawn(Date.UTC(2026, 10, 24, 14), SPOTS[0])).toBe(dawn25);
+  /* 00:30 UTC on 25 Nov is 23:30 on 24 Nov in the Azores: tomorrow is still the 25th. */
+  expect(tomorrowDawn(Date.UTC(2026, 10, 25, 0, 30), SPOTS[0])).toBe(dawn25);
+});
+
+test('stripSpot: the screen\'s spot, else the verdict\'s, else the best-ranked rated spot, else the chosen one', () => {
+  const ranked = [{ i: 4, level: 1 }, { i: 2, level: 2 }];
+  expect(stripSpot(3, 1, ranked, 0)).toBe(3);
+  expect(stripSpot(-1, 1, ranked, 0)).toBe(1);
+  expect(stripSpot(-1, undefined, ranked, 0)).toBe(4);
+  expect(stripSpot(-1, undefined, [{ i: 4, level: null }], 5)).toBe(5);
+  expect(stripSpot(-1, undefined, [], 5)).toBe(5);
+});
+
+test('spokenAt reads like the slider: no forecast without one', () => {
+  const ctx = { source: 'live' as const, live: null, manual: null, warnings: [], gps: null };
+  expect(spokenAt(at('2026-11-24', '07:30'), 0, ctx, null)).toBe('Tue 24 Nov 07:30, no forecast');
 });

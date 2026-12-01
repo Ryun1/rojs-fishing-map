@@ -44,7 +44,7 @@ test('under /rojs-fishing-map/: loads, routes, loads images and fonts, registers
   await context.setOffline(true);
   await page.goto('./');
   await expect(firstBadge(page)).toHaveText(RATED);
-  await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
+  await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length - 1);
   expect(failed).toEqual([]);
 });
 

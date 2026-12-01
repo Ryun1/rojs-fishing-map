@@ -23,3 +23,9 @@ test('a spot belongs to the Forecast tab', () => {
   expect(tabOf({ name: 'spot', id: 'madalena' })).toBe('home');
   expect(tabOf({ name: 'fish', id: 'sargo' })).toBe('fish');
 });
+
+test('Week and About belong to no tab', () => {
+  expect(tabOf({ name: 'home' })).toBe('home');
+  expect(tabOf({ name: 'week' })).toBeNull();
+  expect(tabOf({ name: 'about' })).toBeNull();
+});

@@ -1,6 +1,7 @@
-<!-- When to fish: the day strip, the scrubber over the chosen day, and Now, Dawn, Dusk and the window popover.
-     On Home (no spotId) the strip follows the spot the verdict names (`follow`), else the best spot for the window, and the
-     day bars the best spot per part of the day; with a spotId (the Spot screen) both are for that spot. -->
+<!-- Any other time (opened by TimePresets' "Other time…"): the day strip, the scrubber over the chosen day and the window
+     popover; on Home also the moon phase. On Home (no spotId) the strip follows the spot the headline names (`follow`),
+     else the best spot for the window, and the day bars the best spot per part of the day; with a spotId (the Spot
+     screen) both are for that spot. -->
 <script lang="ts">
   import { SPOTS } from '../../engine/data';
   import { dayTimeline } from '../../engine/forecast';
@@ -8,27 +9,21 @@
   import { hm, whenLocal } from '../../engine/time';
   import { tick } from 'svelte';
   import { announce } from '../a11y';
-  import { app, setNow, setPrefs, setWhen } from '../store.svelte';
-  import { cellIndex, dayParts, HALF, monthShort, sameTimeOn, sunStart, valueText, weekDates, windowText, weekday, type DayChip } from '../timebar';
+  import { app, setWhen } from '../store.svelte';
+  import { cellIndex, dayParts, HALF, monthShort, sameTimeOn, stripSpot, valueText, weekDates, weekday, type DayChip } from '../timebar';
   import { moonInfo, sunTimes } from '../../engine/sky';
   import DayStrip from './DayStrip.svelte';
   import Scrubber from './Scrubber.svelte';
   import WindowPopover from './WindowPopover.svelte';
 
-  /* `split` (Home): the readout and the window popover are left out, for the page to show in a compact sticky row (TimeRow). */
-  /* `follow` (Home): the spot the verdict names, so the strip under it never shows a different spot (the verdict rates
-     right now, the ranking the whole window, so their first spots can differ). */
-  let { spotId, split = false, follow }: { spotId?: string; split?: boolean; follow?: number } = $props();
+  /* `follow` (Home): the spot the headline names (the top of the window ranking), so the strip never shows a different
+     spot from the answer above it. */
+  let { spotId, follow }: { spotId?: string; follow?: number } = $props();
 
   const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
   /* The verdict's spot; else the best-ranked spot for the window, when any spot has a forecast for it; else the chosen spot. */
-  const best = $derived.by(() => {
-    if (fixed >= 0) return fixed;
-    if (follow !== undefined) return follow;
-    const top = app.ranked[0];
-    return top && top.level !== null ? top.i : chosen;
-  });
+  const best = $derived(stripSpot(fixed, follow, app.ranked, chosen));
   const spot = $derived(SPOTS[best]);
   /* Home: say which spot the strip shows (or that nothing is rated). */
   const stripAt = $derived.by(() => {
@@ -58,8 +53,7 @@
     parts: dayParts(app.week, x.date, fixed >= 0 ? fixed : undefined),
   })));
 
-  const readout = $derived(windowText(app.when, app.len));
-  /* Home shows the moon phase for the chosen day under the buttons (legacy #sunline; planning only, it rates nothing).
+  /* Home shows the moon phase for the chosen day under the strip (legacy #sunline; planning only, it rates nothing).
      The spot screen has it in its Light tile instead. */
   const moon = $derived(moonInfo(y, m, d));
 
@@ -69,7 +63,7 @@
     return valueText(app.when, k >= 0 ? cells[k].level : null, spot.name);
   });
 
-  /* Buttons that move the time say where it went; the slider's own keys and drags are read by its aria-valuetext. */
+  /* Day chips say where the time went; the slider's own keys and drags are read by its aria-valuetext. */
   async function said(): Promise<void> {
     await tick();
     announce(spoken);
@@ -80,22 +74,9 @@
     setWhen(sameTimeOn(py, pm, pd, app.when));
     void said();
   }
-
-  function now(): void {
-    setNow();
-    void said();
-  }
-
-  /* Legacy setTimeFor: the sun at the phone's position, else the chosen spot; a 3 h window. */
-  function sunAt(which: 'dawn' | 'dusk'): void {
-    const mins = sunStart(y, m, d, SPOTS[chosen], which);
-    setPrefs({ len: 3 });
-    setWhen(whenLocal(date, hm(mins)).utc);
-    void said();
-  }
 </script>
 
-<section class="timebar" class:split aria-label="When">
+<section class="timebar" aria-label="When">
   <DayStrip {days} selected={date} onpick={pickDay} />
   <div class="scrubwrap">
     {#if fixed < 0}
@@ -105,18 +86,8 @@
     <Scrubber {cells} value={app.when} len={app.len} spotName={spot.name} {tide} {sun} nowMs={app.now} onchange={u => setWhen(u)} />
     <div class="axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
   </div>
-  <div class="row">
-    {#if !split}<p class="readout">{readout}</p>{/if}
-    <div class="quick">
-      {#if !app.followNow}
-        <button type="button" class="pill" onclick={now}>Now</button>
-      {/if}
-      <button type="button" class="pill" onclick={() => sunAt('dawn')}>Dawn</button>
-      <button type="button" class="pill" onclick={() => sunAt('dusk')}>Dusk</button>
-      {#if !split}<WindowPopover />{/if}
-    </div>
-  </div>
-  {#if split}<p class="moon">{moon}</p>{/if}
+  <div class="row"><WindowPopover /></div>
+  {#if fixed < 0}<p class="moon">{moon}</p>{/if}
 </section>
 
 <style>
@@ -124,7 +95,6 @@
     position: relative; display: flex; flex-direction: column; gap: 10px; padding: 6px 16px 14px;
     background: var(--surface); border-bottom: 1px solid var(--line);
   }
-  .timebar.split { padding-bottom: 8px; border-bottom: 0; }
   .scrubwrap { position: relative; }
   .strip-at {
     position: absolute; top: 3px; right: 4px; z-index: 1; padding: 0 5px; border-radius: 4px; pointer-events: none;
@@ -135,11 +105,9 @@
     display: flex; justify-content: space-between; margin-top: 4px;
     font-family: var(--font-data); font-size: 11px; color: var(--muted);
   }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .readout { margin: 0; font-family: var(--font-data); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .row { display: flex; justify-content: flex-end; }
   .moon {
     margin: -4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     font-size: 12px; color: var(--muted);
   }
-  .quick { display: flex; gap: 8px 6px; min-width: 0; max-width: 100%; flex-wrap: wrap; }
 </style>

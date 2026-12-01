@@ -1,70 +1,46 @@
-<!-- The answer first: the engine's summary (legacy renderSummary, the same words from summaryParts), with the "your own
-     conditions" banner above it. The IPMA warnings are app-wide (Warnings, in App and on the spot screen).
-     Inside .sum, sibling tags touch on purpose: the text must join exactly as the legacy markup did. -->
+<!-- The engine's summary when Home has no forecast to answer from (legacy renderSummary's 'none' case, the same words
+     from summaryParts): no forecast or loading, the tide and the fish in season at the chosen spot, and Retry and
+     "Enter conditions by hand". With a forecast the Headline answers instead. The IPMA warnings are app-wide (Warnings,
+     in App and on the spot screen). Inside .sum, sibling tags touch on purpose: the text must join exactly as the legacy
+     markup did. -->
 <script lang="ts">
   import type { Summary } from '../../engine/forecast';
   import { summaryParts, type SummaryTextOpts } from '../../engine/text';
   import type { When } from '../../engine/types';
-  import Badge from './Badge.svelte';
 
-  let { s, when, opts, manual, hasLive, onshow, onretry, onmanual, onforecast }: {
+  let { s, when, opts, onretry, onmanual }: {
     s: Summary;
     when: When;
     opts: SummaryTextOpts;
-    /** Typed values are in use. */
-    manual: boolean;
-    /** A forecast is loaded (the manual banner's button then goes back to it). */
-    hasLive: boolean;
-    onshow: (id: string) => void;
     onretry: () => void;
     onmanual: () => void;
-    onforecast: () => void;
   } = $props();
 
   const p = $derived(summaryParts(s, when, opts));
-  /* The 'none' parts: an optional message before "Tide at …", then two key/value pairs, then the buttons. */
-  const tideAt = $derived(s.kind === 'none' ? p.findIndex(x => x.startsWith('Tide at ')) : -1);
-  const tone = $derived(s.kind === 'best' ? 'ok' : s.kind === 'unsafe' ? 'bad' : 'none');
+  /* An optional message before "Tide at …", then two key/value pairs, then the buttons. */
+  const tideAt = $derived(p.findIndex(x => x.startsWith('Tide at ')));
 </script>
 
-{#if manual}
-  <div class="note-box manual">
-    <p><strong>Using your own conditions.</strong> Every spot is rated from the values you entered by hand.</p>
-    <button type="button" class="ghost" onclick={onforecast}>{hasLive ? 'Use the forecast again' : 'Load the forecast'}</button>
-  </div>
-{/if}
-
-<section class="verdict {tone}" aria-labelledby="h-verdict">
-  <div class="sum">
-    {#if s.kind === 'best'}
-      <p class="eyebrow">{p[0]}</p><h3 id="h-verdict">{p[1]}<Badge level={s.level} /></h3><p class="msg">{p[3]}</p><ul
-        ><li><span class="k">{p[4]}</span>{p[5]}<b>{p[6]}</b>{p[7]}</li><li><span class="k">{p[8]}</span>{p[9]}</li>{#if s.chosen}<li
-        ><span class="k">{p[10]}</span>{p[11]}</li>{/if}</ul>{#if !s.isChosen}<div class="actions"
-        ><button type="button" class="ghost" onclick={() => onshow(s.spot.id)}>{p[p.length - 1]}</button></div>{/if}
-    {:else if s.kind === 'unsafe'}
-      <p class="eyebrow">{p[0]}</p><h3 id="h-verdict">{p[1]}</h3><p>{p[2]}</p><p class="msg">{p[3]}</p>
-    {:else}
+{#if s.kind === 'none'}
+  <section class="verdict" aria-labelledby="h-verdict">
+    <div class="sum">
       <p class="eyebrow">{p[0]}</p><h3 id="h-verdict">{p[1]}</h3>{#if tideAt === 3}<p class="msg">{p[2]}</p>{/if}<ul
         ><li><span class="k">{p[tideAt]}</span>{p[tideAt + 1]}</li><li><span class="k">{p[tideAt + 2]}</span>{p[tideAt + 3]}</li></ul
       >{#if p.length > tideAt + 4}<div class="actions"
         >{#each p.slice(tideAt + 4) as b (b)}<button type="button" class="ghost"
           onclick={b === 'Try the forecast again' ? onretry : onmanual}>{b}</button>{/each}</div>{/if}
-    {/if}
-  </div>
-</section>
+    </div>
+  </section>
+{/if}
 
 <style>
   .verdict {
     padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
-    box-shadow: inset 4px 0 0 var(--accent);
+    box-shadow: inset 4px 0 0 var(--muted);
   }
-  .verdict.bad { box-shadow: inset 4px 0 0 var(--bad); }
-  .verdict.none { box-shadow: inset 4px 0 0 var(--muted); }
   .sum { display: flex; flex-direction: column; gap: 8px; }
   .eyebrow { margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 32px; line-height: 1; overflow-wrap: anywhere; }
-  .none h3, .bad h3 { font-size: 30px; line-height: 1.05; }
-  h3 :global(.badge) { font-size: 14px; padding: 2px 12px; }
+  h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 30px; line-height: 1.05; overflow-wrap: anywhere; }
   p { margin: 0; }
   .msg { color: var(--muted); }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -74,9 +50,4 @@
     min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--accent); background: transparent;
     color: var(--accent); font: 600 14px var(--font-body); cursor: pointer;
   }
-  .note-box {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); font-size: 14px;
-  }
-  .note-box p { flex: 1 1 200px; }
 </style>

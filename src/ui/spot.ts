@@ -1,12 +1,14 @@
 /* Words for the spot screen that the engine's text builders don't cover: the conditions (legacy detailHtml), the not-rated
    line, the limits, the source line, the fish note (renderRank) and the score breakdown's footnote (factorsHtml). Same
    strings as legacy; the condition lines are split into a tile's value and the rest. */
-import { limitsFor, type Cond, type Live } from '../engine/conditions';
+import { limitsFor, type Cond, type CondCtx, type Live } from '../engine/conditions';
+import { spotWindow } from '../engine/forecast';
 import { bft, compass16 } from '../engine/geo';
 import { anomText, ctxFor, signed, type Score, type Unscored } from '../engine/species';
 import { moonInfo } from '../engine/sky';
 import { tideText } from '../engine/text';
-import { fmtWhen, hm, MONTHS, whenAt } from '../engine/time';
+import { fmtWhen, hm, localMidnight, MONTHS, whenAt } from '../engine/time';
+import { bestText, bestTimeFor, cellsUntil, fishableIn } from './home';
 import type { Spot, TideState, When } from '../engine/types';
 import type { RatedCond } from '../engine/conditions';
 
@@ -92,16 +94,6 @@ export function fishNote(spot: Spot, c: Cond): { unsafe: boolean; text: string }
   return null;
 }
 
-/** The day timeline's closing note. The engine's text (legacy renderBest) is kept for the goldens; on this screen the
-    bars always show a fish (the top one here at the chosen time when none is picked), so with no pick the note says
-    how to choose another one. A picked fish's bars leave out how often it is caught from the shore, so the note says
-    why they can read higher than its row in the list. */
-export function dayNote(engineNote: string, fishName: string, picked: boolean): string {
-  const s = 'The bars show the ' + fishName + ' score.';
-  if (picked) return engineNote.replace(s, s + ' They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above.');
-  return engineNote.replace(s, s + ' Pick another fish from the time button above.');
-}
-
 /** The sentence under a score's breakdown (legacy factorsHtml). */
 export function breakdownNote(r: Score | Unscored, month: number): string {
   if (!r.f) return 'Without a forecast only how often it is caught from the shore and the season count, for ' + MONTHS[month - 1] + '.';
@@ -109,4 +101,22 @@ export function breakdownNote(r: Score | Unscored, month: number): string {
   return 'The score is these multiplied together, so one weak part pulls it down. ' +
     'Conditions: sea ' + anomText(s.anom) + ' (' + pts('temp') + ', estimated); swell ' + pts('wave') + ' and tide ' + pts('tide') + ' (angler lore).' +
     (s.capped ? ' Capped at 15 because the spot is Unsafe.' : '');
+}
+
+/** The line under the spot's name, with the window's level for its badge (the level Home ranks the spot by, so the two
+    match): "Fishable · best 06:00–09:00" (or "Poor · …" when the window is Poor) by the Home headline's rules, its day
+    word relative to today (`nowMs`); when Unsafe, when it is fishable later today ("Unsafe · fishable from 15:00") or
+    "Unsafe for the rest of the day", with `why` the window's worst reason (as Home's unsafe card gives it); "No
+    forecast for this time" with none. */
+export function spotAnswer(spot: Spot, i: number, when: When, len: number, ctx: CondCtx, tideOverride: TideState | null, nowMs: number): { level: number | null; line: string; why: string | null } {
+  const win = spotWindow(spot, i, when.utc, len, '', ctx, tideOverride), level = win.level;
+  if (level === null) return { level, line: 'No forecast for this time', why: null };
+  if (level === 3) {
+    /* To the end of the day, or of the window when it runs past midnight. */
+    const to = Math.max(when.utc + len * 3600000, localMidnight(when.y, when.month, when.d + 1));
+    const f = fishableIn(cellsUntil(spot, i, when.utc, to, ctx, tideOverride), when.utc, to);
+    return { level, line: f ? 'Unsafe · ' + f : 'Unsafe for the rest of the day', why: win.worstWhy };
+  }
+  const best = bestTimeFor(spot, i, when, ctx, tideOverride), word = level === 2 ? 'Poor' : 'Fishable';
+  return { level, line: best ? word + ' · ' + bestText(level, best, nowMs) : word, why: null };
 }
