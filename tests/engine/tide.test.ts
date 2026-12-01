@@ -10,8 +10,6 @@ test('tide matches the golden clock-change captures', () => {
   const keys = Object.keys(tideGolden);
   expect(keys.length).toBe(2 * SPOTS.length);
   for (const key of keys) {
-    const id = key.split('|')[1];
-    const spot = SPOTS.find((s) => s.id === id)!;
     const { tideLag, rows } = tideGolden[key];
     expect(rows.length).toBe(48);
     for (const r of rows) {
