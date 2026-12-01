@@ -3,7 +3,7 @@ import golden from '../golden/score.json';
 import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, RatedCond } from '../../src/engine/conditions';
-import { factorRows, labelOf, peakText, rankAt, scoreFor, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
+import { factorRows, labelOf, peakText, rankAt, scoreFor, seasonAt, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
 import type { Score, ScoreInput } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import type { Species, Spot } from '../../src/engine/types';
@@ -223,4 +223,28 @@ test('no forecast: rel is the season alone', () => {
   const when = whenAt(Date.UTC(2026, 6, 15, 10));
   const c = spotCond(SPOTS[0], 0, when, { source: 'live', live: null, manual: null, warnings: [], gps: null });
   rankAt(SPOTS[0], c, when).forEach((x) => expect(x.r.rel, x.sp.id).toBe(Math.round(100 * x.sp.season[6])));
+});
+
+test('seasonAt: anchored on the 15th, interpolated between months, continuous over the year end', () => {
+  for (const sp of SPECIES) {
+    for (let m = 1; m <= 12; m++) expect(seasonAt(sp, 2026, m, 15), sp.id + m).toBe(sp.season[m - 1]);
+    expect(Math.abs(seasonAt(sp, 2026, 12, 31) - seasonAt(sp, 2027, 1, 1)), sp.id).toBeLessThan(0.02);
+  }
+  const aj = S('amberjack');
+  expect(Math.abs(seasonAt(aj, 2026, 6, 30) - (aj.season[5] + aj.season[6]) / 2)).toBeLessThan(0.03);
+  expect(seasonAt(aj, 2024, 2, 29)).toBeGreaterThan(0);
+});
+
+test('ctxFor sets y and day from when, and scoreFor uses the dated season', () => {
+  const when = whenAt(Date.UTC(2026, 10, 24, 10));
+  const c = spotCond(SPOTS[0], 0, when, { source: 'live', live: null, manual: null, warnings: [], gps: null });
+  expect(c.rating).toBeNull();
+  const k = ctxFor(when, { ...c, raw: { sst: 18 }, eff: 0.8, phase: 'day', rating: { level: 0 }, sun: { rise: 7, set: 17 }, tide: null } as unknown as RatedCond);
+  expect(k.y).toBe(when.y);
+  expect(k.day).toBe(when.d);
+  const sp = S('amberjack');
+  const dated = scoreFor(sp, P('ponta'), { ...k, month: 11, day: 30 });
+  const monthly = scoreFor(sp, P('ponta'), { ...k, month: 11, day: undefined });
+  expect(dated.f!.season).toBeCloseTo(seasonAt(sp, when.y, 11, 30), 10);
+  expect(monthly.f!.season).toBe(sp.season[10]);
 });

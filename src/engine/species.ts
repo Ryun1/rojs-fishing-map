@@ -5,9 +5,26 @@ import { MONTHS } from './time';
 import type { Phase, Species, Spot, TideState, When } from './types';
 
 /** What the species score needs to know about one spot at one moment. */
-export type ScoreCtx = { month: number; anom: number | null; eff: number; phase: Phase; moving: boolean; danger: boolean; sun: { rise: number; set: number } };
+export type ScoreCtx = { y: number; day: number; month: number; anom: number | null; eff: number; phase: Phase; moving: boolean; danger: boolean; sun: { rise: number; set: number } };
 /** ScoreCtx as the scorer reads it (sun is not used). */
-export type ScoreInput = Omit<ScoreCtx, 'sun'> & { sun?: ScoreCtx['sun'] };
+export type ScoreInput = Omit<ScoreCtx, 'sun' | 'y' | 'day'> & { sun?: ScoreCtx['sun']; y?: number; day?: number };
+
+function daysIn(y: number, month: number): number {
+  return new Date(Date.UTC(y, month, 0)).getUTCDate();
+}
+
+/** Season factor on a date: the monthly values sit on the 15th of each month and are interpolated linearly between (December wraps to January). */
+export function seasonAt(sp: Species, y: number, month: number, d: number): number {
+  const m = month - 1;
+  if (d >= 15) {
+    const f = (d - 15) / daysIn(y, month);
+    return sp.season[m] + (sp.season[(m + 1) % 12] - sp.season[m]) * f;
+  }
+  const py = month === 1 ? y - 1 : y, pm = month === 1 ? 12 : month - 1;
+  const n = daysIn(py, pm);
+  const f = (d - 15 + n) / n;
+  return sp.season[(m + 11) % 12] + (sp.season[m] - sp.season[(m + 11) % 12]) * f;
+}
 
 export type Fit = { depth: number; kind: number };
 export type Adj = { temp: number; wave: number; tide: number };
@@ -50,7 +67,7 @@ export function scoreFor(sp: Species, spot: Spot, c: ScoreInput): Score {
   };
   const f: Factors = {
     base: sp.base,
-    season: sp.season[c.month - 1],
+    season: c.day == null ? sp.season[c.month - 1] : seasonAt(sp, c.y ?? 2001, c.month, c.day),
     time: sp.time[c.phase],
     habitat: fit.depth * fit.kind,
     cond: 1 + adj.temp + adj.wave + adj.tide
@@ -121,6 +138,8 @@ export function ctxFor(when: When, cc: RatedCond, tideOverride?: TideState | nul
   const tideState: TideState = tideOverride ? tideOverride : cc.tide ? cc.tide.state : 'rising';
   const sst = cc.raw.sst;
   return {
+    y: when.y,
+    day: when.d,
     month: when.month,
     anom: sst == null || Number.isNaN(sst) ? null : Math.round((sst - sstNormal(when.y, when.month, when.d)) * 10) / 10,
     eff: cc.eff,
@@ -134,7 +153,10 @@ export function ctxFor(when: When, cc: RatedCond, tideOverride?: TideState | nul
 /** Species ranked at one spot and moment; with no forecast, by season alone (f is then null). */
 export function rankAt(spot: Spot, c: Cond, when: When, tideOverride?: TideState | null): { sp: Species; r: Score | Unscored }[] {
   if (!c.rating) {
-    return SPECIES.map((sp) => ({ sp, r: { score: Math.round(sp.base * sp.season[when.month - 1] * 100), rel: Math.round(100 * sp.season[when.month - 1]), why: '', f: null } as Score | Unscored }))
+    return SPECIES.map((sp) => {
+      const se = seasonAt(sp, when.y, when.month, when.d);
+      return { sp, r: { score: Math.round(sp.base * se * 100), rel: Math.round(100 * se), why: '', f: null } as Score | Unscored };
+    })
       .sort((a, b) => b.r.score - a.r.score || a.sp.name.localeCompare(b.sp.name));
   }
   const cx = ctxFor(when, c as RatedCond, tideOverride);
