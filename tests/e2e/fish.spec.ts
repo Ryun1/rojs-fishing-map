@@ -133,7 +133,7 @@ test.describe('fish', () => {
       const [y, m, dd] = fd.date.split('-').map(Number);
       const row = days(page).nth(k);
       await expect(row.locator('.day')).toHaveText(dayLabel({ y, m, d: dd }));
-      if (!fd.best) { await expect(row).toContainText('Not fishable'); continue; }
+      if (!fd.best) { await expect(row).toContainText('No Good or Fair spot'); continue; }
       await expect(row.locator('.spotname')).toHaveText(fd.best.spot.name);
       await expect(row.locator('.time')).toHaveText(hmLocal(fd.best.utc));
       await expect(row.locator('.num')).toHaveText(String(fd.best.score));
@@ -141,10 +141,10 @@ test.describe('fish', () => {
     }
   });
 
-  test('a day with nothing fishable says "Not fishable"', async ({ page }) => {
+  test('a day with no Good or Fair spot says "No Good or Fair spot"', async ({ page }) => {
     await open(page, 'rough', '#/fish/sargo');
     await expect(days(page)).toHaveCount(7);
-    await expect(days(page)).toHaveText(Array(7).fill(/Not fishable$/));
+    await expect(days(page)).toHaveText(Array(7).fill(/No Good or Fair spot$/));
     await expect(page.locator('.fishdetail .week button')).toHaveCount(0);
   });
 
@@ -154,7 +154,7 @@ test.describe('fish', () => {
     await expect(days(page)).toHaveCount(7);
     for (const k of [0, 1, 2]) await expect(days(page).nth(k).getByRole('button')).toHaveCount(1);
     for (const k of [3, 4, 5, 6]) await expect(days(page).nth(k)).toHaveText(/No forecast$/);
-    await expect(page.locator('.fishdetail .week')).not.toContainText('Not fishable');
+    await expect(page.locator('.fishdetail .week')).not.toContainText('No Good or Fair spot');
   });
 
   test('today leaves out the half hours that are over', async ({ page }) => {

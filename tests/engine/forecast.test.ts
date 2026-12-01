@@ -290,6 +290,9 @@ test('fishWeek skips Poor spots', () => {
     expect(d.best.level).toBeLessThan(2);
   }));
   expect(seen).toBeGreaterThan(0);
+  const rough = fixtureLive('rough');
+  const days = fishWeek('sargo', live(rough.live, rough.warnings), NOW);
+  expect(days.some((d) => d.covered && d.best === null)).toBe(true);
 });
 
 test('fishWeek skips the half hours of today that are over, but counts the one in progress', () => {

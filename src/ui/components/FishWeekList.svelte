@@ -6,7 +6,7 @@
   import type { FishDay } from '../../engine/forecast';
   import { labelOf } from '../../engine/species';
   import { hmLocal } from '../../engine/time';
-  import { bestWeek, cachedWeek, weekKey } from '../fishview';
+  import { bestWeek, cachedWeek, NO_SPOT, weekKey } from '../fishview';
   import { go } from '../router.svelte';
   import { app, setWhen } from '../store.svelte';
   import { dayLabel } from '../timebar';
@@ -75,7 +75,7 @@
             {:else}
               <div class="row none">
                 <span class="day">{dayLabel(date(fd.date))}</span>
-                <span class="sr-only">{': '}</span><span class="where">{!fd.remaining ? 'No time left today' : fd.covered ? 'Not fishable' : 'No forecast'}</span>
+                <span class="sr-only">{': '}</span><span class="where">{!fd.remaining ? 'No time left today' : fd.covered ? NO_SPOT : 'No forecast'}</span>
               </div>
             {/if}
           </li>

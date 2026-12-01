@@ -243,7 +243,7 @@ export function bestPerFish(conds: Cond[], when: When, tideOverride?: TideState 
 /* ---------- Each fish's best week (new) ---------- */
 export type FishDay = {
   date: string;
-  /** True when the forecast covers any spot in any half hour of the day's 05:00 to 23:00 (even if every one is Unsafe). */
+  /** True when the forecast covers any spot in any half hour of the day's 05:00 to 23:00 (even if none is rated Good or Fair). */
   covered: boolean;
   /** False only for today once every one of its half hours from 05:00 to 23:00 is over. */
   remaining: boolean;
