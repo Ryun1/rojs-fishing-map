@@ -1,7 +1,7 @@
 /* Words and numbers for the home screen that the engine's text builders don't cover: the ranked heading and cards
    (legacy renderRanked), the warning banner and note (renderWarnBanner, renderWarnNote) and the map's wind and sea
    dials (drawMap). Same strings as legacy. */
-import { LEVELS, type Cond, type Live, type Warning } from '../engine/conditions';
+import { LEVELS, type Cond, type Live, type Warning, warnUtc } from '../engine/conditions';
 import type { RankedSpot } from '../engine/forecast';
 import { F } from '../engine/geo';
 import { DAYS, MONTHS, fmtWhen, hm, hmLocal, whenAt } from '../engine/time';
@@ -38,9 +38,9 @@ export function rankMsg(ranked: readonly RankedSpot[], hasLive: boolean): string
 export function warnBanner(active: readonly Warning[]): string | null {
   if (!active.length) return null;
   return active.map((x) => {
-    const e = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(x.endTime || '');
-    const end = e ? fmtWhen({ y: +e[1], month: +e[2], d: +e[3], t: +e[4] * 60 + +e[5], utc: 0, local: '' }) : x.endTime;
-    return (/Agita/.test(x.awarenessTypeName) ? 'sea state' : 'wind') + ' (' + x.awarenessLevelID + ') until ' + end;
+    const eu = warnUtc(x.endTime);
+    const until = Number.isNaN(eu) ? '' : ' until ' + fmtWhen(whenAt(eu));
+    return (/Agita/.test(x.awarenessTypeName) ? 'sea state' : /Trovoada/.test(x.awarenessTypeName) ? 'thunderstorm' : 'wind') + ' (' + x.awarenessLevelID + ')' + until;
   }).join('; ') + '.';
 }
 

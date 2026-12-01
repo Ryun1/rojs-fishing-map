@@ -113,19 +113,25 @@ export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | 
     sst: mv.sst, wind: bftKmh(mv.windF), windDir: mv.windDir, gust: bftKmh(Math.min(12, mv.windF + 1)) };
 }
 
-/* IPMA warning times are UTC. Source: api.ipma.pt says its data are "apresentadas em horas UTC" (the Azores legal
-   time is UTC-1 in winter, UTC in summer, so they are not local). Checked on 2026-12-01: warnings_www.json, last
-   modified 13:15 GMT, held start times of 12:45 to 12:57 for mainland and ACE/AOR areas alike, so the stamps are
-   not Azores time (that would put them in the future) and are the same clock for every area. */
-export function warnUtc(s: string): number {
-  return Date.parse(s + 'Z');
+/* IPMA warning times are taken as UTC. This is inferred, not documented for warnings: the general note on
+   api.ipma.pt says its data are "apresentadas em horas UTC" (that note is in the intro about forecasts; the warnings
+   section names no zone). The live feed agrees: on 2026-12-01 warnings_www.json, last modified 13:15 GMT, held
+   stamps of 12:46 to 12:57 for mainland and Azores areas alike, which rules out Azores time (it would be in the
+   future). Winter data cannot tell UTC from Lisbon time, so a summer check against ipma.pt is still open.
+   A string that already carries 'Z' or an offset is parsed as is. Returns NaN when unparseable or missing. */
+export function warnUtc(s: string | null | undefined): number {
+  if (!s) return NaN;
+  return Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(s) ? s : s + 'Z');
 }
 
+/* Fail safe: an unparseable start counts as already started, an unparseable end as not yet ended. */
 export function activeWarnings(warnings: Warning[] | null, when: When | null): Warning[] {
   if (!warnings || !when) return [];
-  return warnings.filter((w) =>
-    !!w.awarenessLevelID && w.awarenessLevelID !== 'green' && warnUtc(w.startTime) <= when.utc && when.utc < warnUtc(w.endTime) &&
-    /Agita|Vento|Trovoada/.test(w.awarenessTypeName));
+  return warnings.filter((w) => {
+    if (!w.awarenessLevelID || w.awarenessLevelID === 'green' || !/Agita|Vento|Trovoada/.test(w.awarenessTypeName)) return false;
+    const st = warnUtc(w.startTime), en = warnUtc(w.endTime);
+    return !(st > when.utc) && !(when.utc >= en);
+  });
 }
 
 /* Everything for one spot at one moment. Light and tide are always there; raw and rating are null when there is no forecast.

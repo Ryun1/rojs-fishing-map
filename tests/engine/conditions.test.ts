@@ -160,3 +160,20 @@ test('thunderstorm warning', () => {
   expect(y.why.join(' ')).toMatch(/thunderstorm/);
   expect(spotCond(SPOTS[0], 0, when, liveCtx({ warnings: orange })).rating!.level).toBe(3);
 });
+
+test('warning time forms and malformed warnings', () => {
+  const t = Date.UTC(2026, 10, 24, 10);
+  expect(warnUtc('2026-11-24T10:00')).toBe(t);
+  expect(warnUtc('2026-11-24T10:00:00')).toBe(t);
+  expect(warnUtc('2026-11-24T10:00:00Z')).toBe(t);
+  expect(warnUtc('2026-11-24T11:00:00+01:00')).toBe(t);
+  expect(warnUtc('')).toBeNaN();
+  const base = { ...WARN[0], startTime: '2026-11-24T09:00:00', endTime: '2026-11-24T11:00:00' };
+  const on = (w: object) => activeWarnings([{ ...base, ...w }], whenAt(t)).length;
+  expect(on({ startTime: '2026-11-24T09:00:00Z', endTime: '2026-11-24T12:00:00+01:00' })).toBe(1);
+  expect(on({ endTime: '2026-11-24T10:00:00Z' })).toBe(0);
+  expect(on({ endTime: undefined })).toBe(1);
+  expect(on({ endTime: '' })).toBe(1);
+  expect(on({ startTime: undefined })).toBe(1);
+  expect(on({ startTime: 'garbage' })).toBe(1);
+});

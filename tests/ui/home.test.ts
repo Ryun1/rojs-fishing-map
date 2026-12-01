@@ -47,7 +47,7 @@ test('rank message only when no spot has a forecast for the window', () => {
 test('warning banner (legacy renderWarnBanner)', () => {
   const w: Warning[] = [{ awarenessLevelID: 'yellow', awarenessTypeName: 'Agitação Marítima', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: '2026-11-26T00:00:00' },
     { awarenessLevelID: 'orange', awarenessTypeName: 'Vento', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: 'soon' }];
-  expect(warnBanner(w)).toBe('sea state (yellow) until Thu 26 Nov, 00:00; wind (orange) until soon.');
+  expect(warnBanner(w)).toBe('sea state (yellow) until Wed 25 Nov, 23:00; wind (orange).');
   expect(warnBanner([])).toBeNull();
 });
 
