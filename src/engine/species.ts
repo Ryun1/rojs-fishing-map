@@ -12,9 +12,11 @@ export type ScoreInput = Omit<ScoreCtx, 'sun'> & { sun?: ScoreCtx['sun'] };
 export type Fit = { depth: number; kind: number };
 export type Adj = { temp: number; wave: number; tide: number };
 export type Factors = { base: number; season: number; time: number; habitat: number; cond: number };
-export type Score = { score: number; why: string; f: Factors; fit: Fit; adj: Adj; anom: number | null; capped: boolean };
+/** score: the whole product, to compare fish with each other. rel: the same without `base`, for when one fish is picked
+    (how good the time and place are for that fish). Both are capped at 15 when the spot is Unsafe. */
+export type Score = { score: number; rel: number; why: string; f: Factors; fit: Fit; adj: Adj; anom: number | null; capped: boolean };
 /** A season-only score, used when there is no forecast. */
-export type Unscored = { score: number; why: string; f: null };
+export type Unscored = { score: number; rel: number; why: string; f: null };
 export type FactorRow = { key: string; label: string; value: number; evidence: string };
 
 const band = (x: number, lo: number, hi: number, soft: number): number => {
@@ -54,8 +56,9 @@ export function scoreFor(sp: Species, spot: Spot, c: ScoreInput): Score {
     cond: 1 + adj.temp + adj.wave + adj.tide
   };
   let score = clamp(Math.round(100 * f.base * f.season * f.time * f.habitat * f.cond), 0, 100);
-  if (c.danger) score = Math.min(score, 15);
-  return { score, why: whyOf(sp, spot, c, f, fit, adj), f, fit, adj, anom: a == null ? null : a, capped: !!c.danger };
+  let rel = clamp(Math.round(100 * f.season * f.time * f.habitat * f.cond), 0, 100);
+  if (c.danger) { score = Math.min(score, 15); rel = Math.min(rel, 15); }
+  return { score, rel, why: whyOf(sp, spot, c, f, fit, adj), f, fit, adj, anom: a == null ? null : a, capped: !!c.danger };
 }
 
 type PartKey = 'season' | 'time' | 'habitat' | 'base' | 'cond';
@@ -131,7 +134,7 @@ export function ctxFor(when: When, cc: RatedCond, tideOverride?: TideState | nul
 /** Species ranked at one spot and moment; with no forecast, by season alone (f is then null). */
 export function rankAt(spot: Spot, c: Cond, when: When, tideOverride?: TideState | null): { sp: Species; r: Score | Unscored }[] {
   if (!c.rating) {
-    return SPECIES.map((sp) => ({ sp, r: { score: Math.round(sp.base * sp.season[when.month - 1] * 100), why: '', f: null } as Score | Unscored }))
+    return SPECIES.map((sp) => ({ sp, r: { score: Math.round(sp.base * sp.season[when.month - 1] * 100), rel: Math.round(100 * sp.season[when.month - 1]), why: '', f: null } as Score | Unscored }))
       .sort((a, b) => b.r.score - a.r.score || a.sp.name.localeCompare(b.sp.name));
   }
   const cx = ctxFor(when, c as RatedCond, tideOverride);

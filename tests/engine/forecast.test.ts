@@ -383,3 +383,53 @@ test('leadConf boundaries and weekData conf', () => {
   expect(days.map((d) => d.conf)).toEqual([0, 0, 1, 1, 2, 2, 2]);
   expect(weekData(live(weekLive(), [], 'manual'), NOW).every((d) => d.conf === 0)).toBe(true);
 });
+
+/* ---------- Task 9: one chosen fish is scored without its 'caught from the shore' part ---------- */
+const HARB = SPOTS.findIndex((s) => s.type === 'harbour');
+const relOf = (id: string, i: number, u: number, ctx: CondCtx): number => {
+  const w = whenAt(u);
+  return scoreFor(SPECIES.find((x) => x.id === id)!, SPOTS[i], ctxFor(w, spotCond(SPOTS[i], i, w, ctx) as RatedCond)).rel;
+};
+test('rare fish get windows', () => {
+  /* Bogue peaks in November; the calm fixture is 24 November. */
+  const tl = dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', live(calmLive()));
+  expect(fishWindows(tl, 'bogue')!.top.length).toBeGreaterThan(0);
+  ['scorpionfish', 'grouper', 'lizardfish'].forEach((id) => {
+    const best = SPOTS.map((s, i) => fishWindows(dayTimeline(s, i, 2026, 11, 24, id, live(calmLive())), id)!)
+      .some((f) => f.top.length > 0 || (f.flat && f.flat.hi >= 55));
+    expect(best, id).toBe(true);
+  });
+});
+test('timeline cells carry rel for the picked fish', () => {
+  const ctx = live(calmLive());
+  dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', ctx).forEach((c) => expect(c.score).toBe(relOf('bogue', HARB, c.utc, ctx)));
+});
+test('spot window with a fish uses rel, without one uses score', () => {
+  const ctx = live(calmLive());
+  const one = rankSpots(T12, 3, 'bogue', ctx).find((x) => x.i === HARB)!;
+  expect(one.score).toBe(Math.max(...[0, 1, 2, 3, 4, 5].map((k) => relOf('bogue', HARB, T12 + k * 1800000, ctx))));
+  const all = rankSpots(T12, 3, '', ctx).find((x) => x.i === HARB)!;
+  const w = whenAt(all.at!);
+  expect(all.score).toBe(scoreFor(all.sp!, SPOTS[HARB], ctxFor(w, spotCond(SPOTS[HARB], HARB, w, ctx) as RatedCond)).score);
+});
+test('fishWeek uses rel', () => {
+  const ctx = live(weekLive()), day = fishWeek('bogue', ctx, NOW)[1];
+  expect(day.best!.score).toBe(relOf('bogue', SPOTS.indexOf(day.best!.spot), day.best!.utc, ctx));
+  expect(day.best!.score).toBeGreaterThanOrEqual(70);
+});
+test('summary with a picked fish reports rel; without, the top fish by score', () => {
+  const ctx = live(calmLive()), when = whenLocal('2026-11-24', '12:00'), conds = SPOTS.map((s, i) => spotCond(s, i, when, ctx));
+  const sm = summary(when, conds, ctx, { followNow: false, fish: 'bogue', spot: 0 });
+  if (sm.kind !== 'best') throw new Error('expected best');
+  expect(sm.top.score).toBe(relOf('bogue', sm.i, when.utc, ctx));
+  const sm0 = summary(when, conds, ctx, { followNow: false, fish: '', spot: 0 });
+  if (sm0.kind !== 'best') throw new Error('expected best');
+  expect(sm0.top.score).toBe(scoreFor(sm0.top.sp, sm0.spot, ctxFor(when, conds[sm0.i] as RatedCond)).score);
+});
+test('bestPerFish keeps score', () => {
+  const ctx = live(calmLive()), when = whenLocal('2026-11-24', '12:00'), conds = SPOTS.map((s, i) => spotCond(s, i, when, ctx));
+  bestPerFish(conds, when).forEach((b) => {
+    if (b.i === null) return;
+    expect(b.score, b.sp.id).toBe(scoreFor(b.sp, SPOTS[b.i], ctxFor(when, conds[b.i] as RatedCond)).score);
+  });
+});

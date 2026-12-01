@@ -195,3 +195,32 @@ test('a fish with no landings curve says its season is estimated', () => {
   expect(scoreFor(lowLiz, P('ponta'), cx({ month: 11, phase: 'day' })).why).toBe('Out of its usual season in November (estimated).');
   expect(scoreFor({ ...S('bonito'), season: Array(12).fill(0.1) }, P('ponta'), cx({ month: 11, phase: 'day' })).why).toBe('Out of its usual season in November (measured).');
 });
+
+/* Task 9: the score without the 'caught from the shore' part, for one chosen fish. */
+test('rel ignores base', () => {
+  SPECIES.forEach((sp) => {
+    /* A made-up spot that suits the fish fully: its best kind, and deep water close in only if it wants it. */
+    const type = (Object.keys(sp.kind) as ('rock' | 'harbour')[]).sort((a, b) => sp.kind[b] - sp.kind[a])[0];
+    const spot: Spot = { ...SPOTS[0], type, d: sp.deep > 0 ? [100, 200, 400] : [1000, 2000, 3000] } as Spot;
+    const month = sp.season.indexOf(Math.max(...sp.season)) + 1;
+    const phase = PHASES.slice().sort((a, b) => sp.time[b] - sp.time[a])[0];
+    const r = scoreFor(sp, spot, cx({ month, phase, eff: (sp.wave[0] + sp.wave[1]) / 2, moving: true, anom: 0 }));
+    expect(r.fit.depth * r.fit.kind, sp.id + ' fit').toBe(1);
+    expect(r.rel, sp.id).toBeGreaterThanOrEqual(95);
+    expect(r.rel, sp.id).toBeGreaterThanOrEqual(r.score);
+  });
+});
+test('rel is capped at 15 when Unsafe', () => {
+  SPECIES.forEach((sp) => expect(scoreFor(sp, P('ponta'), cx({ danger: true, month: 11, phase: 'day' })).rel, sp.id).toBeLessThanOrEqual(15));
+});
+test('species ranking unchanged: rankAt orders by score, not rel', () => {
+  const rk = rankAt(SPOTS[0], calmCond(), when24);
+  expect(rk.map((x) => x.r.score)).toEqual(rk.map((x) => x.r.score).slice().sort((a, b) => b - a));
+  /* The rel order differs, so the ranking really is by score. */
+  expect(rk.map((x) => x.r.rel)).not.toEqual(rk.map((x) => x.r.rel).slice().sort((a, b) => b - a));
+});
+test('no forecast: rel is the season alone', () => {
+  const when = whenAt(Date.UTC(2026, 6, 15, 10));
+  const c = spotCond(SPOTS[0], 0, when, { source: 'live', live: null, manual: null, warnings: [], gps: null });
+  rankAt(SPOTS[0], c, when).forEach((x) => expect(x.r.rel, x.sp.id).toBe(Math.round(100 * x.sp.season[6])));
+});

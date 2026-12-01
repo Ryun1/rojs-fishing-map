@@ -49,7 +49,7 @@ export function spotWindow(spot: Spot, i: number, fromUtc: number, hours: number
     if (lv === 3) return;
     const cx = ctxFor(w, c, tideOverride);
     pool.forEach((sp) => {
-      const sc = scoreFor(sp, spot, cx).score;
+      const r = scoreFor(sp, spot, cx), sc = fishId ? r.rel : r.score;
       if (res.score === null || sc > res.score) { res.score = sc; res.sp = sp; res.at = utc; }
     });
   });
@@ -76,7 +76,7 @@ export function dayTimeline(spot: Spot, i: number, y: number, month: number, d: 
     const w = whenAt(utc), c = spotCond(spot, i, w, ctx), cell: Cell = { utc, t: w.t, level: null, score: null };
     if (rated(c)) {
       cell.level = c.rating.level;
-      if (sp) cell.score = scoreFor(sp, spot, ctxFor(w, c, tideOverride)).score;
+      if (sp) cell.score = scoreFor(sp, spot, ctxFor(w, c, tideOverride)).rel;
     }
     out.push(cell);
   }
@@ -223,13 +223,13 @@ export function summary(when: When, conds: Cond[], ctx: CondCtx, o: SummaryOpts)
   }
   const tops = ok.map((x) => {
     const rows = rankAt(SPOTS[x.i], x.c, when, o.tideOverride), top = o.fish ? rows.filter((r) => r.sp.id === o.fish)[0] : rows[0];
-    return { i: x.i, lv: x.c.rating.level, top, why: x.c.rating.why[0] };
-  }).sort((a, b) => a.lv - b.lv || b.top.r.score - a.top.r.score || (a.i === idx ? -1 : b.i === idx ? 1 : 0));
+    return { i: x.i, lv: x.c.rating.level, top, sc: o.fish ? top.r.rel : top.r.score, why: x.c.rating.why[0] };
+  }).sort((a, b) => a.lv - b.lv || b.sc - a.sc || (a.i === idx ? -1 : b.i === idx ? 1 : 0));
   const b = tops[0], s = SPOTS[b.i];
   if (b.lv === 3) return { kind: 'unsafe', why: b.why || null };
   const cr = conds[idx].rating;
   return {
-    kind: 'best', spot: s, i: b.i, level: b.lv, top: { sp: b.top.sp, score: b.top.r.score }, picked: !!o.fish, rest: nextStretch(s, b.i, when, ctx), why: b.why || null,
+    kind: 'best', spot: s, i: b.i, level: b.lv, top: { sp: b.top.sp, score: b.sc }, picked: !!o.fish, rest: nextStretch(s, b.i, when, ctx), why: b.why || null,
     isChosen: b.i === idx, chosen: b.i !== idx && cr ? { spot: SPOTS[idx], level: cr.level } : null
   };
 }
@@ -277,7 +277,7 @@ export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverri
       if (!rated(c)) return;
       out.covered = true;
       if (!sp || c.rating.level >= 2 || w.utc + HALF <= nowMs) return;
-      const sc = scoreFor(sp, s, ctxFor(w, c, tideOverride)).score;
+      const sc = scoreFor(sp, s, ctxFor(w, c, tideOverride)).rel;
       if (!out.best || sc > out.best.score) out.best = { spot: s, utc: w.utc, score: sc, level: c.rating.level };
     }));
     return out;
