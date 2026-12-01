@@ -288,8 +288,8 @@ Horta (found only the Vol. I concordance table above); a web search for a Madale
 pages, which derive Madalena from Horta and are not a citable difference); TICON-4 has no Pico station (section 4.2). The citable source
 is IH Tabela de Mares 2026 Vol. I, p. 3-3 (the table above). `tideLag` is set only for spots at a named port: Madalena = mean of
 -7, +4, -2, +7 min = +0.5 min; Lajes do Pico = 0; Sao Roque = Porto do Cais, +28 min (single value for HW and LW). Other spots are
-not at a listed port and stay 0 (no lag is derived from distance). Sao Roque has no listed port of its own; its spot is about 0.8 km
-from Porto do Cais, which the table lists as "Porto do Cais (Pico)". Note +28 is much larger than the neighbouring ports (S. Antonio, about 1.5 km away, is 0); it is as printed and not cross-checked.
+not at a listed port and stay 0 (no lag is derived from distance). Sao Roque has no listed port of its own; its spot is about 0.55 km
+from Porto do Cais, which the table lists as "Porto do Cais (Pico)". Note +28 is much larger than the neighbouring ports (S. Antonio, 1.4 km west, is listed as 0); it is as printed and no second source corroborates it.
 
 Horta reference levels: HW springs 1.57, HW neaps 1.27, mean level 1.00, LW neaps 0.73, LW springs 0.43 m.
 2027 extremes for Horta: highest 1.81 m on 22 Feb 02:59, lowest 0.27 m on 1 Sep 20:52.

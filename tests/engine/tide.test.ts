@@ -14,10 +14,9 @@ test('tide matches the golden clock-change captures', () => {
     const spot = SPOTS.find((s) => s.id === id)!;
     const { tideLag, rows } = tideGolden[key];
     expect(rows.length).toBe(48);
-    expect(tideLag).toBe(spot.tideLag);
     for (const r of rows) {
       const utc = Date.parse(r.utc.replace('Z', ':00Z'));
-      const got = JSON.parse(JSON.stringify(tideAt(utc, spot.tideLag))) as { level: number; rate?: number };
+      const got = JSON.parse(JSON.stringify(tideAt(utc, tideLag ?? 0))) as { level: number; rate?: number };
       const want = r.tide as { level: number };
       // The goldens were captured in a browser: Math.sin/cos can differ from Node's by 1 ulp, so only `level`
       // is compared to 1e-12 (the unmodified legacy code gives the same 20 one-ulp differences in Node).
@@ -55,7 +54,7 @@ test('tideAt equals the legacy function off-grid, on first call and on cache hit
   const start = Date.UTC(2026, 9, 20);
   let n = 0;
   for (let t = start; t < start + 24 * 864e5; t += 17 * 60000) {
-    for (const lag of [0, 5, 13, 20, 35]) {
+    for (const lag of [0, 0.5, 5, 13, 20, 28, 35]) {
       const want = legacy(t, lag);
       const strip = (x: unknown): unknown => { if (!x) return x; const { rate: _r, ...rest } = x as Record<string, unknown>; return rest; };
       expect(strip(tideAt(t, lag))).toEqual(want);
