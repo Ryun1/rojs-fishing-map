@@ -128,6 +128,7 @@ test.describe('fish', () => {
     await expect(d.locator('.source')).toHaveText(SOURCE);
     await expect(d.locator('.source')).toContainText('Lizardfish is too rarely landed to have a curve, so it is shown as a flat guess.');
     await expect(days(page)).toHaveCount(7);
+    await expect(d.locator('.week-section .msg')).toHaveText('The best half hour from 05:00 to 23:00 at any spot rated Good or Fair. The scores rate the fish against its own best, leaving out how often it is caught from the shore. Tap a day to open that spot then.');
     const week = fishWeek('sargo', ctxFor('mid'), Date.parse(AT10));
     for (const [k, fd] of week.entries()) {
       const [y, m, dd] = fd.date.split('-').map(Number);

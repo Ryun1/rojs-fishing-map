@@ -56,7 +56,7 @@
   {#if !usable}
     <p class="msg">Needs a forecast.{#if app.source === 'manual'}{' '}The best days come from the 7-day forecast, so they are not worked out from typed values.{/if}</p>
   {:else}
-    <p class="msg">The best half hour from 05:00 to 23:00 at any spot rated Good or Fair. Tap a day to open that spot then.</p>
+    <p class="msg">The best half hour from 05:00 to 23:00 at any spot rated Good or Fair. The scores rate the fish against its own best, leaving out how often it is caught from the shore. Tap a day to open that spot then.</p>
     <!-- One live region that stays in place, so the change of text is read out. -->
     <p class="loading" class:idle={!busy} role="status">{busy ? 'Finding the best time each day…' : ''}</p>
     {#if week}
