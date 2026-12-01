@@ -1,14 +1,15 @@
 <!-- One fish: its names and peak months, its season by month (legacy Seasons tab, for this fish) with the legacy caveat
-     and source, and its best time on each of the next 7 days. The month starts at the chosen time's month; picking another
+     and source, and the best spot for it now. The month starts at the chosen time's month; picking another
      changes only this page and is forgotten on leaving it. An unknown fish goes to the list. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SPECIES } from '../../engine/data';
+  import { bestPerFish } from '../../engine/forecast';
+  import { LEVELS } from '../../engine/conditions';
   import { peakText } from '../../engine/species';
   import FishPic from '../components/FishPic.svelte';
-  import FishWeekList from '../components/FishWeekList.svelte';
   import SeasonSpark from '../components/SeasonSpark.svelte';
-  import { CAVEAT, CAVEAT_LEAD, fishReturn, SOURCE } from '../fishview';
+  import { CAVEAT, CAVEAT_LEAD, fishReturn, NEEDS_FORECAST, NO_SPOT, SOURCE } from '../fishview';
   import { cameFrom, go, route } from '../router.svelte';
   import { app } from '../store.svelte';
 
@@ -21,6 +22,10 @@
     void route.id;
     return () => { app.smonth = null; };
   });
+
+  /* bestPerFish cannot tell "no forecast" from "no Good or Fair spot", so check for any rating first. */
+  const hasForecast = $derived(app.conds.some(c => c.rating));
+  const best = $derived(sp && hasForecast ? bestPerFish(app.conds, app.at, app.tideOverride).find(b => b.sp.id === sp.id) ?? null : null);
 
   const month = $derived(app.smonth ?? app.at.month);
 
@@ -49,6 +54,11 @@
         <h2 id="fish-name" tabindex="-1" bind:this={heading}>{sp.name}</h2>
         <p class="pt">{sp.pt}</p>
         <p class="peak">{peakText(sp)}</p>
+        <p class="bestnow">
+          {#if !hasForecast}{NEEDS_FORECAST}
+          {:else if best?.spot && best.level !== null}Best spot now: <a href="#/spot/{best.spot.id}">{best.spot.name}</a> · {LEVELS[best.level]}
+          {:else}{NO_SPOT}{/if}
+        </p>
       </div>
     </header>
 
@@ -59,8 +69,6 @@
       <p class="hazard"><b>{CAVEAT_LEAD}</b> {CAVEAT}</p>
       <p class="source">{SOURCE}</p>
     </section>
-
-    <div class="card"><FishWeekList fishId={sp.id} /></div>
   </article>
 {/if}
 
@@ -76,6 +84,8 @@
   h2:focus { outline: none; }
   h2:focus-visible { outline: 2px solid var(--accent); }
   .pt, .peak { margin: 0; color: var(--muted); font-size: 14px; }
+  .bestnow { margin: 4px 0 0; font-size: 14px; }
+  .bestnow a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; }
   .peak { font-family: var(--font-data); font-size: 13px; }
   .card {
     display: flex; flex-direction: column; gap: 10px; padding: 14px;

@@ -1,10 +1,6 @@
-/* Pure helpers behind the Fish screens: the legacy Seasons copy, a row's line when it has no best spot, and the memo
-   for each fish's best week. */
-import type { CondCtx } from '../engine/conditions';
-import { fishWeek, type FishDay } from '../engine/forecast';
+/* Pure helpers behind the Fish screens: the legacy Seasons copy, a row's line when it has no best spot. */
 import { seasonLevel } from '../engine/species';
-import { whenAt } from '../engine/time';
-import type { Species, TideState } from '../engine/types';
+import type { Species } from '../engine/types';
 
 /** Legacy renderGrid's note when nothing is rated at the chosen time. */
 export const NEEDS_FORECAST = 'Needs a forecast for this time.';
@@ -32,32 +28,6 @@ export function fishOrder<T extends { sp: Species; score: number | null }>(list:
   const sc = (x: T): number => (x.score === null ? -1 : x.score);
   return list.slice().sort((a, b) => sc(b) - sc(a) || Number(seasonGuessed(a.sp)) - Number(seasonGuessed(b.sp)) ||
     b.sp.season[month - 1] - a.sp.season[month - 1] || a.sp.name.localeCompare(b.sp.name));
-}
-
-/** What a fish's best week depends on: the fish, the forecast and warnings, the local day and the half hour (today leaves
-    out the half hours that are over), the position and any typed tide. */
-export function weekKey(fishId: string, ctx: CondCtx, nowMs: number, tideOverride: TideState | null): string {
-  const w = whenAt(nowMs);
-  return [fishId, ctx.live ? ctx.live.at : 0, JSON.stringify(ctx.warnings), w.y + '-' + w.month + '-' + w.d,
-    Math.floor(nowMs / 1800000),
-    ctx.gps ? ctx.gps.lat + ',' + ctx.gps.lon : '', tideOverride ?? ''].join('|');
-}
-
-/* A few weeks are kept: going back and forth between fish should not recompute. */
-const memo = new Map<string, FishDay[]>();
-const MEMO_MAX = 16;
-
-/** The cached best week for a key, if it has been worked out. */
-export function cachedWeek(key: string): FishDay[] | undefined { return memo.get(key); }
-
-/** The best week for a fish (engine fishWeek, about 140 ms the first time with 13 spots), remembered under `weekKey`. */
-export function bestWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverride: TideState | null): FishDay[] {
-  const key = weekKey(fishId, ctx, nowMs, tideOverride), hit = memo.get(key);
-  if (hit) return hit;
-  const out = fishWeek(fishId, ctx, nowMs, tideOverride);
-  if (memo.size >= MEMO_MAX) memo.delete(memo.keys().next().value as string);
-  memo.set(key, out);
-  return out;
 }
 
 /** The fish whose row the list focuses when it mounts again (set when a fish page is left for the list). */

@@ -38,7 +38,7 @@
   <p class="intro">
     {#if hasForecast}Each fish's best spot at this time, among the spots rated Good or Fair, and how strongly it is in
       season in {MONTHS[month - 1]}.{:else}How strongly each fish is in season in {MONTHS[month - 1]}.{/if}
-    Tap a fish for its season and best days.
+    Tap a fish for its season by month.
   </p>
   <MonthChips {month} onpick={m => { picked = m; }} label="Season month" />
   <ol class="rows" bind:this={list}>
