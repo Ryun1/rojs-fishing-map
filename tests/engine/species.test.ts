@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest';
 import golden from '../golden/score.json';
-import { SPECIES, SPOTS, SST_OFFSET } from '../../src/engine/data';
-import sstFile from '../../data/sst-normal.json';
+import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, RatedCond } from '../../src/engine/conditions';
 import { anomText, factorRows, labelOf, peakText, rankAt, scoreFor, seasonAt, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
@@ -43,12 +42,6 @@ test('normal on day 366', () => {
   const v = sstNormal(2028, 12, 31);
   expect(typeof v === 'number' && !isNaN(v)).toBe(true);
   expect(v).toBe(sstNormal(2027, 12, 31));
-});
-test('normal is the day value plus the offset', () => {
-  expect(sstFile.offset).toBe(0.6);
-  expect(SST_OFFSET).toBe(sstFile.offset);
-  expect(sstNormal(2026, 1, 1)).toBeCloseTo(sstFile.days[0] + SST_OFFSET, 10);
-  expect(sstNormal(2026, 8, 20)).toBeCloseTo(sstFile.days[231] + SST_OFFSET, 10);
 });
 test('normal follows the year', () => {
   expect(sstNormal(2026, 8, 20)).toBeGreaterThan(22);

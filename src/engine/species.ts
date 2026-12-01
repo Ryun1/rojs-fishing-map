@@ -1,4 +1,4 @@
-import { SPECIES, SSTN, SST_OFFSET } from './data';
+import { SPECIES, SSTN } from './data';
 import type { RatedCond, Cond } from './conditions';
 import { clamp } from './geo';
 import { MONTHS } from './time';
@@ -41,10 +41,10 @@ const band = (x: number, lo: number, hi: number, soft: number): number => {
   return clamp(1 - d / soft, 0, 1);
 };
 
-/** Normal sea temperature for a date (1991-2020, plus the offset that makes it match the forecast model's own sea temperature); 31 December of a leap year uses day 365. */
+/** Normal sea temperature for a date (1991-2020); 31 December of a leap year uses day 365. */
 export function sstNormal(y: number, month: number, d: number): number {
   const doy = Math.round((Date.UTC(y, month - 1, d) - Date.UTC(y, 0, 1)) / 86400000);
-  return SSTN[Math.min(doy, SSTN.length - 1)] + SST_OFFSET;
+  return SSTN[Math.min(doy, SSTN.length - 1)];
 }
 
 /** How quickly deep water comes in: 1 when the 50 m depth is within 300 m, 0 from 1.5 km (or unknown, beyond 2 km). */

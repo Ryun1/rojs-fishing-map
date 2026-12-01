@@ -418,13 +418,32 @@ OISST cells that matter: centres at 38.375 and 38.625 N, 28.625, 28.375 and 28.1
 a 2 x 3 block; the latest values across the six cells differ by 0.2 deg C. A daily climatology from one or two of
 those cells is all the resolution there is.
 
-Forecast SST against that normal (`python3 -I tools/sst_bias.py`, run 2026-12-01): Open-Meteo marine `sea_surface_temperature`
-at Madalena's wavePt (38.575, -28.56), daily means 2022-11-23 to 2026-11-30, n = 1457 days, minus the 1991-2020 normal
-(without any offset). Mean bias +0.56 C. Per month: Jan +0.40, Feb +0.19, Mar +0.18, Apr +0.06, May +0.33, Jun +0.84,
-Jul +0.61, Aug +1.09, Sep +0.86, Oct +0.95, Nov +0.67, Dec +0.46. Every month is positive and the mean is above 0.2 C, so
-`data/sst-normal.json` carries `"offset": 0.6` and the app compares the forecast with normal + 0.6. Part of the bias is the
-recent warming (the 4 years are warmer than the 1991-2020 mean), part is model-versus-OISST difference; the offset does not
-separate them.
+Open-Meteo model SST against observation (`python3 -I tools/sst_bias.py`, run 2026-12-01): Open-Meteo marine
+`sea_surface_temperature` at Madalena's wavePt (38.575, -28.56), daily means, against observed daily NOAA OISST v2.1
+(CoastWatch ERDDAP `ncdcOisst21Agg_LonPM180`) at the nearest cell (38.625, -28.625), 2022-11-23 to 2026-11-14 (the last day
+OISST had), n = 1425 days. Three comparisons:
+
+| Month | 1. model minus OISST (model bias) | 2. model minus 1991-2020 normal | 3. OISST minus normal (real anomaly) |
+|---|---|---|---|
+| mean | +0.01 | +0.57 | +0.56 |
+| Jan | -0.14 | +0.40 | +0.54 |
+| Feb | -0.13 | +0.20 | +0.33 |
+| Mar | -0.06 | +0.18 | +0.24 |
+| Apr | +0.04 | +0.06 | +0.02 |
+| May | +0.04 | +0.33 | +0.29 |
+| Jun | +0.07 | +0.84 | +0.76 |
+| Jul | +0.07 | +0.61 | +0.55 |
+| Aug | -0.11 | +1.09 | +1.20 |
+| Sep | -0.01 | +0.86 | +0.87 |
+| Oct | +0.08 | +0.95 | +0.87 |
+| Nov | +0.20 | +0.72 | +0.52 |
+| Dec | +0.02 | +0.49 | +0.48 |
+
+The model is unbiased (mean +0.01 C, months of mixed sign, all within 0.2 C), so no offset is applied. The +0.57 C that the
+model shows against the normal is the real warming of 2022-26 (OISST itself is +0.56 C above the 1991-2020 normal), which
+the temperature adjustment is meant to see. (A first pass that compared the model with the normal alone suggested an
+offset of +0.6 C; that would have erased the real anomaly and was dropped.) If a later run gives |mean| >= 0.2 C with months
+agreeing in sign, add `"offset"` to `data/sst-normal.json` and have `sstNormal` return `days[doy] + offset`.
 
 Pre-baked daily climatology: see the appendix at the end of this file.
 
