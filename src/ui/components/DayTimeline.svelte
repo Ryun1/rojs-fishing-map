@@ -9,17 +9,15 @@
   import { tideAt } from '../../engine/tide';
   import { hm, whenLocal } from '../../engine/time';
   import { app, setWhen } from '../store.svelte';
-  import { dayNote } from '../spot';
   import { HALF } from '../timebar';
   import Scrubber from './Scrubber.svelte';
 
-  /* `fishId`: the fish whose score the bars show (the picked one, else the top fish here at the chosen time);
-     `picked`: whether it was picked (then the bars show its own score, leaving out how often it is caught from the shore). */
-  let { spot, i, fishId, picked }: { spot: Spot; i: number; fishId: string; picked: boolean } = $props();
+  /* `fishId`: the fish whose score the bars show (the top fish here at the chosen time), on the shared score. */
+  let { spot, i, fishId }: { spot: Spot; i: number; fishId: string } = $props();
 
-  const bt = $derived(bestTimes(app.at, spot, i, fishId, app.ctx, app.len, app.now, app.tideOverride, picked));
+  const bt = $derived(bestTimes(app.at, spot, i, fishId, app.ctx, app.len, app.now, app.tideOverride, false));
   const f = $derived(bt.fish);
-  const note = $derived.by(() => { const p = bestTimesParts(bt); return dayNote(p[p.length - 1], f ? f.sp.name : '', picked); });
+  const note = $derived.by(() => { const p = bestTimesParts(bt); return p[p.length - 1]; });
   const bars = $derived(f ? bt.tl.map((c, n) => (c.level === null ? null : f.sc[n])) : null);
   const tide = $derived(bt.tl.length ? [...bt.tl.map(c => c.utc), bt.tl[bt.tl.length - 1].utc + HALF].map(u => tideAt(u, spot.tideLag)?.level ?? null) : []);
   const date = $derived(app.at.y + '-' + String(app.at.month).padStart(2, '0') + '-' + String(app.at.d).padStart(2, '0'));

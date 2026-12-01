@@ -5,7 +5,7 @@ import { rankAt, sstNormal } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import { moonInfo } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
-import { breakdownNote, condTiles, dayNote, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
+import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
 
 const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -82,10 +82,4 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(fishNote(MAD, uc)).toEqual({ unsafe: true, text: 'Madalena is rated Unsafe at this time, so species scores are capped.' });
   expect(fishNote(MAD, c)).toBeNull();
   expect(rows.length).toBe(SPECIES.length);
-});
-
-test('day note: with no fish picked it says how to pick another; for a picked fish it says what the bars leave out', () => {
-  const eng = 'Fishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.';
-  expect(dayNote(eng, 'White seabream', false)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. Pick another fish from the time button above. Tap the timeline, or use the arrow keys on it, to pick a time.');
-  expect(dayNote(eng, 'White seabream', true)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above. Tap the timeline, or use the arrow keys on it, to pick a time.');
 });

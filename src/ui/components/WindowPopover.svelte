@@ -61,7 +61,7 @@
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </button>
   {#if open}
-    <div bind:this={panel} id={uid} class="pop" role="dialog" aria-label="Date, window and fish" tabindex="-1">
+    <div bind:this={panel} id={uid} class="pop" role="dialog" aria-label="Date and window" tabindex="-1">
       <div class="date">
         <label for="{uid}-date">Date</label>
         <input id="{uid}-date" type="date" value={dateValue} onchange={pickDate} />

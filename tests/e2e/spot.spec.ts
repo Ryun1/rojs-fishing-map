@@ -185,8 +185,7 @@ test.describe('spot', () => {
     await expect(day(page).locator('.readout')).toHaveText(bt.readout!.time + ' ' + bt.readout!.text);
     await expect(day(page).locator('.keys > *')).toHaveText(bt.keys.map(k => hm(k.m) + ' ' + k.name));
     await expect(day(page).locator('.legend')).toContainText('Now');
-    await expect(day(page).locator('.note')).toHaveText(parts[parts.length - 1].replace('The bars show the ' + top.name + ' score.',
-      'The bars show the ' + top.name + ' score. Pick another fish from the time button above.'));
+    await expect(day(page).locator('.note')).toHaveText(parts[parts.length - 1]);
     await expect(day(page).locator('.legend')).toContainText(top.name + ' score');
     /* Legacy summaries of the strip and the bars, for screen readers. */
     await expect(day(page).locator('.cells')).toHaveAttribute('role', 'img');
@@ -200,7 +199,7 @@ test.describe('spot', () => {
 
   /* Typed values on 15 July 2027 at 21:00 UTC (21:00 in the Azores, UTC+0 in summer): there sargo is out of season, so
      the top fish at Calheta is one seldom caught from the shore (jackmackerel as the data stand), whose shared and own
-     scores differ. With no fish picked the row, readout and bars all show the shared score; picked, the own score. */
+     scores differ. The row, readout and bars all show the shared score. */
   test('the top fish shares its row\'s score in the readout and the bars', async ({ page }) => {
     const M = { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 }, U = Date.UTC(2027, 6, 15, 21);
     const i = SPOTS.findIndex(x => x.id === 'calheta'), spot = SPOTS[i], w = whenAt(U);
@@ -222,12 +221,12 @@ test.describe('spot', () => {
     await expect(day(page).locator('.bars')).toHaveAttribute('aria-label', shared.barsLabel);
   });
 
-  /* Legacy 'best times note names the picked fish'. With any fish the bars show the top fish here, and the note says how
-     to pick another; a picked fish replaces it. */
+  /* Legacy 'best times note names the picked fish'. The bars show the top fish here, and the note names it. */
   test('through the day note names the fish the bars show', async ({ page }) => {
     await open(page);
     const top = await page.locator('.spot .fishrow .sname').first().evaluate(e => e.firstChild?.textContent?.trim() ?? '');
-    await expect(day(page).locator('.note')).toContainText('The bars show the ' + top + ' score. Pick another fish from the time button above.');
+    await expect(day(page).locator('.note')).toContainText('The bars show the ' + top + ' score.');
+    await expect(day(page).locator('.note')).not.toContainText('Pick another fish');
     await expect(day(page)).not.toContainText('Pick a fish above');
     await expect(day(page).locator('.legend')).toContainText(top + ' score');
   });

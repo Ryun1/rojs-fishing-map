@@ -92,16 +92,6 @@ export function fishNote(spot: Spot, c: Cond): { unsafe: boolean; text: string }
   return null;
 }
 
-/** The day timeline's closing note. The engine's text (legacy renderBest) is kept for the goldens; on this screen the
-    bars always show a fish (the top one here at the chosen time when none is picked), so with no pick the note says
-    how to choose another one. A picked fish's bars leave out how often it is caught from the shore, so the note says
-    why they can read higher than its row in the list. */
-export function dayNote(engineNote: string, fishName: string, picked: boolean): string {
-  const s = 'The bars show the ' + fishName + ' score.';
-  if (picked) return engineNote.replace(s, s + ' They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above.');
-  return engineNote.replace(s, s + ' Pick another fish from the time button above.');
-}
-
 /** The sentence under a score's breakdown (legacy factorsHtml). */
 export function breakdownNote(r: Score | Unscored, month: number): string {
   if (!r.f) return 'Without a forecast only how often it is caught from the shore and the season count, for ' + MONTHS[month - 1] + '.';

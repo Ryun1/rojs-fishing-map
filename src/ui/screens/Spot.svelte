@@ -117,7 +117,7 @@
         </ol>
       </section>
 
-      <DayTimeline {spot} {i} fishId={fish[0]?.sp.id ?? ''} picked={false} />
+      <DayTimeline {spot} {i} fishId={fish[0]?.sp.id ?? ''} />
 
       <section class="more" aria-label={'More about ' + spot.name}>
         <button type="button" aria-expanded={aboutOpen} aria-controls="spot-about" onclick={() => { aboutOpen = !aboutOpen; }}>

@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { sunTimes } from '../../src/engine/sky';
-import { SPECIES } from '../../src/engine/data';
 import { freeze, mockNetwork } from './fixtures';
 
 /* Time bar keyboard-step budget in ms (default one 60 Hz frame); override with PERF_STEP_MS. */
@@ -160,8 +159,9 @@ test.describe('time bar', () => {
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(page.getByText('Any fish')).toHaveCount(0);
     await trigger.click();
-    const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
+    const dlg = page.getByRole('dialog', { name: 'Date and window' });
     await expect(dlg).toBeVisible();
+    await expect(page.getByText('Any fish')).toHaveCount(0);
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(dlg.getByRole('radio')).toHaveCount(5);
     await dlg.getByRole('radio', { name: '2 h' }).check();
@@ -186,7 +186,7 @@ test.describe('time bar', () => {
     await page.setViewportSize({ width: 360, height: 740 });
     await open(page);
     await bar(page).getByRole('button', { name: /^3 h$/ }).click();
-    const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
+    const dlg = page.getByRole('dialog', { name: 'Date and window' });
     const date = dlg.getByLabel('Date');
     await expect(date).toHaveValue('2026-11-24');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -219,7 +219,7 @@ test.describe('time bar', () => {
     await expect(page.locator('#status')).toContainText('Forecast');
     await page.evaluate(`window.pico.useManual()`);
     await bar(page).getByRole('button', { name: /^3 h$/ }).click();
-    await page.getByRole('dialog', { name: 'Date, window and fish' }).getByLabel('Date').fill('2027-03-15');
+    await page.getByRole('dialog', { name: 'Date and window' }).getByLabel('Date').fill('2027-03-15');
     await expect(readout(page)).toHaveText('Mon 15 Mar · 09:00–12:00');
     for (const b of await page.locator('.cards .card .badge').all()) await expect(b).not.toHaveText('No forecast');
   });
