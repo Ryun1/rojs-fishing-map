@@ -42,7 +42,7 @@
     keep = null;
   });
 
-  /* The sticky presets' height keeps focused content from scrolling under it. */
+  /* The sticky preset row's height (not the time bar opened under it) keeps focused content from scrolling under it. */
   let barH = $state(0);
   $effect(() => {
     document.documentElement.style.scrollPaddingTop = barH + 'px';
@@ -57,7 +57,7 @@
 </script>
 
 <h2 class="sr-only">Forecast</h2>
-<div class="bar" bind:offsetHeight={barH}><TimePresets follow={sum.kind === 'best' ? sum.i : undefined} /></div>
+<TimePresets sticky bind:rowH={barH} follow={sum.kind === 'best' ? sum.i : undefined} />
 <div class="home">
   <div class="main">
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
@@ -77,7 +77,6 @@
 </div>
 
 <style>
-  .bar { position: sticky; top: 0; z-index: 10; }
   .home { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
   .main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .ranked { display: flex; flex-direction: column; gap: 8px; min-width: 0; }

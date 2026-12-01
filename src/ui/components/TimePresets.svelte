@@ -1,6 +1,7 @@
 <!-- When to fish, in one tap: Now, Dawn, Dusk and Tomorrow, then the chosen window. "Other time…" opens the full time
      bar (day strip, scrubber, date and window length) below the row; Escape closes it and returns focus to the button.
-     On Home (no spotId) the bar's strip follows the spot the verdict names (`follow`); with a spotId it is that spot's. -->
+     On Home (no spotId) the bar's strip follows the spot the verdict names (`follow`); with a spotId it is that spot's.
+     `sticky` (Home): only the preset row sticks to the top, its height in `rowH`; the open bar scrolls with the page. -->
 <script lang="ts">
   import { tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
@@ -10,7 +11,7 @@
   import { spokenAt, stripSpot, sunStart, tomorrowDawn, windowText } from '../timebar';
   import TimeBar from './TimeBar.svelte';
 
-  let { spotId, follow }: { spotId?: string; follow?: number } = $props();
+  let { spotId, follow, sticky = false, rowH = $bindable(0) }: { spotId?: string; follow?: number; sticky?: boolean; rowH?: number } = $props();
 
   const uid = 'tp' + Math.random().toString(36).slice(2, 8);
   const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);
@@ -56,8 +57,8 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="presets" {onkeydown}>
-  <div class="row">
+<div class="presets" class:sticky {onkeydown}>
+  <div class="row" bind:offsetHeight={rowH}>
     <div class="quick" role="group" aria-label="Time">
       <button type="button" class="pill" aria-pressed={app.followNow} onclick={now}>Now</button>
       <button type="button" class="pill" onclick={() => sunAt('dawn')}>Dawn</button>
@@ -65,8 +66,9 @@
       <button type="button" class="pill" onclick={tomorrow}>Tomorrow</button>
       <button type="button" class="pill" bind:this={otherBtn} aria-expanded={other} aria-controls={uid}
         onclick={() => { other = !other; }}>Other time…</button>
+      <!-- In the same wrapping flow as the buttons, so it shares their last line when there is room. -->
+      <p class="readout">{readout}</p>
     </div>
-    <p class="readout">{readout}</p>
   </div>
   {#if other}
     <div id={uid} class="other"><TimeBar {spotId} {follow} /></div>
@@ -75,11 +77,16 @@
 
 <style>
   .presets { background: var(--surface); border-bottom: 1px solid var(--line); }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; }
-  .quick { display: flex; flex-wrap: wrap; gap: 8px 6px; min-width: 0; max-width: 100%; }
+  .row { padding: 8px 16px; }
+  .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; min-width: 0; max-width: 100%; }
   .pill[aria-expanded='true'] { border-color: var(--accent); }
   .pill[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .readout { margin: 0; font-family: var(--font-data); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .readout { margin: 0 0 0 6px; font-family: var(--font-data); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .other { border-top: 1px solid var(--line); }
   .other :global(.timebar) { border-bottom: 0; }
+  /* Sticky: the wrapper drops out of the layout so the row sticks for the whole page, not only within the wrapper. */
+  .presets.sticky { display: contents; }
+  .sticky .row { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .sticky .other { border-top: 0; }
+  .sticky .other :global(.timebar) { border-bottom: 1px solid var(--line); }
 </style>

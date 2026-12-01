@@ -253,10 +253,10 @@ test.describe('home', () => {
     await expect(page.locator('.strip-at')).toHaveText('at ' + s.spot.name);
   });
 
-  test('the presets row sticks at the top; Other time… opens the full bar inside it', async ({ page }) => {
+  test('the presets row sticks at the top; Other time… opens the full bar under it', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
-    const row = page.locator('.presets'), bar = page.getByRole('region', { name: 'When' });
+    const row = page.locator('.presets > .row'), bar = page.getByRole('region', { name: 'When' });
     await expect(bar).toHaveCount(0);
     await expect(row.locator('.readout')).toHaveText('Tue 24 Nov · 09:00–12:00');
     const r0 = (await row.boundingBox())!, m0 = (await page.locator('.mapbox').boundingBox())!;
@@ -265,7 +265,6 @@ test.describe('home', () => {
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
     await expect.poll(async () => (await row.boundingBox())!.y).toBeLessThanOrEqual(1);
     const r = (await row.boundingBox())!;
-    console.log('presets row height', r.height);
     expect(r.height).toBeLessThanOrEqual(100);
     /* The cards show under the row. */
     const visible = await cards(page).evaluateAll((els, bottom) => els.filter(e => {
@@ -278,11 +277,26 @@ test.describe('home', () => {
     await last.focus();
     const rb = (await row.boundingBox())!, lb = (await last.boundingBox())!;
     expect(lb.y).toBeGreaterThanOrEqual(rb.y + rb.height - 1);
-    /* Other time… opens the full bar in the sticky row, on screen while scrolled. */
+    /* Other time… opens the full bar under the row. */
     await otherTime(page);
     await expect(bar).toBeVisible();
-    expect((await bar.boundingBox())!.y).toBeGreaterThanOrEqual(0);
-    expect((await slider(page).boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  });
+
+  test('with Other time… open, only the preset row sticks; the full bar scrolls away at 360 px', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page);
+    const row = page.locator('.presets > .row'), strip = page.getByRole('group', { name: 'Day' });
+    await otherTime(page);
+    await expect(strip).toBeInViewport();
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThanOrEqual(590);
+    await expect.poll(async () => (await row.boundingBox())!.y).toBeLessThanOrEqual(1);
+    const r = (await row.boundingBox())!;
+    expect(r.height).toBeLessThanOrEqual(120);
+    await expect(strip).not.toBeInViewport();
+    /* scroll-padding-top tracks the row alone. */
+    const pad = await page.evaluate(() => parseFloat(document.documentElement.style.scrollPaddingTop));
+    expect(Math.abs(pad - r.height)).toBeLessThanOrEqual(1);
   });
 
   test('the chosen spot is marked current on the map and in the list', async ({ page }) => {
