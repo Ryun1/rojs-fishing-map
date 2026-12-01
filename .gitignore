@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 photos_read.json
 .playwright-cli/
+dist/
+test-results/
+playwright-report/

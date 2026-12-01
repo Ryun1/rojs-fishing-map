@@ -1,0 +1,56 @@
+/* Theme tokens, copied verbatim from the legacy index.html (light on :root, dark for the system setting and for data-theme="dark"). */
+:root {
+  --bg: #EDF1F2;
+  --surface: #F8FAFA;
+  --fg: #13222B;
+  --muted: #51656F;
+  --line: #CBD6DA;
+  --accent: #0A6C7E;
+  --accent-ink: #FFFFFF;
+  --good: #1E7A4C;
+  --warn: #8F5B00;
+  --bad: #B3361F;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C181E; --surface: #13242C; --fg: #DDE8EB; --muted: #8FA6AF; --line: #27404A;
+    --accent: #52BCCB; --accent-ink: #06222A; --good: #5BC58B; --warn: #E3A93A; --bad: #F0806A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C181E; --surface: #13242C; --fg: #DDE8EB; --muted: #8FA6AF; --line: #27404A;
+  --accent: #52BCCB; --accent-ink: #06222A; --good: #5BC58B; --warn: #E3A93A; --bad: #F0806A;
+  color-scheme: dark;
+}
+
+/* Base styles shared by every screen. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; margin: 0; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Small rounded buttons (the time bar's Now, Dawn and Dusk). 36 px tall as drawn; ::after makes the hit area 44 px.
+   It is placed from the padding box, inside the 1 px border, so -5px reaches 4 px past the border above and below
+   (and -1px exactly to the border at the sides). Rows of pills 8 px apart therefore have hit areas that meet without
+   overlapping; keep wrapped rows at least 8 px apart. */
+.pill {
+  position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+  font: 500 12.5px var(--font-body); white-space: nowrap; cursor: pointer;
+}
+.pill::after { content: ''; position: absolute; left: -1px; right: -1px; top: -5px; bottom: -5px; }

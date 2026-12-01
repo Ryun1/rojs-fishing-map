@@ -1,0 +1,342 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { SPOTS } from '../../src/engine/data';
+import { LEVELS, spotCond, type CondCtx, type Live } from '../../src/engine/conditions';
+import { rankSpots, summary } from '../../src/engine/forecast';
+import { moonInfo } from '../../src/engine/sky';
+import { summaryParts } from '../../src/engine/text';
+import { whenAt } from '../../src/engine/time';
+import { WARN } from '../engine/fixtures';
+import { fixtureFor, freeze, mockNetwork, savedForecast } from './fixtures';
+
+type G = Record<string, { summary: Record<string, string>; rankSpots: Record<string, { spot: string; level: number | null }[]> }>;
+const GF = JSON.parse(readFileSync('tests/golden/forecast.json', 'utf8')) as G;
+
+/* 10:00 UTC on 24 Nov is 09:00 in the Azores. */
+const NOV = '2026-11-24T10:00:00Z';
+const T10 = Date.UTC(2026, 10, 24, 10);
+const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
+
+const verdict = (page: Page) => page.locator('.verdict');
+const cards = (page: Page) => page.locator('.cards .card');
+const markers = (page: Page) => page.locator('.map .mk');
+const slider = (page: Page) => page.getByRole('region', { name: 'When' }).getByRole('slider');
+const textOf = async (page: Page, sel: string): Promise<string> => norm(await page.locator(sel).evaluate(e => e.textContent ?? ''));
+
+async function open(page: Page, kind: 'mid' | 'offline' = 'mid', iso = NOV, path = './'): Promise<void> {
+  await mockNetwork(page, kind);
+  await freeze(page, iso);
+  await page.goto(path);
+  if (kind !== 'offline') await expect(page.locator('#status')).toContainText('Forecast');
+}
+
+/* What the engine's text builder says for the home verdict (the chosen spot is the default, Madalena). */
+function expected(utc: number, live: Live | null, o: { followNow: boolean; loading?: boolean }): string {
+  const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
+  const when = whenAt(utc), conds = SPOTS.map((s, i) => spotCond(s, i, when, ctx));
+  const sm = summary(when, conds, ctx, { followNow: o.followNow, fish: '', spot: 0 });
+  return norm(summaryParts(sm, when, { followNow: o.followNow, manual: false, loading: !!o.loading, live: !!live }).join(''));
+}
+
+test.describe('home', () => {
+  test('verdict and cards follow the engine, and match the golden case at 11:00', async ({ page }) => {
+    await open(page);
+    const live = fixtureFor('mid');
+    await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, live, { followNow: true }));
+    const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
+    const order = rankSpots(T10, 3, '', ctx).map(r => r.spot.name);
+    await expect(cards(page)).toHaveCount(SPOTS.length);
+    await expect(cards(page).locator('.nm')).toHaveText(order);
+
+    /* Four half hours on: 11:00 local, 12:00 UTC, the golden summary and ranking for that case. */
+    await slider(page).focus();
+    for (let k = 0; k < 4; k++) await page.keyboard.press('ArrowRight');
+    await expect(slider(page)).toHaveAttribute('aria-valuetext', /^Tue 24 Nov 11:00/);
+    await expect.poll(() => textOf(page, '.verdict .sum')).toBe(GF.mid.summary['2026-11-24T12:00Z|madalena|']);
+    const g = GF.mid.rankSpots['2026-11-24T12:00Z|3|'];
+    await expect(cards(page).locator('.nm')).toHaveText(g.map(r => SPOTS.find(s => s.id === r.spot)!.name));
+    await expect(cards(page).locator('.badge')).toHaveText(g.map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
+    await expect(cards(page).first()).toContainText('White seabream 89 at 11:00');
+    await expect(cards(page).first()).toContainText('At worst: Waves about 1.0 m here; Fair from 0.7 m.');
+    await expect(cards(page).first().locator('img')).toHaveAttribute('src', /sargo[^/]*\.jpg$/);
+    await expect(page.locator('.ranked h3')).toHaveText('Best spots, Tue 24 Nov 11:00–14:00');
+  });
+
+  test('the map has a marker per spot, its level matching the card badge', async ({ page }) => {
+    await open(page);
+    await expect(markers(page)).toHaveCount(SPOTS.length);
+    const n = await cards(page).count();
+    for (let k = 0; k < n; k++) {
+      const card = cards(page).nth(k);
+      const id = await card.getAttribute('data-spot');
+      const badge = norm(await card.locator('.badge').innerText());
+      const mk = page.locator(`.map .mk[data-spot="${id}"]`);
+      const level = badge === 'No forecast' ? 'x' : String(LEVELS.indexOf(badge));
+      await expect(mk).toHaveAttribute('data-level', level);
+      await expect(mk.locator('.shape.on')).toHaveClass(new RegExp('\\bs' + level + '\\b'));
+      await expect(mk).toHaveAttribute('aria-label', SPOTS.find(s => s.id === id)!.name + ', ' + badge);
+    }
+    await expect(page.getByRole('button', { name: 'Madalena, Fair' })).toHaveCount(1);
+    await expect(page.locator('.legend')).toContainText('© OpenStreetMap contributors');
+    await expect(page.locator('.map .dial')).toHaveText(['Wind F5', 'Sea 1.0 m']);
+  });
+
+  /* Legacy 'map markers do not overlap', on both colour schemes: each marker's ring (drawn at 80%) clears every other,
+     and a marker moved by label.at has a lead line back to its real position. */
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`map markers do not overlap (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await open(page);
+      const mk = await page.locator('.map .mk .ring').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; }));
+      expect(mk.length).toBe(SPOTS.length);
+      mk.forEach((a, i) => mk.forEach((b, j) => {
+        if (j <= i) return;
+        const dx = (a.l + a.r - b.l - b.r) / 2, dy = (a.t + a.b - b.t - b.b) / 2;
+        expect(Math.sqrt(dx * dx + dy * dy), SPOTS[i].id + ' overlaps ' + SPOTS[j].id).toBeGreaterThanOrEqual((a.w + b.w) / 2);
+      }));
+      await expect(page.locator('.map .lead')).toHaveCount(SPOTS.filter(s => s.label.at && (s.label.at[0] || s.label.at[1])).length);
+      await expect(page.locator('.map .mk .lbl')).toHaveText(SPOTS.map(s => s.short || s.name));
+    });
+  }
+
+  test('map markers are one tab stop with arrow keys, and open the spot', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('.map .mk[tabindex="0"]')).toHaveCount(1);
+    await page.locator('.map .mk[data-spot="madalena"]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('.map .mk[data-spot="saoroque"]')).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(page.locator(`.map .mk[data-spot="${SPOTS[SPOTS.length - 1].id}"]`)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`#/spot/${SPOTS[SPOTS.length - 1].id}$`));
+  });
+
+  test('no forecast and nothing saved: no ratings, and the verdict says so', async ({ page }) => {
+    await open(page, 'offline');
+    await expect(page.locator('#status')).toContainText('No forecast');
+    await expect(cards(page)).toHaveCount(SPOTS.length);
+    await expect(cards(page).locator('.badge')).toHaveText(Array(SPOTS.length).fill('No forecast'));
+    for (const m of await markers(page).all()) await expect(m).toHaveAttribute('aria-label', /, no forecast$/);
+    await expect(verdict(page).locator('h3')).toHaveText('No forecast for this time');
+    await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, null, { followNow: true }));
+    await expect(verdict(page)).toContainText('The forecast could not be loaded. Tide, light and the fish in season are still shown for each spot.');
+    await expect(verdict(page).getByRole('button', { name: 'Try the forecast again' })).toBeVisible();
+    await expect(page.locator('.ranked .msg')).toHaveText('No forecast loaded. Refresh the forecast, or enter conditions by hand under About.');
+    await expect(page.locator('.strip-at')).toHaveText('no forecast');
+  });
+
+  test('while the first forecast loads, the verdict says it is loading', async ({ page }) => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>(r => { release = r; });
+    await mockNetwork(page, 'mid', [], { gate });
+    await freeze(page, NOV);
+    await page.goto('./');
+    await expect(verdict(page).locator('h3')).toHaveText('Loading the forecast…');
+    await expect.poll(() => textOf(page, '.verdict .sum')).toBe(expected(T10, null, { followNow: true, loading: true }));
+    await expect(verdict(page).getByRole('button')).toHaveCount(0);
+    /* No "No forecast loaded" under a verdict that says it is loading. */
+    await expect(page.locator('.ranked .msg')).toHaveCount(0);
+    await expect(cards(page)).toHaveCount(SPOTS.length);
+    release();
+    await expect(verdict(page).locator('h3')).not.toHaveText('Loading the forecast…');
+  });
+
+  test('typed values show the "Using your own conditions" banner', async ({ page }) => {
+    await open(page, 'offline', NOV, './#/about');
+    await page.getByRole('button', { name: 'Rate the spots with these values' }).click();
+    await expect(page.locator('.manual')).toContainText('Using your own conditions. Every spot is rated from the values you entered by hand.');
+    await expect(page.locator('.manual').getByRole('button', { name: 'Load the forecast' })).toBeVisible();
+    for (const b of await cards(page).locator('.badge').all()) await expect(b).not.toHaveText('No forecast');
+    await expect(verdict(page).locator('.eyebrow')).toHaveText('Now · your own values');
+  });
+
+  /* Legacy #sunline's moon phase, under the time bar's buttons; one line at 360 px for every phase of a month. */
+  test('the moon phase shows under the time bar, on one line at 360 px through a whole month', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await mockNetwork(page, 'offline');
+    await freeze(page, NOV);
+    await page.goto('./?test');
+    const moon = page.locator('.timebar .moon');
+    await expect(moon).toHaveText(moonInfo(2026, 11, 24));
+    for (let k = 0; k < 30; k++) {
+      const utc = Date.UTC(2026, 11, 1 + k, 12);
+      await page.evaluate(u => { const a = (window as unknown as { pico: { app: { when: number; followNow: boolean } } }).pico.app; a.when = u; a.followNow = false; }, utc);
+      const d = new Date(utc);
+      await expect(moon).toHaveText(moonInfo(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()));
+      const fit = await moon.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().height < 20);
+      expect(fit, await moon.innerText()).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
+  test('a yellow sea warning shows the IPMA banner', async ({ page }) => {
+    await mockNetwork(page, 'mid', WARN);
+    await freeze(page, NOV);
+    await page.goto('./');
+    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
+    await expect(page.locator('.warnnote')).toHaveCount(0);
+  });
+
+  /* The warnings are app-wide: once each, on the week (under the top bar) and on a spot (top of its content). */
+  test('the IPMA banner and warnings note show on the week and on a spot, once each', async ({ page }) => {
+    await mockNetwork(page, 'mid', WARN);
+    await freeze(page, NOV);
+    await page.goto('./#/week');
+    await expect(page.locator('.warnbanner')).toHaveCount(1);
+    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
+    await page.goto('./#/spot/madalena');
+    await expect(page.locator('.warnbanner')).toHaveCount(1);
+    await expect(page.locator('.spot .body .warnbanner')).toBeVisible();
+    await page.goto('./#/');
+    await expect(page.locator('.warnbanner')).toHaveCount(1);
+  });
+
+  test('the warnings note shows on the week and on a spot when the warnings are missing', async ({ page }) => {
+    await savedForecast(page, 'mid', Date.UTC(2026, 10, 24, 9));
+    await open(page, 'offline', NOV, './#/week');
+    await expect(page.locator('.warnnote')).toHaveCount(1);
+    await expect(page.locator('.warnnote')).toHaveText('Official warnings not checked.');
+    await page.goto('./#/spot/lajes');
+    await expect(page.locator('.spot .body .warnnote')).toHaveText('Official warnings not checked.');
+    await expect(page.locator('.warnnote')).toHaveCount(1);
+  });
+
+  test('warnings note when the warnings are missing or older than the forecast', async ({ page }) => {
+    await savedForecast(page, 'mid', Date.UTC(2026, 10, 24, 9));
+    await open(page, 'offline');
+    await expect(page.locator('.warnnote')).toHaveText('Official warnings not checked.');
+    await page.evaluate(() => localStorage.setItem('pico-warn-v1', JSON.stringify({ at: Date.UTC(2026, 10, 24, 4), list: [] })));
+    await page.reload();
+    await expect(page.locator('.warnnote')).toHaveText('Official warnings not checked since Tue 03:00.');
+  });
+
+  test('a window across midnight reads next day (legacy test)', async ({ page }) => {
+    /* 00:00 UTC on 25 Nov is 23:00 on 24 Nov in the Azores; the window is 3 h. */
+    await open(page, 'mid', '2026-11-25T00:00:00Z');
+    await expect(page.locator('.ranked h3')).toHaveText('Best spots, Tue 24 Nov 23:00–02:00 next day');
+  });
+
+  test('Enter on a card opens the spot, and Back returns focus to the card', async ({ page }) => {
+    await open(page);
+    const third = cards(page).nth(2), id = await third.getAttribute('data-spot');
+    await third.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/$|:4173\/$/);
+    await expect(page.locator(`.cards .card[data-spot="${id}"]`)).toBeFocused();
+  });
+
+  test('the scrubber says which spot its strip shows', async ({ page }) => {
+    await open(page);
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
+    await expect(page.locator('.strip-at')).toHaveText('at ' + rankSpots(T10, 3, '', ctx)[0].spot.name);
+  });
+
+  test('the scrubber follows the spot the verdict names, when the window ranking puts another first', async ({ page }) => {
+    /* At 18:00 UTC on 24 Nov the 'mid' forecast's verdict (right now) is Madalena, while the 3 h window ranks Ponta first. */
+    const T = Date.UTC(2026, 10, 24, 18);
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
+    const w = whenAt(T), s = summary(w, SPOTS.map((sp, i) => spotCond(sp, i, w, ctx)), ctx, { followNow: true, fish: '', spot: 0 });
+    expect(s.kind).toBe('best');
+    if (s.kind !== 'best') return;
+    expect(rankSpots(T, 3, '', ctx)[0].i).not.toBe(s.i);
+    await open(page, 'mid', '2026-11-24T18:00:00Z');
+    await expect(page.locator('#h-verdict')).toContainText(s.spot.name);
+    await expect(page.locator('.strip-at')).toHaveText('at ' + s.spot.name);
+  });
+
+  test('only a compact time row sticks; tapping it brings back the time bar', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page);
+    const row = page.locator('.timerow'), bar = page.getByRole('region', { name: 'When' });
+    const r0 = (await row.boundingBox())!, m0 = (await page.locator('.mapbox').boundingBox())!;
+    expect(m0.y).toBeGreaterThanOrEqual(r0.y + r0.height - 1);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(async () => (await row.boundingBox())!.y).toBeLessThanOrEqual(1);
+    const r = (await row.boundingBox())!;
+    expect(r.height).toBeLessThanOrEqual(60);
+    /* The day strip and scrubber have scrolled away; the cards show under the row. */
+    expect((await bar.boundingBox())!.y + (await bar.boundingBox())!.height).toBeLessThanOrEqual(r.y + 1);
+    const visible = await cards(page).evaluateAll((els, bottom) => els.filter(e => {
+      const b = e.getBoundingClientRect();
+      return b.top >= bottom - 1 && b.top < window.innerHeight;
+    }).length, r.y + r.height);
+    expect(visible).toBeGreaterThan(0);
+    /* A focused card is kept below the row (scroll-padding-top follows its height). */
+    const last = cards(page).last();
+    await last.focus();
+    const rb = (await row.boundingBox())!, lb = (await last.boundingBox())!;
+    expect(lb.y).toBeGreaterThanOrEqual(rb.y + rb.height - 1);
+    /* The readout brings the full bar back and focuses the slider. */
+    await row.getByRole('button', { name: /^Tue 24 Nov · 09:00–12:00, change the time$/ }).click();
+    await expect(slider(page)).toBeFocused();
+    await expect.poll(async () => (await bar.boundingBox())!.y).toBeGreaterThanOrEqual(-1);
+    expect((await slider(page).boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  });
+
+  test('the chosen spot is marked current on the map and in the list', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('.map .mk[aria-current="true"]')).toHaveCount(1);
+    await expect(page.locator('.map .mk[data-spot="madalena"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('.cards .card[aria-current="true"]')).toHaveCount(1);
+    await expect(page.locator('.cards .card[data-spot="madalena"]')).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('a focused card keeps focus when the ranking re-orders', async ({ page }) => {
+    await open(page, 'mid', NOV, './?test');
+    const order = (live: Live) => rankSpots(T10, 3, '', { source: 'live', live, manual: null, warnings: [], gps: null }).map(r => r.spot.id);
+    /* The card that moves furthest (Madalena, first to last), so the keyed list has to move the focused card itself. */
+    const before = order(fixtureFor('mid')), after = order(fixtureFor('long'));
+    const id = before.reduce((a, x) => (Math.abs(after.indexOf(x) - before.indexOf(x)) > Math.abs(after.indexOf(a) - before.indexOf(a)) ? x : a));
+    expect(Math.abs(after.indexOf(id) - before.indexOf(id))).toBeGreaterThanOrEqual(3);
+    await expect(cards(page).nth(before.indexOf(id))).toHaveAttribute('data-spot', id);
+    await page.locator(`.cards .card[data-spot="${id}"]`).focus();
+    await mockNetwork(page, 'long');
+    await page.evaluate(() => (window as unknown as { pico: { refresh(e: boolean): Promise<void> } }).pico.refresh(true));
+    await expect(cards(page).nth(after.indexOf(id))).toHaveAttribute('data-spot', id);
+    await expect(page.locator(`.cards .card[data-spot="${id}"]`)).toBeFocused();
+  });
+
+  test('the IPMA banner is loud: Unsafe colour border, tint and label', async ({ page }) => {
+    await mockNetwork(page, 'mid', WARN);
+    await freeze(page, NOV);
+    await page.goto('./');
+    const b = page.locator('.warnbanner');
+    await expect(b).toBeVisible();
+    const st = await b.evaluate(e => {
+      const cs = getComputedStyle(e), bad = getComputedStyle(document.documentElement).getPropertyValue('--bad').trim();
+      const probe = document.createElement('i'); probe.style.color = bad; document.body.appendChild(probe);
+      const badRgb = getComputedStyle(probe).color; probe.remove();
+      return { top: cs.borderTopColor, left: cs.borderLeftColor, bg: cs.backgroundColor, strong: getComputedStyle(e.querySelector('strong')!).color, badRgb };
+    });
+    expect(st.top).toBe(st.badRgb);
+    expect(st.left).toBe(st.badRgb);
+    expect(st.strong).toBe(st.badRgb);
+    expect(st.bg).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
+  test('no horizontal scroll at 360 px, and cards are 44 px targets', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    for (const c of await cards(page).all()) expect((await c.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('at 900 px and wider the map and the list sit side by side', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await open(page);
+    const m = (await page.locator('.mapbox').boundingBox())!, l = (await page.locator('.ranked').boundingBox())!;
+    expect(l.x).toBeGreaterThanOrEqual(m.x + m.width);
+    expect(Math.abs(l.y - m.y)).toBeLessThan(80);
+  });
+
+  test('marker colours cross-fade, except with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page);
+    const dur = () => page.locator('.map .mk .shape').first().evaluate(e => parseFloat(getComputedStyle(e).transitionDuration));
+    expect(await dur()).toBeGreaterThan(0.1);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await dur()).toBeLessThan(0.01);
+  });
+});

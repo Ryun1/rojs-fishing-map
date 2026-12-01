@@ -1,0 +1,59 @@
+import type { LatLon, Sector, Spot } from './types';
+
+export const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
+
+export function km(a: LatLon, b: LatLon): number {
+  const R = 6371, r = Math.PI / 180;
+  const dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+  const h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+export function angDiff(a: number, b: number): number {
+  const d = Math.abs(a - b) % 360;
+  return d > 180 ? 360 - d : d;
+}
+
+export function compass16(deg: number): string {
+  const n = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  return n[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
+}
+
+/* Beaufort force from km/h (upper limits of forces 0 to 11), and a typical km/h for a force. */
+export const BFT_MAX = [1, 5, 11, 19, 28, 38, 49, 61, 74, 88, 102, 117];
+export function bft(kmh: number): number {
+  let f = 0;
+  while (f < 12 && kmh >= BFT_MAX[f] + 0.5) f++;
+  return f;
+}
+export function bftKmh(f: number): number {
+  const lo = f ? BFT_MAX[f - 1] + 1 : 0, hi = f < 12 ? BFT_MAX[f] : 130;
+  return (lo + hi) / 2;
+}
+export function F(kmh: number): string {
+  return 'F' + bft(kmh);
+}
+
+/* Map projection, the same one used to draw the coastline paths (tools/map.md). */
+export function mapXY(lat: number, lon: number): [number, number] {
+  return [(lon + 28.68) * Math.cos(38.5 * Math.PI / 180) * 1000, (38.70 - lat) * 1000];
+}
+
+/* Degrees from direction d to sector s = [from, to] (clockwise); 0 when inside. */
+export function sectorDist(d: number, s: Sector): number {
+  const w = (s[1] - s[0] + 360) % 360, off = (d - s[0] + 360) % 360;
+  return off <= w ? 0 : Math.min(off - w, 360 - off);
+}
+/* Share of open-sea wave height that reaches the spot from direction d. */
+export function exposure(spot: Spot, d: number | null | undefined, windWave: boolean): number {
+  if (d == null || isNaN(d)) return 0.6;
+  let dOpen = 180;
+  spot.open.forEach((s) => { dOpen = Math.min(dOpen, sectorDist(d, s)); });
+  if (dOpen === 0) return 1;
+  const inCh = spot.channel.some((s) => sectorDist(d, s) <= 5);
+  return Math.max(1 - dOpen / 45, inCh ? (windWave ? 0.5 : 0.3) : 0, 0.15);
+}
+export function windRel(spot: Spot, from: number | null | undefined): string {
+  if (from == null) return '';
+  const a = angDiff(from, spot.face);
+  return a <= 60 ? 'onshore' : (a >= 120 ? 'offshore' : 'cross-shore');
+}

@@ -8,7 +8,7 @@ The app compares the forecast sea temperature with it: only a difference of
 about 1 C or more changes a species score.
 
 Usage (from the repository root): python3 -I tools/sst_normal.py
-Then bump CACHE in sw.js.
+Then rebuild (npm run build).
 """
 import json
 import os

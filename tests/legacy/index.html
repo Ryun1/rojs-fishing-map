@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A6C7E"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Pico Fishing Forecast</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a working chart sheet. Conditions strip on top, spot selector, ranked species for the chosen spot, then a species-by-spot grid. */
+:root {
+  --bg: #EDF1F2;
+  --surface: #F8FAFA;
+  --fg: #13222B;
+  --muted: #51656F;
+  --line: #CBD6DA;
+  --accent: #0A6C7E;
+  --accent-ink: #FFFFFF;
+  --good: #1E7A4C;
+  --warn: #8F5B00;
+  --bad: #B3361F;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C181E; --surface: #13242C; --fg: #DDE8EB; --muted: #8FA6AF; --line: #27404A;
+    --accent: #52BCCB; --accent-ink: #06222A; --good: #5BC58B; --warn: #E3A93A; --bad: #F0806A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C181E; --surface: #13242C; --fg: #DDE8EB; --muted: #8FA6AF; --line: #27404A;
+  --accent: #52BCCB; --accent-ink: #06222A; --good: #5BC58B; --warn: #E3A93A; --bad: #F0806A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-block: 20px calc(96px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.1rem); }
+h2 { font-size: 1.6rem; }
+p { margin: 0; }
+.lede { color: var(--muted); margin-top: 6px; max-width: 60ch; }
+.eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.head-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.status.stale { color: var(--bad); }
+.status { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--bg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+input, select {
+  font: inherit; font-size: 16px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; width: 100%; min-width: 0;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; cursor: pointer; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 9px 14px; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.sunline { font-family: var(--font-data); font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 8px 14px; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.spotnote { color: var(--muted); font-size: 0.9rem; max-width: 62ch; }
+.banner { border: 1px solid var(--bad); border-radius: 8px; padding: 12px 14px; background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+.banner strong { color: var(--bad); }
+.rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rank li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.rowtop { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sid { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
+.rowtop > * { min-width: 0; }
+.fish, .pic { width: 96px; height: 48px; flex: none; border-radius: 6px; }
+@media (max-width: 480px) { .fish, .pic { width: 80px; height: 40px; } .sid { gap: 10px; } .score { font-size: 1.2rem; } }
+.pic { object-fit: cover; background: var(--line); }
+.fish { background: var(--bg); border: 1px solid var(--line); padding: 4px; }
+.sname { font-weight: 600; }
+.sname span { font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-left: 6px; }
+.score { font-family: var(--font-data); font-size: 1.35rem; white-space: nowrap; }
+.score small { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; margin-left: 6px; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 4px; background: var(--lk, var(--muted)); }
+/* Fish likelihood and season strength use one teal ramp; green, amber and red are kept for fishability (safety). */
+.lk2 { --lk: var(--accent); }
+.lk1 { --lk: color-mix(in srgb, var(--accent) 50%, var(--muted)); }
+.lk0 { --lk: color-mix(in srgb, var(--muted) 60%, var(--surface)); }
+.score small { color: var(--lk, var(--muted)); }
+.lk0 .score small { color: var(--muted); }
+.rank .score { text-align: right; line-height: 1.1; }
+.rank .score small { display: block; margin: 0; }
+.why { color: var(--muted); font-size: 0.88rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 0.9rem; }
+th, td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+tr:last-child td { border-bottom: 0; }
+th button { background: none; border: 0; color: var(--fg); font-weight: 600; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+th.sel button { color: var(--accent); }
+table.plain { min-width: 0; }
+table.plain td:last-child, table.plain th:last-child { text-align: right; font-family: var(--font-data); white-space: nowrap; }
+table.plain th, table.plain td { text-align: left; }
+table.plain th { font-weight: 600; color: var(--muted); font-size: 0.78rem; }
+table.plain td button { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+table.plain .badge { margin-left: 6px; }
+details { font-size: 0.9rem; color: var(--muted); }
+details summary { cursor: pointer; color: var(--fg); font-weight: 600; }
+details ul { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); }
+.msg { color: var(--muted); font-size: 0.9rem; }
+.windows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.windows li { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+.windows .t { font-family: var(--font-data); font-weight: 500; }
+.windows .r { color: var(--muted); font-size: 0.9rem; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid var(--line); }
+.cell { flex: 1; min-width: 0; border-radius: 2px 2px 0 0; background: var(--lk, var(--muted)); }
+.cell.lx { background: var(--line); }
+.cell.inwin { border-bottom: 3px solid var(--accent); }
+.strip { display: flex; gap: 2px; height: 14px; }
+.strip .cell { border-radius: 2px; }
+.strip .l0 { background: var(--good); } .strip .l1 { background: var(--warn); } .strip .l2 { background: var(--bad); }
+.strip .l3 { background: repeating-linear-gradient(45deg, var(--bad) 0 3px, var(--surface) 3px 6px); }
+.cell.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
+/* Best-times scrubber: tap or use the arrow keys to move the chosen time. */
+.scrub { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 6px; cursor: pointer; touch-action: pan-y; border-radius: 4px; background: var(--daynight, none); }
+.scrub:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.scrub .tidecurve { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.tidecurve polyline { fill: none; stroke: var(--fg); stroke-opacity: 0.55; stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.scrub .nowline { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--fg); pointer-events: none; }
+.blegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--muted); align-items: center; }
+.blegend i { display: inline-block; width: 14px; height: 10px; margin-right: 5px; vertical-align: -1px; border-radius: 2px; }
+.blegend .sw-dark { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.blegend .sw-tide { height: 0; border-top: 2px dashed color-mix(in srgb, var(--fg) 60%, transparent); border-radius: 0; vertical-align: 3px; }
+.blegend .sw-now { width: 2px; height: 12px; background: var(--fg); }
+.scrub.nobars .strip { height: 40px; }
+.readout { font-size: 0.9rem; }
+.readout b { font-family: var(--font-data); font-weight: 500; }
+.axis { display: flex; justify-content: space-between; font-family: var(--font-data); font-size: 0.72rem; color: var(--muted); }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 4px 16px; font-size: 0.88rem; }
+.keys b { font-family: var(--font-data); font-weight: 500; margin-right: 6px; }
+@media (prefers-reduced-motion: no-preference) { .fill { transition: width 0.25s ease; } }
+.when { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; }
+.when .field { flex: 1 1 140px; }
+.mapbox { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.map { display: block; width: 100%; height: auto; }
+.map .sea { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.map .pico { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.map .other { fill: color-mix(in srgb, var(--line) 55%, var(--bg)); stroke: var(--line); stroke-width: 1; }
+.map .iname { fill: var(--muted); font-family: var(--font-display); font-size: 20px; letter-spacing: 0.2em; }
+.map .iname.small { font-size: 15px; letter-spacing: 0.08em; font-style: italic; }
+.map .mk { cursor: pointer; }
+.map .mk:focus { outline: none; }
+.map .mk:focus-visible .ring { stroke: var(--accent); stroke-width: 3; }
+.map .hit { fill: transparent; pointer-events: all; }
+.map .ring { fill: none; stroke: none; }
+.map .mk.sel .ring { stroke: var(--accent); stroke-width: 3; }
+.map .lbl { font-family: var(--font-body); font-size: 19px; font-weight: 600; fill: var(--fg); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.map .mk.sel .lbl { fill: var(--accent); }
+.s0 { fill: var(--good); } .s1 { fill: var(--warn); } .s2 { fill: var(--bad); } .s3 { stroke: var(--bad); stroke-width: 4.5; stroke-linecap: round; fill: none; }
+.s3bg { fill: var(--surface); stroke: var(--bad); stroke-width: 1.5; }
+.sn { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.map .arrow { stroke: var(--fg); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.map .arrow.swell { stroke: var(--accent); }
+.map .dial { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.map .alab { font-family: var(--font-data); font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.map .lead { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.map .me { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.maplegend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); align-items: center; }
+.maplegend svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+.maplegend .credit { margin-left: auto; font-size: 0.75rem; }
+.spotlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.spotrow { width: 100%; text-align: left; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.spotrow[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.spotrow .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.spotrow .nm { font-weight: 600; }
+.ranked .rk { font-family: var(--font-data); color: var(--muted); margin-right: 8px; }
+.ranked .nm { display: flex; align-items: baseline; min-width: 0; }
+.ranked .line { color: var(--fg); font-size: 0.9rem; }
+.ranked .why, .ranked .part { color: var(--muted); font-size: 0.85rem; }
+.spotrow .sum { color: var(--muted); font-size: 0.85rem; font-family: var(--font-data); }
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; border: 1px solid currentColor; white-space: nowrap; }
+.badge.l0 { color: var(--good); } .badge.l1 { color: var(--warn); } .badge.l2 { color: var(--bad); }
+.badge.l3 { color: var(--surface); background: var(--bad); border-color: var(--bad); }
+.badge.lx { color: var(--muted); }
+.detail h3 { font-family: var(--font-display); font-size: 1.5rem; margin: 0; line-height: 1.1; }
+.detail .sub { color: var(--muted); font-size: 0.88rem; }
+.condlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.condlist b { font-weight: 600; display: inline-block; min-width: 4.2em; }
+.reasons { margin: 0; padding-left: 18px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 2px; }
+.hazard { border-left: 3px solid var(--warn); padding: 4px 10px; font-size: 0.88rem; }
+.fine { color: var(--muted); font-size: 0.82rem; }
+.limits { font-family: var(--font-data); font-size: 0.82rem; }
+.months { gap: 6px; }
+.months .chip { padding: 6px 0; min-width: 3.4em; font-family: var(--font-data); font-size: 0.85rem; }
+.spark { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; height: 44px; }
+.spark button { border: 0; padding: 0; background: transparent; display: flex; align-items: flex-end; height: 100%; min-width: 0; }
+.spark button span { display: block; width: 100%; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--muted) 40%, var(--surface)); }
+.spark button.on span { background: var(--accent); }
+.spark button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.spark button:hover span { background: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
+.saxis { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; font-family: var(--font-data); font-size: 0.7rem; color: var(--muted); text-align: center; }
+.saxis .on { color: var(--accent); font-weight: 500; }
+.speak { color: var(--muted); font-size: 0.85rem; }
+.linkbtn { background: none; border: 0; color: var(--bad); padding: 10px 4px; min-height: 44px; font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.linkbtn.plain { color: var(--accent); padding: 0; min-height: 0; font-size: inherit; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 12px; scroll-padding-bottom: 84px; }
+/* Bottom tab bar */
+.tabbar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px)); }
+.tabbar .tabs { max-width: 880px; margin: 0 auto; display: flex; }
+.tabbar button { flex: 1; min-height: 58px; background: none; border: 0; color: var(--muted); font-size: 0.75rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; }
+.tabbar button[aria-selected="true"] { color: var(--accent); }
+.tabbar button[aria-selected="true"] svg { stroke-width: 2.2; }
+.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tabpanel { display: flex; flex-direction: column; gap: 28px; }
+/* Status pill with its refresh button */
+.statusbox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.minibtn { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; min-height: 32px; }
+.minibtn[disabled] { opacity: 0.55; cursor: default; }
+/* Summary card */
+.verdict { box-shadow: inset 4px 0 0 var(--accent); gap: 10px; }
+.verdict h2 { font-size: 1.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.verdict h2 .badge { font-family: var(--font-body); font-size: 0.95rem; letter-spacing: 0; padding: 2px 12px; }
+.verdict ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
+.verdict .k { color: var(--muted); }
+.banner.info { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.banner.info strong { color: var(--accent); }
+/* Week view: days down, spots across, each box split into morning, afternoon and evening */
+.week { width: 100%; min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 0.78rem; }
+.week th, .week td { padding: 0; border: 0; text-align: center; }
+.week thead th { font-family: var(--font-data); font-weight: 500; font-size: 0.72rem; color: var(--muted); line-height: 1.15; padding-bottom: 4px; vertical-align: bottom; }
+.week thead th.today { color: var(--accent); }
+.week .corner { width: 5.4rem; }
+.week tbody th { text-align: left; font-weight: 600; font-size: 0.74rem; line-height: 1.15; }
+.week tbody th.sel { color: var(--accent); }
+.wk { width: 100%; display: flex; gap: 1px; padding: 2px; border: 1px solid transparent; border-radius: 6px; background: none; min-height: 40px; }
+.wk.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.seg { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 3px; min-width: 0; }
+.seg svg { width: 11px; height: 11px; }
+.seg.l0 { background: color-mix(in srgb, var(--good) 24%, var(--surface)); }
+.seg.l1 { background: color-mix(in srgb, var(--warn) 24%, var(--surface)); }
+.seg.l2 { background: color-mix(in srgb, var(--bad) 18%, var(--surface)); }
+.seg.l3 { background: color-mix(in srgb, var(--bad) 34%, var(--surface)); }
+.seg.lx { background: color-mix(in srgb, var(--line) 50%, var(--surface)); }
+/* Spot detail opens inside the chosen row */
+.spotlist li { scroll-margin-top: 12px; }
+.spotlist .detail { margin-top: 8px; }
+/* Species rows: compact, tap for the score breakdown */
+.fishlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fishrow { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.fishrow details { color: var(--fg); font-size: inherit; }
+.fishrow summary { list-style: none; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 6px 12px; font-weight: 400; }
+.fishrow summary::-webkit-details-marker { display: none; }
+.fishrow summary .pic, .fishrow summary .fish { width: 64px; height: 32px; }
+.fishrow summary .fish { padding: 2px; }
+.fishrow .score { font-size: 1.2rem; text-align: right; line-height: 1.1; }
+.fishrow .score small { display: block; margin: 0; font-size: 0.72rem; }
+.fishrow .track { grid-column: 1 / -1; height: 6px; }
+.fishrow .why { grid-column: 1 / -1; }
+#manualbanner:empty, #warnbanner:empty { display: none; }
+.chev { width: 16px; height: 16px; transform-origin: 50% 50%; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) { .chev { transition: transform 0.2s ease; } }
+.fishrow details[open] .chev { transform: rotate(180deg); }
+.factors { list-style: none; margin: 0; padding: 0 12px 12px; display: grid; grid-template-columns: max-content minmax(0, 1fr) 2.6em; gap: 6px 10px; align-items: center; font-size: 0.85rem; }
+.factors li { display: contents; }
+.factors .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.factors .bar i { display: block; height: 100%; background: var(--accent); }
+.factors .v { font-family: var(--font-data); text-align: right; font-size: 0.8rem; color: var(--muted); }
+.fishrow .more { padding: 0 12px 12px; }
+.fishnote { list-style: none; font-size: 0.9rem; color: var(--muted); }
+.howto { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+body{margin:0}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Pico island, Azores</p>
+    <h1>Pico Fishing Forecast</h1>
+    <p class="lede">Fishability and the likely fish at shore spots around Pico.</p>
+  </header>
+
+  <div class="tabpanel" id="p-forecast" role="tabpanel" aria-labelledby="t-forecast">
+  <section class="panel verdict" id="summary" aria-labelledby="h-sum"><h2 id="h-sum">Loading the forecast…</h2></section>
+
+  <section class="panel" aria-labelledby="h-when">
+    <div class="head-row">
+      <h2 id="h-when">When</h2>
+      <div class="statusbox"><span class="status" id="status" role="status">Loading forecast…</span><button class="minibtn" id="b-live" type="button">Refresh</button></div>
+    </div>
+    <div class="when">
+      <div class="field"><label for="f-date">Date</label><input type="date" id="f-date"></div>
+      <div class="field"><label for="f-time">Time (Azores)</label><input type="time" id="f-time"></div>
+      <div class="field"><label for="f-len">For</label>
+        <select id="f-len"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3" selected>3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option></select></div>
+      <div class="field"><label for="f-fish">Fish for</label><select id="f-fish"><option value="">Any species</option></select></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="b-now" type="button" hidden>Back to now</button>
+      <button class="btn ghost" id="b-dawn" type="button">Dawn</button>
+      <button class="btn ghost" id="b-dusk" type="button">Dusk</button>
+      <button class="btn ghost" id="b-gps" type="button">Use my location</button>
+    </div>
+    <p class="msg" id="livemsg" hidden></p>
+    <p class="msg" id="warnnote" hidden></p>
+    <div class="sunline" id="sunline"></div>
+  </section>
+
+  <div id="manualbanner"></div>
+  <div id="warnbanner"></div>
+
+  <section class="stack" aria-labelledby="h-rank">
+    <h2 id="h-rank">Best spots</h2>
+    <p class="msg" id="rankmsg" hidden></p>
+    <ol class="spotlist ranked" id="ranked"></ol>
+  </section>
+
+  <section class="stack" aria-labelledby="h-week">
+    <h2 id="h-week">This week</h2>
+    <div class="panel" id="week"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="h-spot">
+    <h2 id="h-spot">Spots</h2>
+    <div class="mapbox">
+      <svg class="map" id="map" viewBox="70 100 480 250" role="group" aria-label="Map of Pico with the fishing spots">
+        <rect class="sea" x="30" y="50" width="545" height="300"/>
+        <path class="other" d="M-121.1 97.6L-120.1 98.4L-120.4 99.2L-121.1 98.7L-120.0 99.9L-120.5 101.0L-116.1 102.7L-115.8 106.4L-116.5 107.4L-115.8 107.9L-116.5 109.2L-116.0 108.1L-113.2 109.1L-111.1 113.7L-106.2 118.5L-104.6 118.7L-102.0 120.9L-95.4 124.0L-91.1 128.1L-87.3 129.5L-85.7 131.4L-81.9 133.0L-79.4 135.4L-76.0 134.5L-73.4 136.1L-73.4 135.0L-72.1 134.1L-68.6 133.5L-63.2 137.5L-61.0 141.2L-57.0 152.3L-55.4 161.0L-55.1 170.6L-53.7 170.9L-53.0 172.2L-53.7 175.2L-56.4 174.3L-57.8 175.2L-58.2 176.6L-57.2 178.1L-54.0 176.5L-49.5 175.9L-45.1 177.0L-40.8 179.7L-35.8 180.8L-35.8 182.0L-33.9 182.1L-34.0 181.3L-31.3 182.7L-26.0 182.5L-21.0 182.0L-17.2 179.5L-15.9 180.4L-9.9 178.6L0.8 179.1L6.5 177.0L6.4 176.4L8.5 177.6L10.7 177.2L13.5 178.1L19.1 176.1L19.1 177.0L19.6 176.4L23.4 177.7L25.9 176.2L27.3 176.9L29.7 176.4L30.4 175.1L32.1 174.5L34.6 175.1L34.4 175.7L38.4 175.6L39.5 175.4L40.6 173.7L42.0 174.5L42.4 176.7L40.4 177.2L38.2 179.3L37.2 182.5L38.4 183.2L39.0 182.5L41.0 184.2L39.9 181.8L41.4 180.6L43.1 184.1L44.5 184.8L45.9 183.9L47.2 181.0L46.3 178.4L43.8 177.1L44.4 175.6L46.0 175.4L45.3 172.7L46.0 166.1L45.2 170.9L44.3 171.3L44.9 172.4L42.7 172.0L42.0 170.8L41.9 168.9L42.8 169.1L42.8 170.2L42.4 165.9L43.3 168.3L43.3 166.6L42.3 165.0L43.0 162.5L45.9 158.7L45.9 159.8L46.9 159.6L45.4 162.4L47.7 159.6L46.9 157.9L47.6 158.5L47.6 157.2L58.5 156.4L60.6 153.5L59.9 151.2L55.4 145.8L54.9 144.0L55.8 143.3L54.6 142.4L55.6 142.0L53.4 138.9L54.3 136.8L55.5 136.1L55.3 134.7L58.7 132.5L59.7 130.8L56.0 120.7L57.8 118.0L57.7 115.1L59.4 113.8L59.8 110.8L64.0 108.0L64.0 106.0L57.5 99.0L51.7 95.8L45.1 88.6L41.0 87.3L41.0 86.4L32.7 86.1L26.5 83.9L24.7 82.6L23.7 80.3L19.4 77.6L18.2 75.0L16.9 74.5L17.3 74.0L15.0 73.7L13.6 69.8L10.1 68.7L5.6 65.4L3.2 65.9L2.5 64.5L1.4 65.1L-5.0 60.7L-15.2 58.6L-18.6 56.4L-20.6 57.0L-28.2 56.2L-36.7 62.7L-39.0 65.4L-41.1 71.1L-49.2 82.3L-54.3 86.9L-58.7 89.2L-60.5 89.8L-64.4 87.5L-68.0 86.9L-71.5 87.3L-73.9 89.2L-76.4 89.8L-84.5 88.3L-95.6 89.2L-101.6 90.4L-102.2 91.6L-104.5 91.6L-104.6 93.2L-109.3 96.5L-112.2 95.4L-113.1 96.1L-112.7 97.8L-113.6 98.5L-115.6 98.3L-117.9 96.1L-119.9 96.3L-119.9 97.9Z"/>
+        <path class="other" d="M283.9 -55.3L284.5 -53.0L289.1 -50.4L294.0 -46.0L301.9 -34.5L306.7 -30.4L310.1 -28.6L314.3 -22.7L318.4 -20.2L321.8 -15.9L330.7 -10.5L336.9 -9.2L342.9 -4.9L345.6 -4.7L352.1 -1.2L354.1 1.0L355.4 4.7L355.3 6.4L352.8 8.6L355.0 10.3L355.3 8.8L356.3 8.2L359.2 8.3L360.8 9.7L359.7 15.2L358.1 15.7L357.8 17.1L356.6 17.8L358.1 20.2L360.4 20.8L363.7 18.9L364.4 19.8L365.2 19.2L367.0 20.2L366.2 21.8L367.3 20.7L367.8 23.2L371.1 20.7L371.7 22.1L372.9 21.9L374.3 23.2L372.1 20.1L375.1 19.7L378.1 22.8L379.3 25.5L378.8 26.0L379.5 26.1L379.0 26.9L380.2 30.8L382.8 33.0L384.7 33.3L388.6 36.0L395.0 37.2L400.4 40.0L403.1 42.4L405.7 43.2L405.6 44.1L406.5 43.9L406.3 44.7L414.1 48.4L415.5 50.4L424.3 52.9L427.0 55.1L428.2 54.8L428.1 56.1L431.0 56.5L431.9 55.4L433.3 56.8L432.9 57.6L434.4 57.3L436.5 59.1L435.7 60.5L437.2 61.3L436.9 62.0L443.3 62.5L446.8 64.7L447.5 65.4L447.1 66.0L448.3 65.5L449.8 67.1L450.5 66.8L451.0 67.3L450.2 68.3L452.5 67.4L454.2 68.9L455.6 67.8L457.0 69.2L459.5 68.6L468.2 71.7L469.8 71.3L470.5 72.8L471.5 72.5L472.3 73.4L475.4 71.7L480.7 73.4L495.6 83.0L497.6 86.4L500.8 87.4L503.5 90.8L505.5 91.8L504.8 93.2L505.3 92.8L505.5 93.9L506.6 93.8L513.0 98.6L517.9 98.9L520.2 100.1L522.8 99.4L524.7 100.5L523.9 99.5L524.5 99.6L524.1 98.7L525.0 98.2L525.8 99.3L531.8 100.6L537.0 104.1L538.9 103.6L546.4 106.2L550.1 105.7L555.1 103.2L561.3 105.8L567.2 110.0L577.0 110.5L587.9 119.6L592.4 121.4L595.1 126.2L598.6 127.4L602.0 130.8L606.6 132.6L609.8 135.1L619.2 137.4L628.1 144.1L635.3 146.4L636.9 149.3L638.2 149.6L639.6 152.4L641.4 153.9L645.0 154.9L650.1 158.5L654.7 160.1L660.4 163.9L666.0 166.3L692.9 164.8L703.1 162.6L707.4 163.0L709.7 164.6L710.8 162.4L716.3 161.0L716.2 159.8L718.6 158.0L720.9 158.4L721.4 158.0L720.5 157.1L721.5 156.7L721.7 154.2L725.9 152.4L725.0 150.5L723.3 150.3L722.1 147.4L720.2 147.7L716.8 142.8L712.2 141.2L705.8 134.9L702.2 132.8L697.2 133.0L692.6 130.1L690.6 126.8L690.5 125.0L687.9 125.9L680.1 122.7L675.2 122.0L673.4 121.2L673.4 120.1L671.6 121.5L668.8 117.0L667.5 118.3L666.0 117.9L661.4 113.4L651.6 109.2L640.6 101.8L624.9 94.4L621.8 91.1L618.2 91.0L608.0 85.5L597.0 83.9L591.6 78.6L590.7 75.3L588.4 72.0L586.5 71.5L583.3 73.5L580.6 71.4L578.8 71.4L577.3 68.2L562.6 62.4L560.4 56.8L550.3 56.0L546.3 52.5L544.6 49.6L543.1 49.0L541.3 45.6L539.2 44.6L538.8 42.5L537.6 42.9L536.3 41.5L535.8 42.1L532.5 40.0L528.6 39.6L526.0 36.5L518.4 33.0L513.6 27.9L510.2 27.6L508.9 28.8L505.3 29.4L498.0 27.1L496.6 27.5L496.4 25.6L494.1 24.8L494.1 23.3L492.1 23.4L493.1 21.6L493.0 18.6L489.6 21.5L489.1 21.6L489.7 20.2L488.6 20.1L487.8 23.2L485.7 23.6L475.4 19.6L470.8 18.9L468.5 16.5L458.8 10.6L449.3 7.4L443.5 8.0L440.3 7.0L438.5 5.2L437.5 1.6L436.9 2.6L433.9 3.1L426.8 0.9L419.4 -6.2L416.9 -6.1L413.1 -8.1L410.5 -7.8L406.6 -9.0L402.8 -11.8L394.0 -13.6L385.7 -18.8L383.1 -18.6L381.1 -19.8L377.1 -20.2L374.3 -22.3L365.4 -25.4L363.4 -27.2L357.2 -28.8L354.0 -31.4L352.2 -30.2L350.1 -30.8L346.7 -34.1L343.0 -35.2L338.5 -38.3L332.9 -39.9L325.7 -45.3L313.1 -48.6L306.7 -52.0L298.9 -52.6L290.3 -55.5Z"/>
+        <path class="pico" d="M108.1 190.4L108.8 194.3L108.4 195.4L109.3 196.5L109.0 200.3L110.2 201.8L110.3 204.4L108.3 205.2L109.1 205.3L109.3 207.0L108.1 207.9L109.1 208.1L110.2 212.0L110.4 213.2L109.5 213.6L110.6 215.2L110.3 215.7L111.4 216.3L111.1 217.1L112.3 217.5L111.7 218.2L113.4 219.9L113.1 221.1L115.0 222.6L115.1 224.5L118.0 229.8L124.3 235.0L126.0 243.8L127.6 245.9L127.6 247.8L139.1 253.9L139.8 255.3L142.0 255.3L144.3 257.7L145.0 257.3L147.6 259.5L155.0 262.6L156.6 263.8L156.5 264.6L160.1 265.3L160.9 266.2L163.7 266.2L165.5 267.7L165.9 267.0L168.6 267.2L170.0 269.5L171.2 268.9L172.6 269.6L175.8 273.2L178.3 274.6L180.7 277.8L184.2 279.8L191.0 280.0L198.7 278.6L202.9 273.1L206.6 272.0L210.5 272.1L215.2 274.4L217.0 274.0L224.4 279.1L234.4 282.2L244.5 287.6L248.4 287.4L253.8 284.7L257.0 284.2L261.4 286.1L263.6 285.9L264.9 287.1L265.9 286.3L270.5 286.4L273.2 285.5L275.0 286.7L277.6 286.3L277.8 287.1L280.6 288.1L286.7 288.0L293.5 289.4L303.8 287.4L308.5 287.5L308.7 288.3L310.2 287.3L311.1 288.1L315.6 287.7L316.3 288.3L318.9 287.6L328.0 292.0L331.4 295.9L331.6 298.3L333.0 299.4L333.9 301.8L333.3 303.7L332.5 302.6L331.2 303.4L330.3 300.6L330.7 303.0L331.8 303.7L331.6 307.5L332.5 307.5L332.6 308.9L333.6 309.4L335.2 308.9L334.7 310.3L335.6 310.0L335.3 307.5L336.3 308.6L335.7 312.2L334.2 313.0L334.2 314.1L336.0 312.9L341.3 316.2L344.0 316.7L344.4 317.9L353.5 315.4L363.9 310.1L369.7 306.0L372.9 306.5L378.1 305.0L381.8 298.7L385.3 297.1L385.9 294.7L386.7 294.4L385.6 294.2L385.9 293.3L393.3 290.4L405.4 291.6L406.7 291.9L406.8 292.8L407.3 292.1L408.1 293.2L409.2 292.6L409.9 293.4L411.1 292.3L414.6 291.6L418.5 291.7L424.1 293.7L439.8 293.9L442.6 295.0L442.6 295.7L445.4 295.5L448.5 297.1L450.5 296.7L451.2 297.8L452.4 297.5L452.1 298.3L454.1 298.0L458.7 300.3L461.2 299.5L462.8 300.4L465.5 299.2L468.4 300.4L469.7 298.1L470.7 297.8L470.1 297.2L471.4 297.4L471.6 296.0L474.2 296.2L476.7 298.1L477.5 297.4L478.3 298.1L478.5 297.2L480.0 298.1L480.3 297.0L484.0 294.6L486.5 294.6L487.1 295.7L487.6 294.2L490.0 293.5L490.4 292.1L493.6 292.7L498.0 291.3L498.4 292.1L501.2 291.3L502.1 290.1L503.0 290.5L502.6 290.0L503.9 288.8L509.7 288.3L509.3 287.0L510.1 284.6L508.8 282.6L509.3 282.3L508.3 281.9L509.3 280.6L508.5 280.0L509.2 278.4L507.9 278.2L508.5 277.2L507.6 276.9L505.3 271.9L502.9 269.9L499.4 269.9L497.6 268.3L496.4 265.4L493.5 265.5L488.6 262.0L488.7 258.8L487.5 257.1L481.0 255.9L474.9 253.4L474.7 254.4L472.8 253.6L471.1 254.5L470.1 253.3L470.4 254.2L469.5 254.7L450.0 251.0L441.7 251.2L436.9 249.6L431.3 250.1L421.9 247.4L420.5 244.9L418.8 243.9L414.3 244.0L411.7 242.7L405.3 243.2L403.7 242.4L401.8 243.7L401.7 243.0L398.3 243.6L395.0 240.1L392.2 240.5L390.0 236.9L382.5 237.6L380.2 232.9L379.3 232.7L378.1 228.3L377.1 228.7L376.0 227.7L376.4 226.8L375.7 224.9L375.0 225.2L375.3 224.3L372.6 223.3L372.5 222.1L371.4 222.5L370.0 220.0L362.5 218.5L361.1 219.4L359.0 217.5L359.1 216.2L357.5 216.4L355.7 214.6L350.5 212.9L349.5 211.1L347.3 210.0L346.9 206.3L345.9 204.1L342.0 200.6L339.6 200.5L335.6 202.6L330.9 203.1L330.0 202.5L330.2 201.7L328.7 202.3L327.4 200.8L321.3 200.9L320.3 199.4L319.7 200.0L314.9 196.9L314.9 195.8L311.7 193.0L305.3 194.5L301.9 194.1L295.6 187.7L296.0 184.9L293.8 183.1L293.3 179.9L291.4 179.3L291.0 177.8L289.5 177.1L289.3 175.5L288.8 176.2L288.2 175.3L287.8 176.6L286.9 176.6L286.8 175.4L285.2 176.3L282.8 172.8L280.4 172.0L280.7 168.8L282.6 169.0L279.0 168.0L274.2 163.7L269.7 165.0L268.8 163.7L269.1 161.8L267.8 162.2L267.1 161.0L266.0 161.8L265.9 160.9L265.1 161.5L263.3 160.6L259.6 157.4L249.1 152.7L243.9 148.8L234.3 147.2L227.0 141.7L224.4 141.2L220.1 141.9L207.7 138.6L200.0 141.7L197.3 141.3L197.2 142.0L194.5 142.7L189.7 142.5L186.3 140.9L182.8 142.6L182.7 143.6L182.0 143.4L182.0 144.6L181.3 144.8L178.0 144.1L175.7 142.2L173.9 142.8L166.5 140.0L162.4 140.3L161.0 139.3L159.6 140.1L158.8 139.5L155.3 141.8L152.5 141.9L149.5 143.7L142.0 145.3L137.4 147.7L137.4 148.5L135.7 147.6L134.4 150.1L130.2 150.8L125.2 155.0L124.2 160.4L117.8 162.0L114.8 163.7L117.7 162.6L117.4 163.3L118.2 163.3L116.9 164.0L117.3 164.9L116.6 164.7L118.3 165.7L117.1 165.6L117.0 166.6L114.7 165.6L113.8 166.2L113.1 164.5L113.6 167.2L111.8 170.2L112.4 173.2L111.2 174.1L111.0 178.5L109.6 180.8Z"/>
+        <text class="iname small" x="76" y="120">&larr; Faial</text>
+        <text class="iname small" x="546" y="126" text-anchor="end">São Jorge &uarr;</text>
+        <text class="iname" x="305" y="228" text-anchor="middle">PICO</text>
+        <g id="map-arrows"></g>
+        <g id="map-leads"></g>
+        <g id="map-me"></g>
+        <g id="map-spots"></g>
+      </svg>
+      <div class="maplegend" id="maplegend"></div>
+    </div>
+    <ul class="spotlist" id="spotlist" aria-label="Spots"></ul>
+  </section>
+
+  <section class="stack" aria-labelledby="h-fish">
+    <h2 id="h-fish">Likely species</h2>
+    <p class="spotnote" id="spotnote"></p>
+    <ol class="fishlist" id="rank"></ol>
+  </section>
+
+  <section class="stack" aria-labelledby="h-best">
+    <h2 id="h-best">Best times</h2>
+    <div class="panel" id="besttimes"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="h-all">
+    <h2 id="h-all">Best spot for each fish</h2>
+    <p class="spotnote" id="gridnote"></p>
+    <div class="scroll"><table class="plain" id="grid"></table></div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="p-seasons" role="tabpanel" aria-labelledby="t-seasons" hidden>
+  <section class="stack" aria-labelledby="h-season">
+    <h2 id="h-season">Seasons</h2>
+    <div class="chips months" id="s-months" role="group" aria-label="Month"></div>
+    <p class="spotnote">How strongly each fish is in season, month by month, across the island. Pick a month to rank them, or tap a bar.</p>
+    <p class="hazard"><b>Take these with a pinch of salt.</b> They come from commercial boat landings, not shore fishing. Boats fish deeper, further out and for the market, so these curves show roughly when each fish is around, not when it bites from the rocks. Your own catches and local knowledge count for more.</p>
+    <ol class="rank" id="s-list"></ol>
+    <p class="fine">From 32 years of monthly fish-auction landings by boats on Pico (SREA, 1994 to 2025), smoothed. The landings also follow quotas, market prices and the days boats can go out. Reef fish that live on the coast all year (sargo, veja, moray, comber, two-banded seabream, scorpionfish, grouper and bogue) never fall below a moderate level. Lizardfish is too rarely landed to have a curve, so it is shown as a flat guess.</p>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="p-about" role="tabpanel" aria-labelledby="t-about" hidden>
+  <section class="panel" id="whatif" aria-labelledby="h-manual">
+      <h2 id="h-manual">Enter conditions by hand</h2>
+      <p class="msg">For when there is no connection, or to try "what if". These open-sea values are applied to every spot, then reduced for each spot's shelter. Changing any of them switches the app to these values until you press "Use the forecast again" or refresh the forecast.</p>
+      <div class="grid">
+        <div class="field"><label for="f-temp">Sea temp &deg;C</label><input type="number" id="f-temp" step="0.1" min="8" max="30" inputmode="decimal"></div>
+        <div class="field"><label for="f-wave">Swell height m</label><input type="number" id="f-wave" step="0.1" min="0" max="12" inputmode="decimal"></div>
+        <div class="field"><label for="f-dir">Swell from</label>
+          <select id="f-dir">
+            <option value="0">N</option><option value="45">NE</option><option value="90">E</option><option value="135">SE</option>
+            <option value="180">S</option><option value="225">SW</option><option value="270">W</option><option value="315">NW</option>
+          </select></div>
+        <div class="field"><label for="f-per">Swell period s</label><input type="number" id="f-per" step="1" min="2" max="25" inputmode="numeric"></div>
+        <div class="field"><label for="f-wind">Wind (Beaufort)</label><select id="f-wind"><option value="0">F0</option><option value="1">F1</option><option value="2">F2</option><option value="3">F3</option><option value="4">F4</option><option value="5">F5</option><option value="6">F6</option><option value="7">F7</option><option value="8">F8</option><option value="9">F9</option><option value="10">F10</option><option value="11">F11</option><option value="12">F12</option></select></div>
+        <div class="field"><label for="f-wdir">Wind from</label>
+          <select id="f-wdir">
+            <option value="0">N</option><option value="45">NE</option><option value="90">E</option><option value="135">SE</option>
+            <option value="180">S</option><option value="225">SW</option><option value="270">W</option><option value="315">NW</option>
+          </select></div>
+        <div class="field"><label for="f-tide">Tide</label>
+          <select id="f-tide">
+            <option value="rising">Rising</option><option value="falling">Falling</option>
+            <option value="high">Slack high</option><option value="low">Slack low</option>
+          </select></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="b-manual" type="button">Rate the spots with these values</button>
+        <button class="btn ghost" id="b-tide" type="button" hidden>Use computed tide</button>
+        <button class="btn ghost" id="b-clear" type="button" hidden>Use the forecast again</button>
+      </div>
+  </section>
+
+  <section class="stack" aria-labelledby="h-how">
+    <h2 id="h-how">How the ratings and scores work</h2>
+    <ul id="howto" class="howto">
+      <li><b>Fishability</b> (Good, Fair, Poor, Unsafe) describes the forecast for the open sea near each spot, reduced for the spot's shelter. It cannot see a rogue set, a wet ledge or surge in a gully. Look at the sea before you go down, and more so at night.</li>
+      <li>Waves: each spot has the wind and swell directions that reach it from open ocean, and those that only cross a channel to Faial or São Jorge. Swell from the open sector counts in full; swell across a channel counts about a third, and swell from behind the island counts for little, because some always wraps around headlands. Wind waves count a little more across a channel.</li>
+      <li>Wind is called onshore when it blows within 60 degrees of straight at the spot, offshore when it blows from behind, and cross otherwise. Onshore wind has lower limits. Wind is shown on the Beaufort scale (force 0 to 12); the forecast comes in km/h and is converted.</li>
+      <li>Official IPMA warnings for the central group are checked: an orange or red sea warning makes every spot Unsafe; a yellow sea warning makes spots open to the swell Unsafe and the rest no better than Poor; any wind warning makes every spot no better than Poor.</li>
+      <li id="limitsline">The limits used are listed with each spot.</li>
+      <li>Wind comes from the Open-Meteo forecast over the sea next to each spot. Waves come from the Open-Meteo marine model at a point a few kilometres off the right coast. Both are on grids of about 8 to 9 km, so wind funnelling and shelter behind the mountain are not modelled. Spot positions and facings come from the OpenStreetMap coastline and have not been checked on the ground.</li>
+      <li>Each species gets a score from 0 to 100: how often it is caught from the shore, times how much it is in season, times how active it is at this time of day, times how well this spot suits it, times a small adjustment for the conditions. Because the parts are multiplied, a fish that is rarely caught from the shore, or out of season, or asleep, cannot score high however good the rest is. Each part is labelled. Measured: the season curves, from 32 years of monthly fish-auction landings on Pico (SREA, 1994 to 2025; commercial boat catches, so a rough guide to when each fish is around rather than when it bites from the shore), and the time of day for sargo, veja, bicuda and moray, from tracking studies. Estimated: how often each fish is caught from the shore, how well each spot suits it, the time of day for the others, and whether warmer or cooler water than normal for the date helps; the sea only counts when it is at least 1 °C off its 1991 to 2020 average. Angler lore: swell and tide, which can move a score by a few points at most. Wind is left to the fishability rating.</li>
+      <li>Colours: green, amber and red always mean fishability (Good, Fair, Poor, Unsafe). How likely a fish is uses teal, worded Likely (70 and up), Possible (45 to 69) and Unlikely. Tap a fish to see what went into its score.</li>
+      <li>This week shows the worst fishability in each part of each day: morning 06:00 to 12:00, afternoon 12:00 to 18:00 and evening 18:00 to 22:00. Tap a box to look at that time and spot.</li>
+      <li>With no forecast for the chosen time, spots are not rated: the app never fills the gap with made-up values. Tide, light and the fish in season are still shown, and the fish are ranked by season alone.</li>
+      <li>Species pictures are from your own catches, except the moray, which is a drawing. Moon phase is shown for planning only; it does not change any rating or score.</li>
+      <li>Tide is computed on the phone for Horta from published tidal constants, for any date and with no connection, and matches the official Instituto Hidrogr&aacute;fico table to within a few minutes and about 5 cm. It is the astronomical tide only: wind and air pressure can move the real sea level. Every spot uses Horta's times. Tidal constants: <a href="https://www.seanoe.org/data/00980/109129/" target="_blank" rel="noopener">TICON-4</a> (Hart-Davis, Dettmering and Seitz, CC BY 4.0).</li>
+      <li>Sources: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (wind and waves), <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a> (warnings), <a href="https://srea.azores.gov.pt/" target="_blank" rel="noopener">SREA</a> (landings), map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</li>
+    </ul>
+  </section>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Sections"><div class="tabs" role="tablist">
+  <button type="button" role="tab" id="t-forecast" aria-controls="p-forecast" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v6M8.5 6.5 12 10l3.5-3.5"/></svg>Forecast</button>
+  <button type="button" role="tab" id="t-seasons" aria-controls="p-seasons" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Seasons</button>
+  <button type="button" role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
+</div></nav>
+<div id="announce" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function () {
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var COMPASS = ['N','NE','E','SE','S','SW','W','NW'];
+
+var FISH = {
+    barracuda: '<path d="M92 24 L114 11 L108 24 L114 37 Z" fill="#7F918C"/><path d="M52 20.5 L57 13 L63 20 Z" fill="#566A68"/><path d="M84 22 L89 16 L93 23 Z" fill="#566A68"/><path d="M4 24.5 L17 20.5 C42 16.5 72 18 94 22.5 L94 25.5 C72 30 42 30.5 17 28.5 L6 25.5 Z" fill="#A3B3B0"/><path d="M4 24.5 L17 20.5 C42 16.5 72 18 94 22.5 L94 24.5 C72 24 42 23.5 17 24 Z" fill="#566A68"/><path d="M6 25 L19 25.8" stroke="#22302F" stroke-width=".9" fill="none"/><path d="M21 25.6 C45 25 70 25.2 92 24.8" stroke="#D7B53A" stroke-width="1.6" fill="none"/><path d="M32 28 L38 33 L36 28 Z" fill="#7F918C"/><circle cx="19" cy="22.8" r="2" fill="#fff"/><circle cx="19.4" cy="22.8" r="1.1" fill="#13222B"/>',
+    amberjack: '<path d="M88 24 L113 10 L107 24 L113 38 Z" fill="#B9A24A"/><path d="M36 16 L42 11 L62 15 Z" fill="#6D7A55"/><path d="M60 16 C74 11 84 14 88 20 L60 18 Z" fill="#6D7A55"/><path d="M60 32 C72 37 82 35 88 29 L60 31 Z" fill="#B9A24A"/><path d="M6 24 C16 15 38 12 60 14 C78 15 90 20 92 24 C90 28 78 33 60 34 C38 36 16 33 6 24 Z" fill="#B8C2B5"/><path d="M6 24 C16 15 38 12 60 14 C78 15 90 20 92 24 L60 23 L6 24.5 Z" fill="#6D7A55"/><path d="M16 17 L22 15 L44 13 L36 14 Z" fill="#2F3A2A"/><path d="M20 15.5 L26 15 L30 22 L24 28 L18 26 Z" fill="#2F3A2A" opacity=".85"/><path d="M26 25 C46 24 70 24.5 90 25" stroke="#D2A93A" stroke-width="1.8" fill="none"/><path d="M34 29 L40 35 L37 29 Z" fill="#B9A24A"/><circle cx="19" cy="22" r="2" fill="#fff"/><circle cx="19.4" cy="22" r="1.1" fill="#13222B"/>',
+    bluefish: '<path d="M88 24 L113 10 L106 24 L113 38 Z" fill="#4C6A85"/><path d="M38 15 L46 11 L60 15 Z" fill="#4C6A85"/><path d="M62 15 C74 11 82 14 86 20 L62 18 Z" fill="#4C6A85"/><path d="M62 33 C74 37 82 35 86 29 L62 31 Z" fill="#9DB1BE"/><path d="M5 25 C14 16 36 13 60 14.5 C78 16 88 20 90 24 C88 28 78 33 60 34 C38 35 16 33 5 25 Z" fill="#C9D5DC"/><path d="M5 25 C14 16 36 13 60 14.5 C78 16 88 20 90 24 L60 24 L5 25 Z" fill="#4F7392"/><path d="M5 25.5 L18 26.5" stroke="#1F2F3A" stroke-width=".9" fill="none"/><circle cx="29" cy="27" r="1.6" fill="#1F2F3A"/><path d="M33 30 L39 35 L37 30 Z" fill="#9DB1BE"/><circle cx="18" cy="22" r="2" fill="#fff"/><circle cx="18.4" cy="22" r="1.1" fill="#13222B"/>',
+    bonito: '<path d="M92 24 L113 12 L105 24 L113 36 Z" fill="#35536E"/><path d="M34 16 L40 10 L58 15 Z" fill="#35536E"/><path d="M64 16 C72 12 78 14 82 19 L64 18 Z" fill="#35536E"/><path d="M84 21 L90 19 L88 23 Z M84 27 L90 29 L88 25 Z" fill="#35536E"/><path d="M4 24 C14 16 36 13 60 15 C78 16 90 20 94 24 C90 28 78 32 60 33 C36 35 14 32 4 24 Z" fill="#D2DBE0"/><path d="M4 24 C14 16 36 13 60 15 C78 16 90 20 94 24 L60 22 L4 24 Z" fill="#2D4A66"/><path d="M30 16 L46 23 M42 15 L58 22 M54 15 L70 22 M66 16 L80 22 M76 18 L88 23" stroke="#14263A" stroke-width="1.2" fill="none"/><path d="M32 29 L38 34 L36 29 Z" fill="#8FA3B2"/><circle cx="16" cy="22" r="2" fill="#fff"/><circle cx="16.4" cy="22" r="1.1" fill="#13222B"/>',
+    sargo: '<path d="M92 24 L110 14 L106 24 L110 34 Z" fill="#8F9BA3"/><path d="M28 12 C40 6 58 7 72 13 L72 16 C56 13 42 13 28 16 Z" fill="#8F9BA3"/><path d="M60 35 C68 40 76 39 82 33 L60 32 Z" fill="#8F9BA3"/><path d="M6 25 C10 14 32 9 54 10 C76 11 90 18 94 24 C90 30 76 38 54 38 C32 39 10 36 6 25 Z" fill="#D2DAE0"/><path d="M26 11 L30 36 M40 10 L44 38 M54 10 L58 38" stroke="#9AA8B2" stroke-width="2" opacity=".6" fill="none"/><ellipse cx="88" cy="24" rx="3.2" ry="5" fill="#1F2A31"/><path d="M6 25 L16 27" stroke="#28343B" stroke-width=".9" fill="none"/><path d="M8 25 C8 22 12 19 17 18" stroke="#8F9BA3" stroke-width="1.2" fill="none"/><circle cx="17" cy="22" r="2.2" fill="#fff"/><circle cx="17.4" cy="22" r="1.2" fill="#13222B"/>',
+    veja: '<path d="M90 24 C98 14 108 16 112 24 C108 32 98 34 90 24 Z" fill="#9C5A46"/><path d="M26 10 C42 6 66 8 90 16 L90 20 C70 14 44 13 26 15 Z" fill="#B96A52"/><path d="M60 36 C70 41 80 40 86 33 L60 33 Z" fill="#B96A52"/><path d="M6 26 C8 15 28 10 50 11 C72 12 90 18 92 24 C90 31 74 37 52 37 C30 38 8 36 6 26 Z" fill="#B67761"/><path d="M6 26 C8 15 28 10 50 11 C72 12 90 18 92 24 L50 26 L6 27 Z" fill="#8E4F3E"/><path d="M10 33 C30 37 60 37 80 32 L52 33 Z" fill="#E1C7B0"/><circle cx="34" cy="22" r="1.3" fill="#E1C7B0"/><circle cx="48" cy="19" r="1.3" fill="#E1C7B0"/><circle cx="62" cy="23" r="1.3" fill="#E1C7B0"/><circle cx="74" cy="20" r="1.3" fill="#E1C7B0"/><path d="M6 27.5 L13 28.5" stroke="#3A2118" stroke-width="1.1" fill="none"/><circle cx="17" cy="21.5" r="2.4" fill="#F1E3B8"/><circle cx="17.4" cy="21.5" r="1.3" fill="#13222B"/>',
+    moray: '<path d="M6 25 C14 19 22 19 30 25 C40 33 50 31 58 24 C68 16 78 18 86 25 C94 31 104 30 112 22 L114 26 C106 36 92 38 84 31 C77 25 69 24 62 30 C52 38 38 40 28 31 C21 26 14 27 8 31 Z" fill="#A58A3F"/><path d="M30 25 C40 33 50 31 58 24 C68 16 78 18 86 25 C94 31 104 30 112 22" stroke="#6F5A1E" stroke-width="2" fill="none"/><circle cx="26" cy="28" r="1.5" fill="#4B3A12"/><circle cx="40" cy="31" r="1.5" fill="#4B3A12"/><circle cx="54" cy="29" r="1.5" fill="#4B3A12"/><circle cx="70" cy="22" r="1.5" fill="#4B3A12"/><circle cx="84" cy="27" r="1.5" fill="#4B3A12"/><circle cx="98" cy="29" r="1.5" fill="#4B3A12"/><path d="M4 27 L14 28.5" stroke="#2D2208" stroke-width="1" fill="none"/><path d="M5 28.4 L12 30 L9 28.4 Z" fill="#E9E2CC"/><circle cx="13" cy="25" r="1.4" fill="#fff"/><circle cx="13.3" cy="25" r=".8" fill="#13222B"/>',
+    comber: '<path d="M94 24 C100 16 110 15 113 17 L113 31 C110 33 100 32 94 24 Z" fill="#8A4A2E"/><path d="M30 14 L34 8 L38 13 L42 7 L46 12 L50 7 L54 12 L58 8 L62 13 L80 14 C86 15 90 18 92 21 L30 18 Z" fill="#7A3F27"/><path d="M62 33 C72 38 82 36 88 30 L62 31 Z" fill="#8A4A2E"/><path d="M5 25 C10 15 30 12 54 13 C76 14 90 19 95 24 C90 30 76 35 54 35 C30 36 10 34 5 25 Z" fill="#B8673F"/><path d="M27 14 h6 v21 h-6 Z M41 13 h6 v22 h-6 Z M55 13 h6 v21 h-6 Z M69 15 h6 v18 h-6 Z" fill="#5E2E1B" opacity=".55"/><path d="M18 22 C40 21 70 22 92 24" stroke="#F1D9B8" stroke-width="1.6" opacity=".8" fill="none"/><path d="M5 26 L15 27.5" stroke="#3A1E12" stroke-width="1" fill="none"/><path d="M36 30 L42 36 L40 30 Z" fill="#E0A43A"/><circle cx="17" cy="21.5" r="2.3" fill="#fff"/><circle cx="17.4" cy="21.5" r="1.3" fill="#13222B"/>',
+    triggerfish: '<path d="M92 24 L112 13 C109 20 109 28 112 35 Z" fill="#6E7B73"/><path d="M30 12 L34 3 L38 11 Z" fill="#55625A"/><path d="M52 11 C66 6 80 10 90 19 L56 16 Z" fill="#6E7B73"/><path d="M52 37 C66 42 80 38 90 29 L56 32 Z" fill="#6E7B73"/><path d="M6 25 C10 17 22 10 40 9 C62 9 82 14 94 24 C82 34 62 40 40 39 C22 38 10 32 6 25 Z" fill="#9BA79C"/><path d="M30 12 C46 18 46 32 30 37 M54 11 C62 18 62 30 54 38" stroke="#6E7B73" stroke-width="3" opacity=".5" fill="none"/><path d="M6 25 L10 26" stroke="#2D3530" stroke-width="1.2" fill="none"/><path d="M34 27 L38 31 L40 26 Z" fill="#55625A"/><circle cx="22" cy="19" r="2.4" fill="#fff"/><circle cx="22.4" cy="19" r="1.3" fill="#13222B"/>',
+    pompano: '<path d="M90 24 L113 10 L105 24 L113 38 Z" fill="#8C9AA3"/><path d="M52 13 C56 4 62 2 66 3 C66 8 64 12 62 15 Z" fill="#5E6E78"/><path d="M52 35 C56 44 62 46 66 45 C66 40 64 36 62 33 Z" fill="#C9B35A"/><path d="M6 24 C12 15 30 10 50 11 C70 12 86 18 92 24 C86 30 70 36 50 37 C30 38 12 33 6 24 Z" fill="#D5DEE3"/><path d="M6 24 C12 15 30 10 50 11 C70 12 86 18 92 24 L50 21 L6 23.5 Z" fill="#6F8796"/><circle cx="42" cy="22.5" r="1.8" fill="#2A3640"/><circle cx="54" cy="22.8" r="1.8" fill="#2A3640"/><circle cx="66" cy="23.2" r="1.6" fill="#2A3640"/><path d="M6 24.5 L13 25.5" stroke="#2A3640" stroke-width="1" fill="none"/><path d="M30 28 L37 33 L35 28 Z" fill="#C9B35A"/><circle cx="17" cy="21.5" r="2.2" fill="#fff"/><circle cx="17.4" cy="21.5" r="1.2" fill="#13222B"/>',
+    jackmackerel: '<path d="M92 24 L113 12 L106 24 L113 36 Z" fill="#4E6E84"/><path d="M34 17 L40 11 L54 16 Z" fill="#4E6E84"/><path d="M58 17 C70 14 80 16 88 21 L58 19 Z" fill="#4E6E84"/><path d="M58 31 C70 34 80 32 88 27 L58 29 Z" fill="#AFC0CA"/><path d="M4 25 C14 18 36 15 60 16 C78 17 90 21 94 24 C90 27 78 31 60 32 C36 33 14 31 4 25 Z" fill="#D7E0E6"/><path d="M4 25 C14 18 36 15 60 16 C78 17 90 21 94 24 L60 22.5 L4 24.5 Z" fill="#3F6A8A"/><path d="M20 22 C40 21 56 23 66 25.5 C76 26 86 25 94 24" stroke="#7F98A8" stroke-width="1.6" fill="none"/><circle cx="24" cy="21.5" r="1.4" fill="#1E2C36"/><path d="M4 25.5 L14 26.5" stroke="#1E2C36" stroke-width=".9" fill="none"/><path d="M30 28 L36 33 L34 28 Z" fill="#AFC0CA"/><circle cx="15" cy="22.5" r="2.6" fill="#fff"/><circle cx="15.4" cy="22.5" r="1.4" fill="#13222B"/>',
+    scorpionfish: '<path d="M92 24 C100 16 110 16 113 20 L113 30 C110 33 100 32 92 24 Z" fill="#B0402C"/><path d="M30 14 L32 5 L36 13 L39 4 L42 12 L46 5 L48 12 L52 6 L54 13 L72 14 C82 15 88 18 90 21 L30 18 Z" fill="#9C3624"/><path d="M34 28 C38 40 48 44 56 40 L46 28 Z" fill="#C8573A"/><path d="M4 25 C6 13 22 10 40 12 C62 13 84 18 94 24 C86 30 66 35 44 35 C22 36 6 34 4 25 Z" fill="#D2603F"/><circle cx="34" cy="20" r="3" fill="#8E2E1E" opacity=".7"/><circle cx="52" cy="25" r="3.5" fill="#8E2E1E" opacity=".6"/><circle cx="70" cy="21" r="3" fill="#8E2E1E" opacity=".6"/><circle cx="62" cy="30" r="2.5" fill="#F2C3A8" opacity=".7"/><circle cx="26" cy="29" r="2.5" fill="#F2C3A8" opacity=".7"/><path d="M10 14 L12 10 M16 12 L18 8" stroke="#8E2E1E" stroke-width="1.4" fill="none"/><path d="M4 26 L14 28" stroke="#4A160C" stroke-width="1.1" fill="none"/><circle cx="16" cy="18.5" r="2.6" fill="#fff"/><circle cx="16.4" cy="18.5" r="1.4" fill="#13222B"/>',
+    grouper: '<path d="M92 24 C98 17 108 16 112 17 L112 31 C108 32 98 31 92 24 Z" fill="#5C4535"/><path d="M34 14 L38 9 L42 13 L46 8 L50 13 L54 9 L58 13 L80 14 C86 16 90 19 92 21 L34 18 Z" fill="#4E3A2D"/><path d="M60 33 C70 38 80 36 88 30 L60 31 Z" fill="#5C4535"/><path d="M3 26 C8 15 30 11 54 12 C76 13 90 19 94 24 C90 30 76 36 54 36 C30 37 8 35 3 26 Z" fill="#7A5C46"/><circle cx="30" cy="18" r="1.5" fill="#F3EBDD"/><circle cx="38" cy="24" r="1.5" fill="#F3EBDD"/><circle cx="46" cy="17" r="1.5" fill="#F3EBDD"/><circle cx="52" cy="29" r="1.5" fill="#F3EBDD"/><circle cx="58" cy="21" r="1.5" fill="#F3EBDD"/><circle cx="66" cy="27" r="1.5" fill="#F3EBDD"/><circle cx="72" cy="18" r="1.5" fill="#F3EBDD"/><circle cx="78" cy="25" r="1.5" fill="#F3EBDD"/><circle cx="84" cy="21" r="1.5" fill="#F3EBDD"/><circle cx="34" cy="30" r="1.5" fill="#F3EBDD"/><circle cx="44" cy="33" r="1.5" fill="#F3EBDD"/><circle cx="62" cy="33" r="1.5" fill="#F3EBDD"/><circle cx="24" cy="24" r="1.5" fill="#F3EBDD"/><path d="M3 27 L16 29" stroke="#2C1F16" stroke-width="1.2" fill="none"/><path d="M36 30 L42 36 L40 30 Z" fill="#5C4535"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><circle cx="16.4" cy="21" r="1.2" fill="#13222B"/>',
+    safia: '<path d="M92 24 L110 14 L106 24 L110 34 Z" fill="#A9A27A"/><path d="M28 12 C40 6 58 7 72 13 L72 16 C56 13 42 13 28 16 Z" fill="#8F9BA3"/><path d="M60 35 C68 40 76 39 82 33 L60 32 Z" fill="#B9A76A"/><path d="M6 25 C10 14 32 9 54 10 C76 11 90 18 94 24 C90 30 76 38 54 38 C32 39 10 36 6 25 Z" fill="#D9D7C4"/><path d="M21 11.5 C25 18 25 31 21 37.5 L27 38.2 C30 31 30 18 27 10.6 Z" fill="#1F2A31"/><path d="M84 18.5 C86 22 86 26 84 29.5 L90 28 C91 25 91 23 90 20 Z" fill="#1F2A31"/><path d="M36 14 L82 20 M36 34 L82 29" stroke="#C7B98A" stroke-width="1" opacity=".7" fill="none"/><path d="M6 25 L14 27" stroke="#28343B" stroke-width=".9" fill="none"/><circle cx="15" cy="22" r="2.3" fill="#fff"/><circle cx="15.4" cy="22" r="1.3" fill="#13222B"/>',
+    lizardfish: '<path d="M96 24 L112 16 L108 24 L112 32 Z" fill="#7C7458"/><path d="M46 19 L50 13 L58 18 Z" fill="#6A6248"/><path d="M84 20 L88 17 L90 21 Z" fill="#6A6248"/><path d="M3 25 C6 19 18 18 40 19 C66 20 86 21 98 24 C86 27 66 29 40 30 C18 31 6 30 3 25 Z" fill="#A99E7C"/><path d="M3 25 C6 19 18 18 40 19 C66 20 86 21 98 24 L40 24 L3 24.5 Z" fill="#7C7458"/><ellipse cx="30" cy="25" rx="3.2" ry="2" fill="#9E4B3A" opacity=".75"/><ellipse cx="44" cy="25" rx="3.2" ry="2" fill="#9E4B3A" opacity=".75"/><ellipse cx="58" cy="25" rx="3.2" ry="2" fill="#9E4B3A" opacity=".75"/><ellipse cx="72" cy="25" rx="3.2" ry="2" fill="#9E4B3A" opacity=".75"/><ellipse cx="84" cy="25" rx="3.2" ry="2" fill="#9E4B3A" opacity=".75"/><path d="M3 25.5 L18 27" stroke="#2C2618" stroke-width="1.1" fill="none"/><circle cx="13" cy="22" r="2" fill="#fff"/><circle cx="13.4" cy="22" r="1.1" fill="#13222B"/>',
+    bogue: '<path d="M92 24 L113 13 L106 24 L113 35 Z" fill="#7A8F6A"/><path d="M36 17 C46 12 60 12 70 17 L70 19 L36 19 Z" fill="#6E8460"/><path d="M60 31 C68 34 76 32 82 28 L60 29 Z" fill="#C9C8A0"/><path d="M4 25 C12 18 34 15 58 16 C78 17 90 21 94 24 C90 27 78 31 58 32 C34 33 12 31 4 25 Z" fill="#DADFCB"/><path d="M4 25 C12 18 34 15 58 16 C78 17 90 21 94 24 L58 22 L4 24.5 Z" fill="#6E8F8A"/><path d="M18 23 C40 22 70 23 92 24.5 M20 26.5 C42 26 70 26 90 25.5 M24 29 C44 29 66 28.5 84 27" stroke="#D8B83C" stroke-width="1.2" fill="none"/><path d="M4 25.5 L11 26.3" stroke="#1F2A2A" stroke-width=".9" fill="none"/><path d="M30 29 L36 33 L34 29 Z" fill="#C9C8A0"/><circle cx="15" cy="22.5" r="2.8" fill="#fff"/><circle cx="15.4" cy="22.5" r="1.5" fill="#13222B"/>'
+  };
+  var PHOTOS = { barracuda: 1, amberjack: 1, bluefish: 1, bonito: 1, sargo: 1, veja: 1 };
+  function fishSvg(id) {
+    if (PHOTOS[id]) return '<img class="pic" src="img/' + id + '.jpg" alt="" width="132" height="66" loading="lazy">';
+    return FISH[id] ? '<svg class="fish" viewBox="0 0 120 48" aria-hidden="true" focusable="false" style="stroke:#13222B;stroke-opacity:.35;stroke-width:.5">' + FISH[id] + '</svg>' : '';
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
+  var band = function (x, lo, hi, soft) { var d = x < lo ? lo - x : (x > hi ? x - hi : 0); return clamp(1 - d / soft, 0, 1); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var hm = function (mins) { var m = ((Math.round(mins) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+
+  /* One formatter, reused: building an Intl.DateTimeFormat is slow, and the week view asks for hundreds of times. */
+  var AZF = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Azores', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  function azParts(d) {
+    var o = {};
+    AZF.formatToParts(d).forEach(function (p) { if (p.type !== 'literal') o[p.type] = +p.value; });
+    return o;
+  }
+  function azOffsetMin(d) {
+    var p = azParts(d);
+    return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - d.getTime()) / 60000);
+  }
+  function sunTimes(y, m, d, lat, lon) {
+    var off = azOffsetMin(new Date(Date.UTC(y, m - 1, d, 12)));
+    var doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5);
+    var g = 2 * Math.PI / 365 * (doy - 1);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var la = lat * Math.PI / 180;
+    var c = Math.cos(90.833 * Math.PI / 180) / (Math.cos(la) * Math.cos(de)) - Math.tan(la) * Math.tan(de);
+    var ha = Math.acos(clamp(c, -1, 1)) * 180 / Math.PI;
+    return { rise: 720 - 4 * (lon + ha) - eq + off, set: 720 - 4 * (lon - ha) - eq + off };
+  }
+  function moonInfo(y, m, d) {
+    var syn = 29.530588;
+    var jd = Date.UTC(y, m - 1, d, 12) / 864e5 + 2440587.5;
+    var age = (((jd - 2451550.1) % syn) + syn) % syn;
+    var lit = Math.round((1 - Math.cos(2 * Math.PI * age / syn)) / 2 * 100);
+    var names = [[1.85, 'New moon'], [5.54, 'Waxing crescent'], [9.23, 'First quarter'], [12.92, 'Waxing gibbous'], [16.61, 'Full moon'], [20.3, 'Waning gibbous'], [23.99, 'Last quarter'], [27.68, 'Waning crescent'], [99, 'New moon']];
+    var name = names.filter(function (n) { return age < n[0]; })[0][1];
+    var near = function (a, b) { var x = Math.abs(age - b); return Math.min(x, syn - x) <= a; };
+    var tides = (near(2, 0) || near(2, syn / 2)) ? 'spring tides, larger tidal range' : ((near(2, syn / 4) || near(2, syn * 3 / 4)) ? 'neap tides, smaller tidal range' : 'mid-range tides');
+    return name + ', ' + lit + '% lit, ' + tides;
+  }
+  function km(a, b) {
+    var R = 6371, r = Math.PI / 180;
+    var dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function angDiff(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+  function phaseOf(t, sr, ss) {
+    if (t >= sr - 60 && t <= sr + 90) return 'dawn';
+    if (t >= ss - 90 && t <= ss + 60) return 'dusk';
+    if (t < sr - 60 || t > ss + 60) return 'night';
+    return 'day';
+  }
+
+  /* Normal sea temperature for a date (1991-2020, data/sst-normal.json); 31 December of a leap year uses day 365. */
+  function sstNormal(y, month, d) {
+    var doy = Math.round((Date.UTC(y, month - 1, d) - Date.UTC(y, 0, 1)) / 86400000);
+    return SSTN[Math.min(doy, SSTN.length - 1)];
+  }
+  /* How quickly deep water comes in: 1 when the 50 m depth is within 300 m, 0 from 1.5 km (or unknown, beyond 2 km). */
+  function steepOf(spot) {
+    var d50 = spot.d ? spot.d[1] : null;
+    return d50 == null ? 0 : clamp((1500 - d50) / 1200, 0, 1);
+  }
+
+  var PHASE_TEXT = { dawn: 'at dawn', dusk: 'at dusk', night: 'after dark', day: 'in full daylight' };
+  /* Species score (spec 7.5): shore catch rate x season x time of day x fit to the spot x a small conditions adjustment.
+     Multiplying keeps fish comparable: one weak part pulls the whole score down. */
+  function scoreFor(sp, spot, c) {
+    var steep = steepOf(spot);
+    var fit = { depth: sp.deep >= 0 ? 1 - sp.deep * (1 - steep) : 1 + sp.deep * steep, kind: sp.kind[spot.type] };
+    var a = c.anom;
+    var adj = {
+      temp: a == null || Math.abs(a) < 1 ? 0 : sp.warm * clamp(a, -2, 2) * 0.05,
+      wave: 0.1 * (band(c.eff, sp.wave[0], sp.wave[1], sp.wave[2]) - 1),
+      tide: 0.05 * ((c.moving ? sp.tide.move : sp.tide.slack) - 1)
+    };
+    var f = {
+      base: sp.base,
+      season: sp.season[c.month - 1],
+      time: sp.time[c.phase],
+      habitat: fit.depth * fit.kind,
+      cond: 1 + adj.temp + adj.wave + adj.tide
+    };
+    var score = clamp(Math.round(100 * f.base * f.season * f.time * f.habitat * f.cond), 0, 100);
+    if (c.danger) score = Math.min(score, 15);
+    return { score: score, why: whyOf(sp, spot, c, f, fit, adj), f: f, fit: fit, adj: adj, anom: a == null ? null : a, capped: !!c.danger };
+  }
+  /* The one-line reason: the weakest part of the score, with how solid the evidence for it is. */
+  function whyOf(sp, spot, c, f, fit, adj) {
+    var lim = { season: 0.75, time: 0.75, habitat: 0.75, base: 0.5, cond: 0.95 }, worst = null;
+    ['season', 'time', 'habitat', 'base', 'cond'].forEach(function (k) {
+      if (f[k] < lim[k] && (worst === null || f[k] < f[worst])) worst = k;
+    });
+    /* Several parts just above their limits still multiply to a middling score: then name the weakest part anyway. */
+    if (worst === null && f.base * f.season * f.time * f.habitat * f.cond < 0.7) {
+      ['season', 'time', 'habitat', 'base'].forEach(function (k) { if (worst === null || f[k] < f[worst]) worst = k; });
+    }
+    /* Resident fish (season never below 0.4: sargo, veja, moray) are here all year, just quieter in some months. */
+    if (worst === 'season') return (Math.min.apply(null, sp.season) >= 0.4 ? 'Here all year, but quieter in ' : 'Out of its usual season in ') + MONTHS[c.month - 1] + ' (' + (sp.ev.season || 'measured') + ').';
+    if (worst === 'time') return (f.time === 0 ? 'Does not feed ' : 'Weaker ') + PHASE_TEXT[c.phase] + ' (' + sp.ev.time + ').';
+    if (worst === 'habitat') {
+      if (fit.depth < fit.kind) return sp.deep > 0 ? 'Prefers deep water close in; it is shallow here (estimated).' : 'Prefers a shallow rocky shelf; it gets deep quickly here (estimated).';
+      return spot.type === 'harbour' ? 'A harbour spot suits it less than open rock (estimated).' : 'Open rock suits it less than a harbour (estimated).';
+    }
+    if (worst === 'base') return 'Seldom caught from the shore (estimated).';
+    if (worst === 'cond') {
+      var k = ['temp', 'wave', 'tide'].sort(function (x, y) { return adj[x] - adj[y]; })[0];
+      if (k === 'temp') return 'Sea ' + Math.abs(c.anom).toFixed(1) + ' °C ' + (c.anom < 0 ? 'cooler' : 'warmer') + ' than normal for the date (estimated).';
+      if (k === 'wave') return (c.eff > sp.wave[1] ? 'Too rough here at ' + c.eff.toFixed(1) + ' m effective, it prefers up to ' + sp.wave[1] + ' m' : 'Too calm here, it prefers at least ' + sp.wave[0] + ' m') + ' (angler lore).';
+      return 'Slack tide, it prefers moving water (angler lore).';
+    }
+    return 'In season, at a good time of day and a good spot for it.';
+  }
+  /* Fish likelihood words and classes: deliberately not Good/Fair/Poor, which belong to fishability. */
+  function labelOf(s) { return s >= 70 ? ['lk2', 'Likely'] : (s >= 45 ? ['lk1', 'Possible'] : ['lk0', 'Unlikely']); }
+
+  function hmUTC(ms) { var d = new Date(ms); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); }
+  function hmLocal(ms) { return hmUTC(ms + azOffsetMin(new Date(ms)) * 60000); }
+
+  /* TIDE START: tide for Horta computed from harmonic constants, valid for any year.
+     Constants: TICON-4 (Hart-Davis, Dettmering and Seitz 2025, doi 10.17882/109129, CC BY 4.0), Horta gauge UHSLC 212a,
+     amplitude in metres and Greenwich phase lag in degrees (UTC). The seasonal SA and SSA terms are left out and the mean level
+     is 0.96 m above chart datum: that combination matched the Instituto Hidrográfico predictions for 2026 and 2027 to within
+     a few minutes and a few centimetres (docs/research/conditions.md section 4.3).
+     Each row: name, amplitude, phase, then the Doodson multipliers of T, s, h, p, p1, a constant in degrees, and the nodal family. */
+  var TIDE_Z0 = 0.96;
+  var TIDE_CONS = [['M2', 0.4137, 59.47, 2, -2, 2, 0, 0, 0, 'm2'], ['S2', 0.15267, 78.44, 2, 0, 0, 0, 0, 0, '1'], ['N2', 0.09125, 44.71, 2, -3, 2, 1, 0, 0, 'm2'], ['K2', 0.04247, 75.14, 2, 0, 2, 0, 0, 0, 'k2'], ['K1', 0.04155, 84.26, 1, 0, 1, 0, 0, -90, 'k1'], ['O1', 0.01993, 326.81, 1, -2, 1, 0, 0, 90, 'o1'], ['P1', 0.01277, 76.65, 1, 0, -1, 0, 0, 90, '1'], ['Q1', 0.00829, 247.74, 1, -3, 1, 1, 0, 90, 'o1'], ['MU2', 0.01835, 13.57, 2, -4, 4, 0, 0, 0, 'm2'], ['NU2', 0.01647, 45.05, 2, -3, 4, -1, 0, 0, 'm2'], ['2N2', 0.0136, 28.04, 2, -4, 2, 2, 0, 0, 'm2'], ['T2', 0.00968, 77.34, 2, 0, -1, 0, 1, 0, '1'], ['R2', 0.00364, 43.42, 2, 0, 1, 0, -1, 180, '1'], ['L2', 0.00851, 59.74, 2, -1, 2, -1, 0, 180, 'm2'], ['LAMBDA2', 0.00114, 78.51, 2, -1, 0, 1, 0, 180, 'm2'], ['MM', 0.00909, 279.25, 0, 1, 0, -1, 0, 0, 'mm'], ['MF', 0.00276, 317.21, 0, 2, 0, 0, 0, 0, 'mf'], ['MSF', 0.00043, 60.88, 0, 2, -2, 0, 0, 0, 'm2'], ['J1', 0.00104, 75.79, 1, 1, 1, -1, 0, -90, 'j1'], ['OO1', 0.00112, 205.43, 1, 2, 1, 0, 0, -90, 'oo1'], ['2Q1', 0.00222, 199.23, 1, -4, 1, 2, 0, 90, 'o1'], ['RHO1', 0.00144, 262.7, 1, -3, 3, -1, 0, 90, 'o1'], ['M4', 0.00516, 131.05, 4, -4, 4, 0, 0, 0, 'm4'], ['MS4', 0.00187, 184.62, 4, -2, 2, 0, 0, 0, 'm2'], ['MN4', 0.00262, 93.0, 4, -5, 4, 1, 0, 0, 'm4'], ['M3', 0.00313, 147.65, 3, -3, 3, 0, 0, 0, 'm3'], ['S1', 0.00273, 9.23, 1, 0, 0, 0, 0, 0, '1']];
+  var TIDE_D = Math.PI / 180;
+  function tideAstro(ms) {
+    var Tc = (ms - 946728000000) / 864e5 / 36525, hrs = (((ms % 864e5) + 864e5) % 864e5) / 3600000;
+    return { s: 218.3164477 + 481267.88123421 * Tc, h: 280.4664567 + 36000.76982779 * Tc, p: 83.3532465 + 4069.0137287 * Tc,
+      N: 125.0445479 - 1934.1362891 * Tc, p1: 282.93768 + 1.71946 * Tc, T: 15 * hrs + 180 };
+  }
+  function tideNodal(N) {
+    var n = N * TIDE_D, c1 = Math.cos(n), c2 = Math.cos(2 * n), c3 = Math.cos(3 * n), s1 = Math.sin(n), s2 = Math.sin(2 * n), s3 = Math.sin(3 * n);
+    var fm2 = 1.0004 - 0.0373 * c1 + 0.0002 * c2, um2 = -2.14 * s1;
+    return { '1': [1, 0], m2: [fm2, um2], m4: [fm2 * fm2, 2 * um2], m3: [Math.pow(fm2, 1.5), 1.5 * um2],
+      k1: [1.0060 + 0.1150 * c1 - 0.0088 * c2 + 0.0006 * c3, -8.86 * s1 + 0.68 * s2 - 0.07 * s3],
+      o1: [1.0089 + 0.1871 * c1 - 0.0147 * c2 + 0.0014 * c3, 10.80 * s1 - 1.34 * s2 + 0.19 * s3],
+      k2: [1.0241 + 0.2863 * c1 + 0.0083 * c2 - 0.0015 * c3, -17.74 * s1 + 0.68 * s2 - 0.04 * s3],
+      mm: [1.0 - 0.1300 * c1 + 0.0013 * c2, 0],
+      mf: [1.0429 + 0.4135 * c1 - 0.004 * c2, -23.74 * s1 + 2.68 * s2 - 0.38 * s3],
+      j1: [1.0129 + 0.1676 * c1 - 0.0170 * c2 + 0.0016 * c3, -12.94 * s1 + 1.34 * s2 - 0.19 * s3],
+      oo1: [1.1027 + 0.6504 * c1 + 0.0317 * c2 - 0.0014 * c3, -36.68 * s1 + 4.02 * s2 - 0.57 * s3] };
+  }
+  /* Height above chart datum (m) and rate of change (m per hour) at a UTC time in ms. */
+  function tideCalc(ms) {
+    var a = tideAstro(ms), nod = tideNodal(a.N), h = TIDE_Z0, r = 0;
+    for (var i = 0; i < TIDE_CONS.length; i++) {
+      var c = TIDE_CONS[i], fu = nod[c[9]];
+      var arg = (c[3] * a.T + c[4] * a.s + c[5] * a.h + c[6] * a.p + c[7] * a.p1 + c[8] + fu[1] - c[2]) * TIDE_D;
+      var sp = (c[3] * 15 + c[4] * 0.54901653 + c[5] * 0.04106864 + c[6] * 0.00464183 + c[7] * 0.00000196) * TIDE_D;
+      h += fu[0] * c[1] * Math.cos(arg); r -= fu[0] * c[1] * sp * Math.sin(arg);
+    }
+    return { h: h, r: r };
+  }
+  function tideHeight(ms) { return tideCalc(ms).h; }
+  /* High and low waters between two UTC times: { t, h, high }. */
+  function tideExtremes(fromMs, toMs) {
+    var out = [], step = 600000, prev = tideCalc(fromMs).r;
+    for (var t = fromMs + step; t <= toMs; t += step) {
+      var cur = tideCalc(t).r;
+      if ((prev > 0) !== (cur > 0)) {
+        var lo = t - step, hi = t;
+        while (hi - lo > 1000) { var mid = (lo + hi) / 2; if ((tideCalc(mid).r > 0) === (prev > 0)) lo = mid; else hi = mid; }
+        var tm = Math.round((lo + hi) / 2);
+        out.push({ t: tm, h: tideHeight(tm), high: prev > 0 });
+      }
+      prev = cur;
+    }
+    return out;
+  }
+  /* Tide at a spot: lag shifts Horta's curve later by that many minutes. */
+  function tideAt(utc, lag) {
+    var L = (lag || 0) * 60000, m = utc - L;
+    var ex = tideExtremes(m - 14 * 3600000, m + 26 * 3600000), prev = null, nxt = null, i;
+    for (i = 0; i < ex.length; i++) { if (ex[i].t <= m) prev = ex[i]; else if (!nxt) nxt = ex[i]; }
+    if (!prev || !nxt) return null;
+    var st = m - prev.t < 1800000 ? (prev.high ? 'high' : 'low') : (nxt.t - m <= 1800000 ? (nxt.high ? 'high' : 'low') : (nxt.high ? 'rising' : 'falling'));
+    var next = { high: null, low: null };
+    for (i = 0; i < ex.length; i++) {
+      var k = ex[i].high ? 'high' : 'low';
+      if (ex[i].t > m && !next[k]) next[k] = { t: ex[i].t + L, h: ex[i].h };
+    }
+    return { state: st, next: next, level: tideHeight(m) };
+  }
+  /* TIDE END */
+
+  /* renderBest and dayTimeline are defined after the forecast helpers, below. */
+
+  /* ---------- Spots, map and per-spot conditions ---------- */
+  var TEST = /[?&]test\b/.test(location.search);
+  var SPOTS = [], SPECIES = [], LIMITS = {}, SSTN = [];
+  var LEVELS = ['Good', 'Fair', 'Poor', 'Unsafe'];
+  var LIVE_KEY = 'pico-live-v1';
+  /* source: 'live' (the loaded forecast, or nothing when none covers the time) or 'manual' (typed values). followNow keeps the When fields on the current time. */
+  var state = { smonth: null, spot: 'madalena', source: 'live', gps: null, tideAuto: true, live: null, warn: null, warnAt: null, fish: '', len: 3,
+    followNow: true, loading: false, tab: 'forecast', openFish: {}, lastAnn: null, bestCells: [] };
+  var PREFS_KEY = 'pico-prefs-v1', LENS = [1, 2, 3, 4, 6];
+
+  /* Seasons: browse the 12-month curves in data/species.json. state.smonth is null while it follows the chosen date. */
+  function seasonMonth() {
+    if (state.smonth) return state.smonth;
+    var w = readWhen();
+    return w ? w.month : azParts(new Date()).month;
+  }
+  function seasonLevel(v) {
+    return v >= 0.85 ? ['Peak', 'lk2'] : v >= 0.6 ? ['High', 'lk2'] : v >= 0.35 ? ['Medium', 'lk1'] : ['Low', 'lk0'];
+  }
+  function peakText(sp) {
+    var top = Math.max.apply(null, sp.season), on = sp.season.map(function (v) { return v >= top - 0.05; });
+    var ab = function (k) { return MONTHS[k].slice(0, 3); };
+    if (on.every(Boolean)) return sp.ev.season === 'estimated' ? 'No season data, a flat guess' : 'Same all year';
+    var starts = [];
+    on.forEach(function (x, k) { if (x && !on[(k + 11) % 12]) starts.push(k); });
+    if (starts.length !== 1) return 'Peaks ' + on.map(function (x, k) { return x ? ab(k) : null; }).filter(Boolean).join(', ');
+    var a = starts[0], b = a;
+    while (on[(b + 1) % 12] && (b + 1) % 12 !== a) b = (b + 1) % 12;
+    return 'Peaks ' + (a === b ? ab(a) : ab(a) + '–' + ab(b));
+  }
+  function renderSeasons() {
+    var mo = seasonMonth(), i = mo - 1;
+    $('h-season').textContent = 'Seasons: ' + MONTHS[i];
+    $('s-months').innerHTML = MONTHS.map(function (n, k) {
+      return '<button class="chip" type="button" data-smonth="' + (k + 1) + '" aria-pressed="' + (k === i) + '" aria-label="' + n + '">' + n.slice(0, 3) + '</button>';
+    }).join('');
+    var axis = '<div class="saxis" aria-hidden="true">' + MONTHS.map(function (n, k) { return '<span' + (k === i ? ' class="on"' : '') + '>' + n[0] + '</span>'; }).join('') + '</div>';
+    /* A fish with no landings curve (ev.season 'estimated') goes last and shows no score. */
+    var guess = function (sp) { return sp.ev.season === 'estimated' ? 1 : 0; };
+    $('s-list').innerHTML = SPECIES.slice().sort(function (a, b) { return guess(a) - guess(b) || b.season[i] - a.season[i] || a.name.localeCompare(b.name); }).map(function (sp) {
+      var v = sp.season[i], lv = guess(sp) ? ['No data', ''] : seasonLevel(v);
+      var bars = sp.season.map(function (x, k) {
+        return '<button type="button" data-smonth="' + (k + 1) + '"' + (k === i ? ' class="on"' : '') + ' tabindex="' + (k === i ? 0 : -1) + '" aria-label="' + sp.name + ', ' + MONTHS[k] + ': ' + Math.round(x * 100) + '"><span style="height:' + Math.max(4, Math.round(x * 100)) + '%"></span></button>';
+      }).join('');
+      return '<li class="' + lv[1] + '" data-sp="' + sp.id + '"><div class="rowtop"><div class="sid">' + fishSvg(sp.id) + '<div><div class="sname">' + sp.name + '<span>' + sp.pt + '</span></div><div class="speak">' + peakText(sp) + '</div></div></div>' +
+        '<div class="score">' + (guess(sp) ? '–' : Math.round(v * 100)) + '<small>' + lv[0] + '</small></div></div>' +
+        '<div class="spark" role="group" aria-label="' + sp.name + ' by month; arrow keys to move">' + bars + '</div>' + axis + '</li>';
+    }).join('');
+  }
+  function setSeasonMonth(m) { state.smonth = ((m - 1 + 12) % 12) + 1; renderSeasons(); }
+
+  function currentSpot() { return SPOTS.filter(function (s) { return s.id === state.spot; })[0] || SPOTS[0]; }
+  function compass16(deg) {
+    var n = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+    return n[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
+  }
+  /* Beaufort force from km/h (upper limits of forces 0 to 11), and a typical km/h for a force. */
+  var BFT_MAX = [1, 5, 11, 19, 28, 38, 49, 61, 74, 88, 102, 117];
+  function bft(kmh) { var f = 0; while (f < 12 && kmh >= BFT_MAX[f] + 0.5) f++; return f; }
+  function bftKmh(f) { var lo = f ? BFT_MAX[f - 1] + 1 : 0, hi = f < 12 ? BFT_MAX[f] : 130; return (lo + hi) / 2; }
+  var BFT_NAME = ['calm', 'light air', 'light breeze', 'gentle breeze', 'moderate breeze', 'fresh breeze', 'strong breeze', 'near gale', 'gale', 'strong gale', 'storm', 'violent storm', 'hurricane force'];
+  function F(kmh) { return 'F' + bft(kmh); }
+
+  /* Map projection, the same one used to draw the coastline paths (tools/map.md). */
+  function mapXY(lat, lon) { return [(lon + 28.68) * Math.cos(38.5 * Math.PI / 180) * 1000, (38.70 - lat) * 1000]; }
+
+  /* Degrees from direction d to sector s = [from, to] (clockwise); 0 when inside. */
+  function sectorDist(d, s) {
+    var w = (s[1] - s[0] + 360) % 360, off = (d - s[0] + 360) % 360;
+    return off <= w ? 0 : Math.min(off - w, 360 - off);
+  }
+  /* Share of open-sea wave height that reaches the spot from direction d. */
+  function exposure(spot, d, windWave) {
+    if (d == null || isNaN(d)) return 0.6;
+    var dOpen = 180;
+    spot.open.forEach(function (s) { dOpen = Math.min(dOpen, sectorDist(d, s)); });
+    if (dOpen === 0) return 1;
+    var inCh = spot.channel.some(function (s) { return sectorDist(d, s) <= 5; });
+    return Math.max(1 - dOpen / 45, inCh ? (windWave ? 0.5 : 0.3) : 0, 0.15);
+  }
+  function windRel(spot, from) {
+    if (from == null) return '';
+    var a = angDiff(from, spot.face);
+    return a <= 60 ? 'onshore' : (a >= 120 ? 'offshore' : 'cross-shore');
+  }
+  function limitsFor(spot) {
+    var L = {}, k;
+    for (k in LIMITS) L[k] = LIMITS[k];
+    if (spot.limits) for (k in spot.limits) L[k] = spot.limits[k];
+    return L;
+  }
+
+  /* When: the chosen date and time, as local parts and UTC milliseconds. */
+  function readWhen() {
+    var date = $('f-date').value, time = $('f-time').value;
+    if (!date || !time) return null;
+    var dp = date.split('-').map(Number), tp = time.split(':').map(Number);
+    var guess = Date.UTC(dp[0], dp[1] - 1, dp[2], tp[0], tp[1]);
+    return { y: dp[0], month: dp[1], d: dp[2], t: tp[0] * 60 + tp[1], utc: guess - azOffsetMin(new Date(guess)) * 60000, local: date + 'T' + time };
+  }
+  /* The same shape as readWhen(), for any moment given as UTC milliseconds. */
+  function whenAt(utcMs) {
+    var p = azParts(new Date(utcMs)), date = p.year + '-' + pad(p.month) + '-' + pad(p.day);
+    return { y: p.year, month: p.month, d: p.day, t: p.hour * 60 + p.minute, utc: utcMs, local: date + 'T' + pad(p.hour) + ':' + pad(p.minute) };
+  }
+  function setNow() {
+    var p = azParts(new Date());
+    $('f-date').value = p.year + '-' + pad(p.month) + '-' + pad(p.day);
+    $('f-time').value = pad(p.hour) + ':' + pad(p.minute);
+  }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? null : v; }
+
+  /* Open-sea values for a spot at a time: live forecast hour, or the hand-entered values. */
+  function rawFor(spot, i, utc) {
+    var L = state.live;
+    if (state.source !== 'manual' && L && L.m[i] && L.w[i]) {
+      var m = L.m[i], w = L.w[i];
+      var mi = Math.round((utc / 1000 - m.time[0]) / 3600), wi = Math.round((utc / 1000 - w.time[0]) / 3600);
+      if (mi >= 0 && mi < m.time.length && wi >= 0 && wi < w.time.length && m.wave_height[mi] != null && w.wind_speed_10m[wi] != null) {
+        return { src: 'live', waveH: m.wave_height[mi], waveDir: m.wave_direction[mi], wavePer: m.wave_period[mi],
+          swellH: m.swell_wave_height[mi], swellDir: m.swell_wave_direction[mi], swellPer: m.swell_wave_period[mi],
+          windWaveH: m.wind_wave_height[mi], windWaveDir: m.wind_wave_direction[mi], sst: m.sea_surface_temperature[mi],
+          wind: w.wind_speed_10m[wi], windDir: w.wind_direction_10m[wi], gust: w.wind_gusts_10m[wi] };
+      }
+    }
+    /* Outside the loaded forecast there is nothing: the form's values only count once the user chooses them (manual). */
+    if (state.source !== 'manual') return null;
+    var wave = num('f-wave'), wind = bftKmh(+$('f-wind').value);
+    if (wave == null || wind == null) return null;
+    return { src: 'manual', waveH: wave, waveDir: +$('f-dir').value, wavePer: num('f-per'),
+      swellH: wave, swellDir: +$('f-dir').value, swellPer: num('f-per'), windWaveH: 0, windWaveDir: null,
+      sst: num('f-temp'), wind: wind, windDir: +$('f-wdir').value, gust: bftKmh(Math.min(12, +$('f-wind').value + 1)) };
+  }
+
+  function activeWarnings(when) {
+    if (!state.warn || !when) return [];
+    return state.warn.filter(function (w) {
+      return w.awarenessLevelID && w.awarenessLevelID !== 'green' && w.startTime <= when.local + ':00' && when.local + ':00' < w.endTime &&
+        /Agita|Vento/.test(w.awarenessTypeName);
+    });
+  }
+
+  /* Everything shown for one spot at the chosen time. */
+  /* Everything for one spot at one moment. Light and tide are always there; raw and rating are null when there is no forecast.
+     opt.noTide skips the tide (the week view needs only the rating). */
+  function spotCond(spot, i, when, opt) {
+    var at = state.gps || spot, sun = sunTimes(when.y, when.month, when.d, at.lat, at.lon);
+    var phase = phaseOf(when.t, sun.rise, sun.set);
+    var c = { raw: rawFor(spot, i, when.utc), sun: sun, phase: phase, night: phase === 'night', rating: null,
+      tide: opt && opt.noTide ? null : tideAt(when.utc, spot.tideLag) };
+    var r = c.raw;
+    if (!r) return c;
+    var sH = r.swellH != null ? r.swellH : r.waveH, sD = r.swellH != null ? r.swellDir : r.waveDir;
+    var sP = r.swellH != null ? (r.swellPer || r.wavePer) : r.wavePer;
+    var fs = exposure(spot, sD, false), fw = exposure(spot, r.windWaveDir, true);
+    c.swellH = sH; c.swellDir = sD; c.swellPer = sP; c.exposure = fs; c.rel = windRel(spot, r.windDir);
+    c.eff = Math.sqrt(Math.pow(sH * fs, 2) + Math.pow((r.windWaveH || 0) * fw, 2));
+    c.rating = rate(spot, c, activeWarnings(when));
+    return c;
+  }
+
+  function rate(spot, c, warns) {
+    var L = limitsFor(spot), cut = c.night ? L.nightWaveCut : 0, r = c.raw, level = 0, why = [];
+    var dark = c.night ? ' after dark' : '';
+    var e = Math.round(c.eff * 10) / 10, on = c.rel === 'onshore', gust = r.gust || 0;
+    function hit(lv, text) { if (lv > level) level = lv; why.push([lv, text]); }
+    function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+    if (e >= L.unsafeWave - cut) hit(3, 'Waves about ' + f1(e) + ' m here; the Unsafe limit is ' + f1(L.unsafeWave - cut) + ' m' + dark + '.');
+    else if (c.swellPer >= L.longPeriod && e >= L.unsafeWaveLong - cut) hit(3, 'Long swell (' + Math.round(c.swellPer) + ' s) surges up the rocks: ' + f1(e) + ' m here, limit ' + f1(L.unsafeWaveLong - cut) + ' m for swell of ' + L.longPeriod + ' s or more' + dark + '.');
+    else if (e >= L.poorWave - cut) hit(2, 'Waves about ' + f1(e) + ' m here; Poor from ' + f1(L.poorWave - cut) + ' m' + dark + '.');
+    else if (e >= L.fairWave - cut) hit(1, 'Waves about ' + f1(e) + ' m here; Fair from ' + f1(L.fairWave - cut) + ' m' + dark + '.');
+    var bw = bft(r.wind), bg = bft(gust);
+    if (bw >= L.unsafeWind) hit(3, 'Wind force ' + bw + '; Unsafe from force ' + L.unsafeWind + '.');
+    else if (bg >= L.unsafeGust) hit(3, 'Gusts force ' + bg + '; Unsafe from force ' + L.unsafeGust + '.');
+    else if (bw >= L.poorWind || (on && bw >= L.poorOnshoreWind) || bg >= L.poorGust)
+      hit(2, 'Wind force ' + bw + ' ' + c.rel + ', gusts force ' + bg + '; Poor from force ' + (on ? L.poorOnshoreWind + ' onshore' : L.poorWind) + ' or gusts force ' + L.poorGust + '.');
+    else if (bw >= L.fairWind || (on && bw >= L.fairOnshoreWind) || bg >= L.fairGust)
+      hit(1, 'Wind force ' + bw + ' ' + c.rel + ', gusts force ' + bg + '; Fair from force ' + (on ? L.fairOnshoreWind + ' onshore' : L.fairWind) + ' or gusts force ' + L.fairGust + '.');
+    warns.forEach(function (w) {
+      var lvl = w.awarenessLevelID, sea = /Agita/.test(w.awarenessTypeName), name = (sea ? 'sea' : 'wind') + ' warning (' + lvl + ')';
+      if (sea && (lvl === 'orange' || lvl === 'red')) hit(3, 'Official IPMA ' + name + ' for the central group.');
+      else if (sea && c.exposure >= 0.75) hit(3, 'Official IPMA ' + name + ', and this spot is open to the swell.');
+      else hit(2, 'Official IPMA ' + name + ' for the central group.');
+    });
+    why.sort(function (a, b) { return b[0] - a[0]; });
+    return { level: level, label: LEVELS[level], why: why.map(function (w) { return w[1]; }),
+      ok: 'Waves about ' + f1(e) + ' m here and wind force ' + bft(r.wind) + ' are under every limit' + dark + '.' };
+  }
+
+  function condSummary(c) {
+    var r = c.raw;
+    return c.eff.toFixed(1) + ' m here · Wind ' + F(r.wind) + ' ' + compass16(r.windDir) + (r.gust ? ', gusts ' + F(r.gust) : '') + ' · ' +
+      'Sea ' + c.swellH.toFixed(1) + ' m ' + compass16(c.swellDir) + (c.swellPer ? ' ' + Math.round(c.swellPer) + ' s' : '');
+  }
+
+  /* ---------- Drawing ---------- */
+  var SHAPES = {
+    0: '<circle class="s0" r="9"/>',
+    1: '<path class="s1" d="M0 -11 L10 7 L-10 7 Z"/>',
+    2: '<rect class="s2" x="-8" y="-8" width="16" height="16"/>',
+    3: '<circle class="s3bg" r="10"/><path class="s3" d="M-5 -5 L5 5 M5 -5 L-5 5"/>',
+    x: '<circle class="sn" r="8"/>'
+  };
+  function legendIcon(k) { return '<svg viewBox="-12 -12 24 24" aria-hidden="true">' + SHAPES[k] + '</svg>'; }
+
+  function drawMap(conds) {
+    /* Markers are drawn at 80% size so neighbouring spots stay apart; label.at moves a marker off a crowded
+       stretch of coast, with a thin line back to the real position. Map labels use the short name. */
+    var leads = '';
+    $('map-spots').innerHTML = SPOTS.map(function (s, i) {
+      var p = mapXY(s.lat, s.lon), c = conds[i], lv = c.rating ? c.rating.level : 'x', sel = s.id === state.spot, lb = s.label || {};
+      var at = lb.at || [0, 0], x = p[0] + at[0], y = p[1] + at[1];
+      if (at[0] || at[1]) leads += '<path class="lead" d="M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' L' + x.toFixed(1) + ' ' + y.toFixed(1) + '"/>';
+      var desc = s.name + ': ' + (c.rating ? c.rating.label : 'no forecast');
+      return '<g class="mk' + (sel ? ' sel' : '') + '" data-spot="' + s.id + '" tabindex="0" role="button" aria-pressed="' + sel + '" aria-label="' + desc + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(0.8)">' +
+        '<circle class="hit" r="22"/><circle class="ring" r="15"/>' + SHAPES[lv] +
+        '<text class="lbl" x="' + (lb.dx || 0) + '" y="' + (lb.dy || 0) + '" text-anchor="' + (lb.anchor || 'middle') + '">' + (s.short || s.name) + '</text></g>';
+    }).join('');
+    $('map-leads').innerHTML = leads;
+    /* Wind and swell arrows: island-wide picture from the most exposed sample points. */
+    var wx = 0, wy = 0, wn = 0, big = null;
+    conds.forEach(function (c) {
+      if (!c.raw) return;
+      var r = c.raw, a = r.windDir * Math.PI / 180;
+      wx += r.wind * Math.sin(a); wy += r.wind * Math.cos(a); wn++;
+      if (!big || c.swellH > big.swellH) big = c;
+    });
+    var html = '';
+    function arrow(cx, cy, from, cls, text) {
+      var a = (from + 180) * Math.PI / 180, dx = Math.sin(a) * 16, dy = -Math.cos(a) * 16;
+      var hx = cx + dx, hy = cy + dy, b1 = a + 2.6, b2 = a - 2.6;
+      return '<circle class="dial" cx="' + cx + '" cy="' + cy + '" r="24"/>' +
+        '<path class="arrow ' + cls + '" d="M' + (cx - dx).toFixed(1) + ' ' + (cy - dy).toFixed(1) + ' L' + hx.toFixed(1) + ' ' + hy.toFixed(1) +
+        ' M' + (hx + Math.sin(b1) * 8).toFixed(1) + ' ' + (hy - Math.cos(b1) * 8).toFixed(1) + ' L' + hx.toFixed(1) + ' ' + hy.toFixed(1) +
+        ' L' + (hx + Math.sin(b2) * 8).toFixed(1) + ' ' + (hy - Math.cos(b2) * 8).toFixed(1) + '"/>' +
+        '<text class="alab" x="' + cx + '" y="' + (cy + 38) + '">' + text + '</text>';
+    }
+    if (wn) {
+      var wdir = (Math.atan2(wx, wy) * 180 / Math.PI + 360) % 360, wsp = Math.sqrt(wx * wx + wy * wy) / wn;
+      html += arrow(428, 166, wdir, 'wind', 'Wind ' + F(wsp));
+    }
+    if (big) html += arrow(500, 166, big.swellDir, 'swell', 'Sea ' + big.swellH.toFixed(1) + ' m');
+    $('map-arrows').innerHTML = html;
+    $('map-me').innerHTML = state.gps ? (function () { var p = mapXY(state.gps.lat, state.gps.lon); return '<circle class="me" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7"><title>You</title></circle>'; })() : '';
+    var anyX = conds.some(function (c) { return !c.rating; });
+    $('maplegend').innerHTML = [0, 1, 2, 3].concat(anyX ? ['x'] : []).map(function (k) { return '<span>' + legendIcon(k) + (k === 'x' ? 'No forecast' : LEVELS[k]) + '</span>'; }).join('') +
+      '<span><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-8 8 L7 -7 M-1 -7 L7 -7 L7 1" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Wind and sea heading</span><span class="credit">&copy; OpenStreetMap contributors</span>';
+  }
+
+  function renderSpots(conds, when) {
+    $('spotlist').innerHTML = SPOTS.map(function (s, i) {
+      var c = conds[i], sel = s.id === state.spot;
+      var dist = state.gps ? ' · ' + km(state.gps, s).toFixed(1) + ' km' : '';
+      var badge = c.rating ? '<span class="badge l' + c.rating.level + '">' + c.rating.label + '</span>' : '<span class="badge lx">No forecast</span>';
+      return '<li data-spotli="' + s.id + '"><button type="button" class="spotrow" data-spot="' + s.id + '" aria-pressed="' + sel + '"><span class="top"><span class="nm">' + s.name + dist + '</span>' + badge + '</span>' +
+        (c.rating ? '<span class="sum">' + condSummary(c) + '</span>' : '') + '</button>' +
+        (sel ? '<section class="panel detail" aria-label="' + s.place + '">' + detailHtml(s, c, when) + '</section>' : '') + '</li>';
+    }).join('');
+  }
+
+  function tideText(o) {
+    if (!o) return 'No tide prediction for this time.';
+    var names = { rising: 'Rising', falling: 'Falling', high: 'Slack high', low: 'Slack low' };
+    var parts = [o.next.high && ['high', o.next.high], o.next.low && ['low', o.next.low]].filter(Boolean)
+      .sort(function (x, y) { return x[1].t - y[1].t; })
+      .map(function (p) { return p[0] + ' ' + hmLocal(p[1].t) + ' (' + p[1].h.toFixed(1) + ' m)'; });
+    return names[o.state] + ', about ' + o.level.toFixed(1) + ' m' + (parts.length ? '. Next ' + parts.join(', ') : '') + '.';
+  }
+
+  /* Date and time in words, e.g. "Tue 24 Nov, 12:58". */
+  function fmtWhen(w, withYear) {
+    return DAYS[new Date(Date.UTC(w.y, w.month - 1, w.d)).getUTCDay()] + ' ' + w.d + ' ' + MONTHS[w.month - 1].slice(0, 3) + (withYear ? ' ' + w.y : '') + ', ' + hm(w.t);
+  }
+  function forecastEnd() {
+    var L = state.live, t = L && L.m[0] && L.m[0].time;
+    return t && t.length ? fmtWhen(whenAt(t[t.length - 1] * 1000)) : '';
+  }
+  function detailHtml(spot, c, when) {
+    var L = limitsFor(spot), r = c.raw, rt = c.rating;
+    var tideLine = tideText(c.tide) + (state.tideAuto ? '' : ' (You set the tide to ' + $('f-tide').selectedOptions[0].textContent.toLowerCase() + ' by hand.)');
+    var light = c.night ? 'after dark' : (c.phase === 'day' ? 'daylight' : c.phase);
+    var maps = 'https://www.google.com/maps/search/?api=1&query=' + spot.lat + ',' + spot.lon;
+    var head = '<div class="head-row"><div><h3>' + spot.place + '</h3><div class="sub">' + spot.coast + ' · faces ' + compass16(spot.face) + ' · <a href="' + maps + '" target="_blank" rel="noopener">open in Maps</a></div></div>' +
+      (rt ? '<span class="badge l' + rt.level + '" style="font-size:1rem;padding:3px 12px">Fishable: ' + rt.label + '</span>' : '<span class="badge lx" style="font-size:1rem;padding:3px 12px">No forecast</span>') + '</div>';
+    var tail = (spot.hazard ? '<p class="hazard">' + spot.hazard + '</p>' : '') +
+      '<p class="spotnote">' + spot.note + ' ' + spot.depth + '</p>' +
+      '<details><summary>Limits used here</summary><p class="limits">Unsafe: waves ' + L.unsafeWave + ' m (' + L.unsafeWaveLong + ' m if swell period ' + L.longPeriod + ' s or more), wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '.<br>' +
+        'Poor: waves ' + L.poorWave + ' m, wind force ' + L.poorWind + ' (' + L.poorOnshoreWind + ' onshore), gusts force ' + L.poorGust + '.<br>' +
+        'Fair: waves ' + L.fairWave + ' m, wind force ' + L.fairWind + ' (' + L.fairOnshoreWind + ' onshore), gusts force ' + L.fairGust + '.<br>' +
+        'After dark every wave limit is ' + L.nightWaveCut + ' m lower.</p><p class="msg">These are cautious starting numbers, to be tuned as days out show what is really too rough.</p></details>';
+    if (!rt) {
+      return head + '<ul class="condlist"><li><b>Tide</b>' + tideLine + '</li><li><b>Light</b>' + light + ' · sunrise ' + hm(c.sun.rise) + ', sunset ' + hm(c.sun.set) + '</li></ul>' +
+        '<p class="msg">No forecast for this time, so this spot is not rated.' + (state.live && state.source !== 'manual' ? ' The forecast runs to ' + forecastEnd() + '.' : '') +
+        ' <button type="button" class="linkbtn plain" data-act="manual">Enter conditions by hand</button></p>' + tail;
+    }
+    var src = r.src === 'live' ? 'Forecast for ' + fmtWhen(when) : 'Values entered by hand';
+    return head +
+      '<ul class="condlist">' +
+      '<li><b>Here</b>about ' + c.eff.toFixed(1) + ' m at the spot (' + (c.exposure >= 1 ? 'open to this swell' : (c.exposure <= 0.2 ? 'sheltered from this swell' : 'partly sheltered from this swell')) + ')</li>' +
+      '<li><b>Wind</b>Force ' + bft(r.wind) + ' (' + BFT_NAME[bft(r.wind)] + ') from ' + compass16(r.windDir) + ', ' + c.rel + (r.gust ? ', gusts force ' + bft(r.gust) : '') + ' <span class="fine">· ' + Math.round(r.wind) + (r.gust ? '–' + Math.round(r.gust) : '') + ' km/h</span></li>' +
+      '<li><b>Swell</b>' + c.swellH.toFixed(1) + ' m from ' + compass16(c.swellDir) + (c.swellPer ? ', ' + Math.round(c.swellPer) + ' s' : '') +
+        (r.windWaveH ? ', plus ' + r.windWaveH.toFixed(1) + ' m wind chop from ' + compass16(r.windWaveDir) : '') + '</li>' +
+      '<li><b>Tide</b>' + tideLine + '</li>' +
+      '<li><b>Sea</b>' + (r.sst != null ? r.sst.toFixed(1) + ' °C, ' + anomText(ctxFor(when, c).anom) : 'temperature unknown') + ' · ' + light + '</li>' +
+      '</ul>' +
+      '<div><div class="eyebrow">Why ' + rt.label + '</div><ul class="reasons">' + (rt.why.length ? rt.why : [rt.ok]).map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' +
+      tail + '<p class="fine">' + src + '. The rating describes the forecast, not the rocks on the day.</p>';
+  }
+
+  function renderWarnBanner(when) {
+    var w = activeWarnings(when);
+    $('warnbanner').innerHTML = w.length ? '<div class="banner"><strong>IPMA warning in force:</strong> ' + w.map(function (x) {
+      var e = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(x.endTime || '');
+      return (/Agita/.test(x.awarenessTypeName) ? 'sea state' : 'wind') + ' (' + x.awarenessLevelID + ') until ' + (e ? fmtWhen({ y: +e[1], month: +e[2], d: +e[3], t: e[4] * 60 + +e[5] }) : x.endTime);
+    }).join('; ') + '.</div>' : '';
+  }
+
+  /* Saved or fetched official warnings can be missing or older than the forecast in use; say so. */
+  function renderWarnNote() {
+    var n = $('warnnote'), at = state.warnAt, txt = '';
+    if (!at) txt = 'Official warnings not checked.';
+    else if (state.live && at < state.live.at - 15 * 60000) {
+      var day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Azores', weekday: 'short' }).format(new Date(at));
+      txt = 'Official warnings not checked since ' + day + ' ' + hmLocal(at) + '.';
+    }
+    n.hidden = !txt; n.textContent = txt;
+  }
+  function ctxFor(when, cc) {
+    var tideState = state.tideAuto ? (cc.tide ? cc.tide.state : 'rising') : $('f-tide').value;
+    var sst = cc.raw.sst;
+    return { month: when.month, anom: sst == null || sst === '' || isNaN(sst) ? null : Math.round((sst - sstNormal(when.y, when.month, when.d)) * 10) / 10, eff: cc.eff, phase: cc.phase,
+      moving: tideState === 'rising' || tideState === 'falling', danger: cc.rating.level === 3, sun: cc.sun };
+  }
+
+  /* ---------- Ranked spots for a time window ---------- */
+  function loadPrefs() {
+    try {
+      var j = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null') || {};
+      state.fish = SPECIES.some(function (sp) { return sp.id === j.fish; }) ? j.fish : '';
+      state.len = LENS.indexOf(j.len) >= 0 ? j.len : 3;
+    } catch (e) { state.fish = ''; state.len = 3; }
+  }
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ fish: state.fish, len: state.len })); } catch (e) {}
+  }
+  /* Every half hour from fromUtc, end exclusive. */
+  function windowSamples(fromUtc, hours) {
+    var out = [], k;
+    for (k = 0; k < hours * 2; k++) out.push(fromUtc + k * 1800000);
+    return out;
+  }
+  /* No usable forecast for a sample: nothing, or the form's made-up example values standing in for one. Typed (manual) values do count. */
+  function noForecast(c) { return !c || !c.raw || c.raw.src === 'example' || !!(state.live && state.source !== 'manual' && c.raw.src !== 'live'); }
+  function spotWindow(spot, i, fromUtc, hours, fishId) {
+    var samples = windowSamples(fromUtc, hours), res = { level: null, worstWhy: null, samples: samples.length, missing: 0, score: null, sp: null, at: null };
+    var firstWhy = null, pool = fishId ? SPECIES.filter(function (sp) { return sp.id === fishId; }) : SPECIES;
+    samples.forEach(function (utc) {
+      var w = whenAt(utc), c = spotCond(spot, i, w);
+      /* Outside a loaded forecast the form's example values would be used; they are not a forecast for that time. */
+      if (noForecast(c)) { res.missing++; return; }
+      var lv = c.rating.level;
+      if (res.level === null || lv > res.level) { res.level = lv; firstWhy = c.rating.why[0] || null; }
+      if (lv === 3) return;
+      var cx = ctxFor(w, c);
+      pool.forEach(function (sp) {
+        var sc = scoreFor(sp, spot, cx).score;
+        if (res.score === null || sc > res.score) { res.score = sc; res.sp = sp; res.at = utc; }
+      });
+    });
+    res.worstWhy = res.level >= 1 ? firstWhy : null;
+    return res;
+  }
+  function rankSpots(fromUtc, hours, fishId) {
+    return SPOTS.map(function (s, i) {
+      var r = spotWindow(s, i, fromUtc, hours, fishId);
+      r.spot = s; r.i = i;
+      return r;
+    }).sort(function (a, b) {
+      var la = a.level === null ? 9 : a.level, lb = b.level === null ? 9 : b.level;
+      if (la !== lb) return la - lb;
+      var sa = a.score === null ? -1 : a.score, sb = b.score === null ? -1 : b.score;
+      return sb - sa || a.spot.name.localeCompare(b.spot.name);
+    });
+  }
+  /* ---------- Best times: fishability and the picked fish through one local day ---------- */
+  function localMidnight(y, month, d) {
+    var guess = Date.UTC(y, month - 1, d);
+    return guess - azOffsetMin(new Date(guess)) * 60000;
+  }
+  function dayTimeline(spot, i, y, month, d, fishId) {
+    var start = localMidnight(y, month, d), end = localMidnight(y, month, d + 1), out = [], utc;
+    var sp = fishId ? SPECIES.filter(function (x) { return x.id === fishId; })[0] : null;
+    for (utc = start; utc < end; utc += 1800000) {
+      var w = whenAt(utc), c = spotCond(spot, i, w), cell = { utc: utc, t: w.t, level: null, score: null };
+      if (!noForecast(c)) {
+        cell.level = c.rating.level;
+        if (sp) cell.score = scoreFor(sp, spot, ctxFor(w, c)).score;
+      }
+      out.push(cell);
+    }
+    return out;
+  }
+  function renderBest(when, spot, i) {
+    var box = $('besttimes'), at = state.gps || spot, MIN = 60000, N, k;
+    var tl = dayTimeline(spot, i, when.y, when.month, when.d, state.fish), sp = SPECIES.filter(function (x) { return x.id === state.fish; })[0];
+    N = tl.length;
+    var range = function (a, b) { return a === 0 && b === N - 1 ? 'All day' : hmLocal(tl[a].utc) + '\u2013' + hmLocal(tl[b].utc + 1800000); };
+    var sc = tl.map(function (c) { return c.score === null || c.level === 3 ? 0 : c.score; });
+    var stretches = [], stretchHtml, summary = '', top = [];
+    tl.forEach(function (c, n) {
+      if (c.level === null) return;
+      var last = stretches[stretches.length - 1];
+      if (last && last.lv === c.level && last.b === n - 1) last.b = n; else stretches.push({ a: n, b: n, lv: c.level });
+    });
+    stretchHtml = stretches.length ? '<ol class="windows">' + stretches.map(function (r) {
+      return '<li><span class="t">' + range(r.a, r.b) + '</span><span class="r">' + LEVELS[r.lv] + '</span></li>';
+    }).join('') + '</ol>' : '<p class="msg">No forecast for this date.</p>';
+    if (sp) {
+      var mx = Math.max.apply(null, sc), thr = Math.max(55, mx - 10), runs = [], cur = null;
+      for (k = 0; k < N; k++) {
+        if (sc[k] >= thr) { if (cur && k - cur.b <= 2) cur.b = k; else { cur = { a: k, b: k }; runs.push(cur); } }
+      }
+      runs.forEach(function (r) {
+        r.peak = Math.max.apply(null, sc.slice(r.a, r.b + 1));
+        r.lv = Math.max.apply(null, tl.slice(r.a, r.b + 1).map(function (c) { return c.level; }));
+      });
+      top = runs.slice().sort(function (x, y) { return y.peak - x.peak; }).slice(0, 3).sort(function (x, y) { return x.a - y.a; });
+      var flat = runs.some(function (r) { return r.b - r.a + 1 >= 40; }), lo = null, hi = null;
+      tl.forEach(function (c) {
+        if (c.level === null || c.level === 3 || c.score === null) return;
+        if (lo === null || c.score < lo) lo = c.score;
+        if (hi === null || c.score > hi) hi = c.score;
+      });
+      if (flat) { top = []; summary = '<p class="msg">' + sp.name + ' scores about the same all day (' + Math.round(lo) + '–' + Math.round(hi) + '), so no time stands out.</p>'; }
+      else summary = top.length ? '<ol class="windows">' + top.map(function (r) {
+        return '<li><span class="t">' + range(r.a, r.b) + '</span><span>' + sp.name + ' ' + Math.round(r.peak) + '</span><span class="r">' + LEVELS[r.lv] + '</span></li>';
+      }).join('') + '</ol>' : '<p class="msg">No standout window for ' + sp.name + ' on this date.</p>';
+    }
+    summary = stretchHtml + summary;
+    var stripLabel = 'Fishability: ' + (stretches.length ? stretches.map(function (r) { return LEVELS[r.lv] + ' ' + range(r.a, r.b); }).join(', ') : 'no forecast for this date');
+    var barsLabel = sp ? 'Score for ' + sp.name + ' through the day. ' + (top.length ? 'Best windows: ' + top.map(function (r) { return range(r.a, r.b) + ' (' + Math.round(r.peak) + ')'; }).join(', ') : 'No standout window.') : '';
+
+    var selCell = -1, winEnd = when.utc + state.len * 3600000;
+    tl.forEach(function (c, n) { if (c.utc <= when.utc && when.utc < c.utc + 1800000) selCell = n; });
+    state.bestCells = tl.map(function (c) { return c.utc; });
+    var extra = function (n) { return (n === selCell ? ' sel' : '') + (tl[n].utc + 1800000 > when.utc && tl[n].utc < winEnd ? ' inwin' : ''); };
+    var strip = '<div class="strip" role="img" aria-label="' + stripLabel + '">' + tl.map(function (c, n) {
+      return '<div class="cell ' + (c.level === null ? 'lx' : 'l' + c.level) + extra(n) + '" title="' + hm(c.t) + ' ' + (c.level === null ? 'no forecast' : LEVELS[c.level]) + '"></div>';
+    }).join('') + '</div>';
+    var bars = sp ? '<div class="bars" role="img" aria-label="' + barsLabel + '">' + tl.map(function (c, n) {
+      if (c.level === null) return '<div class="cell lx' + extra(n) + '" style="height:6%" title="' + hm(c.t) + ' no forecast"></div>';
+      return '<div class="cell ' + labelOf(sc[n])[0] + extra(n) + '" style="height:' + Math.max(6, Math.round(sc[n])) + '%" title="' + hm(c.t) + ' score ' + Math.round(sc[n]) + '"></div>';
+    }).join('') + '</div>' : '';
+    var axis = '<div class="axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
+
+    var sun = sunTimes(when.y, when.month, when.d, at.lat, at.lon), keys = [{ m: sun.rise, n: 'Sunrise' }, { m: sun.set, n: 'Sunset' }];
+    var lag = (spot.tideLag || 0) * MIN;
+    /* Dark hours shaded behind the timeline, the tide height as a dashed line over it, and a line at the current time. */
+    var pct = function (mins) { return clamp(mins / 1440 * 100, 0, 100).toFixed(1); };
+    var shade = 'color-mix(in srgb, var(--fg) 9%, transparent)';
+    var dn = 'linear-gradient(to right, ' + shade + ' 0 ' + pct(sun.rise) + '%, transparent ' + pct(sun.rise) + '% ' + pct(sun.set) + '%, ' + shade + ' ' + pct(sun.set) + '% 100%)';
+    var hs = [];
+    for (k = 0; k <= N; k++) hs.push(tideHeight((k < N ? tl[k].utc : tl[N - 1].utc + 1800000) - lag));
+    var hmin = Math.min.apply(null, hs), span = (Math.max.apply(null, hs) - hmin) || 1;
+    var curve = '<svg class="tidecurve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' +
+      hs.map(function (h, n) { return (n / N * 100).toFixed(2) + ',' + (92 - (h - hmin) / span * 80).toFixed(1); }).join(' ') + '"/></svg>';
+    var np = azParts(new Date()), today = np.year === when.y && np.month === when.month && np.day === when.d;
+    var nowLine = today ? '<span class="nowline" style="left:' + pct(np.hour * 60 + np.minute) + '%" aria-hidden="true"></span>' : '';
+    var cur0 = selCell >= 0 ? tl[selCell] : null;
+    var readTxt = cur0 ? hmLocal(cur0.utc) + '\u2013' + hmLocal(cur0.utc + 1800000) + ': ' + (cur0.level === null ? 'no forecast' : LEVELS[cur0.level]) +
+      (sp && cur0.level !== null ? ', ' + sp.name + ' ' + Math.round(sc[selCell]) : '') : '';
+    var scrub = '<div class="scrub' + (sp ? '' : ' nobars') + '" id="scrub" role="slider" tabindex="0" aria-label="Time of day at ' + spot.name + '" aria-valuemin="0" aria-valuemax="' + (N - 1) +
+      '" aria-valuenow="' + Math.max(0, selCell) + '" aria-valuetext="' + readTxt + '" style="--daynight:' + dn + '">' + strip + bars + curve + nowLine + '</div>';
+    var readout = readTxt ? '<p class="readout"><b>' + readTxt.split(': ')[0] + '</b> ' + readTxt.slice(readTxt.indexOf(': ') + 2) + '</p>' : '';
+    var legend = '<div class="blegend"><span><i class="sw-dark"></i>Dark</span><span><i class="sw-tide"></i>Tide height</span>' + (today ? '<span><i class="sw-now"></i>Now</span>' : '') + '</div>';
+    tideExtremes(tl[0].utc - lag, tl[N - 1].utc + 1800000 - lag).forEach(function (e) {
+      keys.push({ m: whenAt(e.t + lag).t, n: (e.high ? 'High tide ' : 'Low tide ') + e.h.toFixed(1) + ' m' });
+    });
+    keys.sort(function (x, y) { return x.m - y.m; });
+    var keyHtml = '<div class="keys">' + keys.map(function (x) { return '<div><b>' + hm(x.m) + '</b>' + x.n + '</div>'; }).join('') + '</div>';
+
+    box.innerHTML = '<div class="eyebrow">Through the day at ' + spot.name + '</div>' + summary + scrub + axis + readout + legend + keyHtml +
+      '<p class="msg">Fishability for each half hour from the forecast. ' + (sp ? 'The bars show the ' + sp.name + ' score.' : 'Pick a fish above to see its score through the day.') +
+      ' Tap the timeline, or use the arrow keys on it, to pick a time.</p>';
+  }
+
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function renderRanked(when) {
+    if (!when || !SPOTS.length) return;
+    var end = whenAt(when.utc + state.len * 3600000), later = end.y * 10000 + end.month * 100 + end.d > when.y * 10000 + when.month * 100 + when.d;
+    var clock = function (w) { return pad(Math.floor(w.t / 60)) + ':' + pad(w.t % 60); };
+    var dow = DAYS[new Date(Date.UTC(when.y, when.month - 1, when.d)).getUTCDay()];
+    $('h-rank').textContent = 'Best spots, ' + dow + ' ' + when.d + ' ' + MONTHS[when.month - 1].slice(0, 3) + ' ' + clock(when) + '\u2013' + clock(end) + (later ? ' next day' : '');
+    var ranked = rankSpots(when.utc, state.len, state.fish), msg = $('rankmsg');
+    var allNone = ranked.every(function (r) { return r.level === null; });
+    msg.hidden = !allNone;
+    msg.textContent = !allNone ? '' : state.live ? 'The loaded forecast does not cover this window.' : 'No forecast loaded. Refresh the forecast, or enter conditions by hand under About.';
+    $('ranked').innerHTML = ranked.map(function (r, k) {
+      var badge = r.level === null ? '<span class="badge lx">No data</span>' : '<span class="badge l' + r.level + '">' + LEVELS[r.level] + '</span>';
+      var line = r.score !== null ? r.sp.name + ' ' + r.score + ' at ' + hmLocal(r.at) : (r.level === 3 ? 'No species score: unsafe for the whole window' : '');
+      return '<li><button type="button" class="spotrow" data-spot="' + r.spot.id + '" aria-pressed="' + (r.spot.id === state.spot) + '"><span class="top"><span class="nm"><span class="rk">' + (k + 1) + '</span>' + r.spot.name + '</span>' + badge + '</span>' +
+        (line ? '<span class="line">' + line + '</span>' : '') +
+        (r.worstWhy ? '<span class="why">At worst: ' + r.worstWhy + '</span>' : '') +
+        (r.missing > 0 && r.samples > r.missing ? '<span class="part">The forecast covers only part of this window.</span>' : '') + '</button></li>';
+    }).join('');
+  }
+  /* Dawn and Dusk set the time so a window starts one hour before sunrise or two before sunset. */
+  function setTimeFor(which) {
+    var date = $('f-date').value;
+    if (!date) return;
+    var dp = date.split('-').map(Number), at = state.gps || currentSpot(), sun = sunTimes(dp[0], dp[1], dp[2], at.lat, at.lon);
+    var m = Math.max(0, Math.floor(((which === 'dawn' ? sun.rise - 60 : sun.set - 120)) / 15) * 15);
+    $('f-time').value = pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+    state.len = 3; $('f-len').value = '3'; savePrefs();
+    state.followNow = false;
+    render();
+  }
+
+  /* ---------- Focus, scrolling and announcements across re-renders ---------- */
+  var FOCUS_ATTRS = ['data-week', 'data-spot', 'data-fish', 'data-smonth', 'data-act', 'data-edit', 'data-done'];
+  /* A selector that finds the focused element again after its container is rebuilt. */
+  function focusKey(el) {
+    if (!el || el === document.body || !el.closest) return null;
+    if (el.id) return '#' + el.id;
+    var a = FOCUS_ATTRS.filter(function (x) { return el.hasAttribute(x); })[0];
+    if (!a) return null;
+    var sel = '[' + a + '="' + el.getAttribute(a) + '"]', up = el.parentElement;
+    var grp = up && up.closest('[data-sp]');
+    if (grp) sel = '[data-sp="' + grp.getAttribute('data-sp') + '"] ' + sel;
+    var box = up && up.closest('[id]');
+    return (box ? '#' + box.id + ' ' : '') + sel;
+  }
+  function restoreFocus(key) {
+    if (!key) return;
+    var el = null;
+    try { el = document.querySelector(key); } catch (e) {}
+    if (el && el !== document.activeElement && !el.closest('[hidden]')) el.focus({ preventScroll: true });
+  }
+  function ensureVisible(el) {
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.6) {
+      var smooth = window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+    }
+  }
+  /* Screen readers hear the chosen spot's rating when it changes, not every rebuilt panel. */
+  function announce(spot, c) {
+    var t = spot.name + ': ' + (c.rating ? 'fishable ' + c.rating.label : 'no forecast');
+    if (state.lastAnn !== null && state.lastAnn !== t) $('announce').textContent = t;
+    state.lastAnn = t;
+  }
+
+  /* ---------- Species at the chosen spot ---------- */
+  /* The parts of a species score and how solid the evidence for each is (null: per species, from sp.ev). */
+  var FACTORS = [['base', 'Caught from the shore', 'estimated'], ['season', 'Season', 'measured'], ['time', 'Time of day', null], ['habitat', 'This spot', 'estimated'], ['cond', 'Conditions', 'mixed']];
+  function signed(n) { return n > 0 ? '+' + n : (n < 0 ? '−' + (-n) : '0'); }
+  /* Sea temperature against its 1991-2020 normal for the date, in words. */
+  function anomText(a) {
+    if (a == null) return 'temperature unknown';
+    return Math.abs(a) < 1 ? 'about normal for the date' : Math.abs(a).toFixed(1) + ' °C ' + (a > 0 ? 'warmer' : 'cooler') + ' than normal';
+  }
+  var CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+  /* Species ranked at one spot and moment; with no forecast, by season alone (f is then null). */
+  function rankAt(spot, c, when) {
+    if (!c.rating) return SPECIES.map(function (sp) { return { sp: sp, r: { score: Math.round(sp.base * sp.season[when.month - 1] * 100), why: '', f: null } }; })
+      .sort(function (a, b) { return b.r.score - a.r.score || a.sp.name.localeCompare(b.sp.name); });
+    var cx = ctxFor(when, c);
+    return SPECIES.map(function (sp) { return { sp: sp, r: scoreFor(sp, spot, cx) }; }).sort(function (a, b) { return b.r.score - a.r.score; });
+  }
+  function factorsHtml(r, month, sp) {
+    if (!r.f) return '<p class="fine more">Without a forecast only how often it is caught from the shore and the season count, for ' + MONTHS[month - 1] + '.</p>';
+    var pts = function (k) { return signed(Math.round(r.adj[k] * 100)); };
+    return '<ul class="factors" aria-label="What went into the score">' + FACTORS.map(function (x) {
+      var ev = (x[0] === 'season' && sp.ev.season) || x[2] || sp.ev.time;
+      if (x[0] === 'cond') return '<li><span>' + x[1] + ' <span class="fine">(' + ev + ')</span></span><span class="bar"></span><span class="v">' + signed(['temp', 'wave', 'tide'].reduce(function (s, k) { return s + Math.round(r.adj[k] * 100); }, 0)) + '</span></li>';
+      var v = Math.round(r.f[x[0]] * 100);
+      return '<li><span>' + x[1] + ' <span class="fine">(' + ev + ')</span></span><span class="bar"><i style="width:' + v + '%"></i></span><span class="v">' + v + '</span></li>';
+    }).join('') + '</ul><p class="fine more">The score is these multiplied together, so one weak part pulls it down. ' +
+      'Conditions: sea ' + anomText(r.anom) + ' (' + pts('temp') + ', estimated); swell ' + pts('wave') + ' and tide ' + pts('tide') + ' (angler lore).' +
+      (r.capped ? ' Capped at 15 because the spot is Unsafe.' : '') + '</p>';
+  }
+  function renderRank(spot, c, when) {
+    var pre = '';
+    if (c.rating && c.rating.level === 3) pre = '<li class="banner"><strong>Stay off the rocks.</strong> ' + spot.name + ' is rated Unsafe at this time, so species scores are capped.</li>';
+    else if (c.rating && c.rating.level === 2) pre = '<li class="fishnote">These scores assume you can fish. ' + spot.name + ' is rated Poor at this time.</li>';
+    $('rank').innerHTML = pre + rankAt(spot, c, when).map(function (x) {
+      var l = labelOf(x.r.score), id = x.sp.id;
+      return '<li class="fishrow ' + l[0] + '"><details data-fishd="' + id + '"' + (state.openFish[id] ? ' open' : '') + '><summary data-fish="' + id + '">' +
+        fishSvg(id) + '<span class="sname">' + x.sp.name + '<span>' + x.sp.pt + '</span></span>' +
+        '<span class="score">' + x.r.score + '<small>' + l[1] + '</small></span>' + CHEV +
+        '<span class="track" aria-hidden="true"><span class="fill" style="width:' + x.r.score + '%"></span></span>' +
+        (x.r.score < 70 && x.r.why ? '<span class="why">' + x.r.why + '</span>' : '') + '</summary>' + factorsHtml(x.r, when.month, x.sp) + '</details></li>';
+    }).join('');
+  }
+  /* Best spot for each fish, among spots rated Good or Fair at the chosen time. */
+  function renderGrid(conds, when) {
+    var ok = conds.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.rating && x.c.rating.level <= 1; });
+    if (!conds.some(function (c) { return c.rating; })) {
+      $('gridnote').textContent = 'Needs a forecast for this time.'; $('grid').innerHTML = ''; return;
+    }
+    $('gridnote').textContent = 'At ' + hm(when.t) + ', among the spots rated Good or Fair. Tap a spot to look at it.';
+    var rows = SPECIES.map(function (sp) {
+      var best = null;
+      ok.forEach(function (x) {
+        var sc = scoreFor(sp, SPOTS[x.i], ctxFor(when, x.c)).score;
+        if (!best || sc > best.sc) best = { sc: sc, i: x.i, lv: x.c.rating.level };
+      });
+      return { sp: sp, best: best };
+    }).sort(function (a, b) { return (b.best ? b.best.sc : -1) - (a.best ? a.best.sc : -1); });
+    $('grid').innerHTML = '<thead><tr><th scope="col">Fish</th><th scope="col">Best spot</th><th scope="col">Score</th></tr></thead><tbody>' + rows.map(function (r) {
+      if (!r.best) return '<tr><td>' + r.sp.name + '</td><td colspan="2">No spot is Good or Fair</td></tr>';
+      var s = SPOTS[r.best.i];
+      return '<tr><td>' + r.sp.name + '</td><td><button type="button" data-spot="' + s.id + '" data-goto="1">' + s.name + '</button><span class="badge l' + r.best.lv + '">' + LEVELS[r.best.lv] + '</span></td><td>' + r.best.sc + '</td></tr>';
+    }).join('') + '</tbody>';
+  }
+
+  /* ---------- Summary: the answer first ---------- */
+  /* The next stretch of Good (else Fair) hours at a spot from the chosen time to midnight. */
+  function nextStretch(spot, i, when) {
+    var tl = dayTimeline(spot, i, when.y, when.month, when.d, ''), from = 0;
+    while (from < tl.length && tl[from].utc + 1800000 <= when.utc) from++;
+    for (var lv = 0; lv <= 1; lv++) {
+      for (var a = from; a < tl.length; a++) {
+        if (tl[a].level !== lv) continue;
+        var b = a;
+        while (b + 1 < tl.length && tl[b + 1].level === lv) b++;
+        var end = hmLocal(tl[b].utc + 1800000);
+        return LEVELS[lv] + (a === from ? ' until ' + (end === '00:00' ? 'midnight' : end) : ' from ' + hmLocal(tl[a].utc) + ' to ' + (end === '00:00' ? 'midnight' : end));
+      }
+    }
+    return 'No Good or Fair hours left on this day';
+  }
+  function renderSummary(when, conds) {
+    var box = $('summary'), idx = SPOTS.indexOf(currentSpot());
+    var head = '<p class="eyebrow">' + (state.followNow ? 'Now' : fmtWhen(when)) + (state.source === 'manual' ? ' · your own values' : '') + '</p>';
+    var rated = conds.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.rating; });
+    if (!rated.length) {
+      var title = state.loading ? 'Loading the forecast…' : 'No forecast for this time';
+      var why = state.loading ? '' : state.live ? 'The forecast runs to ' + forecastEnd() + '.' : 'The forecast could not be loaded.';
+      var inSeason = SPECIES.slice().sort(function (a, b) { return b.season[when.month - 1] - a.season[when.month - 1]; }).slice(0, 2).map(function (sp) { return sp.name; }).join(' and ');
+      box.innerHTML = head + '<h2 id="h-sum">' + title + '</h2>' + (why ? '<p class="msg">' + why + ' Tide, light and the fish in season are still shown below.</p>' : '') +
+        '<ul><li><span class="k">Tide at ' + SPOTS[idx].name + ':</span> ' + tideText(conds[idx].tide) + '</li><li><span class="k">Most in season:</span> ' + inSeason + '</li></ul>' +
+        (state.loading ? '' : '<div class="actions">' + (!state.live ? '<button class="btn ghost" type="button" data-act="refresh">Try the forecast again</button>' : '') +
+          '<button class="btn ghost" type="button" data-act="manual">Enter conditions by hand</button></div>');
+      return;
+    }
+    var tops = rated.map(function (x) {
+      var rows = rankAt(SPOTS[x.i], x.c, when), top = state.fish ? rows.filter(function (r) { return r.sp.id === state.fish; })[0] : rows[0];
+      return { i: x.i, lv: x.c.rating.level, top: top, why: x.c.rating.why[0] };
+    }).sort(function (a, b) { return a.lv - b.lv || b.top.r.score - a.top.r.score || (a.i === idx ? -1 : (b.i === idx ? 1 : 0)); });
+    var b = tops[0], s = SPOTS[b.i], items = [];
+    if (b.lv === 3) {
+      box.innerHTML = head + '<h2 id="h-sum">Stay off the rocks</h2><p>Every spot is rated Unsafe ' + (state.followNow ? 'right now' : 'at this time') + '.' + (b.why ? ' ' + b.why : '') + '</p>' +
+        '<p class="msg">Look at This week below for a better day.</p>';
+      return;
+    }
+    var l = labelOf(b.top.r.score);
+    items.push('<li><span class="k">' + (state.fish ? 'Your fish there:' : 'Top fish there:') + '</span> <b>' + b.top.sp.name + '</b> ' + b.top.r.score + ' (' + l[1] + ')</li>');
+    items.push('<li><span class="k">Rest of the day:</span> ' + nextStretch(s, b.i, when) + '</li>');
+    if (b.i !== idx && conds[idx].rating) items.push('<li><span class="k">Your chosen spot:</span> ' + SPOTS[idx].name + ' is ' + LEVELS[conds[idx].rating.level] + '.</li>');
+    box.innerHTML = head + '<h2 id="h-sum">' + s.name + ' <span class="badge l' + b.lv + '">' + LEVELS[b.lv] + '</span></h2>' +
+      '<p class="msg">' + (b.lv === 0 ? 'The best spot ' : 'The least bad spot ') + (state.followNow ? 'right now' : 'at this time') + (b.lv === 2 ? ': every spot is Poor or worse.' : '.') + '</p>' +
+      '<ul>' + items.join('') + '</ul>' +
+      (b.i !== idx ? '<div class="actions"><button class="btn ghost" type="button" data-spot="' + s.id + '" data-goto="1">Show ' + s.name + '</button></div>' : '');
+  }
+
+  /* ---------- This week: worst fishability in the morning, afternoon and evening of each day ---------- */
+  var SLOTS = [[6, 12, 'morning'], [12, 18, 'afternoon'], [18, 22, 'evening']];
+  var weekCache = { key: null, days: null };
+  function weekData() {
+    var tp = azParts(new Date()), w = state.warn || [];
+    var key = state.live.at + '|' + w.map(function (x) { return x.startTime + x.awarenessLevelID; }).join() + '|' + tp.year + tp.month + tp.day + '|' + (state.gps ? state.gps.lat.toFixed(2) + state.gps.lon.toFixed(2) : '');
+    if (weekCache.key === key && weekCache.live === state.live) return weekCache.days;
+    var days = [], k;
+    for (k = 0; k < 7; k++) {
+      var dt = new Date(Date.UTC(tp.year, tp.month - 1, tp.day + k)), y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+      var mid = localMidnight(y, m, d);
+      days.push({ y: y, m: m, d: d, date: y + '-' + pad(m) + '-' + pad(d), k: k, row: SPOTS.map(function (s, i) {
+        return SLOTS.map(function (sl) {
+          var worst = -1;
+          for (var h = sl[0]; h < sl[1]; h++) {
+            var c = spotCond(s, i, whenAt(mid + h * 3600000), { noTide: true });
+            if (!c.rating) return null;
+            worst = Math.max(worst, c.rating.level);
+          }
+          return worst;
+        });
+      }) });
+    }
+    weekCache = { key: key, live: state.live, days: days };
+    return days;
+  }
+  function renderWeek(when) {
+    var box = $('week');
+    if (state.source === 'manual') {
+      box.innerHTML = '<p class="msg">The week comes from the live forecast, and you are using your own values.' + (state.live ? ' <button type="button" class="linkbtn plain" data-act="live">Use the forecast again</button>' : '') + '</p>';
+      return;
+    }
+    if (!state.live) { box.innerHTML = '<p class="msg">' + (state.loading ? 'Loading the forecast…' : 'No forecast loaded, so there is no week to show.') + '</p>'; return; }
+    var days = weekData().filter(function (day) { return day.row.some(function (r) { return r.some(function (v) { return v !== null; }); }); });
+    if (!days.length) { box.innerHTML = '<p class="msg">The saved forecast does not reach today. Refresh it.</p>'; return; }
+    var date = when.y + '-' + pad(when.month) + '-' + pad(when.d), any = false;
+    days.forEach(function (day) { if (day.date === date) any = true; });
+    var label = function (day) { return day.k === 0 ? 'Today' : DAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()] + '<br>' + day.d; };
+    /* Spots down the side and days across, so the table stays readable on a phone however many spots there are. */
+    box.innerHTML = '<table class="week"><thead><tr><td class="corner"></td>' + days.map(function (day) {
+      return '<th scope="col"' + (day.k === 0 ? ' class="today"' : '') + '>' + label(day) + '</th>';
+    }).join('') + '</tr></thead><tbody>' + SPOTS.map(function (s, ci) {
+      return '<tr><th scope="row"' + (s.id === state.spot ? ' class="sel"' : '') + '>' + (s.short || s.name) + '</th>' + days.map(function (day, r) {
+        var lv = day.row[ci], sel = day.date === date && s.id === state.spot, first = !any && r === 0 && ci === 0;
+        var words = SLOTS.map(function (sl, n) { return sl[2] + ' ' + (lv[n] === null ? 'no forecast' : LEVELS[lv[n]]); }).join(', ');
+        return '<td><button type="button" class="wk' + (sel ? ' sel' : '') + '" data-week="' + day.date + '|' + s.id + '" tabindex="' + (sel || first ? 0 : -1) + '" aria-label="' + s.name + ', ' + label(day).replace('<br>', ' ') + ': ' + words + '">' +
+          lv.map(function (v) { var k = v === null ? 'x' : v; return '<span class="seg l' + k + '">' + legendIcon(k) + '</span>'; }).join('') + '</button></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody></table>' +
+      '<p class="fine">Each box is morning, afternoon and evening (06\u201312, 12\u201318, 18\u201322), rated by its worst hour. Tap one to look at that spot and time.</p>';
+  }
+  function pickWeek(v) {
+    var p = v.split('|'), day = (weekCache.days || []).filter(function (d) { return d.date === p[0]; })[0], si = -1;
+    SPOTS.forEach(function (s, i) { if (s.id === p[1]) si = i; });
+    if (!day || si < 0) return;
+    var lv = day.row[si], best = 0;
+    lv.forEach(function (x, n) { if (x !== null && (lv[best] === null || x < lv[best])) best = n; });
+    var sl = SLOTS[best];
+    $('f-date').value = day.date; $('f-time').value = pad(sl[0]) + ':00';
+    state.len = sl[1] - sl[0]; $('f-len').value = String(state.len);
+    state.spot = p[1]; state.followNow = false;
+    render();
+    var li = document.querySelector('#spotlist [data-spotli="' + p[1] + '"]');
+    ensureVisible(li);
+    var b = li && li.querySelector('.spotrow'); if (b) b.focus({ preventScroll: true });
+  }
+
+  function renderManualBanner() {
+    $('manualbanner').innerHTML = state.source === 'manual' ? '<div class="banner info"><span><strong>Using your own conditions.</strong> Every spot is rated from the values you entered by hand.</span>' +
+      '<button class="btn ghost" type="button" data-act="' + (state.live ? 'live' : 'refresh') + '">' + (state.live ? 'Use the forecast again' : 'Load the forecast') + '</button></div>' : '';
+  }
+
+  function render() {
+    var fk = focusKey(document.activeElement);
+    var when = readWhen();
+    if (SPECIES.length) renderSeasons();
+    if (!when || !SPOTS.length) return;
+    $('b-now').hidden = state.followNow;
+    var spot = currentSpot();
+    var conds = SPOTS.map(function (s, i) { return spotCond(s, i, when); });
+    var idx = SPOTS.indexOf(spot), c = conds[idx];
+    /* A hand-set tide overrides the computed one for the species scores. */
+    if (c.tide && state.tideAuto) $('f-tide').value = c.tide.state;
+    $('b-tide').hidden = state.tideAuto;
+    $('b-clear').hidden = !(state.source === 'manual' && state.live);
+    drawMap(conds);
+    renderSpots(conds, when);
+    renderWarnBanner(when);
+    renderWarnNote();
+    renderManualBanner();
+    setStatus();
+    renderRanked(when);
+    $('sunline').innerHTML = '<span>Sunrise ' + hm(c.sun.rise) + '</span><span>Sunset ' + hm(c.sun.set) + '</span><span>' + moonInfo(when.y, when.month, when.d) + '</span>';
+    $('spotnote').textContent = 'At ' + spot.name + ', ' + fmtWhen(when) + '.' + (c.rating ? ' Tap a fish to see what went into its score.' : ' No forecast for this time, so the fish are ranked by season alone.');
+    renderRank(spot, c, when);
+    renderGrid(conds, when);
+    renderBest(when, spot, idx);
+    renderSummary(when, conds);
+    renderWeek(when);
+    announce(spot, c);
+    restoreFocus(fk);
+  }
+
+  function statusText(source, liveAt, nowMs) {
+    if (source === 'live') {
+      var age = (nowMs - liveAt) / 60000;
+      if (age < 90) return 'Forecast loaded ' + hmLocal(liveAt);
+      var day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Azores', weekday: 'short' }).format(new Date(liveAt));
+      return 'Forecast from ' + day + ' ' + hmLocal(liveAt) + ', ' + Math.round(age / 60) + ' h old';
+    }
+    if (source === 'manual') return 'Entered by hand';
+    return state.loading ? 'Loading forecast…' : 'No forecast';
+  }
+  function setStatus() {
+    var s = $('status'), src = state.source === 'manual' ? 'manual' : (state.live ? 'live' : 'none');
+    var t = statusText(src, state.live ? state.live.at : 0, Date.now());
+    if (s.textContent !== t) s.textContent = t;
+    s.classList.toggle('stale', src === 'live' && Date.now() - state.live.at >= 24 * 3600000);
+    var b = $('b-live');
+    b.disabled = !!state.loading; b.textContent = state.loading ? 'Loading…' : 'Refresh';
+  }
+
+  /* ---------- Live data ---------- */
+  var WARN_KEY = 'pico-warn-v1';
+  /* Saved warnings are kept as long as the saved forecast (7 days); each warning's own times still filter it. */
+  var KEEP_MS = 7 * 864e5;
+  function restoreWarn() {
+    try {
+      var j = JSON.parse(localStorage.getItem(WARN_KEY) || 'null');
+      if (j && Array.isArray(j.list) && typeof j.at === 'number' && Date.now() - j.at < KEEP_MS) { state.warn = j.list; state.warnAt = j.at; }
+    } catch (e) {}
+  }
+  function loadLive(explicit) {
+    var msg = $('livemsg');
+    if (explicit) { msg.hidden = false; msg.textContent = 'Loading the forecast for every spot…'; }
+    state.loading = true;
+    if (state.live) setStatus(); else render();
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }); };
+    var lat = function (k) { return SPOTS.map(function (s) { return k ? s.wavePt[0] : s.lat; }).join(','); };
+    var lon = function (k) { return SPOTS.map(function (s) { return k ? s.wavePt[1] : s.lon; }).join(','); };
+    var common = '&timezone=GMT&timeformat=unixtime&past_days=1&forecast_days=7';
+    var marine = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + lat(1) + '&longitude=' + lon(1) + common +
+      '&hourly=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,wind_wave_direction,sea_surface_temperature';
+    var weather = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat(0) + '&longitude=' + lon(0) + common +
+      '&cell_selection=sea&wind_speed_unit=kmh&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m';
+    get('https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json').then(function (j) {
+      state.warn = j.filter(function (w) { return w.idAreaAviso === 'ACE'; }); state.warnAt = Date.now();
+      try { localStorage.setItem(WARN_KEY, JSON.stringify({ at: Date.now(), list: state.warn })); } catch (e) {}
+      render();
+    }).catch(function () {});
+    return Promise.all([get(marine), get(weather)]).then(function (res) {
+      var m = [].concat(res[0]), w = [].concat(res[1]);
+      state.live = { at: Date.now(), m: m.map(function (x) { return x.hourly; }), w: w.map(function (x) { return x.hourly; }) };
+      try { localStorage.setItem(LIVE_KEY, JSON.stringify(state.live)); } catch (e) {}
+      if (explicit || state.source !== 'manual') { state.source = 'live'; state.tideAuto = true; }
+      state.loading = false;
+      if (explicit) msg.textContent = 'Forecast updated: wind and waves for the next 7 days.'; else msg.hidden = true;
+      render();
+    }).catch(function () {
+      state.loading = false; msg.hidden = false;
+      var ageMin = state.live ? (Date.now() - state.live.at) / 60000 : 0;
+      if (state.live && (explicit || state.source !== 'manual')) { state.source = 'live'; if (explicit) state.tideAuto = true; }
+      msg.textContent = state.source === 'manual' ? 'Could not reach Open-Meteo. Your typed values are in use.' :
+        state.live ? 'Could not reach Open-Meteo, so the forecast saved on this phone ' + (ageMin < 90 ? 'at ' + hmLocal(state.live.at) : Math.round(ageMin / 60) + ' h ago') + ' is shown.' :
+        'Could not reach Open-Meteo. Check your connection, or enter conditions by hand under About.';
+      render();
+    });
+  }
+  function restoreLive() {
+    try {
+      var j = JSON.parse(localStorage.getItem(LIVE_KEY) || 'null');
+      if (j && j.m && j.m.length === SPOTS.length && Date.now() - j.at < KEEP_MS) { state.live = j; state.source = 'live'; }
+    } catch (e) {}
+  }
+
+  function markManual() { state.source = 'manual'; render(); }
+
+  /* ---------- Tabs ---------- */
+  var TABS = ['forecast', 'seasons', 'about'];
+  function tabFromHash() { var h = (location.hash || '').slice(1); return TABS.indexOf(h) >= 0 ? h : 'forecast'; }
+  function showTab(name, push) {
+    if (TABS.indexOf(name) < 0) name = 'forecast';
+    TABS.forEach(function (t) {
+      var on = t === name, b = $('t-' + t);
+      $('p-' + t).hidden = !on; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+    });
+    var changed = state.tab !== name;
+    state.tab = name;
+    if (push && changed) { try { history.pushState({ tab: name }, '', name === 'forecast' ? location.pathname + location.search : '#' + name); } catch (e) {} }
+    if (changed) window.scrollTo(0, 0);
+  }
+  /* Arrow keys move focus within a group of buttons that is a single tab stop. cols = items per row (0: one row). */
+  function rove(e, scopeSel, itemSel, cols) {
+    var t = e.target.closest ? e.target.closest(itemSel) : null;
+    var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+    if (!t || (d === undefined && e.key !== 'Home' && e.key !== 'End') || d === 0) return;
+    var items = [].slice.call(t.closest(scopeSel).querySelectorAll(itemSel)), i = items.indexOf(t);
+    var j = e.key === 'Home' ? 0 : (e.key === 'End' ? items.length - 1 : i + d);
+    if (j < 0 || j >= items.length) return;
+    e.preventDefault();
+    items.forEach(function (x) { x.tabIndex = -1; });
+    items[j].tabIndex = 0; items[j].focus();
+  }
+
+  function init() {
+    $('f-temp').value = '19.0'; $('f-wave').value = '1.8'; $('f-dir').value = '315'; $('f-per').value = '10'; $('f-wind').value = '4'; $('f-wdir').value = '270'; $('f-tide').value = 'rising';
+    setNow();
+    restoreLive();
+    restoreWarn();
+    SPECIES.forEach(function (sp) { var o = document.createElement('option'); o.value = sp.id; o.textContent = sp.name; $('f-fish').appendChild(o); });
+    loadPrefs();
+    $('f-fish').value = state.fish; $('f-len').value = String(state.len);
+    $('f-fish').addEventListener('change', function () { state.fish = $('f-fish').value; savePrefs(); render(); });
+    $('f-len').addEventListener('change', function () { state.len = +$('f-len').value; savePrefs(); render(); });
+    $('b-dawn').addEventListener('click', function () { setTimeFor('dawn'); });
+    $('b-dusk').addEventListener('click', function () { setTimeFor('dusk'); });
+    ['input', 'change'].forEach(function (ev) {
+      $('f-tide').addEventListener(ev, function () { state.tideAuto = false; render(); });
+      ['f-date', 'f-time'].forEach(function (id) { $(id).addEventListener(ev, function () { state.followNow = false; render(); }); });
+      ['f-temp', 'f-wave', 'f-dir', 'f-per', 'f-wind', 'f-wdir'].forEach(function (id) { $(id).addEventListener(ev, markManual); });
+    });
+    $('b-tide').addEventListener('click', function () { state.tideAuto = true; render(); });
+    $('b-now').addEventListener('click', function () { state.followNow = true; setNow(); render(); });
+    $('b-gps').addEventListener('click', function () {
+      var msg = $('livemsg'); msg.hidden = false;
+      if (!navigator.geolocation) { msg.textContent = 'This browser cannot share a location.'; return; }
+      msg.textContent = 'Finding your position…';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        state.gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        var best = SPOTS.slice().sort(function (a, b) { return km(state.gps, a) - km(state.gps, b); })[0];
+        var d = km(state.gps, best);
+        if (d > 30) msg.textContent = 'You are ' + Math.round(d) + ' km from the nearest spot (' + best.name + '). Sun times use your position.';
+        else { state.spot = best.id; msg.textContent = 'Nearest spot: ' + best.name + ', ' + d.toFixed(1) + ' km away.'; }
+        render();
+      }, function (err) {
+        msg.textContent = (err && err.code === 1) ? 'Location permission was declined. Allow location for this site in the browser settings, or pick a spot on the map.' : 'Could not get a position. Move to open sky and try again.';
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+    $('s-months').addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); setSeasonMonth(seasonMonth() + (e.key === 'ArrowRight' ? 1 : -1));
+      var b = document.querySelector('#s-months [data-smonth="' + seasonMonth() + '"]'); if (b) b.focus();
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-smonth]') : null;
+      if (!t) return;
+      var row = t.closest('[data-sp]'), m = t.getAttribute('data-smonth'), had = document.activeElement === t;
+      setSeasonMonth(+m);
+      /* The list re-sorts for the new month; keep focus on the same fish's bar. */
+      if (had) {
+        var again = document.querySelector(row ? '#s-list [data-sp="' + row.getAttribute('data-sp') + '"] [data-smonth="' + m + '"]' : '#s-months [data-smonth="' + m + '"]');
+        if (again) again.focus({ preventScroll: true });
+      }
+    });
+    $('b-live').addEventListener('click', function () { loadLive(true); });
+    $('b-clear').addEventListener('click', function () { state.source = 'live'; state.tideAuto = true; render(); });
+    function pick(t) { state.spot = t.getAttribute('data-spot'); render(); }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-spot]') : null;
+      if (!t) return;
+      var inRank = !!(t.closest && t.closest('#ranked')), onMap = !!(t.closest && t.closest('#map')), go = t.hasAttribute('data-goto');
+      pick(t);
+      if (inRank) { var b = document.querySelector('#ranked .spotrow[data-spot="' + state.spot + '"]'); if (b) b.focus(); }
+      /* From the map, the summary or the best-spot table, bring the spot's details into view. */
+      if (onMap || go) {
+        var li = document.querySelector('#spotlist [data-spotli="' + state.spot + '"]');
+        ensureVisible(li);
+        if (go && li) li.querySelector('.spotrow').focus({ preventScroll: true });
+      }
+    });
+    $('map').addEventListener('keydown', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-spot]') : null;
+      if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(t); var g = document.querySelector('.mk[data-spot="' + state.spot + '"]'); if (g) g.focus(); }
+    });
+    $('b-manual').addEventListener('click', function () { markManual(); showTab('forecast', true); });
+    TABS.forEach(function (t) { $('t-' + t).addEventListener('click', function () { showTab(t, true); }); });
+    document.querySelector('.tabbar .tabs').addEventListener('keydown', function (e) {
+      var i = TABS.indexOf(state.tab), j = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: TABS.length - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); j = (j + TABS.length) % TABS.length;
+      showTab(TABS[j], true); $('t-' + TABS[j]).focus();
+    });
+    window.addEventListener('popstate', function () { showTab(tabFromHash(), false); });
+    /* Buttons that act on the whole app: back to the forecast, reload it, or go and type conditions. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!a) return;
+      var act = a.getAttribute('data-act');
+      if (act === 'live') { state.source = 'live'; state.tideAuto = true; if (!state.live) loadLive(true); render(); }
+      else if (act === 'refresh') loadLive(true);
+      else if (act === 'manual') { showTab('about', true); $('f-temp').focus(); }
+    });
+    $('week').addEventListener('click', function (e) { var b = e.target.closest('[data-week]'); if (b) pickWeek(b.getAttribute('data-week')); });
+    $('week').addEventListener('keydown', function (e) { var r = e.target.closest ? e.target.closest('tr') : null; rove(e, 'table', '[data-week]', r ? r.querySelectorAll('[data-week]').length : 7); });
+    /* Best times: tap the timeline, or use the arrow keys on it, to move the chosen time. */
+    function setHalf(n) {
+      var cells = state.bestCells;
+      if (!cells.length) return;
+      var w = whenAt(cells[clamp(n, 0, cells.length - 1)]);
+      $('f-date').value = w.y + '-' + pad(w.month) + '-' + pad(w.d); $('f-time').value = hm(w.t);
+      state.followNow = false; render();
+    }
+    $('besttimes').addEventListener('click', function (e) {
+      var s = e.target.closest('.scrub');
+      if (!s) return;
+      var r = s.getBoundingClientRect();
+      setHalf(Math.floor((e.clientX - r.left) / r.width * state.bestCells.length));
+    });
+    $('besttimes').addEventListener('keydown', function (e) {
+      var s = e.target.closest('.scrub');
+      if (!s) return;
+      var cur = +s.getAttribute('aria-valuenow'), d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -4, PageUp: 4 }[e.key];
+      var n = e.key === 'Home' ? 0 : (e.key === 'End' ? state.bestCells.length - 1 : (d === undefined ? null : cur + d));
+      if (n === null) return;
+      e.preventDefault(); setHalf(n);
+    });
+    $('rank').addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (d.getAttribute && d.getAttribute('data-fishd')) state.openFish[d.getAttribute('data-fishd')] = d.open;
+    }, true);
+    $('s-list').addEventListener('keydown', function (e) { rove(e, '.spark', 'button', 0); });
+    /* Keep "now" current while the app is open, and refresh an old forecast when it comes back to the front. */
+    if (!TEST) {
+      setInterval(function () {
+        if (document.hidden) return;
+        if (state.followNow) {
+          var before = $('f-date').value + $('f-time').value;
+          setNow();
+          if ($('f-date').value + $('f-time').value !== before) { render(); return; }
+        }
+        setStatus();
+      }, 20000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) return;
+        if (state.followNow) { setNow(); render(); }
+        if (state.live && Date.now() - state.live.at > 3 * 3600000 && !state.loading && navigator.onLine !== false) loadLive(false);
+      });
+    }
+    render();
+    showTab(tabFromHash(), false);
+    if (!TEST && location.protocol.indexOf('http') === 0 && navigator.onLine !== false) loadLive(false);
+    window.pico = { SPOTS: SPOTS, SPECIES: SPECIES, state: state, whenAt: whenAt, readWhen: readWhen, spotCond: spotCond, scoreFor: scoreFor, render: render, setStatus: setStatus, statusText: statusText, restoreWarn: restoreWarn, loadLive: loadLive,
+      dayTimeline: dayTimeline, renderBest: renderBest, ctxFor: ctxFor, windowSamples: windowSamples, spotWindow: spotWindow, rankSpots: rankSpots, renderRanked: renderRanked, loadPrefs: loadPrefs,
+      weekData: weekData, renderWeek: renderWeek, pickWeek: pickWeek, renderSummary: renderSummary, nextStretch: nextStretch, rankAt: rankAt, showTab: showTab, sstNormal: sstNormal, steepOf: steepOf, SSTN: SSTN };
+  }
+
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  Promise.all([getJSON('data/spots.json'), getJSON('data/species.json'), getJSON('data/sst-normal.json')]).then(function (res) {
+    SPOTS = res[0].spots; LIMITS = res[0].limits; SPECIES = res[1]; SSTN = res[2].days;
+    init();
+    if (TEST) { var ts = document.createElement('script'); ts.src = 'tests/forecast.test.js'; document.body.appendChild(ts); }
+  }).catch(function () {
+    $('summary').innerHTML = '<h2 id="h-sum">The app could not start</h2><p class="msg">Could not load the spot data. Open the app from a web address (not as a file), and check the connection the first time.</p>';
+  });
+  if (!TEST && 'serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+})();
+</script>
+
+</body></html>

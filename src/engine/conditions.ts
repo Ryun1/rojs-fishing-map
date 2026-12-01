@@ -1,0 +1,131 @@
+import { bftKmh, compass16, exposure, F, windRel } from './geo';
+import { phaseOf, sunTimes } from './sky';
+import { LEVELS, limitsFor, rate } from './rating';
+import { tideAt } from './tide';
+import type { Phase, Spot, Tide, When } from './types';
+
+/* One spot's hourly series from the marine service (times are UTC seconds). */
+export type MarineHourly = {
+  time: number[];
+  wave_height: (number | null)[];
+  wave_direction: (number | null)[];
+  wave_period: (number | null)[];
+  swell_wave_height: (number | null)[];
+  swell_wave_direction: (number | null)[];
+  swell_wave_period: (number | null)[];
+  wind_wave_height: (number | null)[];
+  wind_wave_direction: (number | null)[];
+  sea_surface_temperature: (number | null)[];
+};
+export type WeatherHourly = {
+  time: number[];
+  wind_speed_10m: (number | null)[];
+  wind_direction_10m: (number | null)[];
+  wind_gusts_10m: (number | null)[];
+};
+/* The shape of pico-live-v1. */
+export type Live = { at: number; m: MarineHourly[]; w: WeatherHourly[] };
+
+export type Warning = { awarenessLevelID: string; awarenessTypeName: string; idAreaAviso: string; startTime: string; endTime: string };
+
+/* Hand-entered values: wind as a Beaufort force 0 to 12. */
+export type ManualValues = { sst: number | null; waveH: number | null; waveDir: number; wavePer: number | null; windF: number; windDir: number };
+
+export type CondCtx = {
+  source: 'live' | 'manual';
+  live: Live | null;
+  manual: ManualValues | null;
+  warnings: Warning[];
+  gps: { lat: number; lon: number } | null;
+};
+
+/* Open-sea values for a spot at a time. Fields the service can omit are typed as it returns them. */
+export type Raw = {
+  src: 'live' | 'manual';
+  waveH: number | null;
+  waveDir: number | null;
+  wavePer: number | null;
+  swellH: number | null;
+  swellDir: number | null;
+  swellPer: number | null;
+  windWaveH: number | null;
+  windWaveDir: number | null;
+  sst: number | null;
+  wind: number;
+  windDir: number | null;
+  gust: number | null;
+};
+
+export type Rating = { level: 0 | 1 | 2 | 3; label: string; why: string[]; ok: string };
+
+export type Cond = {
+  raw: Raw | null;
+  sun: { rise: number; set: number };
+  phase: Phase;
+  night: boolean;
+  rating: Rating | null;
+  tide: Tide | null;
+  swellH?: number;
+  swellDir?: number | null;
+  swellPer?: number | null;
+  exposure?: number;
+  rel?: string;
+  eff?: number;
+};
+/* A Cond that has a forecast behind it. */
+export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number };
+
+export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | null {
+  const L = ctx.live;
+  if (ctx.source !== 'manual' && L && L.m[i] && L.w[i]) {
+    const m = L.m[i], w = L.w[i];
+    const mi = Math.round((utc / 1000 - m.time[0]) / 3600), wi = Math.round((utc / 1000 - w.time[0]) / 3600);
+    const wave = m.wave_height[mi], wind = w.wind_speed_10m[wi];
+    if (mi >= 0 && mi < m.time.length && wi >= 0 && wi < w.time.length && wave != null && wind != null) {
+      return { src: 'live', waveH: wave, waveDir: m.wave_direction[mi], wavePer: m.wave_period[mi],
+        swellH: m.swell_wave_height[mi], swellDir: m.swell_wave_direction[mi], swellPer: m.swell_wave_period[mi],
+        windWaveH: m.wind_wave_height[mi], windWaveDir: m.wind_wave_direction[mi], sst: m.sea_surface_temperature[mi],
+        wind, windDir: w.wind_direction_10m[wi], gust: w.wind_gusts_10m[wi] };
+    }
+  }
+  /* Outside the loaded forecast there is nothing: hand-entered values only count once chosen (manual). */
+  if (ctx.source !== 'manual' || !ctx.manual) return null;
+  const mv = ctx.manual;
+  if (mv.waveH == null) return null;
+  return { src: 'manual', waveH: mv.waveH, waveDir: mv.waveDir, wavePer: mv.wavePer,
+    swellH: mv.waveH, swellDir: mv.waveDir, swellPer: mv.wavePer, windWaveH: 0, windWaveDir: null,
+    sst: mv.sst, wind: bftKmh(mv.windF), windDir: mv.windDir, gust: bftKmh(Math.min(12, mv.windF + 1)) };
+}
+
+export function activeWarnings(warnings: Warning[] | null, when: When | null): Warning[] {
+  if (!warnings || !when) return [];
+  return warnings.filter((w) =>
+    !!w.awarenessLevelID && w.awarenessLevelID !== 'green' && w.startTime <= when.local + ':00' && when.local + ':00' < w.endTime &&
+    /Agita|Vento/.test(w.awarenessTypeName));
+}
+
+/* Everything for one spot at one moment. Light and tide are always there; raw and rating are null when there is no forecast.
+   opt.noTide skips the tide (the week view needs only the rating). */
+export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: { noTide?: boolean }): Cond {
+  const at = ctx.gps || spot, sun = sunTimes(when.y, when.month, when.d, at.lat, at.lon);
+  const phase = phaseOf(when.t, sun.rise, sun.set);
+  const c: Cond = { raw: rawFor(spot, i, when.utc, ctx), sun, phase, night: phase === 'night', rating: null,
+    tide: opt && opt.noTide ? null : tideAt(when.utc, spot.tideLag) };
+  const r = c.raw;
+  if (!r) return c;
+  const sH = (r.swellH != null ? r.swellH : r.waveH) as number, sD = r.swellH != null ? r.swellDir : r.waveDir;
+  const sP = r.swellH != null ? (r.swellPer || r.wavePer) : r.wavePer;
+  const fs = exposure(spot, sD, false), fw = exposure(spot, r.windWaveDir, true);
+  c.swellH = sH; c.swellDir = sD; c.swellPer = sP; c.exposure = fs; c.rel = windRel(spot, r.windDir);
+  c.eff = Math.sqrt(Math.pow(sH * fs, 2) + Math.pow((r.windWaveH || 0) * fw, 2));
+  c.rating = rate(spot, c as RatedCond, activeWarnings(ctx.warnings, when));
+  return c;
+}
+
+export function condSummary(c: RatedCond): string {
+  const r = c.raw;
+  return c.eff.toFixed(1) + ' m here · Wind ' + F(r.wind) + ' ' + compass16(r.windDir as number) + (r.gust ? ', gusts ' + F(r.gust) : '') + ' · ' +
+    'Sea ' + c.swellH.toFixed(1) + ' m ' + compass16(c.swellDir as number) + (c.swellPer ? ' ' + Math.round(c.swellPer) + ' s' : '');
+}
+
+export { LEVELS, limitsFor, rate };
