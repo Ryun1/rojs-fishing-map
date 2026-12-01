@@ -22,7 +22,7 @@
       "id": "madalena", "name": "Madalena", "short": "Madalena", "place": "Madalena breakwater", "coast": "west coast, Faial channel",
       "type": "harbour", "lat": 38.53622, "lon": -28.53302, "face": 322,
       "open": [[210, 250], [320, 35]], "channel": [[40, 45], [255, 315]],
-      "wavePt": [38.575, -28.56], "tideLag": 0.5, "d": [735, 1890, null], "dSure": true,
+      "wavePt": [38.575, -28.56], "tideLag": 0, "d": [735, 1890, null], "dSure": true,
       "depth": "Shallow rocky shelf: 20 m about 735 m out, 50 m about 1.9 km.",
       "note": "Harbour breakwater facing the Faial channel. The most exposed part of Pico to the usual north-west swell. Westerly swell is mostly blocked by Faial.",
       "hazard": "Fishing limits around the Madalena islets. Local restrictions may apply here; check before fishing.",
