@@ -94,6 +94,22 @@ test('compareRanked: a Good-and-Fair high scorer beats an all-Good low scorer; U
   expect(list.sort(compareRanked).map((x) => x.spot.name)).toEqual(['mixedHigh', 'poorMid', 'goodLow', 'unsafeHigh', 'nof']);
 });
 
+test('compareRanked: equal values put the safer worst level first, then the name', () => {
+  const w = (name: string, level: number | null, value: number | null) => ({ level, value, spot: { name } as never } as never as Parameters<typeof compareRanked>[0]);
+  const list = [w('a fair', 1, 50), w('b poor', 2, 50), w('c good', 0, 50), w('d good', 0, 50)];
+  expect(list.sort(compareRanked).map((x) => x.spot.name)).toEqual(['c good', 'd good', 'a fair', 'b poor']);
+});
+
+test('with a fish picked, value is the level-weighted mean of that fish rel', () => {
+  const ctx = live(calmLive()), W = [1, 0.75, 0.4, 0];
+  const one = rankSpots(T12, 3, 'bogue', ctx).find((x) => x.i === HARB)!;
+  const cells = [0, 1, 2, 3, 4, 5].map((k) => {
+    const w = whenAt(T12 + k * 1800000), c = spotCond(SPOTS[HARB], HARB, w, ctx) as RatedCond;
+    return W[c.rating.level] * relOf('bogue', HARB, w.utc, ctx);
+  });
+  expect(one.value).toBeCloseTo(cells.reduce((a, b) => a + b, 0) / cells.length, 9);
+});
+
 test('value weights levels and counts Unsafe cells as 0 in the mean', () => {
   const calm = rankSpots(T12, 3, '', live(calmLive()));
   calm.forEach((x) => { if (x.level === 0) expect(x.value as number).toBeGreaterThan(0); });

@@ -67,13 +67,13 @@ export function spotWindow(spot: Spot, i: number, fromUtc: number, hours: number
 }
 
 /** Order for the spot list: spots with no Unsafe half hour first, by window value; then spots with any Unsafe half hour
-    (value, then name); then spots with no forecast; ties by name. */
+    (by value); then spots with no forecast. Equal values put the safer worst level first, then go by name. */
 export function compareRanked(a: WindowResult & { spot: Spot }, b: WindowResult & { spot: Spot }): number {
   const grp = (x: WindowResult) => (x.level === null ? 2 : x.level === 3 ? 1 : 0);
   const ga = grp(a), gb = grp(b);
   if (ga !== gb) return ga - gb;
   const va = a.value === null ? -1 : a.value, vb = b.value === null ? -1 : b.value;
-  return vb - va || a.spot.name.localeCompare(b.spot.name);
+  return vb - va || (a.level ?? 9) - (b.level ?? 9) || a.spot.name.localeCompare(b.spot.name);
 }
 
 /** Every spot for a window: by window value (no Unsafe half hour first), then spots with an Unsafe half hour, then spots with no forecast. */

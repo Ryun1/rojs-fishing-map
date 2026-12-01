@@ -17862,6 +17862,54 @@
    ],
    "2026-11-24T00:30Z|1|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
@@ -17896,18 +17944,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -17958,30 +17994,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
@@ -18004,18 +18016,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ],
    "2026-11-24T00:30Z|3|": [
@@ -18336,6 +18336,54 @@
    ],
    "2026-11-24T00:30Z|3|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 6,
@@ -18370,18 +18418,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -18432,30 +18468,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 6,
@@ -18478,18 +18490,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ],
    "2026-11-24T00:30Z|6|": [
@@ -18810,6 +18810,54 @@
    ],
    "2026-11-24T00:30Z|6|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 12,
@@ -18844,18 +18892,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -18906,30 +18942,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 12,
@@ -18952,18 +18964,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ],
    "2026-11-24T06:00Z|1|": [
@@ -19284,6 +19284,54 @@
    ],
    "2026-11-24T06:00Z|1|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
@@ -19318,18 +19366,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -19380,30 +19416,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
@@ -19426,18 +19438,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ],
    "2026-11-24T06:00Z|3|": [
@@ -24972,6 +24972,54 @@
    ],
    "2026-11-24T23:30Z|1|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
@@ -25006,18 +25054,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -25068,30 +25104,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
@@ -25114,18 +25126,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ],
    "2026-11-24T23:30Z|3|": [
@@ -25446,6 +25446,54 @@
    ],
    "2026-11-24T23:30Z|3|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 6,
@@ -25480,18 +25528,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -25542,30 +25578,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 6,
@@ -25588,18 +25600,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ],
    "2026-11-24T23:30Z|6|": [
@@ -25920,6 +25920,54 @@
    ],
    "2026-11-24T23:30Z|6|veja": [
     {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "calheta",
+     "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "ponta",
+     "i": 4
+    },
+    {
+     "level": 1,
+     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saoroque",
+     "i": 1
+    },
+    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 12,
@@ -25954,18 +26002,6 @@
      "value": 0,
      "spot": "pocinho",
      "i": 9
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "calheta",
-     "i": 3
     },
     {
      "level": 2,
@@ -26016,30 +26052,6 @@
      "i": 10
     },
     {
-     "level": 1,
-     "worstWhy": "Waves about 0.2 m here; Fair from 0.2 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
      "level": 2,
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 12,
@@ -26062,18 +26074,6 @@
      "value": 0,
      "spot": "saomateus",
      "i": 5
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.6 m here; Fair from 0.4 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saoroque",
-     "i": 1
     }
    ]
   },
@@ -52948,18 +52948,6 @@
    ],
    "2026-11-24T00:30Z|1|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 2,
@@ -52970,6 +52958,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -53006,30 +53030,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
@@ -53422,18 +53422,6 @@
    ],
    "2026-11-24T00:30Z|3|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 6,
@@ -53444,6 +53432,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -53480,30 +53504,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
@@ -53896,18 +53896,6 @@
    ],
    "2026-11-24T00:30Z|6|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 12,
@@ -53918,6 +53906,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795480200000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -53954,30 +53978,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795480200000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
@@ -54370,18 +54370,6 @@
    ],
    "2026-11-24T06:00Z|1|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 2,
@@ -54392,6 +54380,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795500000000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -54428,30 +54452,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795500000000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
@@ -60058,18 +60058,6 @@
    ],
    "2026-11-24T23:30Z|1|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 2,
@@ -60080,6 +60068,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 2,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -60116,30 +60140,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 2,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
@@ -60532,18 +60532,6 @@
    ],
    "2026-11-24T23:30Z|3|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 6,
@@ -60554,6 +60542,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 6,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -60590,30 +60614,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 6,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
@@ -61006,18 +61006,6 @@
    ],
    "2026-11-24T23:30Z|6|veja": [
     {
-     "level": 2,
-     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
      "level": 1,
      "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
      "samples": 12,
@@ -61028,6 +61016,42 @@
      "value": 0,
      "spot": "calheta",
      "i": 3
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "saocaetano",
+     "i": 7
+    },
+    {
+     "level": 1,
+     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 2,
+     "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
+     "samples": 12,
+     "missing": 0,
+     "score": 0,
+     "sp": "veja",
+     "at": 1795563000000,
+     "value": 0,
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -61064,30 +61088,6 @@
      "value": 0,
      "spot": "ponta",
      "i": 4
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "saocaetano",
-     "i": 7
-    },
-    {
-     "level": 1,
-     "worstWhy": "Waves about 0.4 m here, counted as 0.6 m for the 14 s swell; Fair from 0.2 m after dark.",
-     "samples": 12,
-     "missing": 0,
-     "score": 0,
-     "sp": "veja",
-     "at": 1795563000000,
-     "value": 0,
-     "spot": "admoiro",
-     "i": 11
     },
     {
      "level": 3,
