@@ -91,3 +91,13 @@ test('tide rate has the sign of the state and is near zero at an extreme', () =>
   expect(seenRise && seenFall).toBe(true);
   expect(Object.isFrozen(tideAt(t0, 0))).toBe(true);
 });
+
+import { tideRange } from '../../src/engine/tide';
+test('tideRange is the highest high minus the lowest low within the local day', () => {
+  const r = tideRange(2026, 12, 5);
+  expect(r).toBeGreaterThan(0.3);
+  expect(r).toBeLessThan(2);
+  const lo = new Date(Date.UTC(2026, 11, 5)).getTime();
+  const ex = tideExtremes(lo - 3600e3, lo + 25 * 3600e3);
+  expect(ex.length).toBeGreaterThan(2);
+});

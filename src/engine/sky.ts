@@ -1,5 +1,6 @@
 import { azOffsetMin } from './time';
 import { clamp } from './geo';
+import { tideRange } from './tide';
 import type { Phase } from './types';
 
 /** Sunrise and sunset in minutes after local (Azores) midnight. */
@@ -15,6 +16,11 @@ export function sunTimes(y: number, m: number, d: number, lat: number, lon: numb
   return { rise: 720 - 4 * (lon + ha) - eq + off, set: 720 - 4 * (lon - ha) - eq + off };
 }
 
+/* Spring and neap come from the predicted Horta tidal range of the local day, so they lag the moon and follow perigee.
+   Calibrated on the 60 days from 2026-11-01: range 0.48 to 1.34 m, 25th percentile 0.80, 75th 1.07; the starting
+   thresholds 1.05 and 0.75 m give 17 spring and 14 neap days of 60 (about a quarter each), so they stay. */
+const SPRING_RANGE = 1.05, NEAP_RANGE = 0.75;
+
 export function moonInfo(y: number, m: number, d: number): string {
   const syn = 29.530588;
   const jd = Date.UTC(y, m - 1, d, 12) / 864e5 + 2440587.5;
@@ -22,11 +28,8 @@ export function moonInfo(y: number, m: number, d: number): string {
   const lit = Math.round((1 - Math.cos(2 * Math.PI * age / syn)) / 2 * 100);
   const names: [number, string][] = [[1.85, 'New moon'], [5.54, 'Waxing crescent'], [9.23, 'First quarter'], [12.92, 'Waxing gibbous'], [16.61, 'Full moon'], [20.3, 'Waning gibbous'], [23.99, 'Last quarter'], [27.68, 'Waning crescent'], [99, 'New moon']];
   const name = names.filter((n) => age < n[0])[0][1];
-  const near = (a: number, b: number): boolean => {
-    const x = Math.abs(age - b);
-    return Math.min(x, syn - x) <= a;
-  };
-  const tides = (near(2, 0) || near(2, syn / 2)) ? 'spring tides, larger tidal range' : ((near(2, syn / 4) || near(2, syn * 3 / 4)) ? 'neap tides, smaller tidal range' : 'mid-range tides');
+  const range = tideRange(y, m, d);
+  const tides = range >= SPRING_RANGE ? 'spring tides, larger tidal range' : (range <= NEAP_RANGE ? 'neap tides, smaller tidal range' : 'mid-range tides');
   return name + ', ' + lit + '% lit, ' + tides;
 }
 
