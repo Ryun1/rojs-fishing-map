@@ -337,7 +337,7 @@ test.describe('spot', () => {
 
   test('from a fish page, the back link says Back and steps back to the fish', async ({ page }) => {
     await open(page, 'mid', AT10, '#/fish/sargo');
-    const row = page.locator('.fishdetail .week li').nth(1).getByRole('button');
+    const row = page.locator('.fishdetail .bestnow a');
     await row.click();
     await expect(page).toHaveURL(/#\/spot\//);
     await expect(page.locator('.spot a.back')).toHaveText('Back');

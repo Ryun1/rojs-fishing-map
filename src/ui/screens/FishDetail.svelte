@@ -84,7 +84,7 @@
   h2:focus { outline: none; }
   h2:focus-visible { outline: 2px solid var(--accent); }
   .pt, .peak { margin: 0; color: var(--muted); font-size: 14px; }
-  .bestnow { margin: 4px 0 0; font-size: 14px; }
+  .bestnow { margin: 4px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
   .bestnow a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; }
   .peak { font-family: var(--font-data); font-size: 13px; }
   .card {
