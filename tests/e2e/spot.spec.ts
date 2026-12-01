@@ -178,7 +178,8 @@ test.describe('spot', () => {
     const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
     const w = whenAt(Date.UTC(2026, 10, 24, 11));
     const top = rankAt(SPOTS[0], spotCond(SPOTS[0], 0, w, ctx), w)[0].sp;
-    const bt = bestTimes(w, SPOTS[0], 0, top.id, ctx, 3, Date.UTC(2026, 10, 24, 11));
+    /* No fish picked: the bars show the top fish on the shared score (rel false). */
+    const bt = bestTimes(w, SPOTS[0], 0, top.id, ctx, 3, Date.UTC(2026, 10, 24, 11), null, false);
     const parts = bestTimesParts(bt);
     await expect(day(page).locator('.windows:not(.fishwin) li')).toHaveText(bt.stretches.map(s => s.label + ' ' + ['Good', 'Fair', 'Poor', 'Unsafe'][s.level]));
     await expect(day(page).locator('.readout')).toHaveText(bt.readout!.time + ' ' + bt.readout!.text);
@@ -197,6 +198,19 @@ test.describe('spot', () => {
     expect(spotCond(SPOTS[0], 0, w, ctx).rating).not.toBeNull();
   });
 
+  /* At 21:00 local the top fish at Madalena is moray (seldom caught from the shore: 38 shared, 51 on its own). With no
+     fish picked the bars and readout match its row; picked, they rate it against its own best. */
+  test('the default fish shares its row\'s score; a picked fish is rated on its own', async ({ page }) => {
+    await open(page, 'calm', '2026-11-24T22:00:00Z');
+    const row = page.locator('.spot .fishrow').first();
+    await expect(row).toHaveAttribute('data-fish', 'moray');
+    const name = await row.locator('.sname').evaluate(e => e.firstChild?.textContent?.trim() ?? '');
+    await expect(row.locator('.score')).toContainText('38');
+    await expect(day(page).locator('.readout')).toContainText(name + ' 38');
+    await pico(page, p => { p.app.fish = 'moray'; });
+    await expect(day(page).locator('.readout')).toContainText(name + ' 51');
+  });
+
   /* Legacy 'best times note names the picked fish'. With any fish the bars show the top fish here, and the note says how
      to pick another; a picked fish replaces it. */
   test('through the day note names the fish the bars show', async ({ page }) => {
@@ -208,6 +222,7 @@ test.describe('spot', () => {
     await pico(page, p => { p.app.fish = 'veja'; });
     await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score.');
     await expect(day(page).locator('.note')).not.toContainText('Pick another fish');
+    await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above.');
     await expect(day(page).locator('.legend')).toContainText('Parrotfish score');
     await expect(day(page).locator('.readout')).toContainText('Parrotfish');
   });

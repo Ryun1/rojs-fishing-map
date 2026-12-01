@@ -68,15 +68,17 @@ export function rankSpots(fromUtc: number, hours: number, fishId: string, ctx: C
     });
 }
 
-/** Fishability (and the picked fish's score) for each half hour of a local day: 46, 48 or 50 cells. */
-export function dayTimeline(spot: Spot, i: number, y: number, month: number, d: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null): Cell[] {
+/** Fishability (and the fish's score) for each half hour of a local day: 46, 48 or 50 cells. `rel` (the default) gives
+    the fish's score without its 'caught from the shore' part, for a fish the user picked; false gives the shared score
+    that compares fish (the spot screen's default top fish). */
+export function dayTimeline(spot: Spot, i: number, y: number, month: number, d: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null, rel = true): Cell[] {
   const start = localMidnight(y, month, d), end = localMidnight(y, month, d + 1), out: Cell[] = [];
   const sp = fishId ? speciesById(fishId) : undefined;
   for (let utc = start; utc < end; utc += HALF) {
     const w = whenAt(utc), c = spotCond(spot, i, w, ctx), cell: Cell = { utc, t: w.t, level: null, score: null };
     if (rated(c)) {
       cell.level = c.rating.level;
-      if (sp) cell.score = scoreFor(sp, spot, ctxFor(w, c, tideOverride)).rel;
+      if (sp) { const r = scoreFor(sp, spot, ctxFor(w, c, tideOverride)); cell.score = rel ? r.rel : r.score; }
     }
     out.push(cell);
   }

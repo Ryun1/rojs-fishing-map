@@ -84,8 +84,8 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(rows.length).toBe(SPECIES.length);
 });
 
-test('day note: with no fish picked it says how to pick another; a picked fish keeps the engine text', () => {
+test('day note: with no fish picked it says how to pick another; for a picked fish it says what the bars leave out', () => {
   const eng = 'Fishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.';
   expect(dayNote(eng, 'White seabream', false)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. Pick another fish from the time button above. Tap the timeline, or use the arrow keys on it, to pick a time.');
-  expect(dayNote(eng, 'White seabream', true)).toBe(eng);
+  expect(dayNote(eng, 'White seabream', true)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above. Tap the timeline, or use the arrow keys on it, to pick a time.');
 });

@@ -394,11 +394,23 @@ test('rare fish get windows', () => {
   /* Bogue peaks in November; the calm fixture is 24 November. */
   const tl = dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', live(calmLive()));
   expect(fishWindows(tl, 'bogue')!.top.length).toBeGreaterThan(0);
-  ['scorpionfish', 'grouper', 'lizardfish'].forEach((id) => {
-    const best = SPOTS.map((s, i) => fishWindows(dayTimeline(s, i, 2026, 11, 24, id, live(calmLive())), id)!)
-      .some((f) => f.top.length > 0 || (f.flat && f.flat.hi >= 55));
-    expect(best, id).toBe(true);
+  /* Each at a named spot, with a window over a time it feeds: scorpionfish after dark and grouper at dawn on open rock
+     at São Mateus, lizardfish in daylight in Madalena harbour. */
+  ([['scorpionfish', 'saomateus', '21:00'], ['grouper', 'saomateus', '08:00'], ['lizardfish', 'madalena', '12:00']] as const).forEach(([id, spotId, at]) => {
+    const i = SPOTS.findIndex((s) => s.id === spotId), tl = dayTimeline(SPOTS[i], i, 2026, 11, 24, id, live(calmLive()));
+    const f = fishWindows(tl, id)!, k = tl.findIndex((c) => c.utc === whenLocal('2026-11-24', at).utc);
+    expect(f.top.length, id).toBeGreaterThan(0);
+    expect(f.top.some((r) => r.from <= k && k <= r.to), id + ' at ' + at).toBe(true);
   });
+});
+test('dayTimeline with rel false gives the shared score', () => {
+  const ctx = live(calmLive());
+  const tl = dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', ctx, null, false), bogue = SPECIES.find((x) => x.id === 'bogue')!;
+  tl.forEach((c) => {
+    const w = whenAt(c.utc);
+    expect(c.score).toBe(scoreFor(bogue, SPOTS[HARB], ctxFor(w, spotCond(SPOTS[HARB], HARB, w, ctx) as RatedCond)).score);
+  });
+  expect(tl.some((c, n) => c.score !== dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', ctx)[n].score)).toBe(true);
 });
 test('timeline cells carry rel for the picked fish', () => {
   const ctx = live(calmLive());
