@@ -32,7 +32,7 @@ test.describe('week', () => {
     SPOTS.forEach((s, i) => {
       for (const d of days) {
         const wd = DAYS[new Date(Date.UTC(d.y, d.m - 1, d.d)).getUTCDay()];
-        names.push(`${wd} ${d.d}, ${s.name}: ` + ['morning', 'afternoon', 'evening'].map((p, n) => p + ' ' + (d.row[i][n] === null ? 'no forecast' : LEVELS[d.row[i][n] as number])).join(', '));
+        names.push(`${wd} ${d.d}, ${s.name}: ` + ['morning', 'afternoon', 'evening'].map((p, n) => p + ' ' + (d.row[i][n] === null ? 'no forecast' : LEVELS[d.row[i][n] as number])).join(', ') + (d.conf === 1 ? ' (less certain)' : d.conf === 2 ? ' (rough guide)' : ''));
       }
     });
     expect(await boxes(page).evaluateAll(els => els.map(e => e.getAttribute('aria-label')))).toEqual(names);
@@ -45,7 +45,13 @@ test.describe('week', () => {
     expect(await page.locator('.week .seg.l2, .week .seg.l3').count()).toBeGreaterThan(0);
     /* One tab stop. */
     expect(await boxes(page).evaluateAll(els => els.filter(e => (e as HTMLElement).tabIndex === 0).length)).toBe(1);
-    await expect(page.locator('.week .fine')).toHaveText(/^Each box is morning, afternoon and evening, top to bottom \(06–12, 12–18, 18–22\), rated by its worst hour\. Tap one to look at that spot and time\.$/);
+    /* Forecast age: days 3 and 4 are conf1, days 5 to 7 conf2, and the header says so in words. */
+    await expect(page.locator('.week thead th.conf1')).toHaveCount(2);
+    await expect(page.locator('.week thead th.conf2')).toHaveCount(3);
+    await expect(page.locator('.week thead th.conf1').first()).toContainText('less certain');
+    await expect(page.locator('.week thead th.conf2').first()).toContainText('rough guide');
+    await expect(page.locator('.week thead th').first()).not.toHaveClass(/conf/);
+    await expect(page.locator('.week .fine')).toHaveText(/^Each box is morning, afternoon and evening, top to bottom \(06–12, 12–18, 18–22\), rated by its worst hour\. Tap one to look at that spot and time\. Days 3 and 4 are less certain; days 5 to 7 are a rough guide\.$/);
   });
 
   /* Legacy 'week view lists one row per spot and one column per day'. */
@@ -58,7 +64,7 @@ test.describe('week', () => {
       await expect(rows.nth(i).locator('button.wk')).toHaveCount(7);
       expect(await rows.nth(i).locator('button.wk').evaluateAll(els => els.map(e => (e.getAttribute('data-week') as string).split('|')[1]))).toEqual(Array(7).fill(SPOTS[i].id));
     }
-    await expect(page.locator('.week thead th')).toHaveText(['Today', 'Wed25', 'Thu26', 'Fri27', 'Sat28', 'Sun29', 'Mon30']);
+    await expect(page.locator('.week thead th')).toHaveText(['Today', 'Wed25', 'Thu26, less certain', 'Fri27, less certain', 'Sat28, rough guide', 'Sun29, rough guide', 'Mon30, rough guide']);
     /* The chosen spot's row heading is marked. */
     await expect(page.locator('.week tbody th.sel')).toHaveText(SPOTS[0].short);
   });

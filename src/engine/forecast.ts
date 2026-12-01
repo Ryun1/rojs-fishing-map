@@ -150,7 +150,15 @@ export function nextStretch(spot: Spot, i: number, when: When, ctx: CondCtx): st
 /** Morning, afternoon and evening: [from hour, to hour, name], local time. */
 export const SLOTS: [number, number, string][] = [[6, 12, 'morning'], [12, 18, 'afternoon'], [18, 22, 'evening']];
 /** One local day of the week view. row[spot][slot] is the worst hourly level in that slot, or null if any hour has no forecast. */
-export type WeekDay = { y: number; m: number; d: number; date: string; k: number; row: (number | null)[][] };
+export type WeekDay = { y: number; m: number; d: number; date: string; k: number; row: (number | null)[][];
+  /** How far ahead local noon of this day is from the forecast run: 0 up to 48 h, 1 up to 96 h, 2 beyond. */ conf: 0 | 1 | 2 };
+
+/** Forecast-age confidence: 0 within 48 h of the forecast run, 1 within 96 h, 2 beyond; 0 when there is no run (own values). */
+export function leadConf(utc: number, liveAt: number | null): 0 | 1 | 2 {
+  if (liveAt === null) return 0;
+  const h = (utc - liveAt) / 3600000;
+  return h <= 48 ? 0 : h <= 96 ? 1 : 2;
+}
 
 /* Module-level memo for weekData (the one mutable cache besides tide's): the week view is asked for on every render
    but only changes with the forecast, the warnings, the local day or the GPS position. `live` is also compared by
@@ -175,7 +183,8 @@ export function weekData(ctx: CondCtx, nowMs: number): WeekDay[] {
   if (weekCache.key === key && weekCache.live === ctx.live) return weekCache.days;
   const days = weekDates(nowMs).map(({ y, m, d, k }): WeekDay => {
     const mid = localMidnight(y, m, d);
-    return { y, m, d, date: isoDate(y, m, d), k, row: SPOTS.map((s, i) => SLOTS.map((sl) => {
+    const conf = leadConf(mid + 12 * 3600000, ctx.source === 'manual' || !ctx.live ? null : ctx.live.at);
+    return { y, m, d, date: isoDate(y, m, d), k, conf, row: SPOTS.map((s, i) => SLOTS.map((sl) => {
       let worst = -1;
       for (let h = sl[0]; h < sl[1]; h++) {
         const c = spotCond(s, i, whenAt(mid + h * 3600000), ctx, { noTide: true });

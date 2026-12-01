@@ -4,7 +4,7 @@ import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, Live, ManualValues, RatedCond, Warning } from '../../src/engine/conditions';
 import { anomText, ctxFor, scoreFor, signed, sstNormal } from '../../src/engine/species';
-import { bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
+import { leadConf, bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
 import { bestTimes, bestTimesParts, summaryParts } from '../../src/engine/text';
 import { whenAt, whenLocal } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
@@ -370,4 +370,16 @@ test('sea line says normal', () => {
   expect(anomText(null)).toBe('temperature unknown');
   expect(anomText(1.25)).toBe('1.3 °C warmer than normal');
   expect(signed(3)).toBe('+3'); expect(signed(-2)).toBe('−2'); expect(signed(0)).toBe('0');
+});
+
+test('leadConf boundaries and weekData conf', () => {
+  const at = Date.UTC(2026, 10, 24, 9), H = 3600000;
+  expect(leadConf(at + 48 * H, at)).toBe(0);
+  expect(leadConf(at + 48 * H + 1, at)).toBe(1);
+  expect(leadConf(at + 96 * H, at)).toBe(1);
+  expect(leadConf(at + 96 * H + 1, at)).toBe(2);
+  expect(leadConf(at + 500 * H, null)).toBe(0);
+  const days = weekData(live(weekLive()), NOW);
+  expect(days.map((d) => d.conf)).toEqual([0, 0, 1, 1, 2, 2, 2]);
+  expect(weekData(live(weekLive(), [], 'manual'), NOW).every((d) => d.conf === 0)).toBe(true);
 });

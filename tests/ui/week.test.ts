@@ -5,7 +5,7 @@ import { pickSlot } from '../../src/ui/week';
 
 const day = (date: string, row: (number | null)[]): WeekDay => {
   const [y, m, d] = date.split('-').map(Number);
-  return { y, m, d, date, k: 0, row: [row] };
+  return { y, m, d, date, k: 0, conf: 0, row: [row] };
 };
 
 describe('pickSlot', () => {
