@@ -30,7 +30,7 @@
 | 1d | `fishWeek` can pick a Poor spot | Only Good/Fair spots, like `bestPerFish` |
 | 1e | IPMA warning times compared as local strings | Parse to UTC ms using the zone documented by IPMA; compare to `when.utc` |
 | 2a | 12 s step rule; mean period | Surge factor `clamp(T / 9, 1, 1.8)` multiplies effective height for every wave limit; drop `unsafeWaveLong`/`longPeriod` |
-| 2b | Exposure floor/fade ignore period | Swell fade width `clamp(45 + 5(T−8), 45, 75)`°, floor `clamp(0.15 + (T−8)·0.25/6, 0.15, 0.4)` |
+| 2b | Exposure floor/fade ignore period | Swell fade width `clamp(45 + 5(T−8), 45, 75)`°, floor `clamp(0.15 + (T−8)·0.25/6, 0.15, 0.4)`. **Changed after the final review:** floor `clamp(0.15 + (T−8)·0.1/6, 0.15, 0.25)`, because with the surge factor the 0.4 floor left no Good spot on ordinary long-swell days |
 | 2c | Thunderstorm warnings ignored | `Trovoada` yellow → Poor, orange/red → Unsafe |
 | 2d | Hour rounding | Linear interpolation between forecast hours (circular for directions) |
 | 2e | `tideLag` all 0 | Research-gated (Task 17) |
