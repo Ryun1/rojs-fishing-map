@@ -38,6 +38,17 @@ test.describe('use my location', () => {
     });
   });
 
+  test.describe('far away', () => {
+    test.use({ geolocation: { latitude: 51.5, longitude: -0.1 }, permissions: ['geolocation'] });
+
+    test('says how far the nearest spot is and does not claim to move sun times', async ({ page }) => {
+      await open(page);
+      await button(page).click();
+      await expect(page.locator('.banner')).toContainText('km from the nearest spot');
+      await expect(page.locator('.banner')).not.toContainText('Sun times');
+    });
+  });
+
   test.describe('denied', () => {
     test.use({ permissions: [] });
 

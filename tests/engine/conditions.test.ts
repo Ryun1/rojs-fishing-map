@@ -55,11 +55,12 @@ test('red sea warning makes every spot Unsafe', () => {
   SPOTS.forEach((sp, i) => expect(spotCond(sp, i, when, ctx).rating?.level).toBe(3));
 });
 
-test('GPS moves the sun times', () => {
-  const gps = { lat: 38.0, lon: -27.0 };
-  const c = spotCond(SPOTS[0], 0, when, liveCtx({ gps }));
-  expect(c.sun).toEqual(sunTimes(when.y, when.month, when.d, gps.lat, gps.lon));
-  expect(c.sun).not.toEqual(spotCond(SPOTS[0], 0, when, liveCtx()).sun);
+test('gps far away does not move phases', () => {
+  const gps = { lat: 51.5, lon: -0.1 };
+  const far = spotCond(SPOTS[0], 0, when, liveCtx({ gps })), none = spotCond(SPOTS[0], 0, when, liveCtx());
+  expect(far.sun).toEqual(none.sun);
+  expect(far.phase).toBe(none.phase);
+  expect(far.sun).toEqual(sunTimes(when.y, when.month, when.d, SPOTS[0].lat, SPOTS[0].lon));
 });
 
 test('noTide skips the tide; condSummary reads', () => {

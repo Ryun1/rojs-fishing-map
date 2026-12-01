@@ -123,7 +123,7 @@ export function activeWarnings(warnings: Warning[] | null, when: When | null): W
 /* Everything for one spot at one moment. Light and tide are always there; raw and rating are null when there is no forecast.
    opt.noTide skips the tide (the week view needs only the rating). */
 export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: { noTide?: boolean }): Cond {
-  const at = ctx.gps || spot, sun = sunTimes(when.y, when.month, when.d, at.lat, at.lon);
+  const sun = sunTimes(when.y, when.month, when.d, spot.lat, spot.lon);
   const phase = phaseOf(when.t, sun.rise, sun.set);
   const c: Cond = { raw: rawFor(spot, i, when.utc, ctx), sun, phase, night: phase === 'night', rating: null,
     tide: opt && opt.noTide ? null : tideAt(when.utc, spot.tideLag) };

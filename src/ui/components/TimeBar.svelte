@@ -88,7 +88,7 @@
 
   /* Legacy setTimeFor: the sun at the phone's position, else the chosen spot; a 3 h window. */
   function sunAt(which: 'dawn' | 'dusk'): void {
-    const mins = sunStart(y, m, d, app.gps ?? SPOTS[chosen], which);
+    const mins = sunStart(y, m, d, SPOTS[chosen], which);
     setPrefs({ len: 3 });
     setWhen(whenLocal(date, hm(mins)).utc);
     void said();
