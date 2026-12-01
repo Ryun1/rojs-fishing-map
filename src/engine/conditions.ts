@@ -1,4 +1,4 @@
-import { bftKmh, compass16, exposure, F, windRel } from './geo';
+import { bftKmh, compass16, exposure, F, lerpDir, windRel } from './geo';
 import { phaseOf, sunTimes } from './sky';
 import { LEVELS, limitsFor, rate } from './rating';
 import { tideAt } from './tide';
@@ -89,18 +89,38 @@ function at(a: (number | null)[] | undefined, i: number): number | null {
   return a && a[i] != null ? a[i] : null;
 }
 
+/* A number between hours i0 and i1 (f of the way); if either hour is missing, the nearer hour's value. */
+function mix(a: (number | null)[] | undefined, i0: number, i1: number, f: number): number | null {
+  const v0 = at(a, i0), v1 = at(a, i1);
+  if (v0 != null && v1 != null) return v0 + (v1 - v0) * f;
+  return f < 0.5 ? v0 : v1;
+}
+function mixDir(a: (number | null)[] | undefined, i0: number, i1: number, f: number): number | null {
+  const v0 = at(a, i0), v1 = at(a, i1);
+  if (v0 != null && v1 != null) return lerpDir(v0, v1, f);
+  return f < 0.5 ? v0 : v1;
+}
+
+/* Open-sea values at a UTC time, interpolated linearly between the two surrounding forecast hours (directions the
+   short way round). Nothing before the first hour or after the last. */
 export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | null {
   const L = ctx.live;
   if (ctx.source !== 'manual' && L && L.m[i] && L.w[i]) {
     const m = L.m[i], w = L.w[i];
-    const mi = Math.round((utc / 1000 - m.time[0]) / 3600), wi = Math.round((utc / 1000 - w.time[0]) / 3600);
-    const wave = m.wave_height[mi], wind = w.wind_speed_10m[wi];
-    if (mi >= 0 && mi < m.time.length && wi >= 0 && wi < w.time.length && wave != null && wind != null) {
-      return { src: 'live', waveH: wave, waveDir: m.wave_direction[mi], wavePer: m.wave_period[mi],
-        swellH: m.swell_wave_height[mi], swellDir: m.swell_wave_direction[mi], swellPer: m.swell_wave_period[mi],
-        windWaveH: m.wind_wave_height[mi], windWaveDir: m.wind_wave_direction[mi],
-        swell2H: at(m.secondary_swell_wave_height, mi), swell2Dir: at(m.secondary_swell_wave_direction, mi), swell2Per: at(m.secondary_swell_wave_period, mi), sst: m.sea_surface_temperature[mi],
-        wind, windDir: w.wind_direction_10m[wi], gust: w.wind_gusts_10m[wi] };
+    const mx = (utc / 1000 - m.time[0]) / 3600, wx = (utc / 1000 - w.time[0]) / 3600;
+    const m0 = Math.floor(mx), w0 = Math.floor(wx), mf = mx - m0, wf = wx - w0;
+    if (m0 >= 0 && (mf === 0 ? m0 < m.time.length : m0 + 1 < m.time.length) &&
+        w0 >= 0 && (wf === 0 ? w0 < w.time.length : w0 + 1 < w.time.length)) {
+      const m1 = mf === 0 ? m0 : m0 + 1, w1 = wf === 0 ? w0 : w0 + 1;
+      const wave = mix(m.wave_height, m0, m1, mf), wind = mix(w.wind_speed_10m, w0, w1, wf);
+      if (wave != null && wind != null) {
+        return { src: 'live', waveH: wave, waveDir: mixDir(m.wave_direction, m0, m1, mf), wavePer: mix(m.wave_period, m0, m1, mf),
+          swellH: mix(m.swell_wave_height, m0, m1, mf), swellDir: mixDir(m.swell_wave_direction, m0, m1, mf), swellPer: mix(m.swell_wave_period, m0, m1, mf),
+          windWaveH: mix(m.wind_wave_height, m0, m1, mf), windWaveDir: mixDir(m.wind_wave_direction, m0, m1, mf),
+          swell2H: mix(m.secondary_swell_wave_height, m0, m1, mf), swell2Dir: mixDir(m.secondary_swell_wave_direction, m0, m1, mf),
+          swell2Per: mix(m.secondary_swell_wave_period, m0, m1, mf), sst: mix(m.sea_surface_temperature, m0, m1, mf),
+          wind, windDir: mixDir(w.wind_direction_10m, w0, w1, wf), gust: mix(w.wind_gusts_10m, w0, w1, wf) };
+      }
     }
   }
   /* Outside the loaded forecast there is nothing: hand-entered values only count once chosen (manual). */

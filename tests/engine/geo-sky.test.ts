@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { bft, bftKmh, F, compass16, mapXY, km, angDiff } from '../../src/engine/geo';
+import { bft, bftKmh, F, compass16, mapXY, km, angDiff, lerpDir } from '../../src/engine/geo';
 import { sunTimes, moonInfo, phaseOf } from '../../src/engine/sky';
 
 test('geo helpers', () => {
@@ -41,4 +41,10 @@ test('sunTimes and moonInfo match the legacy code and goldens', () => {
     expect(moonInfo(y, m, d)).toBe(legacy.moonInfo(y, m, d));
   }
   expect(moonInfo(2026, 11, 24)).toBe(legacy.moonInfo(2026, 11, 24));
+});
+
+test('lerpDir goes the short way round', () => {
+  expect(lerpDir(350, 10, 0.5)).toBe(0);
+  expect(lerpDir(10, 350, 0.25)).toBe(5);
+  expect(lerpDir(90, 90, 0.7)).toBe(90);
 });

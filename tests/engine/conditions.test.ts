@@ -3,6 +3,7 @@ import golden from '../golden/cond.json';
 import { activeWarnings, condSummary, warnUtc, rawFor, spotCond } from '../../src/engine/conditions';
 import type { CondCtx, ManualValues, RatedCond } from '../../src/engine/conditions';
 import { SPOTS } from '../../src/engine/data';
+import { dayTimeline } from '../../src/engine/forecast';
 import { bftKmh, exposure } from '../../src/engine/geo';
 import { sunTimes } from '../../src/engine/sky';
 import { whenAt } from '../../src/engine/time';
@@ -176,4 +177,63 @@ test('warning time forms and malformed warnings', () => {
   expect(on({ endTime: '' })).toBe(1);
   expect(on({ startTime: undefined })).toBe(1);
   expect(on({ startTime: 'garbage' })).toBe(1);
+});
+
+/* Hourly series from 10:00Z on 2026-11-24 with wave 1, 2, 3 m and wind 10, 20, 30 km/h, directions 350, 10, 30. */
+const ramp = (over: (l: ReturnType<typeof liveFixture>) => void = () => {}): CondCtx => {
+  const live = liveFixture(Date.UTC(2026, 10, 24, 10), 3, (_s, h) => ({ wave: 1 + h, waveDir: [350, 10, 30][h], per: 8 + h, wind: 10 + 10 * h, windDir: [350, 10, 30][h], gust: 20 + 10 * h, sst: 18 + h }));
+  over(live);
+  return { source: 'live', live, manual: null, warnings: [], gps: null };
+};
+const T10 = Date.UTC(2026, 10, 24, 10), HOUR = 3600e3;
+
+test('half hour is the mean of its hours', () => {
+  const r = rawFor(SPOTS[0], 0, T10 + HOUR / 2, ramp())!;
+  expect(r.waveH).toBeCloseTo(1.5);
+  expect(r.wavePer).toBeCloseTo(8.5);
+  expect(r.sst).toBeCloseTo(18.5);
+  expect(r.wind).toBeCloseTo(15);
+  expect(r.gust).toBeCloseTo(25);
+  expect(r.waveDir).toBeCloseTo(0);
+  expect(r.windDir).toBeCloseTo(0);
+  expect(r.swell2H).toBeNull();
+});
+
+test('secondary swell is interpolated when present', () => {
+  const ctx = ramp((l) => { l.m[0].secondary_swell_wave_height = [0.2, 0.4, 0.6]; });
+  expect(rawFor(SPOTS[0], 0, T10 + HOUR / 2, ctx)!.swell2H).toBeCloseTo(0.3);
+});
+
+test('edges of the forecast', () => {
+  const ctx = ramp();
+  expect(rawFor(SPOTS[0], 0, T10 - HOUR / 2, ctx)).toBeNull();
+  const last = rawFor(SPOTS[0], 0, T10 + 2 * HOUR, ctx)!;
+  expect(last.waveH).toBe(3);
+  expect(last.wind).toBe(30);
+  expect(rawFor(SPOTS[0], 0, T10 + 2.5 * HOUR, ctx)).toBeNull();
+  for (const t of [T10, T10 + HOUR / 4, T10 + 2 * HOUR]) {
+    const r = rawFor(SPOTS[0], 0, t, ctx)!;
+    for (const v of Object.values(r)) if (typeof v === 'number') expect(Number.isNaN(v)).toBe(false);
+  }
+});
+
+test('null on one side uses the nearer hour', () => {
+  const ctx = ramp((l) => { l.m[0].wave_direction[1] = null; });
+  expect(rawFor(SPOTS[0], 0, T10 + 0.25 * HOUR, ctx)!.waveDir).toBe(350);
+  expect(rawFor(SPOTS[0], 0, T10 + 0.75 * HOUR, ctx)).not.toBeNull();
+  expect(rawFor(SPOTS[0], 0, T10 + 0.75 * HOUR, ctx)!.waveDir).toBeNull();
+});
+
+test('wave height null on the nearer side gives no raw', () => {
+  const ctx = ramp((l) => { l.m[0].wave_height[1] = null; });
+  expect(rawFor(SPOTS[0], 0, T10 + 0.75 * HOUR, ctx)).toBeNull();
+  expect(rawFor(SPOTS[0], 0, T10 + 0.25 * HOUR, ctx)!.waveH).toBe(1);
+});
+
+test('clock-change day keeps 50 cells', () => {
+  const live = liveFixture(Date.UTC(2026, 9, 24, 12), 72, () => ({ wave: 1, waveDir: 315, per: 9, wind: 10, windDir: 270, gust: 15, sst: 20 }));
+  const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
+  const tl = dayTimeline(SPOTS[0], 0, 2026, 10, 25, '', ctx);
+  expect(tl.length).toBe(50);
+  expect(tl.every((c) => c.level !== null)).toBe(true);
 });

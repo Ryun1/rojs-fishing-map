@@ -13,6 +13,12 @@ export function angDiff(a: number, b: number): number {
   return d > 180 ? 360 - d : d;
 }
 
+/* The direction a fraction f of the way from a to b, going the short way round; result in [0, 360). */
+export function lerpDir(a: number, b: number, f: number): number {
+  const d = ((((b - a) % 360) + 540) % 360) - 180;
+  return (((a + d * f) % 360) + 360) % 360;
+}
+
 export function compass16(deg: number): string {
   const n = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
   return n[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];

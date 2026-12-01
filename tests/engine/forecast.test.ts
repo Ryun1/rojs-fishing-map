@@ -90,7 +90,8 @@ test('worst half hour wins', () => {
   const r = rankSpots(T12, 3, '', live(calmLive((s, h) => (s === 1 && h === 13 ? unsafeFor(1) : null))));
   const e = r.filter((x) => x.i === 1)[0];
   expect(e.level).toBe(3);
-  expect(e.at !== Date.UTC(2026, 10, 24, 12, 30) && e.at !== Date.UTC(2026, 10, 24, 13)).toBe(true);
+  /* The half hours either side now blend the bad hour with a calm one, so only the bad hour itself is ruled out. */
+  expect(e.at).not.toBe(Date.UTC(2026, 10, 24, 13));
 });
 
 test('picked species', () => {
