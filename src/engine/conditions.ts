@@ -1,6 +1,6 @@
 import { bftKmh, compass16, exposure, F, lerpDir, windRel } from './geo';
 import { phaseOf, sunTimes } from './sky';
-import { LEVELS, limitsFor, rate } from './rating';
+import { LEVELS, limitsFor, rate, surgeFactor } from './rating';
 import { tideAt } from './tide';
 import type { Phase, Spot, Tide, When } from './types';
 
@@ -80,9 +80,13 @@ export type Cond = {
   eff?: number;
   /* Period of the component (primary swell, secondary swell) contributing most; null when wind sea leads. */
   effPer?: number | null;
+  /* Surge-adjusted height over eff (each wave train scaled by its own period; at least 1), and the longest period
+     among the trains that are scaled (null when none is). Used by the rating only. */
+  surge?: number;
+  surgePer?: number | null;
 };
 /* A Cond that has a forecast behind it. */
-export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number; effPer: number | null };
+export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number; effPer: number | null; surge: number; surgePer: number | null };
 
 /* An hourly value, or null when the series is missing (old saved forecast) or has no entry. */
 function at(a: (number | null)[] | undefined, i: number): number | null {
@@ -175,6 +179,11 @@ export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: 
   c.eff = Math.sqrt(parts.reduce((a, p) => a + p.v * p.v, 0) + resid);
   const top = parts.reduce((a, p) => (p.v > a.v ? p : a), parts[0]);
   c.effPer = top.v > 0 ? top.per : sP;
+  /* Each train surges by its own period (wind sea and the unexplained part are not scaled). */
+  const SL = limitsFor(spot);
+  const sq = parts.reduce((a, p) => a + (p.v * surgeFactor(p.per, SL)) ** 2, 0) + resid;
+  c.surge = c.eff > 0 ? Math.max(1, Math.sqrt(sq) / c.eff) : 1;
+  c.surgePer = parts.reduce<number | null>((a, p) => (p.v > 0 && p.per != null && surgeFactor(p.per, SL) > 1 && (a == null || p.per > a) ? p.per : a), null);
   c.rating = rate(spot, c as RatedCond, activeWarnings(ctx.warnings, when));
   return c;
 }

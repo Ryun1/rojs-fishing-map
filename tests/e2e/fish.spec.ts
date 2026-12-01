@@ -65,7 +65,7 @@ test.describe('fish', () => {
      swell Madalena is Unsafe at 10:00 (the 14 s period raises its 1.6 m by 1.56), though it would give the white seabream its best score. */
   test('Poor and Unsafe spots never appear as the best spot', async ({ page }) => {
     const at = whenAt(Date.parse(AT10)), ctx = ctxFor('long');
-    expect(spotCond(SPOTS[0], 0, at, ctx).rating?.level).toBeGreaterThanOrEqual(2);
+    expect(spotCond(SPOTS[0], 0, at, ctx).rating?.level).toBe(3);
     await open(page, 'long');
     await expect(rows(page)).toHaveCount(SPECIES.length);
     await expect(page.locator('.fishlist .best .spotname', { hasText: 'Madalena' })).toHaveCount(0);

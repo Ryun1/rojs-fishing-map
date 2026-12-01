@@ -129,6 +129,14 @@ test('unexplained energy counts at 0.6', () => {
   expect(c.effPer).toBe(8);
 });
 
+test('a long swell from a sheltered side still surges under a bigger wind sea', () => {
+  const sp = SPOTS[LAJES];
+  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 2.05, sw: 1.5, swDir: 90, swPer: 14, ww: 1.4 })) as RatedCond;
+  expect(c.effPer).toBeNull();
+  expect(c.surge).toBeGreaterThan(1);
+  expect(c.surgePer).toBe(14);
+});
+
 test('old saved forecast without secondary swell still rates', () => {
   const sp = SPOTS[LAJES];
   const ctx = seaCtx(LAJES, { total: 1.2, sw: 1.2, swDir: 276, swPer: 7 });

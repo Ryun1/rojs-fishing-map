@@ -58,3 +58,39 @@ test('manual values with no period are not surged', () => {
   expect(rateMad(1.6, null).level).toBe(2);
   expect(rateMad(1.6, null).why[0]).toBe('Waves about 1.6 m here; Poor from 1.2 m.');
 });
+
+test('explicit cases the old 12 s rule rated higher', () => {
+  const night = whenAt(Date.UTC(2026, 10, 24, 3));
+  const PONTA = SPOTS.find((x) => x.id === 'ponta')!;
+  const lv = (sp: typeof MAD, w: typeof when, dir: number, h: number, per: number) => {
+    const manual: ManualValues = { sst: 19, waveH: h, waveDir: dir, wavePer: per, windF: 0, windDir: dir };
+    return spotCond(sp, 0, w, { source: 'manual', live: null, manual, warnings: [], gps: null }).rating!.level;
+  };
+  expect(lv(MAD, night, 340, 1.2, 12)).toBe(3);
+  expect(lv(PONTA, when, 150, 1.15, 12)).toBe(3);
+  expect(lv(MAD, when, 340, 1.45, 12)).toBe(3);
+});
+
+test('safety grid: the new rating is never lower than the old 12 s rule', () => {
+  const night = whenAt(Date.UTC(2026, 10, 24, 3));
+  const PONTA = SPOTS.find((x) => x.id === 'ponta')!;
+  const r1 = (x: number) => Math.round(x * 10) / 10;
+  let bad: string[] = [], n = 0;
+  for (const [sp, dir, UL] of [[MAD, 340, 1.5], [PONTA, 150, 1.2]] as const) {
+    const L = limitsFor(sp);
+    for (const w of [when, night]) {
+      const cut = w === night ? L.nightWaveCut : 0;
+      expect(spotCond(sp, 0, w, { source: 'manual', live: null, manual: { sst: 19, waveH: 1, waveDir: dir, wavePer: 8, windF: 0, windDir: dir }, warnings: [], gps: null }).night).toBe(w === night);
+      for (let per = 4; per <= 22; per += 0.25) for (let i = 0; i <= 400; i++) {
+        const eff = i / 100, e = r1(eff);
+        const old = e >= L.unsafeWave - cut || (per >= 12 && e >= UL - cut) ? 3 : e >= L.poorWave - cut ? 2 : e >= L.fairWave - cut ? 1 : 0;
+        const manual: ManualValues = { sst: 19, waveH: eff, waveDir: dir, wavePer: per, windF: 0, windDir: dir };
+        const got = spotCond(sp, 0, w, { source: 'manual', live: null, manual, warnings: [], gps: null }).rating!.level;
+        n++;
+        if (got < old && bad.length < 10) bad.push(sp.id + (cut ? ' night' : ' day') + ' per ' + per + ' eff ' + eff + ' old ' + old + ' new ' + got);
+      }
+    }
+  }
+  expect(n).toBe(4 * 73 * 401);
+  expect(bad).toEqual([]);
+});

@@ -17,17 +17,18 @@ export function surgeFactor(per: number | null | undefined, L: Limits): number {
 }
 
 export function rate(spot: Spot, c: RatedCond, warns: Warning[]): Rating {
-  const L = limitsFor(spot), cut = c.night ? L.nightWaveCut : 0, r = c.raw;
+  const L = limitsFor(spot), cut = c.night ? L.nightWaveCut * c.surge : 0, r = c.raw;
   let level = 0;
   const why: [number, string][] = [];
   const dark = c.night ? ' after dark' : '';
-  const sf = surgeFactor(c.effPer, L), eff = Math.round(c.eff * 10) / 10, e = Math.round(c.eff * sf * 10) / 10, on = c.rel === 'onshore', gust = r.gust || 0;
+  const k = c.surge, eff = Math.round(c.eff * 10) / 10, e = Math.round(eff * k * 10) / 10, on = c.rel === 'onshore', gust = r.gust || 0;
   const hit = (lv: number, text: string): void => { if (lv > level) level = lv; why.push([lv, text]); };
   const f1 = (x: number): string => (Math.round(x * 10) / 10).toFixed(1);
-  /* The limits are compared with the surge-adjusted height. The surge is only worth saying above 1.05 and when it
+  /* The limits are compared with the surge-adjusted height, and after dark the night cut is scaled by the same
+     factor, so surge never makes a rating less cautious than the unscaled height would. The surge is only worth saying above 1.05 and when it
      shows in the rounded height ("about 0.4 m, counted as 0.4 m" says nothing). */
-  const surged = sf > 1.05 && f1(e) !== f1(eff);
-  const lead = surged ? 'Waves about ' + f1(eff) + ' m here, counted as ' + f1(e) + ' m for the ' + Math.round(c.effPer as number) + ' s swell; ' : 'Waves about ' + f1(eff) + ' m here; ';
+  const surged = k > 1.05 && f1(e) !== f1(eff);
+  const lead = surged ? 'Waves about ' + f1(eff) + ' m here, counted as ' + f1(e) + ' m for the ' + Math.round(c.surgePer as number) + ' s swell; ' : 'Waves about ' + f1(eff) + ' m here; ';
   if (e >= L.unsafeWave - cut) hit(3, lead + 'the Unsafe limit is ' + f1(L.unsafeWave - cut) + ' m' + dark + '.');
   else if (e >= L.poorWave - cut) hit(2, lead + 'Poor from ' + f1(L.poorWave - cut) + ' m' + dark + '.');
   else if (e >= L.fairWave - cut) hit(1, lead + 'Fair from ' + f1(L.fairWave - cut) + ' m' + dark + '.');
@@ -52,5 +53,5 @@ export function rate(spot: Spot, c: RatedCond, warns: Warning[]): Rating {
   });
   why.sort((a, b) => b[0] - a[0]);
   return { level: level as Rating['level'], label: LEVELS[level], why: why.map((w) => w[1]),
-    ok: (surged ? 'Waves about ' + f1(eff) + ' m here (counted as ' + f1(e) + ' m for the ' + Math.round(c.effPer as number) + ' s swell)' : 'Waves about ' + f1(eff) + ' m here') + ' and wind force ' + bft(r.wind) + ' are under every limit' + dark + '.' };
+    ok: (surged ? 'Waves about ' + f1(eff) + ' m here (counted as ' + f1(e) + ' m for the ' + Math.round(c.surgePer as number) + ' s swell)' : 'Waves about ' + f1(eff) + ' m here') + ' and wind force ' + bft(r.wind) + ' are under every limit' + dark + '.' };
 }
