@@ -34,6 +34,10 @@ test('tide override', () => {
   expect(ctxFor(when, c, 'high').moving).toBe(false);
   expect(ctxFor(when, c, 'low').moving).toBe(false);
   expect(ctxFor(when, c, 'falling').moving).toBe(true);
+  expect(ctxFor(when, c, 'high').flow).toBe(0);
+  expect(ctxFor(when, c, 'low').flow).toBe(0);
+  expect(ctxFor(when, c, 'falling').flow).toBe(1);
+  expect(ctxFor(when, c, 'rising').flow).toBe(1);
   expect(ctxFor(when, c, null)).toEqual(ctxFor(when, c));
   expect(ctxFor(when, c).moving).toBe(c.tide?.state === 'rising' || c.tide?.state === 'falling');
 });
@@ -261,4 +265,19 @@ test('ctxFor sets y and day from when, and scoreFor uses the dated season', () =
   const monthly = scoreFor(sp, P('ponta'), { ...k, month: 11, day: undefined });
   expect(dated.f!.season).toBeCloseTo(seasonAt(sp, when.y, 11, 30), 10);
   expect(monthly.f!.season).toBe(sp.season[10]);
+});
+
+test('tide adjustment follows the flow, and a null tide scores as moving', () => {
+  const sargo = S('sargo'), spot = SPOTS[0];
+  expect(scoreFor(sargo, spot, cx({ flow: 0.5 })).adj.tide).toBeCloseTo(-0.0075, 10);
+  expect(scoreFor(sargo, spot, cx({ flow: 1 })).adj.tide).toBeCloseTo(0, 10);
+  expect(scoreFor(sargo, spot, cx({ flow: 0 })).adj.tide).toBeCloseTo(-0.015, 10);
+  expect(scoreFor(sargo, spot, cx({ moving: true })).adj.tide).toBeCloseTo(0, 10);
+  expect(scoreFor(sargo, spot, cx({ moving: false })).adj.tide).toBeCloseTo(-0.015, 10);
+  const { live } = fixtureLive('calm');
+  const when = whenAt(Date.UTC(2026, 10, 24, 10));
+  const c = spotCond(SPOTS[0], 0, when, { source: 'live', live, manual: null, warnings: [], gps: null }) as RatedCond;
+  expect(ctxFor(when, { ...c, tide: null } as RatedCond).flow).toBe(1);
+  const f = ctxFor(when, c).flow;
+  expect(f).toBeGreaterThanOrEqual(0); expect(f).toBeLessThanOrEqual(1);
 });

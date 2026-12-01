@@ -78,7 +78,7 @@ function tideCompute(m: number, L: number): Tide | null {
   }
   if (next.high) Object.freeze(next.high);
   if (next.low) Object.freeze(next.low);
-  return Object.freeze({ state: st, next: Object.freeze(next), level: tideHeight(m) });
+  return Object.freeze({ state: st, next: Object.freeze(next), level: tideHeight(m), rate: tideCalc(m).r });
 }
 /* Tide at a spot: lag shifts Horta's curve later by that many minutes. */
 export function tideAt(utc: number, lag: number): Tide | null {

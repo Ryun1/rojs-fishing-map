@@ -5,9 +5,11 @@ import { MONTHS } from './time';
 import type { Phase, Species, Spot, TideState, When } from './types';
 
 /** What the species score needs to know about one spot at one moment. */
-export type ScoreCtx = { y: number; day: number; month: number; anom: number | null; eff: number; phase: Phase; moving: boolean; danger: boolean; sun: { rise: number; set: number } };
+export type ScoreCtx = { y: number; day: number; month: number; anom: number | null; eff: number; phase: Phase; moving: boolean; flow: number; danger: boolean; sun: { rise: number; set: number } };
 /** ScoreCtx as the scorer reads it (sun is not used). */
-export type ScoreInput = Omit<ScoreCtx, 'sun' | 'y' | 'day'> & { sun?: ScoreCtx['sun']; y?: number; day?: number };
+export type ScoreInput = Omit<ScoreCtx, 'sun' | 'y' | 'day' | 'flow'> & { sun?: ScoreCtx['sun']; y?: number; day?: number; flow?: number };
+/** Tide rate (m/h) at which the tide counts as fully moving. */
+export const FLOW_FULL = 0.2;
 
 function daysIn(y: number, month: number): number {
   return new Date(Date.UTC(y, month, 0)).getUTCDate();
@@ -64,7 +66,7 @@ export function scoreFor(sp: Species, spot: Spot, c: ScoreInput): Score {
     /* Fades in from 0.5 °C off normal: no step at the threshold, full strength (0.1 x warm) from 2.5 °C. */
     temp: a == null ? 0 : sp.warm * 0.05 * Math.sign(a) * clamp(Math.abs(a) - 0.5, 0, 2),
     wave: 0.1 * (band(c.eff, sp.wave[0], sp.wave[1], sp.wave[2]) - 1),
-    tide: 0.05 * ((c.moving ? sp.tide.move : sp.tide.slack) - 1)
+    tide: 0.05 * (sp.tide.slack + (sp.tide.move - sp.tide.slack) * (c.flow ?? (c.moving ? 1 : 0)) - 1)
   };
   const f: Factors = {
     base: sp.base,
@@ -109,7 +111,7 @@ function whyOf(sp: Species, spot: Spot, c: ScoreInput, f: Factors, fit: Fit, adj
       return 'Sea ' + Math.abs(an).toFixed(1) + ' °C ' + (an < 0 ? 'cooler' : 'warmer') + ' than normal for the date (estimated).';
     }
     if (k === 'wave') return (c.eff > sp.wave[1] ? 'Too rough here at ' + c.eff.toFixed(1) + ' m effective, it prefers up to ' + sp.wave[1] + ' m' : 'Too calm here, it prefers at least ' + sp.wave[0] + ' m') + ' (angler lore).';
-    return 'Slack tide, it prefers moving water (angler lore).';
+    return 'Slack or slow tide, it prefers moving water (angler lore).';
   }
   return 'In season, at a good time of day and a good spot for it.';
 }
@@ -148,6 +150,7 @@ export function ctxFor(when: When, cc: RatedCond, tideOverride?: TideState | nul
     eff: cc.eff,
     phase: cc.phase,
     moving: tideState === 'rising' || tideState === 'falling',
+    flow: tideOverride ? (tideOverride === 'rising' || tideOverride === 'falling' ? 1 : 0) : cc.tide ? clamp(Math.abs(cc.tide.rate) / FLOW_FULL, 0, 1) : 1,
     danger: cc.rating.level === 3,
     sun: cc.sun
   };

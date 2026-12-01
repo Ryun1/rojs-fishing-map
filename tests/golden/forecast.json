@@ -18,7 +18,7 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 75,
+     "score": 74,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "pocinho",
@@ -106,7 +106,7 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 64,
+     "score": 63,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "lajes",
@@ -163,7 +163,7 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 75,
+     "score": 74,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "pocinho",
@@ -251,7 +251,7 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 64,
+     "score": 63,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "lajes",
@@ -455,7 +455,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "pocinho",
      "i": 9
     },
@@ -543,7 +543,7 @@
      "missing": 0,
      "score": 64,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "lajes",
      "i": 2
     },
@@ -600,7 +600,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "pocinho",
      "i": 9
     },
@@ -688,7 +688,7 @@
      "missing": 0,
      "score": 64,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "lajes",
      "i": 2
     },
@@ -890,7 +890,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "pocinho",
      "i": 9
     },
@@ -978,7 +978,7 @@
      "missing": 0,
      "score": 64,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "lajes",
      "i": 2
     },
@@ -1035,7 +1035,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "pocinho",
      "i": 9
     },
@@ -1123,7 +1123,7 @@
      "missing": 0,
      "score": 64,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "lajes",
      "i": 2
     },
@@ -2072,18 +2072,7 @@
      "missing": 0,
      "score": 18,
      "sp": "veja",
-     "at": 1795509000000,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 6,
-     "missing": 0,
-     "score": 18,
-     "sp": "veja",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "calhau",
      "i": 8
     },
@@ -2105,20 +2094,31 @@
      "missing": 0,
      "score": 18,
      "sp": "veja",
-     "at": 1795509000000,
-     "spot": "admoiro",
-     "i": 11
+     "at": 1795507200000,
+     "spot": "saomateus",
+     "i": 5
     },
     {
      "level": 0,
      "worstWhy": null,
      "samples": 6,
      "missing": 0,
-     "score": 18,
+     "score": 17,
      "sp": "veja",
      "at": 1795507200000,
-     "spot": "saomateus",
-     "i": 5
+     "spot": "coxos",
+     "i": 6
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 6,
+     "missing": 0,
+     "score": 17,
+     "sp": "veja",
+     "at": 1795507200000,
+     "spot": "admoiro",
+     "i": 11
     },
     {
      "level": 0,
@@ -2138,7 +2138,7 @@
      "missing": 0,
      "score": 13,
      "sp": "veja",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "lajes",
      "i": 2
     },
@@ -2149,18 +2149,7 @@
      "missing": 0,
      "score": 11,
      "sp": "veja",
-     "at": 1795509000000,
-     "spot": "calheta",
-     "i": 3
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 6,
-     "missing": 0,
-     "score": 11,
-     "sp": "veja",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "saocaetano",
      "i": 7
     },
@@ -2174,6 +2163,17 @@
      "at": 1795507200000,
      "spot": "saoroque",
      "i": 1
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 6,
+     "missing": 0,
+     "score": 10,
+     "sp": "veja",
+     "at": 1795507200000,
+     "spot": "calheta",
+     "i": 3
     }
    ],
    "2026-11-24T06:00Z|6|": [
@@ -2628,9 +2628,9 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 75,
+     "score": 74,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "pocinho",
      "i": 9
     },
@@ -2652,31 +2652,9 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 68,
-     "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 67,
-     "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "coxos",
-     "i": 6
     },
     {
      "level": 0,
@@ -2696,9 +2674,9 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "admoiro",
-     "i": 11
+     "at": 1795506300000,
+     "spot": "ponta",
+     "i": 4
     },
     {
      "level": 0,
@@ -2707,7 +2685,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -2716,9 +2694,31 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 64,
+     "score": 66,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
+     "spot": "coxos",
+     "i": 6
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 66,
+     "sp": "sargo",
+     "at": 1795506300000,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 63,
+     "sp": "sargo",
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -2751,7 +2751,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     }
@@ -2773,9 +2773,9 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 75,
+     "score": 74,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "pocinho",
      "i": 9
     },
@@ -2797,31 +2797,9 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 68,
-     "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "ponta",
-     "i": 4
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 67,
-     "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "coxos",
-     "i": 6
     },
     {
      "level": 0,
@@ -2841,9 +2819,9 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "admoiro",
-     "i": 11
+     "at": 1795506300000,
+     "spot": "ponta",
+     "i": 4
     },
     {
      "level": 0,
@@ -2852,7 +2830,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -2861,9 +2839,31 @@
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 64,
+     "score": 66,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
+     "spot": "coxos",
+     "i": 6
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 66,
+     "sp": "sargo",
+     "at": 1795506300000,
+     "spot": "admoiro",
+     "i": 11
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 63,
+     "sp": "sargo",
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -2896,7 +2896,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     }
@@ -2943,17 +2943,6 @@
      "score": 18,
      "sp": "veja",
      "at": 1795508100000,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 18,
-     "sp": "veja",
-     "at": 1795508100000,
      "spot": "calhau",
      "i": 8
     },
@@ -2975,20 +2964,31 @@
      "missing": 0,
      "score": 18,
      "sp": "veja",
-     "at": 1795508100000,
-     "spot": "admoiro",
-     "i": 11
+     "at": 1795506300000,
+     "spot": "saomateus",
+     "i": 5
     },
     {
      "level": 0,
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 18,
+     "score": 17,
      "sp": "veja",
      "at": 1795506300000,
-     "spot": "saomateus",
-     "i": 5
+     "spot": "coxos",
+     "i": 6
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 17,
+     "sp": "veja",
+     "at": 1795506300000,
+     "spot": "admoiro",
+     "i": 11
     },
     {
      "level": 0,
@@ -3008,7 +3008,7 @@
      "missing": 0,
      "score": 13,
      "sp": "veja",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -3019,18 +3019,7 @@
      "missing": 0,
      "score": 11,
      "sp": "veja",
-     "at": 1795508100000,
-     "spot": "calheta",
-     "i": 3
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 11,
-     "sp": "veja",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saocaetano",
      "i": 7
     },
@@ -3044,6 +3033,17 @@
      "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 10,
+     "sp": "veja",
+     "at": 1795506300000,
+     "spot": "calheta",
+     "i": 3
     }
    ],
    "2026-11-24T07:45Z|3|": [
@@ -3087,7 +3087,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795511700000,
      "spot": "pocinho",
      "i": 9
     },
@@ -3232,7 +3232,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795511700000,
      "spot": "pocinho",
      "i": 9
     },
@@ -5274,17 +5274,6 @@
      "score": 60,
      "sp": "sargo",
      "at": 1795545000000,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 60,
-     "sp": "sargo",
-     "at": 1795545000000,
      "spot": "calhau",
      "i": 8
     },
@@ -5307,19 +5296,30 @@
      "score": 60,
      "sp": "sargo",
      "at": 1795545000000,
-     "spot": "admoiro",
-     "i": 11
+     "spot": "saomateus",
+     "i": 5
     },
     {
      "level": 0,
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 60,
+     "score": 59,
      "sp": "sargo",
      "at": 1795545000000,
-     "spot": "saomateus",
-     "i": 5
+     "spot": "coxos",
+     "i": 6
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 59,
+     "sp": "sargo",
+     "at": 1795545000000,
+     "spot": "admoiro",
+     "i": 11
     },
     {
      "level": 0,
@@ -5419,17 +5419,6 @@
      "score": 60,
      "sp": "sargo",
      "at": 1795545000000,
-     "spot": "coxos",
-     "i": 6
-    },
-    {
-     "level": 0,
-     "worstWhy": null,
-     "samples": 2,
-     "missing": 0,
-     "score": 60,
-     "sp": "sargo",
-     "at": 1795545000000,
      "spot": "calhau",
      "i": 8
     },
@@ -5452,19 +5441,30 @@
      "score": 60,
      "sp": "sargo",
      "at": 1795545000000,
-     "spot": "admoiro",
-     "i": 11
+     "spot": "saomateus",
+     "i": 5
     },
     {
      "level": 0,
      "worstWhy": null,
      "samples": 2,
      "missing": 0,
-     "score": 60,
+     "score": 59,
      "sp": "sargo",
      "at": 1795545000000,
-     "spot": "saomateus",
-     "i": 5
+     "spot": "coxos",
+     "i": 6
+    },
+    {
+     "level": 0,
+     "worstWhy": null,
+     "samples": 2,
+     "missing": 0,
+     "score": 59,
+     "sp": "sargo",
+     "at": 1795545000000,
+     "spot": "admoiro",
+     "i": 11
     },
     {
      "level": 0,
@@ -5673,9 +5673,9 @@
      "worstWhy": null,
      "samples": 6,
      "missing": 0,
-     "score": 75,
+     "score": 74,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "pocinho",
      "i": 9
     },
@@ -5708,7 +5708,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -5719,7 +5719,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -5741,7 +5741,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -5761,9 +5761,9 @@
      "worstWhy": null,
      "samples": 6,
      "missing": 0,
-     "score": 64,
+     "score": 63,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "lajes",
      "i": 2
     },
@@ -5774,7 +5774,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -5796,7 +5796,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "saoroque",
      "i": 1
     }
@@ -5818,9 +5818,9 @@
      "worstWhy": null,
      "samples": 6,
      "missing": 0,
-     "score": 75,
+     "score": 74,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "pocinho",
      "i": 9
     },
@@ -5853,7 +5853,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -5864,7 +5864,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -5886,7 +5886,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -5906,9 +5906,9 @@
      "worstWhy": null,
      "samples": 6,
      "missing": 0,
-     "score": 64,
+     "score": 63,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "lajes",
      "i": 2
     },
@@ -5919,7 +5919,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -5941,7 +5941,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "saoroque",
      "i": 1
     }
@@ -6110,7 +6110,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "pocinho",
      "i": 9
     },
@@ -6143,7 +6143,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -6154,7 +6154,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -6176,7 +6176,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -6198,7 +6198,7 @@
      "missing": 0,
      "score": 64,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "lajes",
      "i": 2
     },
@@ -6209,7 +6209,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -6231,7 +6231,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "saoroque",
      "i": 1
     }
@@ -6255,7 +6255,7 @@
      "missing": 0,
      "score": 75,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "pocinho",
      "i": 9
     },
@@ -6288,7 +6288,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -6299,7 +6299,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -6321,7 +6321,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -6343,7 +6343,7 @@
      "missing": 0,
      "score": 64,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "lajes",
      "i": 2
     },
@@ -6354,7 +6354,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -6376,7 +6376,7 @@
      "missing": 0,
      "score": 57,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "saoroque",
      "i": 1
     }
@@ -8720,7 +8720,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795487400000,
@@ -8780,7 +8780,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795505400000,
@@ -8852,7 +8852,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795527000000,
@@ -8942,7 +8942,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795554000000,
@@ -9372,7 +9372,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 0,
-     "score": 19
+     "score": 20
     },
     {
      "utc": 1795509000000,
@@ -9510,7 +9510,7 @@
      "utc": 1795548600000,
      "t": 1110,
      "level": 0,
-     "score": 19
+     "score": 20
     },
     {
      "utc": 1795550400000,
@@ -9880,7 +9880,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795487400000,
@@ -9934,13 +9934,13 @@
      "utc": 1795501800000,
      "t": 330,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795503600000,
      "t": 360,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795505400000,
@@ -10012,7 +10012,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795527000000,
@@ -10030,7 +10030,7 @@
      "utc": 1795530600000,
      "t": 810,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795532400000,
@@ -10102,7 +10102,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 0,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795554000000,
@@ -11028,7 +11028,7 @@
      "utc": 1795482000000,
      "t": 0,
      "level": 0,
-     "score": 20
+     "score": 21
     },
     {
      "utc": 1795483800000,
@@ -11244,7 +11244,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795548600000,
@@ -11680,7 +11680,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 0,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795505400000,
@@ -11698,7 +11698,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795510800000,
@@ -11824,7 +11824,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795548600000,
@@ -12840,7 +12840,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 0,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795505400000,
@@ -12858,7 +12858,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795510800000,
@@ -12984,7 +12984,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795548600000,
@@ -13928,7 +13928,7 @@
      "utc": 1795482000000,
      "t": 0,
      "level": 0,
-     "score": 19
+     "score": 20
     },
     {
      "utc": 1795483800000,
@@ -14012,7 +14012,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 0,
-     "score": 32
+     "score": 33
     },
     {
      "utc": 1795509000000,
@@ -14084,7 +14084,7 @@
      "utc": 1795528800000,
      "t": 780,
      "level": 0,
-     "score": 19
+     "score": 20
     },
     {
      "utc": 1795530600000,
@@ -14580,7 +14580,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 0,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795505400000,
@@ -14598,7 +14598,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795510800000,
@@ -14724,7 +14724,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 0,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795548600000,
@@ -15172,7 +15172,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 0,
-     "score": 28
+     "score": 29
     },
     {
      "utc": 1795509000000,
@@ -15310,7 +15310,7 @@
      "utc": 1795548600000,
      "t": 1110,
      "level": 0,
-     "score": 28
+     "score": 29
     },
     {
      "utc": 1795550400000,
@@ -15982,31 +15982,31 @@
    }
   ],
   "summary": {
-   "2026-11-24T00:30Z|madalena|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|saoroque|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|lajes|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|calheta|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|ponta|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|saomateus|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|coxos|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|saocaetano|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|calhau|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|pocinho|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnight",
-   "2026-11-24T00:30Z|smateusw|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|admoiro|": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Calhau Deep",
+   "2026-11-24T00:30Z|madalena|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Cachorro",
+   "2026-11-24T00:30Z|saoroque|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Cachorro",
+   "2026-11-24T00:30Z|lajes|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Cachorro",
+   "2026-11-24T00:30Z|calheta|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Cachorro",
+   "2026-11-24T00:30Z|ponta|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Cachorro",
+   "2026-11-24T00:30Z|saomateus|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Cachorro",
+   "2026-11-24T00:30Z|coxos|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Cachorro",
+   "2026-11-24T00:30Z|saocaetano|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Cachorro",
+   "2026-11-24T00:30Z|calhau|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Cachorro",
+   "2026-11-24T00:30Z|pocinho|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Calhau Deep is Good.Show Cachorro",
+   "2026-11-24T00:30Z|smateusw|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Cachorro",
+   "2026-11-24T00:30Z|admoiro|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Cachorro",
    "2026-11-24T00:30Z|cachorro|": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnight",
-   "2026-11-24T00:30Z|madalena|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|saoroque|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|lajes|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|calheta|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|ponta|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|saomateus|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|coxos|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|saocaetano|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|calhau|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|pocinho|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnight",
-   "2026-11-24T00:30Z|smateusw|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Calhau Deep",
-   "2026-11-24T00:30Z|admoiro|sargo": "Mon 23 Nov, 23:30Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Calhau Deep",
+   "2026-11-24T00:30Z|madalena|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Cachorro",
+   "2026-11-24T00:30Z|saoroque|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Cachorro",
+   "2026-11-24T00:30Z|lajes|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Cachorro",
+   "2026-11-24T00:30Z|calheta|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Cachorro",
+   "2026-11-24T00:30Z|ponta|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Cachorro",
+   "2026-11-24T00:30Z|saomateus|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Cachorro",
+   "2026-11-24T00:30Z|coxos|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Cachorro",
+   "2026-11-24T00:30Z|saocaetano|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Cachorro",
+   "2026-11-24T00:30Z|calhau|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Cachorro",
+   "2026-11-24T00:30Z|pocinho|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Calhau Deep is Good.Show Cachorro",
+   "2026-11-24T00:30Z|smateusw|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Cachorro",
+   "2026-11-24T00:30Z|admoiro|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Cachorro",
    "2026-11-24T00:30Z|cachorro|sargo": "Mon 23 Nov, 23:30Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnight",
    "2026-11-24T06:00Z|madalena|": "Tue 24 Nov, 05:00Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Calhau Deep",
    "2026-11-24T06:00Z|saoroque|": "Tue 24 Nov, 05:00Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Calhau Deep",
@@ -16034,31 +16034,31 @@
    "2026-11-24T06:00Z|smateusw|sargo": "Tue 24 Nov, 05:00Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Calhau Deep",
    "2026-11-24T06:00Z|admoiro|sargo": "Tue 24 Nov, 05:00Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Calhau Deep",
    "2026-11-24T06:00Z|cachorro|sargo": "Tue 24 Nov, 05:00Cachorro GoodThe best spot at this time.Your fish there: White seabream 75 (Likely)Rest of the day: Good until midnight",
-   "2026-11-24T07:45Z|madalena|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Cachorro",
-   "2026-11-24T07:45Z|saoroque|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Cachorro",
-   "2026-11-24T07:45Z|lajes|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Cachorro",
-   "2026-11-24T07:45Z|calheta|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Cachorro",
-   "2026-11-24T07:45Z|ponta|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Cachorro",
-   "2026-11-24T07:45Z|saomateus|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Cachorro",
-   "2026-11-24T07:45Z|coxos|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Cachorro",
-   "2026-11-24T07:45Z|saocaetano|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Cachorro",
-   "2026-11-24T07:45Z|calhau|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Cachorro",
-   "2026-11-24T07:45Z|pocinho|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Calhau Deep is Good.Show Cachorro",
-   "2026-11-24T07:45Z|smateusw|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Cachorro",
-   "2026-11-24T07:45Z|admoiro|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Cachorro",
+   "2026-11-24T07:45Z|madalena|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|saoroque|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|lajes|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|calheta|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|ponta|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|saomateus|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|coxos|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|saocaetano|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|calhau|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|pocinho|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnight",
+   "2026-11-24T07:45Z|smateusw|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|admoiro|": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Calhau Deep",
    "2026-11-24T07:45Z|cachorro|": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Top fish there: White seabream 74 (Likely)Rest of the day: Good until midnight",
-   "2026-11-24T07:45Z|madalena|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Cachorro",
-   "2026-11-24T07:45Z|saoroque|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Cachorro",
-   "2026-11-24T07:45Z|lajes|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Cachorro",
-   "2026-11-24T07:45Z|calheta|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Cachorro",
-   "2026-11-24T07:45Z|ponta|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Cachorro",
-   "2026-11-24T07:45Z|saomateus|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Cachorro",
-   "2026-11-24T07:45Z|coxos|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Cachorro",
-   "2026-11-24T07:45Z|saocaetano|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Cachorro",
-   "2026-11-24T07:45Z|calhau|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Cachorro",
-   "2026-11-24T07:45Z|pocinho|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Calhau Deep is Good.Show Cachorro",
-   "2026-11-24T07:45Z|smateusw|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Cachorro",
-   "2026-11-24T07:45Z|admoiro|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Cachorro",
+   "2026-11-24T07:45Z|madalena|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|saoroque|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|lajes|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Lajes do Pico is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|calheta|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Calheta de Nesquim is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|ponta|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Ponta da Ilha is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|saomateus|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Mateus is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|coxos|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Barracuda Rock is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|saocaetano|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São Caetano is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|calhau|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Mingato is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|pocinho|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnight",
+   "2026-11-24T07:45Z|smateusw|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: Old Vineyard is Good.Show Calhau Deep",
+   "2026-11-24T07:45Z|admoiro|sargo": "Tue 24 Nov, 06:45Calhau Deep GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnightYour chosen spot: São João is Good.Show Calhau Deep",
    "2026-11-24T07:45Z|cachorro|sargo": "Tue 24 Nov, 06:45Cachorro GoodThe best spot at this time.Your fish there: White seabream 74 (Likely)Rest of the day: Good until midnight",
    "2026-11-24T12:00Z|madalena|": "Tue 24 Nov, 11:00Cachorro GoodThe best spot at this time.Top fish there: White seabream 84 (Likely)Rest of the day: Good until midnightYour chosen spot: Madalena is Good.Show Cachorro",
    "2026-11-24T12:00Z|saoroque|": "Tue 24 Nov, 11:00Cachorro GoodThe best spot at this time.Top fish there: White seabream 84 (Likely)Rest of the day: Good until midnightYour chosen spot: São Roque is Good.Show Cachorro",
@@ -16155,14 +16155,14 @@
    "2026-11-24T00:30Z|cachorro|": "Through the day at Cachorro23:00–00:00Good000612182423:30–00:00 GoodDarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|madalena|sargo": "Through the day at Madalena23:00–00:00Good23:00–00:00White seabream 72Good000612182423:30–00:00 Good, White seabream 72DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saoroque|sargo": "Through the day at São Roque23:00–00:00Good23:00–00:00White seabream 57Good000612182423:30–00:00 Good, White seabream 57DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|lajes|sargo": "Through the day at Lajes do Pico23:00–00:00Good23:00–00:00White seabream 64Good000612182423:30–00:00 Good, White seabream 64DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|lajes|sargo": "Through the day at Lajes do Pico23:00–00:00Good23:00–00:00White seabream 64Good000612182423:30–00:00 Good, White seabream 63DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|calheta|sargo": "Through the day at Calheta de Nesquim23:00–00:00Good23:00–00:00White seabream 57Good000612182423:30–00:00 Good, White seabream 57DarkTide height05:45Low tide 0.5 m07:42Sunrise11:53High tide 1.5 m17:36Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|ponta|sargo": "Through the day at Ponta da Ilha23:00–00:00Good23:00–00:00White seabream 68Good000612182423:30–00:00 Good, White seabream 68DarkTide height05:45Low tide 0.5 m07:42Sunrise11:53High tide 1.5 m17:36Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saomateus|sargo": "Through the day at São Mateus23:00–00:00Good23:00–00:00White seabream 67Good000612182423:30–00:00 Good, White seabream 67DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|coxos|sargo": "Through the day at Barracuda Rock23:00–00:00Good23:00–00:00White seabream 67Good000612182423:30–00:00 Good, White seabream 67DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saocaetano|sargo": "Through the day at São Caetano23:00–00:00Good23:00–00:00White seabream 57Good000612182423:30–00:00 Good, White seabream 57DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Good23:00–00:00White seabream 67Good000612182423:30–00:00 Good, White seabream 67DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|pocinho|sargo": "Through the day at Calhau Deep23:00–00:00Good23:00–00:00White seabream 75Good000612182423:30–00:00 Good, White seabream 75DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|pocinho|sargo": "Through the day at Calhau Deep23:00–00:00Good23:00–00:00White seabream 75Good000612182423:30–00:00 Good, White seabream 74DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|smateusw|sargo": "Through the day at Old Vineyard23:00–00:00Good23:00–00:00White seabream 69Good000612182423:30–00:00 Good, White seabream 69DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|admoiro|sargo": "Through the day at São João23:00–00:00Good23:00–00:00White seabream 67Good000612182423:30–00:00 Good, White seabream 67DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|cachorro|sargo": "Through the day at Cachorro23:00–00:00Good23:00–00:00White seabream 75Good000612182423:30–00:00 Good, White seabream 75DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
@@ -16206,7 +16206,7 @@
    "2026-11-24T07:45Z|admoiro|": "Through the day at São JoãoAll dayGood000612182406:30–07:00 GoodDarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T07:45Z|cachorro|": "Through the day at CachorroAll dayGood000612182406:30–07:00 GoodDarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T07:45Z|madalena|sargo": "Through the day at MadalenaAll dayGood00:00–16:30White seabream 80Good19:00–00:00White seabream 72Good000612182406:30–07:00 Good, White seabream 71DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T07:45Z|saoroque|sargo": "Through the day at São RoqueAll dayGood00:00–16:30White seabream 64Good19:00–00:00White seabream 57Good000612182406:30–07:00 Good, White seabream 56DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T07:45Z|saoroque|sargo": "Through the day at São RoqueAll dayGood00:00–16:30White seabream 64Good19:00–00:00White seabream 57Good000612182406:30–07:00 Good, White seabream 57DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T07:45Z|lajes|sargo": "Through the day at Lajes do PicoAll dayGood00:00–16:30White seabream 71Good19:00–00:00White seabream 64Good000612182406:30–07:00 Good, White seabream 63DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T07:45Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayGood00:00–16:30White seabream 63Good19:00–00:00White seabream 57Good000612182406:30–07:00 Good, White seabream 56DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T07:45Z|ponta|sargo": "Through the day at Ponta da IlhaAll dayGood00:00–16:30White seabream 76Good19:00–00:00White seabream 68Good000612182406:30–07:00 Good, White seabream 67DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
@@ -16263,12 +16263,12 @@
    "2026-11-24T18:30Z|calheta|sargo": "Through the day at Calheta de NesquimAll dayGood00:00–16:30White seabream 63Good19:00–00:00White seabream 57Good000612182417:30–18:00 Good, White seabream 51DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|ponta|sargo": "Through the day at Ponta da IlhaAll dayGood00:00–16:30White seabream 76Good19:00–00:00White seabream 68Good000612182417:30–18:00 Good, White seabream 60DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:43Sunrise12:38High tide 1.6 m17:35Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|saomateus|sargo": "Through the day at São MateusAll dayGood00:00–16:30White seabream 75Good19:00–00:00White seabream 67Good000612182417:30–18:00 Good, White seabream 60DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T18:30Z|coxos|sargo": "Through the day at Barracuda RockAll dayGood00:00–16:30White seabream 74Good19:00–00:00White seabream 67Good000612182417:30–18:00 Good, White seabream 60DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T18:30Z|coxos|sargo": "Through the day at Barracuda RockAll dayGood00:00–16:30White seabream 74Good19:00–00:00White seabream 67Good000612182417:30–18:00 Good, White seabream 59DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|saocaetano|sargo": "Through the day at São CaetanoAll dayGood00:00–16:30White seabream 64Good19:00–00:00White seabream 57Good000612182417:30–18:00 Good, White seabream 51DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|calhau|sargo": "Through the day at MingatoAll dayGood00:00–16:30White seabream 75Good19:00–00:00White seabream 67Good000612182417:30–18:00 Good, White seabream 60DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|pocinho|sargo": "Through the day at Calhau DeepAll dayGood00:00–16:30White seabream 83Good19:00–00:00White seabream 75Good000612182417:30–18:00 Good, White seabream 66DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|smateusw|sargo": "Through the day at Old VineyardAll dayGood00:00–16:30White seabream 77Good19:00–00:00White seabream 69Good000612182417:30–18:00 Good, White seabream 62DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T18:30Z|admoiro|sargo": "Through the day at São JoãoAll dayGood00:00–16:30White seabream 74Good19:00–00:00White seabream 67Good000612182417:30–18:00 Good, White seabream 60DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T18:30Z|admoiro|sargo": "Through the day at São JoãoAll dayGood00:00–16:30White seabream 74Good19:00–00:00White seabream 67Good000612182417:30–18:00 Good, White seabream 59DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T18:30Z|cachorro|sargo": "Through the day at CachorroAll dayGood00:00–16:30White seabream 84Good19:00–00:00White seabream 75Good000612182417:30–18:00 Good, White seabream 67DarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|madalena|": "Through the day at MadalenaAll dayGood000612182422:30–23:00 GoodDarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T23:30Z|saoroque|": "Through the day at São RoqueAll dayGood000612182422:30–23:00 GoodDarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
@@ -16947,11 +16947,11 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
      "at": 1795480200000,
-     "spot": "calhau",
-     "i": 8
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -16961,8 +16961,8 @@
      "score": 68,
      "sp": "sargo",
      "at": 1795480200000,
-     "spot": "coxos",
-     "i": 6
+     "spot": "calhau",
+     "i": 8
     },
     {
      "level": 2,
@@ -17092,11 +17092,11 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
      "at": 1795480200000,
-     "spot": "calhau",
-     "i": 8
+     "spot": "coxos",
+     "i": 6
     },
     {
      "level": 2,
@@ -17106,8 +17106,8 @@
      "score": 68,
      "sp": "sargo",
      "at": 1795480200000,
-     "spot": "coxos",
-     "i": 6
+     "spot": "calhau",
+     "i": 8
     },
     {
      "level": 2,
@@ -17384,7 +17384,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -17529,7 +17529,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -17819,7 +17819,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -17964,7 +17964,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -19458,9 +19458,9 @@
      "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "ponta",
      "i": 4
     },
@@ -19469,9 +19469,9 @@
      "worstWhy": "Wind force 5 offshore, gusts force 6; Fair from force 5 or gusts force 6.",
      "samples": 2,
      "missing": 0,
-     "score": 60,
+     "score": 59,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     },
@@ -19483,19 +19483,19 @@
      "score": 58,
      "sp": "sargo",
      "at": 1795508100000,
-     "spot": "calheta",
-     "i": 3
+     "spot": "saocaetano",
+     "i": 7
     },
     {
      "level": 1,
      "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
      "samples": 2,
      "missing": 0,
-     "score": 58,
+     "score": 57,
      "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "saocaetano",
-     "i": 7
+     "at": 1795506300000,
+     "spot": "calheta",
+     "i": 3
     },
     {
      "level": 2,
@@ -19535,9 +19535,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
     },
@@ -19546,9 +19546,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 70,
+     "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -19557,9 +19557,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "calhau",
      "i": 8
     },
@@ -19568,9 +19568,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "coxos",
      "i": 6
     },
@@ -19579,9 +19579,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "admoiro",
      "i": 11
     },
@@ -19590,9 +19590,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 65,
+     "score": 64,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     }
@@ -19603,9 +19603,9 @@
      "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "ponta",
      "i": 4
     },
@@ -19614,9 +19614,9 @@
      "worstWhy": "Wind force 5 offshore, gusts force 6; Fair from force 5 or gusts force 6.",
      "samples": 2,
      "missing": 0,
-     "score": 60,
+     "score": 59,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     },
@@ -19628,19 +19628,19 @@
      "score": 58,
      "sp": "sargo",
      "at": 1795508100000,
-     "spot": "calheta",
-     "i": 3
+     "spot": "saocaetano",
+     "i": 7
     },
     {
      "level": 1,
      "worstWhy": "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6.",
      "samples": 2,
      "missing": 0,
-     "score": 58,
+     "score": 57,
      "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "saocaetano",
-     "i": 7
+     "at": 1795506300000,
+     "spot": "calheta",
+     "i": 3
     },
     {
      "level": 2,
@@ -19680,9 +19680,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
     },
@@ -19691,9 +19691,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 70,
+     "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -19702,9 +19702,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "calhau",
      "i": 8
     },
@@ -19713,9 +19713,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "coxos",
      "i": 6
     },
@@ -19724,9 +19724,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "admoiro",
      "i": 11
     },
@@ -19735,9 +19735,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 65,
+     "score": 64,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     }
@@ -20027,7 +20027,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795509900000,
      "spot": "calhau",
      "i": 8
     }
@@ -20172,7 +20172,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795509900000,
      "spot": "calhau",
      "i": 8
     }
@@ -22505,7 +22505,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -22516,7 +22516,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -22527,7 +22527,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -22571,7 +22571,7 @@
      "missing": 0,
      "score": 76,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "madalena",
      "i": 0
     },
@@ -22582,7 +22582,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -22593,7 +22593,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -22604,7 +22604,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -22615,7 +22615,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -22626,7 +22626,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -22637,7 +22637,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     }
@@ -22650,7 +22650,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -22661,7 +22661,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -22672,7 +22672,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -22716,7 +22716,7 @@
      "missing": 0,
      "score": 76,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "madalena",
      "i": 0
     },
@@ -22727,7 +22727,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -22738,7 +22738,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -22749,7 +22749,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -22760,7 +22760,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -22771,7 +22771,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -22782,7 +22782,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     }
@@ -22940,7 +22940,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -22951,7 +22951,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -22962,7 +22962,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -23006,7 +23006,7 @@
      "missing": 0,
      "score": 76,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "madalena",
      "i": 0
     },
@@ -23017,7 +23017,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -23028,7 +23028,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -23039,7 +23039,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -23050,7 +23050,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -23061,7 +23061,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -23072,7 +23072,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     }
@@ -23085,7 +23085,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -23096,7 +23096,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -23107,7 +23107,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -23151,7 +23151,7 @@
      "missing": 0,
      "score": 76,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "madalena",
      "i": 0
     },
@@ -23162,7 +23162,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -23173,7 +23173,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -23184,7 +23184,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -23195,7 +23195,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -23206,7 +23206,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -23217,7 +23217,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     }
@@ -26799,7 +26799,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 1,
-     "score": 25
+     "score": 24
     },
     {
      "utc": 1795510800000,
@@ -26925,7 +26925,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 1,
-     "score": 25
+     "score": 24
     },
     {
      "utc": 1795548600000,
@@ -27301,13 +27301,13 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795487400000,
      "t": 90,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795489200000,
@@ -27355,13 +27355,13 @@
      "utc": 1795501800000,
      "t": 330,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795503600000,
      "t": 360,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795505400000,
@@ -27373,7 +27373,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 1,
-     "score": 33
+     "score": 34
     },
     {
      "utc": 1795509000000,
@@ -27427,13 +27427,13 @@
      "utc": 1795523400000,
      "t": 690,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795525200000,
      "t": 720,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795527000000,
@@ -27451,7 +27451,7 @@
      "utc": 1795530600000,
      "t": 810,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795532400000,
@@ -27511,7 +27511,7 @@
      "utc": 1795548600000,
      "t": 1110,
      "level": 1,
-     "score": 33
+     "score": 34
     },
     {
      "utc": 1795550400000,
@@ -27523,13 +27523,13 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795554000000,
      "t": 1200,
      "level": 1,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795555800000,
@@ -27959,7 +27959,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795510800000,
@@ -28079,13 +28079,13 @@
      "utc": 1795545000000,
      "t": 1050,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795546800000,
      "t": 1080,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795548600000,
@@ -28533,7 +28533,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795509000000,
@@ -29041,7 +29041,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 1,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795487400000,
@@ -29101,7 +29101,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 1,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795505400000,
@@ -29173,7 +29173,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 1,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795527000000,
@@ -29263,7 +29263,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 1,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795554000000,
@@ -29693,7 +29693,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795509000000,
@@ -29831,7 +29831,7 @@
      "utc": 1795548600000,
      "t": 1110,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795550400000,
@@ -30201,7 +30201,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795487400000,
@@ -30261,7 +30261,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795505400000,
@@ -30333,7 +30333,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795527000000,
@@ -30423,7 +30423,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795554000000,
@@ -31433,7 +31433,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795509000000,
@@ -31941,7 +31941,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795487400000,
@@ -32001,7 +32001,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795505400000,
@@ -32073,7 +32073,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 1,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795527000000,
@@ -32163,7 +32163,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795554000000,
@@ -33002,7 +33002,7 @@
    "2026-11-24T00:30Z|saomateus|sargo": "Through the day at São Mateus23:00–00:00Poor23:00–00:00White seabream 70Poor000612182423:30–00:00 Poor, White seabream 70DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|coxos|sargo": "Through the day at Barracuda Rock23:00–00:00Poor23:00–00:00White seabream 68Poor000612182423:30–00:00 Poor, White seabream 68DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saocaetano|sargo": "Through the day at São Caetano23:00–00:00Fair23:00–00:00White seabream 58Fair000612182423:30–00:00 Fair, White seabream 58DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Poor23:00–00:00White seabream 69Poor000612182423:30–00:00 Poor, White seabream 69DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Poor23:00–00:00White seabream 69Poor000612182423:30–00:00 Poor, White seabream 68DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|pocinho|sargo": "Through the day at Calhau Deep23:00–00:00Poor23:00–00:00White seabream 77Poor000612182423:30–00:00 Poor, White seabream 77DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|smateusw|sargo": "Through the day at Old Vineyard23:00–00:00Poor23:00–00:00White seabream 72Poor000612182423:30–00:00 Poor, White seabream 72DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|admoiro|sargo": "Through the day at São João23:00–00:00Poor23:00–00:00White seabream 68Poor000612182423:30–00:00 Poor, White seabream 68DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
@@ -45870,13 +45870,13 @@
      "utc": 1795482000000,
      "t": 0,
      "level": 3,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795483800000,
      "t": 30,
      "level": 3,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795485600000,
@@ -46020,13 +46020,13 @@
      "utc": 1795527000000,
      "t": 750,
      "level": 3,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795528800000,
      "t": 780,
      "level": 3,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795530600000,
@@ -46098,7 +46098,7 @@
      "utc": 1795550400000,
      "t": 1140,
      "level": 3,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795552200000,
@@ -50530,7 +50530,7 @@
      "worstWhy": "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "calhau",
@@ -50541,7 +50541,7 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.4 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "ponta",
@@ -50552,7 +50552,7 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "coxos",
@@ -50563,7 +50563,7 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "admoiro",
@@ -50675,7 +50675,7 @@
      "worstWhy": "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "calhau",
@@ -50686,7 +50686,7 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.4 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "ponta",
@@ -50697,7 +50697,7 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "coxos",
@@ -50708,7 +50708,7 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
      "at": 1795480200000,
      "spot": "admoiro",
@@ -50967,7 +50967,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "calhau",
      "i": 8
     },
@@ -50978,7 +50978,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "ponta",
      "i": 4
     },
@@ -50989,7 +50989,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "coxos",
      "i": 6
     },
@@ -51000,7 +51000,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "admoiro",
      "i": 11
     },
@@ -51112,7 +51112,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "calhau",
      "i": 8
     },
@@ -51123,7 +51123,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "ponta",
      "i": 4
     },
@@ -51134,7 +51134,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "coxos",
      "i": 6
     },
@@ -51145,7 +51145,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "admoiro",
      "i": 11
     },
@@ -51402,7 +51402,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "calhau",
      "i": 8
     },
@@ -51413,7 +51413,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "ponta",
      "i": 4
     },
@@ -51424,7 +51424,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "coxos",
      "i": 6
     },
@@ -51435,7 +51435,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "admoiro",
      "i": 11
     },
@@ -51547,7 +51547,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "calhau",
      "i": 8
     },
@@ -51558,7 +51558,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "ponta",
      "i": 4
     },
@@ -51569,7 +51569,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "coxos",
      "i": 6
     },
@@ -51580,7 +51580,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795489200000,
      "spot": "admoiro",
      "i": 11
     },
@@ -52358,9 +52358,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 74,
+     "score": 73,
      "sp": "sargo",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "smateusw",
      "i": 10
     },
@@ -52369,9 +52369,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "saomateus",
      "i": 5
     },
@@ -52503,9 +52503,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 74,
+     "score": 73,
      "sp": "sargo",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "smateusw",
      "i": 10
     },
@@ -52514,9 +52514,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795509000000,
+     "at": 1795507200000,
      "spot": "saomateus",
      "i": 5
     },
@@ -53140,9 +53140,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "coxos",
      "i": 6
     },
@@ -53151,9 +53151,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "admoiro",
      "i": 11
     },
@@ -53164,7 +53164,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -53186,7 +53186,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saocaetano",
      "i": 7
     },
@@ -53195,9 +53195,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m.",
      "samples": 2,
      "missing": 0,
-     "score": 74,
+     "score": 73,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
     },
@@ -53206,9 +53206,9 @@
      "worstWhy": "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "calhau",
      "i": 8
     },
@@ -53217,9 +53217,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.9 m.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "ponta",
      "i": 4
     },
@@ -53228,9 +53228,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -53239,9 +53239,9 @@
      "worstWhy": "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; Poor from 1.2 m.",
      "samples": 2,
      "missing": 0,
-     "score": 61,
+     "score": 60,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     },
@@ -53285,9 +53285,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "coxos",
      "i": 6
     },
@@ -53296,9 +53296,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m.",
      "samples": 2,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "admoiro",
      "i": 11
     },
@@ -53309,7 +53309,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -53331,7 +53331,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saocaetano",
      "i": 7
     },
@@ -53340,9 +53340,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m.",
      "samples": 2,
      "missing": 0,
-     "score": 74,
+     "score": 73,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
     },
@@ -53351,9 +53351,9 @@
      "worstWhy": "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "calhau",
      "i": 8
     },
@@ -53362,9 +53362,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.9 m.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "ponta",
      "i": 4
     },
@@ -53373,9 +53373,9 @@
      "worstWhy": "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -53384,9 +53384,9 @@
      "worstWhy": "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; Poor from 1.2 m.",
      "samples": 2,
      "missing": 0,
-     "score": 61,
+     "score": 60,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     },
@@ -53665,7 +53665,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795509900000,
      "spot": "calhau",
      "i": 8
     },
@@ -53810,7 +53810,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795509900000,
      "spot": "calhau",
      "i": 8
     },
@@ -56187,7 +56187,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -56198,7 +56198,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -56207,9 +56207,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "coxos",
      "i": 6
     },
@@ -56218,9 +56218,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "admoiro",
      "i": 11
     },
@@ -56231,7 +56231,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "lajes",
      "i": 2
     },
@@ -56332,7 +56332,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -56343,7 +56343,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -56352,9 +56352,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "coxos",
      "i": 6
     },
@@ -56363,9 +56363,9 @@
      "worstWhy": "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark.",
      "samples": 6,
      "missing": 0,
-     "score": 71,
+     "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "admoiro",
      "i": 11
     },
@@ -56376,7 +56376,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "lajes",
      "i": 2
     },
@@ -56622,7 +56622,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -56633,7 +56633,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -56644,7 +56644,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "coxos",
      "i": 6
     },
@@ -56655,7 +56655,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "admoiro",
      "i": 11
     },
@@ -56666,7 +56666,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "lajes",
      "i": 2
     },
@@ -56767,7 +56767,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -56778,7 +56778,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -56789,7 +56789,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "coxos",
      "i": 6
     },
@@ -56800,7 +56800,7 @@
      "missing": 0,
      "score": 71,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795555800000,
      "spot": "admoiro",
      "i": 11
     },
@@ -56811,7 +56811,7 @@
      "missing": 0,
      "score": 67,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795550400000,
      "spot": "lajes",
      "i": 2
     },
@@ -60475,7 +60475,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 1,
-     "score": 24
+     "score": 25
     },
     {
      "utc": 1795509000000,
@@ -61061,7 +61061,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 2,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795510800000,
@@ -61187,7 +61187,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 2,
-     "score": 35
+     "score": 34
     },
     {
      "utc": 1795548600000,
@@ -61641,7 +61641,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795510800000,
@@ -61761,13 +61761,13 @@
      "utc": 1795545000000,
      "t": 1050,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795546800000,
      "t": 1080,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795548600000,
@@ -62221,7 +62221,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 1,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795510800000,
@@ -62347,7 +62347,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 1,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795548600000,
@@ -62711,13 +62711,13 @@
      "utc": 1795482000000,
      "t": 0,
      "level": 2,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795483800000,
      "t": 30,
      "level": 2,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795485600000,
@@ -62861,13 +62861,13 @@
      "utc": 1795527000000,
      "t": 750,
      "level": 1,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795528800000,
      "t": 780,
      "level": 1,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795530600000,
@@ -62939,7 +62939,7 @@
      "utc": 1795550400000,
      "t": 1140,
      "level": 2,
-     "score": 14
+     "score": 15
     },
     {
      "utc": 1795552200000,
@@ -63381,7 +63381,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795510800000,
@@ -63501,13 +63501,13 @@
      "utc": 1795545000000,
      "t": 1050,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795546800000,
      "t": 1080,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795548600000,
@@ -64015,7 +64015,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795527000000,
@@ -65121,7 +65121,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 1,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795510800000,
@@ -65247,7 +65247,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 1,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795548600000,
@@ -66505,32 +66505,32 @@
    }
   ],
   "summary": {
-   "2026-11-24T00:30Z|madalena|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Madalena is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|saoroque|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Roque is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|lajes|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Lajes do Pico is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|calheta|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calheta de Nesquim is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|ponta|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this day",
-   "2026-11-24T00:30Z|saomateus|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Mateus is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|coxos|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Barracuda Rock is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|saocaetano|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Caetano is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|calhau|": "Mon 23 Nov, 23:30Mingato PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this day",
-   "2026-11-24T00:30Z|pocinho|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calhau Deep is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|smateusw|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Old Vineyard is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|admoiro|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São João is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|cachorro|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Cachorro is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|madalena|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Madalena is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|saoroque|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Roque is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|lajes|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Lajes do Pico is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|calheta|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calheta de Nesquim is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|ponta|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this day",
-   "2026-11-24T00:30Z|saomateus|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Mateus is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|coxos|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Barracuda Rock is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|saocaetano|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Caetano is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|calhau|sargo": "Mon 23 Nov, 23:30Mingato PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this day",
-   "2026-11-24T00:30Z|pocinho|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calhau Deep is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|smateusw|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Old Vineyard is Unsafe.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|admoiro|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São João is Poor.Show Ponta da Ilha",
-   "2026-11-24T00:30Z|cachorro|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Cachorro is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|madalena|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Madalena is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|saoroque|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Roque is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|lajes|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Lajes do Pico is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|calheta|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calheta de Nesquim is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|ponta|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this day",
+   "2026-11-24T00:30Z|saomateus|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Mateus is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|coxos|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Barracuda Rock is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|saocaetano|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Caetano is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|calhau|": "Mon 23 Nov, 23:30Mingato PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this day",
+   "2026-11-24T00:30Z|pocinho|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calhau Deep is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|smateusw|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Old Vineyard is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|admoiro|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São João is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|cachorro|": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Cachorro is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|madalena|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Madalena is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|saoroque|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Roque is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|lajes|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Lajes do Pico is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|calheta|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calheta de Nesquim is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|ponta|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this day",
+   "2026-11-24T00:30Z|saomateus|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Mateus is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|coxos|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Barracuda Rock is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|saocaetano|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Caetano is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|calhau|sargo": "Mon 23 Nov, 23:30Mingato PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this day",
+   "2026-11-24T00:30Z|pocinho|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Calhau Deep is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|smateusw|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Old Vineyard is Unsafe.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|admoiro|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São João is Poor.Show Ponta da Ilha",
+   "2026-11-24T00:30Z|cachorro|sargo": "Mon 23 Nov, 23:30Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Your fish there: White seabream 71 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Cachorro is Unsafe.Show Ponta da Ilha",
    "2026-11-24T06:00Z|madalena|": "Tue 24 Nov, 05:00Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Madalena is Unsafe.Show Ponta da Ilha",
    "2026-11-24T06:00Z|saoroque|": "Tue 24 Nov, 05:00Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: São Roque is Unsafe.Show Ponta da Ilha",
    "2026-11-24T06:00Z|lajes|": "Tue 24 Nov, 05:00Ponta da Ilha PoorThe least bad spot at this time: every spot is Poor or worse.Top fish there: White seabream 72 (Likely)Rest of the day: No Good or Fair hours left on this dayYour chosen spot: Lajes do Pico is Poor.Show Ponta da Ilha",
@@ -66680,14 +66680,14 @@
    "2026-11-24T00:30Z|saoroque|sargo": "Through the day at São Roque23:00–00:00UnsafeNo standout window for White seabream on this date.000612182423:30–00:00 Unsafe, White seabream 0DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|lajes|sargo": "Through the day at Lajes do Pico23:00–00:00Poor23:00–00:00White seabream 67Poor000612182423:30–00:00 Poor, White seabream 67DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|calheta|sargo": "Through the day at Calheta de Nesquim23:00–00:00Poor23:00–00:00White seabream 60Poor000612182423:30–00:00 Poor, White seabream 60DarkTide height05:45Low tide 0.5 m07:42Sunrise11:53High tide 1.5 m17:36Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|ponta|sargo": "Through the day at Ponta da Ilha23:00–00:00Poor23:00–00:00White seabream 72Poor000612182423:30–00:00 Poor, White seabream 72DarkTide height05:45Low tide 0.5 m07:42Sunrise11:53High tide 1.5 m17:36Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|ponta|sargo": "Through the day at Ponta da Ilha23:00–00:00Poor23:00–00:00White seabream 72Poor000612182423:30–00:00 Poor, White seabream 71DarkTide height05:45Low tide 0.5 m07:42Sunrise11:53High tide 1.5 m17:36Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saomateus|sargo": "Through the day at São Mateus23:00–00:00UnsafeNo standout window for White seabream on this date.000612182423:30–00:00 Unsafe, White seabream 0DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|coxos|sargo": "Through the day at Barracuda Rock23:00–00:00Poor23:00–00:00White seabream 71Poor000612182423:30–00:00 Poor, White seabream 71DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|coxos|sargo": "Through the day at Barracuda Rock23:00–00:00Poor23:00–00:00White seabream 71Poor000612182423:30–00:00 Poor, White seabream 70DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saocaetano|sargo": "Through the day at São Caetano23:00–00:00Poor23:00–00:00White seabream 60Poor000612182423:30–00:00 Poor, White seabream 60DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Poor23:00–00:00White seabream 72Poor000612182423:30–00:00 Poor, White seabream 72DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Poor23:00–00:00White seabream 72Poor000612182423:30–00:00 Poor, White seabream 71DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|pocinho|sargo": "Through the day at Calhau Deep23:00–00:00UnsafeNo standout window for White seabream on this date.000612182423:30–00:00 Unsafe, White seabream 0DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|smateusw|sargo": "Through the day at Old Vineyard23:00–00:00UnsafeNo standout window for White seabream on this date.000612182423:30–00:00 Unsafe, White seabream 0DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|admoiro|sargo": "Through the day at São João23:00–00:00Poor23:00–00:00White seabream 71Poor000612182423:30–00:00 Poor, White seabream 71DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|admoiro|sargo": "Through the day at São João23:00–00:00Poor23:00–00:00White seabream 71Poor000612182423:30–00:00 Poor, White seabream 70DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|cachorro|sargo": "Through the day at Cachorro23:00–00:00UnsafeNo standout window for White seabream on this date.000612182423:30–00:00 Unsafe, White seabream 0DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T06:00Z|madalena|": "Through the day at MadalenaAll dayUnsafe000612182405:00–05:30 UnsafeDarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:45Sunrise12:38High tide 1.6 m17:37Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T06:00Z|saoroque|": "Through the day at São Roque00:00–07:00Unsafe07:00–19:00Poor19:00–00:00Unsafe000612182405:00–05:30 UnsafeDarkTide heightNow00:25High tide 1.6 m06:30Low tide 0.4 m07:44Sunrise12:38High tide 1.6 m17:36Sunset18:50Low tide 0.3 mFishability for each half hour from the forecast. Pick a fish above to see its score through the day. Tap the timeline, or use the arrow keys on it, to pick a time.",
@@ -67401,17 +67401,6 @@
     },
     {
      "level": 2,
-     "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "samples": 2,
-     "missing": 0,
-     "score": 69,
-     "sp": "sargo",
-     "at": 1795480200000,
-     "spot": "calhau",
-     "i": 8
-    },
-    {
-     "level": 2,
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
@@ -67431,6 +67420,17 @@
      "at": 1795480200000,
      "spot": "coxos",
      "i": 6
+    },
+    {
+     "level": 2,
+     "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "samples": 2,
+     "missing": 0,
+     "score": 68,
+     "sp": "sargo",
+     "at": 1795480200000,
+     "spot": "calhau",
+     "i": 8
     },
     {
      "level": 2,
@@ -67546,17 +67546,6 @@
     },
     {
      "level": 2,
-     "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "samples": 2,
-     "missing": 0,
-     "score": 69,
-     "sp": "sargo",
-     "at": 1795480200000,
-     "spot": "calhau",
-     "i": 8
-    },
-    {
-     "level": 2,
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
@@ -67576,6 +67565,17 @@
      "at": 1795480200000,
      "spot": "coxos",
      "i": 6
+    },
+    {
+     "level": 2,
+     "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "samples": 2,
+     "missing": 0,
+     "score": 68,
+     "sp": "sargo",
+     "at": 1795480200000,
+     "spot": "calhau",
+     "i": 8
     },
     {
      "level": 2,
@@ -67841,7 +67841,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -67986,7 +67986,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -68276,7 +68276,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -68421,7 +68421,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795480200000,
+     "at": 1795487400000,
      "spot": "calhau",
      "i": 8
     },
@@ -69992,9 +69992,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
     },
@@ -70003,9 +70003,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 70,
+     "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -70014,9 +70014,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "calhau",
      "i": 8
     },
@@ -70025,9 +70025,9 @@
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "ponta",
      "i": 4
     },
@@ -70036,9 +70036,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "coxos",
      "i": 6
     },
@@ -70047,9 +70047,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "admoiro",
      "i": 11
     },
@@ -70058,9 +70058,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 65,
+     "score": 64,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -70069,9 +70069,9 @@
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
-     "score": 60,
+     "score": 59,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     },
@@ -70083,19 +70083,19 @@
      "score": 58,
      "sp": "sargo",
      "at": 1795508100000,
-     "spot": "calheta",
-     "i": 3
+     "spot": "saocaetano",
+     "i": 7
     },
     {
      "level": 2,
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
-     "score": 58,
+     "score": 57,
      "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "saocaetano",
-     "i": 7
+     "at": 1795506300000,
+     "spot": "calheta",
+     "i": 3
     },
     {
      "level": 3,
@@ -70137,9 +70137,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 72,
+     "score": 71,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "smateusw",
      "i": 10
     },
@@ -70148,9 +70148,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 70,
+     "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saomateus",
      "i": 5
     },
@@ -70159,9 +70159,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "calhau",
      "i": 8
     },
@@ -70170,9 +70170,9 @@
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
-     "score": 69,
+     "score": 68,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "ponta",
      "i": 4
     },
@@ -70181,9 +70181,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "coxos",
      "i": 6
     },
@@ -70192,9 +70192,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 68,
+     "score": 67,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "admoiro",
      "i": 11
     },
@@ -70203,9 +70203,9 @@
      "worstWhy": "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "samples": 2,
      "missing": 0,
-     "score": 65,
+     "score": 64,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "lajes",
      "i": 2
     },
@@ -70214,9 +70214,9 @@
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
-     "score": 60,
+     "score": 59,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795506300000,
      "spot": "saoroque",
      "i": 1
     },
@@ -70228,19 +70228,19 @@
      "score": 58,
      "sp": "sargo",
      "at": 1795508100000,
-     "spot": "calheta",
-     "i": 3
+     "spot": "saocaetano",
+     "i": 7
     },
     {
      "level": 2,
      "worstWhy": "Official IPMA sea warning (yellow) for the central group.",
      "samples": 2,
      "missing": 0,
-     "score": 58,
+     "score": 57,
      "sp": "sargo",
-     "at": 1795508100000,
-     "spot": "saocaetano",
-     "i": 7
+     "at": 1795506300000,
+     "spot": "calheta",
+     "i": 3
     },
     {
      "level": 3,
@@ -70495,7 +70495,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795509900000,
      "spot": "calhau",
      "i": 8
     },
@@ -70640,7 +70640,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795508100000,
+     "at": 1795509900000,
      "spot": "calhau",
      "i": 8
     },
@@ -73039,7 +73039,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -73050,7 +73050,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -73061,7 +73061,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -73072,7 +73072,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -73083,7 +73083,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -73094,7 +73094,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -73105,7 +73105,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     },
@@ -73116,7 +73116,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -73127,7 +73127,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -73184,7 +73184,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -73195,7 +73195,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -73206,7 +73206,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -73217,7 +73217,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -73228,7 +73228,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -73239,7 +73239,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -73250,7 +73250,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     },
@@ -73261,7 +73261,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -73272,7 +73272,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -73474,7 +73474,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -73485,7 +73485,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -73496,7 +73496,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -73507,7 +73507,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -73518,7 +73518,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -73529,7 +73529,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -73540,7 +73540,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     },
@@ -73551,7 +73551,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -73562,7 +73562,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -73619,7 +73619,7 @@
      "missing": 0,
      "score": 72,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "smateusw",
      "i": 10
     },
@@ -73630,7 +73630,7 @@
      "missing": 0,
      "score": 70,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saomateus",
      "i": 5
     },
@@ -73641,7 +73641,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calhau",
      "i": 8
     },
@@ -73652,7 +73652,7 @@
      "missing": 0,
      "score": 69,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "ponta",
      "i": 4
     },
@@ -73663,7 +73663,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "coxos",
      "i": 6
     },
@@ -73674,7 +73674,7 @@
      "missing": 0,
      "score": 68,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "admoiro",
      "i": 11
     },
@@ -73685,7 +73685,7 @@
      "missing": 0,
      "score": 65,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "lajes",
      "i": 2
     },
@@ -73696,7 +73696,7 @@
      "missing": 0,
      "score": 60,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "saoroque",
      "i": 1
     },
@@ -73707,7 +73707,7 @@
      "missing": 0,
      "score": 58,
      "sp": "sargo",
-     "at": 1795552200000,
+     "at": 1795554000000,
      "spot": "calheta",
      "i": 3
     },
@@ -77322,7 +77322,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 2,
-     "score": 25
+     "score": 24
     },
     {
      "utc": 1795510800000,
@@ -77448,7 +77448,7 @@
      "utc": 1795546800000,
      "t": 1080,
      "level": 2,
-     "score": 25
+     "score": 24
     },
     {
      "utc": 1795548600000,
@@ -77824,13 +77824,13 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795487400000,
      "t": 90,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795489200000,
@@ -77878,13 +77878,13 @@
      "utc": 1795501800000,
      "t": 330,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795503600000,
      "t": 360,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795505400000,
@@ -77896,7 +77896,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 33
+     "score": 34
     },
     {
      "utc": 1795509000000,
@@ -77950,13 +77950,13 @@
      "utc": 1795523400000,
      "t": 690,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795525200000,
      "t": 720,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795527000000,
@@ -77974,7 +77974,7 @@
      "utc": 1795530600000,
      "t": 810,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795532400000,
@@ -78034,7 +78034,7 @@
      "utc": 1795548600000,
      "t": 1110,
      "level": 2,
-     "score": 33
+     "score": 34
     },
     {
      "utc": 1795550400000,
@@ -78046,13 +78046,13 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795554000000,
      "t": 1200,
      "level": 2,
-     "score": 21
+     "score": 20
     },
     {
      "utc": 1795555800000,
@@ -78482,7 +78482,7 @@
      "utc": 1795509000000,
      "t": 450,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795510800000,
@@ -78602,13 +78602,13 @@
      "utc": 1795545000000,
      "t": 1050,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795546800000,
      "t": 1080,
      "level": 2,
-     "score": 36
+     "score": 35
     },
     {
      "utc": 1795548600000,
@@ -79056,7 +79056,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795509000000,
@@ -79564,7 +79564,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 2,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795487400000,
@@ -79624,7 +79624,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 2,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795505400000,
@@ -79696,7 +79696,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 2,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795527000000,
@@ -79786,7 +79786,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 2,
-     "score": 15
+     "score": 14
     },
     {
      "utc": 1795554000000,
@@ -80216,7 +80216,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795509000000,
@@ -80354,7 +80354,7 @@
      "utc": 1795548600000,
      "t": 1110,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795550400000,
@@ -80724,7 +80724,7 @@
      "utc": 1795485600000,
      "t": 60,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795487400000,
@@ -80784,7 +80784,7 @@
      "utc": 1795503600000,
      "t": 360,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795505400000,
@@ -80856,7 +80856,7 @@
      "utc": 1795525200000,
      "t": 720,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795527000000,
@@ -80946,7 +80946,7 @@
      "utc": 1795552200000,
      "t": 1170,
      "level": 2,
-     "score": 18
+     "score": 17
     },
     {
      "utc": 1795554000000,
@@ -81956,7 +81956,7 @@
      "utc": 1795507200000,
      "t": 420,
      "level": 2,
-     "score": 34
+     "score": 35
     },
     {
      "utc": 1795509000000,
@@ -83525,7 +83525,7 @@
    "2026-11-24T00:30Z|saomateus|sargo": "Through the day at São Mateus23:00–00:00Poor23:00–00:00White seabream 70Poor000612182423:30–00:00 Poor, White seabream 70DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|coxos|sargo": "Through the day at Barracuda Rock23:00–00:00Poor23:00–00:00White seabream 68Poor000612182423:30–00:00 Poor, White seabream 68DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|saocaetano|sargo": "Through the day at São Caetano23:00–00:00Poor23:00–00:00White seabream 58Poor000612182423:30–00:00 Poor, White seabream 58DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
-   "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Poor23:00–00:00White seabream 69Poor000612182423:30–00:00 Poor, White seabream 69DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
+   "2026-11-24T00:30Z|calhau|sargo": "Through the day at Mingato23:00–00:00Poor23:00–00:00White seabream 69Poor000612182423:30–00:00 Poor, White seabream 68DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|pocinho|sargo": "Through the day at Calhau Deep23:00–00:00Poor23:00–00:00White seabream 77Poor000612182423:30–00:00 Poor, White seabream 77DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|smateusw|sargo": "Through the day at Old Vineyard23:00–00:00Poor23:00–00:00White seabream 72Poor000612182423:30–00:00 Poor, White seabream 72DarkTide height05:45Low tide 0.5 m07:44Sunrise11:53High tide 1.5 m17:38Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",
    "2026-11-24T00:30Z|admoiro|sargo": "Through the day at São João23:00–00:00Poor23:00–00:00White seabream 68Poor000612182423:30–00:00 Poor, White seabream 68DarkTide height05:45Low tide 0.5 m07:43Sunrise11:53High tide 1.5 m17:37Sunset18:08Low tide 0.4 mFishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.",

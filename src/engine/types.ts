@@ -5,7 +5,7 @@ export type When = { y: number; month: number; d: number; t: number; utc: number
 
 export type TideState = 'rising' | 'falling' | 'high' | 'low';
 export type TideExtreme = { t: number; h: number };
-export type Tide = { state: TideState; next: { high: TideExtreme | null; low: TideExtreme | null }; level: number };
+export type Tide = { state: TideState; next: { high: TideExtreme | null; low: TideExtreme | null }; level: number; /** Horta's rate of change of level at the lag-shifted time, m/h (rising > 0). */ rate: number };
 
 export type Phase = 'dawn' | 'day' | 'dusk' | 'night';
 
