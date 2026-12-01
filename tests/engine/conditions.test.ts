@@ -100,19 +100,14 @@ test('secondary swell into an open sector raises eff', () => {
   /* Lajes is open 175 to 275: 276 degrees is 1 degree outside (exposure 44/45), 228 is dead centre. The primary still leads. */
   expect(f2).toBe(1);
   expect(f1).toBeCloseTo(44 / 45, 12);
-  expect(c.effPer).toBe(6);
 });
 
-test('effPer is the secondary period when it clearly leads', () => {
+test('a rated cond carries surge and surgePer but no leading period', () => {
   const sp = SPOTS[LAJES];
   const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.1, sw: 1.0, swDir: 90, swPer: 6, s2: [0.5, 228, 11] })) as RatedCond;
-  expect(c.effPer).toBe(11);
-});
-
-test('effPer is null when wind sea leads', () => {
-  const sp = SPOTS[LAJES];
-  const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 0.9, sw: 0.3, swDir: 90, swPer: 8, ww: 0.8 })) as RatedCond;
-  expect(c.effPer).toBeNull();
+  expect('effPer' in c).toBe(false);
+  expect(c.surge).toBeGreaterThanOrEqual(1);
+  expect('surgePer' in c).toBe(true);
 });
 
 test('the residual never goes negative when the parts exceed the total', () => {
@@ -126,13 +121,11 @@ test('unexplained energy counts at 0.6', () => {
   const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 1.5, sw: 1.0, swDir: 276, swPer: 8 })) as RatedCond;
   const fs = exposure(sp, 276, false);
   expect(c.eff ** 2).toBeCloseTo((1.0 * fs) ** 2 + (1.5 ** 2 - 1.0 ** 2) * 0.36, 9);
-  expect(c.effPer).toBe(8);
 });
 
 test('a long swell from a sheltered side still surges under a bigger wind sea', () => {
   const sp = SPOTS[LAJES];
   const c = spotCond(sp, LAJES, when, seaCtx(LAJES, { total: 2.05, sw: 1.5, swDir: 90, swPer: 14, ww: 1.4 })) as RatedCond;
-  expect(c.effPer).toBeNull();
   expect(c.surge).toBeGreaterThan(1);
   expect(c.surgePer).toBe(14);
 });

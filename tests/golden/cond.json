@@ -52,7 +52,6 @@
    "exposure": 0.8888888888888888,
    "rel": "offshore",
    "eff": 0.17777777777777778,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -108,7 +107,6 @@
    "exposure": 0.5555555555555556,
    "rel": "onshore",
    "eff": 0.11111111111111112,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -164,7 +162,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -220,7 +217,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -276,7 +272,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -332,7 +327,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -388,7 +382,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -444,7 +437,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -500,7 +492,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -556,7 +547,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -612,7 +602,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -668,7 +657,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -724,7 +712,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 0.2,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -780,7 +767,6 @@
    "exposure": 0.8888888888888888,
    "rel": "offshore",
    "eff": 0.17777777777777778,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -836,7 +822,6 @@
    "exposure": 0.5555555555555556,
    "rel": "onshore",
    "eff": 0.11111111111111112,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -892,7 +877,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -948,7 +932,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1004,7 +987,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1060,7 +1042,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1116,7 +1097,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1172,7 +1152,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1228,7 +1207,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1284,7 +1262,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1340,7 +1317,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1396,7 +1372,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1452,7 +1427,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 0.2,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1508,7 +1482,6 @@
    "exposure": 0.8888888888888888,
    "rel": "offshore",
    "eff": 0.17777777777777778,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1564,7 +1537,6 @@
    "exposure": 0.5555555555555556,
    "rel": "onshore",
    "eff": 0.11111111111111112,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1620,7 +1592,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1676,7 +1647,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1732,7 +1702,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1788,7 +1757,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1844,7 +1812,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1900,7 +1867,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -1956,7 +1922,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2012,7 +1977,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2068,7 +2032,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2124,7 +2087,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2180,7 +2142,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 0.2,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2236,7 +2197,6 @@
    "exposure": 0.8888888888888888,
    "rel": "offshore",
    "eff": 0.17777777777777778,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2292,7 +2252,6 @@
    "exposure": 0.5555555555555556,
    "rel": "onshore",
    "eff": 0.11111111111111112,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2348,7 +2307,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2404,7 +2362,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2460,7 +2417,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2516,7 +2472,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2572,7 +2527,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2628,7 +2582,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2684,7 +2637,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2740,7 +2692,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2796,7 +2747,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2852,7 +2802,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2908,7 +2857,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 0.2,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -2964,7 +2912,6 @@
    "exposure": 0.8888888888888888,
    "rel": "offshore",
    "eff": 0.17777777777777778,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3020,7 +2967,6 @@
    "exposure": 0.5555555555555556,
    "rel": "onshore",
    "eff": 0.11111111111111112,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3076,7 +3022,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3132,7 +3077,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3188,7 +3132,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3244,7 +3187,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3300,7 +3242,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3356,7 +3297,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3412,7 +3352,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3468,7 +3407,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3524,7 +3462,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3580,7 +3517,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3636,7 +3572,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 0.2,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3692,7 +3627,6 @@
    "exposure": 0.8888888888888888,
    "rel": "offshore",
    "eff": 0.17777777777777778,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3748,7 +3682,6 @@
    "exposure": 0.5555555555555556,
    "rel": "onshore",
    "eff": 0.11111111111111112,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3804,7 +3737,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3860,7 +3792,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3916,7 +3847,6 @@
    "exposure": 0.15,
    "rel": "onshore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -3972,7 +3902,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4028,7 +3957,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4084,7 +4012,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4140,7 +4067,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.06,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4196,7 +4122,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4252,7 +4177,6 @@
    "exposure": 0.4444444444444444,
    "rel": "offshore",
    "eff": 0.08888888888888889,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4308,7 +4232,6 @@
    "exposure": 0.15,
    "rel": "cross-shore",
    "eff": 0.03,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   },
@@ -4364,7 +4287,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 0.2,
-   "effPer": 8,
    "surge": 1,
    "surgePer": null
   }
@@ -4425,7 +4347,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4484,7 +4405,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4542,7 +4462,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4600,7 +4519,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4659,7 +4577,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4718,7 +4635,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4776,7 +4692,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4834,7 +4749,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4892,7 +4806,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -4951,7 +4864,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5010,7 +4922,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5068,7 +4979,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5127,7 +5037,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5186,7 +5095,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5245,7 +5153,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5303,7 +5210,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5361,7 +5267,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5420,7 +5325,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5479,7 +5383,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5537,7 +5440,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5595,7 +5497,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5653,7 +5554,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5712,7 +5612,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5771,7 +5670,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5829,7 +5727,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5888,7 +5785,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -5947,7 +5843,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6005,7 +5900,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6063,7 +5957,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6121,7 +6014,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6179,7 +6071,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6237,7 +6128,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6295,7 +6185,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6353,7 +6242,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6411,7 +6299,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6470,7 +6357,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6528,7 +6414,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6586,7 +6471,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6645,7 +6529,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6704,7 +6587,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6762,7 +6644,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6820,7 +6701,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6878,7 +6758,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6936,7 +6815,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -6994,7 +6872,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7052,7 +6929,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7110,7 +6986,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7168,7 +7043,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7226,7 +7100,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7284,7 +7157,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7342,7 +7214,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7401,7 +7272,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7460,7 +7330,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7518,7 +7387,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7576,7 +7444,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7634,7 +7501,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7692,7 +7558,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7750,7 +7615,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7808,7 +7672,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7866,7 +7729,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7924,7 +7786,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -7982,7 +7843,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8040,7 +7900,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8098,7 +7957,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8157,7 +8015,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8216,7 +8073,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8275,7 +8131,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8333,7 +8188,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8391,7 +8245,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8450,7 +8303,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8509,7 +8361,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8567,7 +8418,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8625,7 +8475,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8683,7 +8532,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8742,7 +8590,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8801,7 +8648,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8859,7 +8705,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -8918,7 +8763,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   }
@@ -8979,7 +8823,6 @@
    "exposure": 0.9090909090909091,
    "rel": "onshore",
    "eff": 2.2727272727272725,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9038,7 +8881,6 @@
    "exposure": 0.6363636363636364,
    "rel": "onshore",
    "eff": 1.5909090909090908,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9097,7 +8939,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.75,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9156,7 +8997,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9215,7 +9055,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9274,7 +9113,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9333,7 +9171,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9392,7 +9229,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9451,7 +9287,6 @@
    "exposure": 0.36363636363636365,
    "rel": "offshore",
    "eff": 0.9090909090909092,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9510,7 +9345,6 @@
    "exposure": 0.5454545454545454,
    "rel": "cross-shore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9569,7 +9403,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9628,7 +9461,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9687,7 +9519,6 @@
    "exposure": 1,
    "rel": "onshore",
    "eff": 2.5,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9746,7 +9577,6 @@
    "exposure": 0.9090909090909091,
    "rel": "onshore",
    "eff": 2.2727272727272725,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9805,7 +9635,6 @@
    "exposure": 0.6363636363636364,
    "rel": "onshore",
    "eff": 1.5909090909090908,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9864,7 +9693,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.75,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9923,7 +9751,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -9982,7 +9809,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10041,7 +9867,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10100,7 +9925,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10159,7 +9983,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10218,7 +10041,6 @@
    "exposure": 0.36363636363636365,
    "rel": "offshore",
    "eff": 0.9090909090909092,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10277,7 +10099,6 @@
    "exposure": 0.5454545454545454,
    "rel": "cross-shore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10336,7 +10157,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10395,7 +10215,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10454,7 +10273,6 @@
    "exposure": 1,
    "rel": "onshore",
    "eff": 2.5,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10513,7 +10331,6 @@
    "exposure": 0.9090909090909091,
    "rel": "onshore",
    "eff": 2.2727272727272725,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10572,7 +10389,6 @@
    "exposure": 0.6363636363636364,
    "rel": "onshore",
    "eff": 1.5909090909090908,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10631,7 +10447,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.75,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10689,7 +10504,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10748,7 +10562,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10807,7 +10620,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10865,7 +10677,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10923,7 +10734,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -10982,7 +10792,6 @@
    "exposure": 0.36363636363636365,
    "rel": "offshore",
    "eff": 0.9090909090909092,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11041,7 +10850,6 @@
    "exposure": 0.5454545454545454,
    "rel": "cross-shore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11100,7 +10908,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11158,7 +10965,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11217,7 +11023,6 @@
    "exposure": 1,
    "rel": "onshore",
    "eff": 2.5,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11276,7 +11081,6 @@
    "exposure": 0.9090909090909091,
    "rel": "onshore",
    "eff": 2.2727272727272725,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11335,7 +11139,6 @@
    "exposure": 0.6363636363636364,
    "rel": "onshore",
    "eff": 1.5909090909090908,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11394,7 +11197,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.75,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11452,7 +11254,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11511,7 +11312,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11570,7 +11370,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11628,7 +11427,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11686,7 +11484,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11745,7 +11542,6 @@
    "exposure": 0.36363636363636365,
    "rel": "offshore",
    "eff": 0.9090909090909092,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11804,7 +11600,6 @@
    "exposure": 0.5454545454545454,
    "rel": "cross-shore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11863,7 +11658,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11921,7 +11715,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -11980,7 +11773,6 @@
    "exposure": 1,
    "rel": "onshore",
    "eff": 2.5,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12039,7 +11831,6 @@
    "exposure": 0.9090909090909091,
    "rel": "onshore",
    "eff": 2.2727272727272725,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12098,7 +11889,6 @@
    "exposure": 0.6363636363636364,
    "rel": "onshore",
    "eff": 1.5909090909090908,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12157,7 +11947,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.75,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12215,7 +12004,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12274,7 +12062,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12333,7 +12120,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12391,7 +12177,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12449,7 +12234,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12508,7 +12292,6 @@
    "exposure": 0.36363636363636365,
    "rel": "offshore",
    "eff": 0.9090909090909092,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12567,7 +12350,6 @@
    "exposure": 0.5454545454545454,
    "rel": "cross-shore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12626,7 +12408,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12684,7 +12465,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12743,7 +12523,6 @@
    "exposure": 1,
    "rel": "onshore",
    "eff": 2.5,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12802,7 +12581,6 @@
    "exposure": 0.9090909090909091,
    "rel": "onshore",
    "eff": 2.2727272727272725,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12861,7 +12639,6 @@
    "exposure": 0.6363636363636364,
    "rel": "onshore",
    "eff": 1.5909090909090908,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12920,7 +12697,6 @@
    "exposure": 0.3,
    "rel": "offshore",
    "eff": 0.75,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -12979,7 +12755,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13038,7 +12813,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13097,7 +12871,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13156,7 +12929,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13215,7 +12987,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13274,7 +13045,6 @@
    "exposure": 0.36363636363636365,
    "rel": "offshore",
    "eff": 0.9090909090909092,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13333,7 +13103,6 @@
    "exposure": 0.5454545454545454,
    "rel": "cross-shore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13392,7 +13161,6 @@
    "exposure": 0.5454545454545454,
    "rel": "offshore",
    "eff": 1.3636363636363635,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13451,7 +13219,6 @@
    "exposure": 0.18333333333333332,
    "rel": "offshore",
    "eff": 0.4583333333333333,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   },
@@ -13510,7 +13277,6 @@
    "exposure": 1,
    "rel": "onshore",
    "eff": 2.5,
-   "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
   }
@@ -13570,7 +13336,6 @@
    "exposure": 0.9333333333333333,
    "rel": "offshore",
    "eff": 1.4933333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13628,7 +13393,6 @@
    "exposure": 0.7333333333333334,
    "rel": "onshore",
    "eff": 1.1733333333333336,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13686,7 +13450,6 @@
    "exposure": 0.4666666666666667,
    "rel": "offshore",
    "eff": 0.7466666666666667,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13744,7 +13507,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13802,7 +13564,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13860,7 +13621,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13918,7 +13678,6 @@
    "exposure": 0.4,
    "rel": "cross-shore",
    "eff": 0.6400000000000001,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -13976,7 +13735,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14034,7 +13792,6 @@
    "exposure": 0.5333333333333333,
    "rel": "offshore",
    "eff": 0.8533333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14092,7 +13849,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14150,7 +13906,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14208,7 +13963,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14266,7 +14020,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 1.6,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14324,7 +14077,6 @@
    "exposure": 0.9333333333333333,
    "rel": "offshore",
    "eff": 1.4933333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14382,7 +14134,6 @@
    "exposure": 0.7333333333333334,
    "rel": "onshore",
    "eff": 1.1733333333333336,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14440,7 +14191,6 @@
    "exposure": 0.4666666666666667,
    "rel": "offshore",
    "eff": 0.7466666666666667,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14498,7 +14248,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14556,7 +14305,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14614,7 +14362,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14672,7 +14419,6 @@
    "exposure": 0.4,
    "rel": "cross-shore",
    "eff": 0.6400000000000001,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14730,7 +14476,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14788,7 +14533,6 @@
    "exposure": 0.5333333333333333,
    "rel": "offshore",
    "eff": 0.8533333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14846,7 +14590,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14904,7 +14647,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -14962,7 +14704,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15020,7 +14761,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 1.6,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15078,7 +14818,6 @@
    "exposure": 0.9333333333333333,
    "rel": "offshore",
    "eff": 1.4933333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15136,7 +14875,6 @@
    "exposure": 0.7333333333333334,
    "rel": "onshore",
    "eff": 1.1733333333333336,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15194,7 +14932,6 @@
    "exposure": 0.4666666666666667,
    "rel": "offshore",
    "eff": 0.7466666666666667,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15250,7 +14987,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15308,7 +15044,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15366,7 +15101,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15424,7 +15158,6 @@
    "exposure": 0.4,
    "rel": "cross-shore",
    "eff": 0.6400000000000001,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15480,7 +15213,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15538,7 +15270,6 @@
    "exposure": 0.5333333333333333,
    "rel": "offshore",
    "eff": 0.8533333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15596,7 +15327,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15654,7 +15384,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15710,7 +15439,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15768,7 +15496,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 1.6,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15826,7 +15553,6 @@
    "exposure": 0.9333333333333333,
    "rel": "offshore",
    "eff": 1.4933333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15884,7 +15610,6 @@
    "exposure": 0.7333333333333334,
    "rel": "onshore",
    "eff": 1.1733333333333336,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15942,7 +15667,6 @@
    "exposure": 0.4666666666666667,
    "rel": "offshore",
    "eff": 0.7466666666666667,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -15998,7 +15722,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16056,7 +15779,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16114,7 +15836,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16172,7 +15893,6 @@
    "exposure": 0.4,
    "rel": "cross-shore",
    "eff": 0.6400000000000001,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16228,7 +15948,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16286,7 +16005,6 @@
    "exposure": 0.5333333333333333,
    "rel": "offshore",
    "eff": 0.8533333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16344,7 +16062,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16402,7 +16119,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16458,7 +16174,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16516,7 +16231,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 1.6,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16574,7 +16288,6 @@
    "exposure": 0.9333333333333333,
    "rel": "offshore",
    "eff": 1.4933333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16632,7 +16345,6 @@
    "exposure": 0.7333333333333334,
    "rel": "onshore",
    "eff": 1.1733333333333336,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16690,7 +16402,6 @@
    "exposure": 0.4666666666666667,
    "rel": "offshore",
    "eff": 0.7466666666666667,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16746,7 +16457,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16804,7 +16514,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16862,7 +16571,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16920,7 +16628,6 @@
    "exposure": 0.4,
    "rel": "cross-shore",
    "eff": 0.6400000000000001,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -16976,7 +16683,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17034,7 +16740,6 @@
    "exposure": 0.5333333333333333,
    "rel": "offshore",
    "eff": 0.8533333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17092,7 +16797,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17150,7 +16854,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17206,7 +16909,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17264,7 +16966,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 1.6,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17322,7 +17023,6 @@
    "exposure": 0.9333333333333333,
    "rel": "offshore",
    "eff": 1.4933333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17380,7 +17080,6 @@
    "exposure": 0.7333333333333334,
    "rel": "onshore",
    "eff": 1.1733333333333336,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17438,7 +17137,6 @@
    "exposure": 0.4666666666666667,
    "rel": "offshore",
    "eff": 0.7466666666666667,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17496,7 +17194,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17554,7 +17251,6 @@
    "exposure": 0.25,
    "rel": "onshore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17612,7 +17308,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17670,7 +17365,6 @@
    "exposure": 0.4,
    "rel": "cross-shore",
    "eff": 0.6400000000000001,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17728,7 +17422,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17786,7 +17479,6 @@
    "exposure": 0.5333333333333333,
    "rel": "offshore",
    "eff": 0.8533333333333334,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17844,7 +17536,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17902,7 +17593,6 @@
    "exposure": 0.6666666666666667,
    "rel": "offshore",
    "eff": 1.0666666666666669,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -17960,7 +17650,6 @@
    "exposure": 0.25,
    "rel": "cross-shore",
    "eff": 0.4,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   },
@@ -18018,7 +17707,6 @@
    "exposure": 1,
    "rel": "cross-shore",
    "eff": 1.6,
-   "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
   }
@@ -18080,7 +17768,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18140,7 +17827,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18199,7 +17885,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18258,7 +17943,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18318,7 +18002,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18378,7 +18061,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18437,7 +18119,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18496,7 +18177,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18555,7 +18235,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18615,7 +18294,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18675,7 +18353,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18734,7 +18411,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18794,7 +18470,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18854,7 +18529,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18914,7 +18588,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -18973,7 +18646,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19032,7 +18704,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19092,7 +18763,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19152,7 +18822,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19211,7 +18880,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19270,7 +18938,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19329,7 +18996,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19389,7 +19055,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19449,7 +19114,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19508,7 +19172,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19568,7 +19231,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19628,7 +19290,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19687,7 +19348,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19746,7 +19406,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19805,7 +19464,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19864,7 +19522,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19923,7 +19580,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -19982,7 +19638,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20041,7 +19696,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20100,7 +19754,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20160,7 +19813,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20219,7 +19871,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20278,7 +19929,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20338,7 +19988,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20398,7 +20047,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20457,7 +20105,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20516,7 +20163,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20575,7 +20221,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20634,7 +20279,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20693,7 +20337,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20752,7 +20395,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20811,7 +20453,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20870,7 +20511,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20929,7 +20569,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -20988,7 +20627,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21047,7 +20685,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21107,7 +20744,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21167,7 +20803,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21226,7 +20861,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21285,7 +20919,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21344,7 +20977,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21403,7 +21035,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21462,7 +21093,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21521,7 +21151,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21580,7 +21209,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21639,7 +21267,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21698,7 +21325,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21757,7 +21383,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21816,7 +21441,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21876,7 +21500,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21936,7 +21559,6 @@
    "exposure": 0.9,
    "rel": "cross-shore",
    "eff": 0.9,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -21996,7 +21618,6 @@
    "exposure": 0.6,
    "rel": "offshore",
    "eff": 0.6,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22055,7 +21676,6 @@
    "exposure": 0.3,
    "rel": "onshore",
    "eff": 0.3,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22114,7 +21734,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22174,7 +21793,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22234,7 +21852,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22293,7 +21910,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22352,7 +21968,6 @@
    "exposure": 0.16666666666666666,
    "rel": "cross-shore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22411,7 +22026,6 @@
    "exposure": 0.30000000000000004,
    "rel": "onshore",
    "eff": 0.30000000000000004,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22471,7 +22085,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22531,7 +22144,6 @@
    "exposure": 0.5,
    "rel": "onshore",
    "eff": 0.5,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22590,7 +22202,6 @@
    "exposure": 0.16666666666666666,
    "rel": "onshore",
    "eff": 0.16666666666666666,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   },
@@ -22650,7 +22261,6 @@
    "exposure": 1,
    "rel": "offshore",
    "eff": 1,
-   "effPer": 9,
    "surge": 1,
    "surgePer": null
   }
