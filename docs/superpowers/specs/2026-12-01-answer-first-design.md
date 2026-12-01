@@ -58,7 +58,7 @@ Ship B in three steps, each deployable on its own:
 - The sticky compact TimeRow on Home goes. The preset row is short enough to sit at the top of the page **(call)**.
 - The window length stays a preference (default 3 h), set only inside the sheet.
 
-**Fish detail.** The "best time on each of the next 7 days" list (FishWeekList) goes. In its place is one line: **"Best spot now: <spot> · <level>"**, linking to that spot. It comes from `bestPerFish` for this fish at the chosen time. The season chart, caveat and source stay. The Fish list keeps its season and best-spot columns.
+**Fish detail.** The "best time on each of the next 7 days" list (FishWeekList) goes. In its place is one line: **"Best spot at HH:MM: <spot> · <level>"** (as built), linking to that spot. It comes from `bestPerFish` for this fish at the chosen time. The season chart, caveat and source stay. The Fish list keeps its season and best-spot columns.
 
 ## 5. Step 2: Home, answer first
 
@@ -69,7 +69,7 @@ Now · Dawn · Dusk · Tomorrow · Other time…
 ┌───────────────────────────────────────────┐
 │ GO TO                                     │
 │ Lajes pier                         Fair   │
-│ Best 06:00–09:00 · Bream, Mackerel likely │
+│ Best 06:00–09:00 · Top fish: Bream, Mackerel │
 │ Better: Thu morning at Madalena (Good)  → │
 └───────────────────────────────────────────┘
 [ map with rated spots ]
@@ -123,7 +123,7 @@ Likely fish: Bream · Mackerel · Wrasse   (rows, collapsed)
 ▸ Limits used here
 ```
 
-- **Answer line:** under the name, the level for the chosen window plus the best stretch, using the same rules as the Home headline. The name's badge switches from the level at the chosen moment to the window level, so it matches the Home card that opened it **(call)**. If the spot is Unsafe at the chosen time, it reads "Unsafe now · fishable from HH:MM" using `nextStretch`, or "Unsafe all day".
+- **Answer line:** under the name, the level for the chosen window plus the best stretch, using the same rules as the Home headline. The name's badge switches from the level at the chosen moment to the window level, so it matches the Home card that opened it **(call)**. If the spot is Unsafe at the chosen time, it reads "Unsafe · fishable until/from HH:MM · <worst reason>", or "Unsafe for the rest of the day" (as built). A Poor window reads "Poor · …" rather than "Fishable".
 - **Warnings** move up, right under the answer line.
 - **"Through the day"** (DayTimeline) moves up to second. With no fish picker, it uses the spot's top fish (as it does today when nothing is picked).
 - **Conditions tiles** stay, below the timeline.
