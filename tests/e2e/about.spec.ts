@@ -132,7 +132,7 @@ test.describe('about: how it works and theme', () => {
     expect(t).toContain('multiplied');
     expect(t).not.toContain('cap the total');
     await expect(how.locator('#limitsline')).toContainText('Unsafe: waves');
-    await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is');
+    await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is 0.3 m lower, scaled up for long swell by the same period factor as the height.');
     await expect(how.locator('#limitsline')).toContainText('wind force from 7');
     await expect(how.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute('rel', 'noopener');
     await expect(how.getByRole('link', { name: 'TICON-4' })).toHaveAttribute('target', '_blank');

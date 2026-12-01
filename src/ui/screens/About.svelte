@@ -23,7 +23,7 @@
   const limitsLine = 'The limits used by default: Unsafe: waves from ' + L.unsafeWave + ' m, wind force from ' + L.unsafeWind + ', gusts force from ' + L.unsafeGust + '. Poor: waves from ' + L.poorWave + ' m, wind force from ' + L.poorWind +
     ' (' + L.poorOnshoreWind + ' onshore), gusts force from ' + L.poorGust + '. Fair: waves from ' + L.fairWave + ' m, wind force from ' + L.fairWind +
     ' (' + L.fairOnshoreWind + ' onshore), gusts force from ' + L.fairGust + '. After dark every wave limit is ' + L.nightWaveCut +
-    ' m lower. Swell longer than ' + L.surgeRefPeriod + ' s counts as higher (height times period / ' + L.surgeRefPeriod + ', up to ' + L.surgeMax + ' times). Each spot can have its own, shown on its screen.';
+    ' m lower, scaled up for long swell by the same period factor as the height. Swell longer than ' + L.surgeRefPeriod + ' s counts as higher (height times period / ' + L.surgeRefPeriod + ', up to ' + L.surgeMax + ' times). Each spot can have its own, shown on its screen.';
 
   const noSwell = $derived(app.manual.waveH === null);
   function rate(): void { useManual(); go('/'); }

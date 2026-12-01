@@ -65,7 +65,7 @@ test('limits used here', () => {
     'Unsafe: waves 2 m, wind force 7, gusts force 8.',
     'Poor: waves 1.2 m, wind force 6 (5 onshore), gusts force 7.',
     'Fair: waves 0.7 m, wind force 5 (4 onshore), gusts force 6.',
-    'After dark every wave limit is 0.3 m lower.',
+    'After dark every wave limit is 0.3 m lower, and for long swell the 0.3 m is scaled up by the same period factor as the height.',
     'Swell longer than 9 s counts as higher: wave height is multiplied by period / 9, up to 1.8 times.',
   ]);
 });

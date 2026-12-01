@@ -79,7 +79,7 @@ export function limitsLines(spot: Spot): string[] {
     'Unsafe: waves ' + L.unsafeWave + ' m, wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '.',
     'Poor: waves ' + L.poorWave + ' m, wind force ' + L.poorWind + ' (' + L.poorOnshoreWind + ' onshore), gusts force ' + L.poorGust + '.',
     'Fair: waves ' + L.fairWave + ' m, wind force ' + L.fairWind + ' (' + L.fairOnshoreWind + ' onshore), gusts force ' + L.fairGust + '.',
-    'After dark every wave limit is ' + L.nightWaveCut + ' m lower.',
+    'After dark every wave limit is ' + L.nightWaveCut + ' m lower, and for long swell the ' + L.nightWaveCut + ' m is scaled up by the same period factor as the height.',
     'Swell longer than ' + L.surgeRefPeriod + ' s counts as higher: wave height is multiplied by period / ' + L.surgeRefPeriod + ', up to ' + L.surgeMax + ' times.',
   ];
 }
