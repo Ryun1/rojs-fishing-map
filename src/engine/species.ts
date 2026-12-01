@@ -156,6 +156,12 @@ export function ctxFor(when: When, cc: RatedCond, tideOverride?: TideState | nul
   };
 }
 
+/** Mean of the n largest scores (all of them when fewer; 0 for none): how good a spot is for "any fish". */
+export function topMean(scores: number[], n = 3): number {
+  const t = scores.slice().sort((a, b) => b - a).slice(0, n);
+  return t.length ? t.reduce((a, b) => a + b, 0) / t.length : 0;
+}
+
 /** Species ranked at one spot and moment; with no forecast, by season alone (f is then null). */
 export function rankAt(spot: Spot, c: Cond, when: When, tideOverride?: TideState | null): { sp: Species; r: Score | Unscored }[] {
   if (!c.rating) {

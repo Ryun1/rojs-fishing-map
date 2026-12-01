@@ -3,8 +3,8 @@ import golden from '../golden/forecast.json';
 import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, Live, ManualValues, RatedCond, Warning } from '../../src/engine/conditions';
-import { anomText, ctxFor, scoreFor, signed, sstNormal } from '../../src/engine/species';
-import { leadConf, bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
+import { anomText, ctxFor, scoreFor, signed, sstNormal, topMean } from '../../src/engine/species';
+import { compareSpots, leadConf, bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
 import { bestTimes, bestTimesParts, summaryParts } from '../../src/engine/text';
 import { whenAt, whenLocal } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
@@ -444,4 +444,19 @@ test('bestPerFish keeps score', () => {
     if (b.i === null) return;
     expect(b.score, b.sp.id).toBe(scoreFor(b.sp, SPOTS[b.i], ctxFor(when, conds[b.i] as RatedCond)).score);
   });
+});
+
+test('topMean is the mean of the three largest scores', () => {
+  expect(topMean([90, 10, 5, 1])).toBe(35);
+  expect(topMean([80, 70, 60])).toBe(70);
+  expect(topMean([50, 30])).toBe(40);
+  expect(topMean([])).toBe(0);
+});
+
+test('with no fish picked, a spot with three good fish beats one with a single star', () => {
+  const A = { lv: 0, key: topMean([90, 10, 10]), i: 0 }, B = { lv: 0, key: topMean([80, 70, 60]), i: 1 };
+  expect(compareSpots(A, B, 0)).toBeGreaterThan(0);
+  expect([A, B].sort((x, y) => compareSpots(x, y, 0))[0].i).toBe(1);
+  expect(compareSpots({ ...A, lv: 0 }, { ...B, lv: 1 }, 1)).toBeLessThan(0);
+  expect(compareSpots({ lv: 0, key: 5, i: 0 }, { lv: 0, key: 5, i: 1 }, 1)).toBeGreaterThan(0);
 });

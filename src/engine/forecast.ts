@@ -1,7 +1,7 @@
 import { SPECIES, SPOTS } from './data';
 import { LEVELS, spotCond } from './conditions';
 import type { Cond, CondCtx, RatedCond } from './conditions';
-import { ctxFor, rankAt, scoreFor } from './species';
+import { ctxFor, rankAt, scoreFor, topMean } from './species';
 import { azParts, hmLocal, localMidnight, pad, whenAt } from './time';
 import type { Species, Spot, Tide, TideState, When } from './types';
 
@@ -211,6 +211,11 @@ export type Summary =
   | { kind: 'best'; spot: Spot; i: number; level: number; top: { sp: Species; score: number }; picked: boolean; rest: string; why: string | null;
       isChosen: boolean; chosen: { spot: Spot; level: number } | null };
 
+/** Order for the best spot: safest level, then key (the picked fish's rel, or the mean of the top three scores), then the chosen spot. */
+export function compareSpots(a: { lv: number; key: number; i: number }, b: { lv: number; key: number; i: number }, chosen: number): number {
+  return a.lv - b.lv || b.key - a.key || (a.i === chosen ? -1 : b.i === chosen ? 1 : 0);
+}
+
 /** The best spot right now (safest, then best fish score, then the chosen spot), the data behind legacy renderSummary. */
 export function summary(when: When, conds: Cond[], ctx: CondCtx, o: SummaryOpts): Summary {
   const idx = o.spot;
@@ -225,8 +230,8 @@ export function summary(when: When, conds: Cond[], ctx: CondCtx, o: SummaryOpts)
   }
   const tops = ok.map((x) => {
     const rows = rankAt(SPOTS[x.i], x.c, when, o.tideOverride), top = o.fish ? rows.filter((r) => r.sp.id === o.fish)[0] : rows[0];
-    return { i: x.i, lv: x.c.rating.level, top, sc: o.fish ? top.r.rel : top.r.score, why: x.c.rating.why[0] };
-  }).sort((a, b) => a.lv - b.lv || b.sc - a.sc || (a.i === idx ? -1 : b.i === idx ? 1 : 0));
+    return { i: x.i, lv: x.c.rating.level, top, sc: o.fish ? top.r.rel : top.r.score, key: o.fish ? top.r.rel : topMean(rows.map((r) => r.r.score)), why: x.c.rating.why[0] };
+  }).sort((a, b) => compareSpots(a, b, idx));
   const b = tops[0], s = SPOTS[b.i];
   if (b.lv === 3) return { kind: 'unsafe', why: b.why || null };
   const cr = conds[idx].rating;
