@@ -127,12 +127,15 @@ test.describe('about: how it works and theme', () => {
   test('lists the ratings, with the multiplied score and no temperature gate', async ({ page }) => {
     await open(page, 'offline');
     const how = page.getByRole('region', { name: 'How the ratings and scores work' });
-    await expect(how.getByRole('listitem')).toHaveCount(13);
+    await expect(how.getByRole('listitem')).toHaveCount(14);
     const t = (await how.textContent()) ?? '';
     expect(t).toContain('multiplied');
     expect(t).not.toContain('cap the total');
+    expect(t).toContain('Days further out are shown fainter because the forecast is less certain there.');
+    expect(t).not.toContain('forecast run');
+    expect(t).toContain('Warning times are read as UTC, which is inferred from IPMA\'s feed and not stated in its documentation.');
     await expect(how.locator('#limitsline')).toContainText('Unsafe: waves');
-    await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is');
+    await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is 0.3 m lower, scaled up for long swell by the same period factor as the height.');
     await expect(how.locator('#limitsline')).toContainText('wind force from 7');
     await expect(how.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute('rel', 'noopener');
     await expect(how.getByRole('link', { name: 'TICON-4' })).toHaveAttribute('target', '_blank');

@@ -76,10 +76,11 @@ export function sourceLine(c: Cond, when: When): string {
 export function limitsLines(spot: Spot): string[] {
   const L = limitsFor(spot);
   return [
-    'Unsafe: waves ' + L.unsafeWave + ' m (' + L.unsafeWaveLong + ' m if swell period ' + L.longPeriod + ' s or more), wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '.',
+    'Unsafe: waves ' + L.unsafeWave + ' m, wind force ' + L.unsafeWind + ', gusts force ' + L.unsafeGust + '.',
     'Poor: waves ' + L.poorWave + ' m, wind force ' + L.poorWind + ' (' + L.poorOnshoreWind + ' onshore), gusts force ' + L.poorGust + '.',
     'Fair: waves ' + L.fairWave + ' m, wind force ' + L.fairWind + ' (' + L.fairOnshoreWind + ' onshore), gusts force ' + L.fairGust + '.',
-    'After dark every wave limit is ' + L.nightWaveCut + ' m lower.',
+    'After dark every wave limit is ' + L.nightWaveCut + ' m lower, and for long swell the ' + L.nightWaveCut + ' m is scaled up by the same period factor as the height.',
+    'Swell longer than ' + L.surgeRefPeriod + ' s counts as higher: wave height is multiplied by period / ' + L.surgeRefPeriod + ', up to ' + L.surgeMax + ' times.',
   ];
 }
 export const LIMITS_NOTE = 'These are cautious starting numbers, to be tuned as days out show what is really too rough.';
@@ -93,10 +94,11 @@ export function fishNote(spot: Spot, c: Cond): { unsafe: boolean; text: string }
 
 /** The day timeline's closing note. The engine's text (legacy renderBest) is kept for the goldens; on this screen the
     bars always show a fish (the top one here at the chosen time when none is picked), so with no pick the note says
-    how to choose another one. */
+    how to choose another one. A picked fish's bars leave out how often it is caught from the shore, so the note says
+    why they can read higher than its row in the list. */
 export function dayNote(engineNote: string, fishName: string, picked: boolean): string {
-  if (picked) return engineNote;
   const s = 'The bars show the ' + fishName + ' score.';
+  if (picked) return engineNote.replace(s, s + ' They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above.');
   return engineNote.replace(s, s + ' Pick another fish from the time button above.');
 }
 

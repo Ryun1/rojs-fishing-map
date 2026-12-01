@@ -62,10 +62,10 @@ test.describe('fish', () => {
   });
 
   /* Legacy 'best spot for each fish leaves out Poor and Unsafe spots' (forecast.test.js:447). With the long-period
-     swell Madalena is Poor at 10:00, though it would give the white seabream its best score. */
+     swell Madalena is Unsafe at 10:00 (the 14 s period raises its 1.6 m by 1.56), though it would give the white seabream its best score. */
   test('Poor and Unsafe spots never appear as the best spot', async ({ page }) => {
     const at = whenAt(Date.parse(AT10)), ctx = ctxFor('long');
-    expect(spotCond(SPOTS[0], 0, at, ctx).rating?.level).toBe(2);
+    expect(spotCond(SPOTS[0], 0, at, ctx).rating?.level).toBe(3);
     await open(page, 'long');
     await expect(rows(page)).toHaveCount(SPECIES.length);
     await expect(page.locator('.fishlist .best .spotname', { hasText: 'Madalena' })).toHaveCount(0);
@@ -128,12 +128,13 @@ test.describe('fish', () => {
     await expect(d.locator('.source')).toHaveText(SOURCE);
     await expect(d.locator('.source')).toContainText('Lizardfish is too rarely landed to have a curve, so it is shown as a flat guess.');
     await expect(days(page)).toHaveCount(7);
+    await expect(d.locator('.week-section .msg')).toHaveText('The best half hour from 05:00 to 23:00 at any spot rated Good or Fair. The scores rate the fish against its own best, leaving out how often it is caught from the shore. Tap a day to open that spot then.');
     const week = fishWeek('sargo', ctxFor('mid'), Date.parse(AT10));
     for (const [k, fd] of week.entries()) {
       const [y, m, dd] = fd.date.split('-').map(Number);
       const row = days(page).nth(k);
       await expect(row.locator('.day')).toHaveText(dayLabel({ y, m, d: dd }));
-      if (!fd.best) { await expect(row).toContainText('Not fishable'); continue; }
+      if (!fd.best) { await expect(row).toContainText('No Good or Fair spot'); continue; }
       await expect(row.locator('.spotname')).toHaveText(fd.best.spot.name);
       await expect(row.locator('.time')).toHaveText(hmLocal(fd.best.utc));
       await expect(row.locator('.num')).toHaveText(String(fd.best.score));
@@ -141,10 +142,10 @@ test.describe('fish', () => {
     }
   });
 
-  test('a day with nothing fishable says "Not fishable"', async ({ page }) => {
+  test('a day with no Good or Fair spot says "No Good or Fair spot"', async ({ page }) => {
     await open(page, 'rough', '#/fish/sargo');
     await expect(days(page)).toHaveCount(7);
-    await expect(days(page)).toHaveText(Array(7).fill(/Not fishable$/));
+    await expect(days(page)).toHaveText(Array(7).fill(/No Good or Fair spot$/));
     await expect(page.locator('.fishdetail .week button')).toHaveCount(0);
   });
 
@@ -154,7 +155,7 @@ test.describe('fish', () => {
     await expect(days(page)).toHaveCount(7);
     for (const k of [0, 1, 2]) await expect(days(page).nth(k).getByRole('button')).toHaveCount(1);
     for (const k of [3, 4, 5, 6]) await expect(days(page).nth(k)).toHaveText(/No forecast$/);
-    await expect(page.locator('.fishdetail .week')).not.toContainText('Not fishable');
+    await expect(page.locator('.fishdetail .week')).not.toContainText('No Good or Fair spot');
   });
 
   test('today leaves out the half hours that are over', async ({ page }) => {

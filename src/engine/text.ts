@@ -72,13 +72,14 @@ export type BestTimes = {
   barsLabel: string;
 };
 
-export function bestTimes(when: When, spot: Spot, i: number, fishId: string, ctx: CondCtx, len: number, nowMs: number, tideOverride?: TideState | null): BestTimes {
-  const at = ctx.gps || spot, tl = dayTimeline(spot, i, when.y, when.month, when.d, fishId, ctx, tideOverride), N = tl.length;
+/** `rel`: as dayTimeline (true for a picked fish, false for a fish shown by default). */
+export function bestTimes(when: When, spot: Spot, i: number, fishId: string, ctx: CondCtx, len: number, nowMs: number, tideOverride?: TideState | null, rel = true): BestTimes {
+  const tl = dayTimeline(spot, i, when.y, when.month, when.d, fishId, ctx, tideOverride, rel), N = tl.length;
   const st = stretches(tl), fish = fishId ? fishWindows(tl, fishId) : null, top = fish ? fish.top : [];
   let sel = -1;
   tl.forEach((c, n) => { if (c.utc <= when.utc && when.utc < c.utc + HALF) sel = n; });
   const winEnd = when.utc + len * 3600000;
-  const sun = sunTimes(when.y, when.month, when.d, at.lat, at.lon), lag = (spot.tideLag || 0) * 60000;
+  const sun = sunTimes(when.y, when.month, when.d, spot.lat, spot.lon), lag = (spot.tideLag || 0) * 60000;
   const keys = [{ m: sun.rise, name: 'Sunrise' }, { m: sun.set, name: 'Sunset' }];
   tideExtremes(tl[0].utc - lag, tl[N - 1].utc + HALF - lag).forEach((e) => {
     keys.push({ m: whenAt(e.t + lag).t, name: (e.high ? 'High tide ' : 'Low tide ') + e.h.toFixed(1) + ' m' });

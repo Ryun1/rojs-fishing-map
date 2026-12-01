@@ -1,4 +1,5 @@
 import type { Tide } from './types';
+import { localMidnight } from './time';
 
 type TideCon = [string, number, number, number, number, number, number, number, number, string];
 type Nodal = Record<string, [number, number]>;
@@ -78,7 +79,7 @@ function tideCompute(m: number, L: number): Tide | null {
   }
   if (next.high) Object.freeze(next.high);
   if (next.low) Object.freeze(next.low);
-  return Object.freeze({ state: st, next: Object.freeze(next), level: tideHeight(m) });
+  return Object.freeze({ state: st, next: Object.freeze(next), level: tideHeight(m), rate: tideCalc(m).r });
 }
 /* Tide at a spot: lag shifts Horta's curve later by that many minutes. */
 export function tideAt(utc: number, lag: number): Tide | null {
@@ -94,3 +95,11 @@ export function tideAt(utc: number, lag: number): Tide | null {
   return r;
 }
 /* TIDE END */
+
+/** Highest high minus lowest low at Horta among the extremes within the local day y-m-d. */
+export function tideRange(y: number, m: number, d: number): number {
+  const ex = tideExtremes(localMidnight(y, m, d), localMidnight(y, m, d + 1));
+  let hi = -Infinity, lo = Infinity;
+  for (const e of ex) { if (e.h > hi) hi = e.h; if (e.h < lo) lo = e.h; }
+  return hi > lo ? hi - lo : 0;
+}

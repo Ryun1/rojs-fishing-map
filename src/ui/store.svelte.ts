@@ -104,8 +104,8 @@ export function useForecast(): void {
   if (!app.live) void refresh(true);
 }
 
-/** Use the phone's position (legacy b-gps): it draws the dot on the map, sun times follow it, and within 30 km the
-    nearest spot is chosen. The outcome goes in the message banner, with legacy's wording. */
+/** Use the phone's position (legacy b-gps): it draws the dot on the map and, within 30 km, the nearest spot is
+    chosen. Sun times always come from the spot, never from the phone. The outcome goes in the message banner, with legacy's wording. */
 export function locate(): void {
   const geo = typeof navigator !== 'undefined' ? navigator.geolocation : undefined;
   app.loadFailed = false;
@@ -116,7 +116,7 @@ export function locate(): void {
     app.gps = gps;
     const best = SPOTS.slice().sort((a, b) => km(gps, a) - km(gps, b))[0];
     const d = km(gps, best);
-    if (d > 30) app.loadMsg = 'You are ' + Math.round(d) + ' km from the nearest spot (' + best.name + '). Sun times use your position.';
+    if (d > 30) app.loadMsg = 'You are ' + Math.round(d) + ' km from the nearest spot (' + best.name + ').';
     else { app.spot = best.id; app.loadMsg = 'Nearest spot: ' + best.name + ', ' + d.toFixed(1) + ' km away.'; }
   }, err => {
     app.loadFailed = true;

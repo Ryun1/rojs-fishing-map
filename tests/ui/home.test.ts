@@ -27,7 +27,7 @@ test('ranked heading: a window across midnight says next day (legacy renderRanke
 test('card text: best fish, worst reason and the unsafe line', () => {
   const r = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', ctx);
   const mad = r.find((x) => x.spot.id === 'madalena')!;
-  expect(cardLine(mad)).toBe('White seabream 85 at 11:00');
+  expect(cardLine(mad)).toBe('White seabream 84 at 11:00');
   expect(worstText(mad)).toBe('At worst: Waves about 0.9 m here; Fair from 0.7 m.');
   const rough = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough);
   const u = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', { ...ctx, live: rough })[0];
@@ -47,8 +47,9 @@ test('rank message only when no spot has a forecast for the window', () => {
 test('warning banner (legacy renderWarnBanner)', () => {
   const w: Warning[] = [{ awarenessLevelID: 'yellow', awarenessTypeName: 'Agitação Marítima', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: '2026-11-26T00:00:00' },
     { awarenessLevelID: 'orange', awarenessTypeName: 'Vento', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: 'soon' }];
-  expect(warnBanner(w)).toBe('sea state (yellow) until Thu 26 Nov, 00:00; wind (orange) until soon.');
+  expect(warnBanner(w)).toBe('sea state (yellow) until Wed 25 Nov, 23:00; wind (orange).');
   expect(warnBanner([])).toBeNull();
+  expect(warnBanner([{ ...w[0], awarenessTypeName: 'Trovoada', awarenessLevelID: 'orange' }])).toBe('thunderstorm (orange) until Wed 25 Nov, 23:00.');
 });
 
 test('warnings note (legacy test "warnings note")', () => {

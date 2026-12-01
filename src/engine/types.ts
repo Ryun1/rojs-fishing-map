@@ -5,7 +5,7 @@ export type When = { y: number; month: number; d: number; t: number; utc: number
 
 export type TideState = 'rising' | 'falling' | 'high' | 'low';
 export type TideExtreme = { t: number; h: number };
-export type Tide = { state: TideState; next: { high: TideExtreme | null; low: TideExtreme | null }; level: number };
+export type Tide = { state: TideState; next: { high: TideExtreme | null; low: TideExtreme | null }; level: number; /** Horta's rate of change of level at the lag-shifted time, m/h (rising > 0). */ rate: number };
 
 export type Phase = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -16,8 +16,6 @@ export type LatLon = { lat: number; lon: number };
 /** Fishability limits (waves in metres, wind and gusts as Beaufort forces). */
 export type Limits = {
   unsafeWave: number;
-  unsafeWaveLong: number;
-  longPeriod: number;
   unsafeWind: number;
   unsafeGust: number;
   poorWave: number;
@@ -29,6 +27,9 @@ export type Limits = {
   fairOnshoreWind: number;
   fairGust: number;
   nightWaveCut: number;
+  /* Wave heights are multiplied by period / surgeRefPeriod (at least 1, at most surgeMax). */
+  surgeRefPeriod: number;
+  surgeMax: number;
 };
 
 export type SpotType = 'harbour' | 'rock' | (string & {});

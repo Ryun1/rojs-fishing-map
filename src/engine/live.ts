@@ -22,7 +22,7 @@ export function fetchLive(spots: readonly LiveSpot[], f: typeof fetch): Promise<
   const lon = (k: number) => spots.map(s => (k ? s.wavePt[1] : s.lon)).join(',');
   const common = '&timezone=GMT&timeformat=unixtime&past_days=1&forecast_days=7';
   const marine = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + lat(1) + '&longitude=' + lon(1) + common +
-    '&hourly=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,wind_wave_direction,sea_surface_temperature';
+    '&hourly=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,wind_wave_height,wind_wave_direction,secondary_swell_wave_height,secondary_swell_wave_direction,secondary_swell_wave_period,sea_surface_temperature';
   const weather = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat(0) + '&longitude=' + lon(0) + common +
     '&cell_selection=sea&wind_speed_unit=kmh&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m';
   return Promise.all([get(f, marine), get(f, weather)]).then(res => {

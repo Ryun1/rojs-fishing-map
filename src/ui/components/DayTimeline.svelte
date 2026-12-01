@@ -14,10 +14,10 @@
   import Scrubber from './Scrubber.svelte';
 
   /* `fishId`: the fish whose score the bars show (the picked one, else the top fish here at the chosen time);
-     `picked`: whether it was picked. */
+     `picked`: whether it was picked (then the bars show its own score, leaving out how often it is caught from the shore). */
   let { spot, i, fishId, picked }: { spot: Spot; i: number; fishId: string; picked: boolean } = $props();
 
-  const bt = $derived(bestTimes(app.at, spot, i, fishId, app.ctx, app.len, app.now, app.tideOverride));
+  const bt = $derived(bestTimes(app.at, spot, i, fishId, app.ctx, app.len, app.now, app.tideOverride, picked));
   const f = $derived(bt.fish);
   const note = $derived.by(() => { const p = bestTimesParts(bt); return dayNote(p[p.length - 1], f ? f.sp.name : '', picked); });
   const bars = $derived(f ? bt.tl.map((c, n) => (c.level === null ? null : f.sc[n])) : null);

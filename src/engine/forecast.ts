@@ -1,7 +1,7 @@
 import { SPECIES, SPOTS } from './data';
 import { LEVELS, spotCond } from './conditions';
 import type { Cond, CondCtx, RatedCond } from './conditions';
-import { ctxFor, rankAt, scoreFor } from './species';
+import { ctxFor, rankAt, scoreFor, topMean } from './species';
 import { azParts, hmLocal, localMidnight, pad, whenAt } from './time';
 import type { Species, Spot, Tide, TideState, When } from './types';
 
@@ -17,6 +17,8 @@ export type WindowResult = {
   score: number | null;
   sp: Species | null;
   at: number | null;
+  /** Mean over the rated cells of LEVEL_W[level] x the cell's fish score (the picked fish's rel, or the mean of the three best fish); an Unsafe cell counts 0. null with no rated cell. */
+  value: number | null;
 };
 export type RankedSpot = WindowResult & { spot: Spot; i: number };
 
@@ -24,6 +26,8 @@ export type RankedSpot = WindowResult & { spot: Spot; i: number };
 export type Cell = { utc: number; t: number; level: number | null; score: number | null };
 
 const HALF = 1800000;
+/** Weight of each fishability level (Good, Fair, Poor, Unsafe) in a window's value. */
+const LEVEL_W = [1, 0.75, 0.4, 0];
 const speciesById = (id: string): Species | undefined => SPECIES.filter((x) => x.id === id)[0];
 
 /* Every half hour from fromUtc, end exclusive. */
@@ -38,7 +42,8 @@ const rated = (c: Cond): c is RatedCond => !!c.raw && !!c.rating;
 
 export function spotWindow(spot: Spot, i: number, fromUtc: number, hours: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null): WindowResult {
   const samples = windowSamples(fromUtc, hours);
-  const res: WindowResult = { level: null, worstWhy: null, samples: samples.length, missing: 0, score: null, sp: null, at: null };
+  const res: WindowResult = { level: null, worstWhy: null, samples: samples.length, missing: 0, score: null, sp: null, at: null, value: null };
+  let sum = 0, n = 0;
   const pool = fishId ? SPECIES.filter((sp) => sp.id === fishId) : SPECIES;
   let firstWhy: string | null = null;
   samples.forEach((utc) => {
@@ -46,37 +51,48 @@ export function spotWindow(spot: Spot, i: number, fromUtc: number, hours: number
     if (!rated(c)) { res.missing++; return; }
     const lv = c.rating.level;
     if (res.level === null || lv > res.level) { res.level = lv; firstWhy = c.rating.why[0] || null; }
+    n++;
     if (lv === 3) return;
-    const cx = ctxFor(w, c, tideOverride);
+    const cx = ctxFor(w, c, tideOverride), cell: number[] = [];
     pool.forEach((sp) => {
-      const sc = scoreFor(sp, spot, cx).score;
+      const r = scoreFor(sp, spot, cx), sc = fishId ? r.rel : r.score;
+      cell.push(sc);
       if (res.score === null || sc > res.score) { res.score = sc; res.sp = sp; res.at = utc; }
     });
+    sum += LEVEL_W[lv] * (fishId ? cell[0] : topMean(cell));
   });
+  res.value = n ? sum / n : null;
   res.worstWhy = res.level !== null && res.level >= 1 ? firstWhy : null;
   return res;
 }
 
-/** Every spot for a window: safest first, then by best fish score, then by name. */
-export function rankSpots(fromUtc: number, hours: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null): RankedSpot[] {
-  return SPOTS.map((s, i): RankedSpot => ({ ...spotWindow(s, i, fromUtc, hours, fishId, ctx, tideOverride), spot: s, i }))
-    .sort((a, b) => {
-      const la = a.level === null ? 9 : a.level, lb = b.level === null ? 9 : b.level;
-      if (la !== lb) return la - lb;
-      const sa = a.score === null ? -1 : a.score, sb = b.score === null ? -1 : b.score;
-      return sb - sa || a.spot.name.localeCompare(b.spot.name);
-    });
+/** Order for the spot list: spots with no Unsafe half hour first, by window value; then spots with any Unsafe half hour
+    (by value); then spots with no forecast. Equal values put the safer worst level first, then go by name. */
+export function compareRanked(a: WindowResult & { spot: Spot }, b: WindowResult & { spot: Spot }): number {
+  const grp = (x: WindowResult) => (x.level === null ? 2 : x.level === 3 ? 1 : 0);
+  const ga = grp(a), gb = grp(b);
+  if (ga !== gb) return ga - gb;
+  const va = a.value === null ? -1 : a.value, vb = b.value === null ? -1 : b.value;
+  return vb - va || (a.level ?? 9) - (b.level ?? 9) || a.spot.name.localeCompare(b.spot.name);
 }
 
-/** Fishability (and the picked fish's score) for each half hour of a local day: 46, 48 or 50 cells. */
-export function dayTimeline(spot: Spot, i: number, y: number, month: number, d: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null): Cell[] {
+/** Every spot for a window: by window value (no Unsafe half hour first), then spots with an Unsafe half hour, then spots with no forecast. */
+export function rankSpots(fromUtc: number, hours: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null): RankedSpot[] {
+  return SPOTS.map((s, i): RankedSpot => ({ ...spotWindow(s, i, fromUtc, hours, fishId, ctx, tideOverride), spot: s, i }))
+    .sort(compareRanked);
+}
+
+/** Fishability (and the fish's score) for each half hour of a local day: 46, 48 or 50 cells. `rel` (the default) gives
+    the fish's score without its 'caught from the shore' part, for a fish the user picked; false gives the shared score
+    that compares fish (the spot screen's default top fish). */
+export function dayTimeline(spot: Spot, i: number, y: number, month: number, d: number, fishId: string, ctx: CondCtx, tideOverride?: TideState | null, rel = true): Cell[] {
   const start = localMidnight(y, month, d), end = localMidnight(y, month, d + 1), out: Cell[] = [];
   const sp = fishId ? speciesById(fishId) : undefined;
   for (let utc = start; utc < end; utc += HALF) {
     const w = whenAt(utc), c = spotCond(spot, i, w, ctx), cell: Cell = { utc, t: w.t, level: null, score: null };
     if (rated(c)) {
       cell.level = c.rating.level;
-      if (sp) cell.score = scoreFor(sp, spot, ctxFor(w, c, tideOverride)).score;
+      if (sp) { const r = scoreFor(sp, spot, ctxFor(w, c, tideOverride)); cell.score = rel ? r.rel : r.score; }
     }
     out.push(cell);
   }
@@ -150,7 +166,15 @@ export function nextStretch(spot: Spot, i: number, when: When, ctx: CondCtx): st
 /** Morning, afternoon and evening: [from hour, to hour, name], local time. */
 export const SLOTS: [number, number, string][] = [[6, 12, 'morning'], [12, 18, 'afternoon'], [18, 22, 'evening']];
 /** One local day of the week view. row[spot][slot] is the worst hourly level in that slot, or null if any hour has no forecast. */
-export type WeekDay = { y: number; m: number; d: number; date: string; k: number; row: (number | null)[][] };
+export type WeekDay = { y: number; m: number; d: number; date: string; k: number; row: (number | null)[][];
+  /** How far ahead local noon of this day is from the forecast run: 0 up to 48 h, 1 up to 96 h, 2 beyond. */ conf: 0 | 1 | 2 };
+
+/** Forecast-age confidence: 0 within 48 h of the forecast run, 1 within 96 h, 2 beyond; 0 when there is no run (own values). */
+export function leadConf(utc: number, liveAt: number | null): 0 | 1 | 2 {
+  if (liveAt === null) return 0;
+  const h = (utc - liveAt) / 3600000;
+  return h <= 48 ? 0 : h <= 96 ? 1 : 2;
+}
 
 /* Module-level memo for weekData (the one mutable cache besides tide's): the week view is asked for on every render
    but only changes with the forecast, the warnings, the local day or the GPS position. `live` is also compared by
@@ -175,7 +199,8 @@ export function weekData(ctx: CondCtx, nowMs: number): WeekDay[] {
   if (weekCache.key === key && weekCache.live === ctx.live) return weekCache.days;
   const days = weekDates(nowMs).map(({ y, m, d, k }): WeekDay => {
     const mid = localMidnight(y, m, d);
-    return { y, m, d, date: isoDate(y, m, d), k, row: SPOTS.map((s, i) => SLOTS.map((sl) => {
+    const conf = leadConf(mid + 12 * 3600000, ctx.source === 'manual' || !ctx.live ? null : ctx.live.at);
+    return { y, m, d, date: isoDate(y, m, d), k, conf, row: SPOTS.map((s, i) => SLOTS.map((sl) => {
       let worst = -1;
       for (let h = sl[0]; h < sl[1]; h++) {
         const c = spotCond(s, i, whenAt(mid + h * 3600000), ctx, { noTide: true });
@@ -200,6 +225,11 @@ export type Summary =
   | { kind: 'best'; spot: Spot; i: number; level: number; top: { sp: Species; score: number }; picked: boolean; rest: string; why: string | null;
       isChosen: boolean; chosen: { spot: Spot; level: number } | null };
 
+/** Order for the best spot: safest level, then key (the picked fish's rel, or the mean of the top three scores), then the chosen spot. */
+export function compareSpots(a: { lv: number; key: number; i: number }, b: { lv: number; key: number; i: number }, chosen: number): number {
+  return a.lv - b.lv || b.key - a.key || (a.i === chosen ? -1 : b.i === chosen ? 1 : 0);
+}
+
 /** The best spot right now (safest, then best fish score, then the chosen spot), the data behind legacy renderSummary. */
 export function summary(when: When, conds: Cond[], ctx: CondCtx, o: SummaryOpts): Summary {
   const idx = o.spot;
@@ -214,13 +244,13 @@ export function summary(when: When, conds: Cond[], ctx: CondCtx, o: SummaryOpts)
   }
   const tops = ok.map((x) => {
     const rows = rankAt(SPOTS[x.i], x.c, when, o.tideOverride), top = o.fish ? rows.filter((r) => r.sp.id === o.fish)[0] : rows[0];
-    return { i: x.i, lv: x.c.rating.level, top, why: x.c.rating.why[0] };
-  }).sort((a, b) => a.lv - b.lv || b.top.r.score - a.top.r.score || (a.i === idx ? -1 : b.i === idx ? 1 : 0));
+    return { i: x.i, lv: x.c.rating.level, top, sc: o.fish ? top.r.rel : top.r.score, key: o.fish ? top.r.rel : topMean(rows.map((r) => r.r.score)), why: x.c.rating.why[0] };
+  }).sort((a, b) => compareSpots(a, b, idx));
   const b = tops[0], s = SPOTS[b.i];
   if (b.lv === 3) return { kind: 'unsafe', why: b.why || null };
   const cr = conds[idx].rating;
   return {
-    kind: 'best', spot: s, i: b.i, level: b.lv, top: { sp: b.top.sp, score: b.top.r.score }, picked: !!o.fish, rest: nextStretch(s, b.i, when, ctx), why: b.why || null,
+    kind: 'best', spot: s, i: b.i, level: b.lv, top: { sp: b.top.sp, score: b.sc }, picked: !!o.fish, rest: nextStretch(s, b.i, when, ctx), why: b.why || null,
     isChosen: b.i === idx, chosen: b.i !== idx && cr ? { spot: SPOTS[idx], level: cr.level } : null
   };
 }
@@ -243,7 +273,7 @@ export function bestPerFish(conds: Cond[], when: When, tideOverride?: TideState 
 /* ---------- Each fish's best week (new) ---------- */
 export type FishDay = {
   date: string;
-  /** True when the forecast covers any spot in any half hour of the day's 05:00 to 23:00 (even if every one is Unsafe). */
+  /** True when the forecast covers any spot in any half hour of the day's 05:00 to 23:00 (even if none is rated Good or Fair). */
   covered: boolean;
   /** False only for today once every one of its half hours from 05:00 to 23:00 is over. */
   remaining: boolean;
@@ -251,7 +281,7 @@ export type FishDay = {
 };
 
 /** For each of the 7 local days from nowMs: the best score for the fish at any spot in any half hour from 05:00 to
-    23:00 local (cells starting 05:00 to 22:30) that has a forecast and is not Unsafe. Half hours that are over by nowMs
+    23:00 local (cells starting 05:00 to 22:30) that has a forecast and is rated Good or Fair (not Poor or Unsafe). Half hours that are over by nowMs
     are left out (the one in progress counts). Ties keep the earlier spot, then time. */
 export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverride?: TideState | null): FishDay[] {
   const sp = speciesById(fishId);
@@ -267,8 +297,8 @@ export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverri
       const c = spotCond(s, i, w, ctx);
       if (!rated(c)) return;
       out.covered = true;
-      if (!sp || c.rating.level === 3 || w.utc + HALF <= nowMs) return;
-      const sc = scoreFor(sp, s, ctxFor(w, c, tideOverride)).score;
+      if (!sp || c.rating.level >= 2 || w.utc + HALF <= nowMs) return;
+      const sc = scoreFor(sp, s, ctxFor(w, c, tideOverride)).rel;
       if (!out.best || sc > out.best.score) out.best = { spot: s, utc: w.utc, score: sc, level: c.rating.level };
     }));
     return out;

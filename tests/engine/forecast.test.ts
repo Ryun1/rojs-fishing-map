@@ -3,11 +3,12 @@ import golden from '../golden/forecast.json';
 import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, Live, ManualValues, RatedCond, Warning } from '../../src/engine/conditions';
-import { anomText, ctxFor, scoreFor, signed, sstNormal } from '../../src/engine/species';
-import { bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
+import { anomText, ctxFor, scoreFor, signed, sstNormal, topMean } from '../../src/engine/species';
+import { compareRanked, compareSpots, leadConf, bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots, stretches, summary, weekData } from '../../src/engine/forecast';
 import { bestTimes, bestTimesParts, summaryParts } from '../../src/engine/text';
 import { whenAt, whenLocal } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
+import { buildForecastGolden } from './golden-build';
 import { FIXTURES, FIXTURE_NAMES, TIMES, WARN, fixtureLive, liveFixture } from './fixtures';
 import type { FixtureVals } from './fixtures';
 
@@ -21,77 +22,41 @@ const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 /* textContent of the parts as the DOM would give it: concatenated with nothing between them. */
 const text = (parts: string[]): string => norm(parts.join(''));
 const NOW = Date.UTC(2026, 10, 24, 9);
-/* The new app changed exactly two phrases of the legacy summary on purpose, because the panels they pointed at left
-   Home (Task 11 fix round). The legacy golden strings are mapped through these, and nothing else. */
-const COPY: [string, string][] = [
-  ['Look at This week below for a better day.', 'Look at the Week tab for a better day.'],
-  ['are still shown below.', 'are still shown for each spot.'],
-];
-const newCopy = (s: string): string => COPY.reduce((t, [a, b]) => t.split(a).join(b), s);
 const T12 = Date.UTC(2026, 10, 24, 12);
 const live = (l: Live | null, warnings: Warning[] = [], source: 'live' | 'manual' = 'live', manual: ManualValues | null = null): CondCtx =>
   ({ source, live: l, manual, warnings, gps: null });
 const condsAt = (u: number, ctx: CondCtx) => SPOTS.map((s, i) => spotCond(s, i, whenAt(u), ctx));
 
 /* ---------- Golden equality ---------- */
+const built = buildForecastGolden();
+
 test('golden rankSpots, dayTimeline and nextStretch', () => {
   for (const name of FIXTURE_NAMES) {
-    const { live: L, warnings } = fixtureLive(name), ctx = live(L, warnings), g = GF[name];
-    for (const u of TIMES) for (const len of [1, 3, 6]) for (const fish of ['', 'sargo', 'veja']) {
-      const key = iso(u) + '|' + len + '|' + fish;
-      const got = rankSpots(u, len, fish, ctx).map((r) => ({ ...r, spot: r.spot.id, sp: r.sp ? r.sp.id : null }));
-      expectGoldenEqual(got, g.rankSpots[key], name + ' rankSpots ' + key);
-    }
-    SPOTS.forEach((s, i) => {
-      for (const fish of ['', 'barracuda']) {
-        const key = '2026-11-24|' + s.id + '|' + fish;
-        expectGoldenEqual(dayTimeline(s, i, 2026, 11, 24, fish, ctx), g.dayTimeline[key], name + ' dayTimeline ' + key);
-      }
-      for (const u of TIMES) expect(nextStretch(s, i, whenAt(u), ctx), name + ' nextStretch').toBe(g.nextStretch[iso(u) + '|' + s.id]);
-    });
+    const g = GF[name], b = built[name] as unknown as G[string];
+    expectGoldenEqual(b.rankSpots, g.rankSpots, name + ' rankSpots');
+    expectGoldenEqual(b.dayTimeline, g.dayTimeline, name + ' dayTimeline');
+    expectGoldenEqual(b.nextStretch, g.nextStretch, name + ' nextStretch');
   }
 });
 
 test('golden weekData', () => {
-  for (const name of FIXTURE_NAMES) {
-    const { live: L, warnings } = fixtureLive(name);
-    expectGoldenEqual(weekData(live(L, warnings), NOW), GF[name].weekData, name + ' weekData');
-  }
+  for (const name of FIXTURE_NAMES) expectGoldenEqual(built[name].weekData, GF[name].weekData, name + ' weekData');
 });
 
-/* The 9-day fixture behind weekData7 and nextStretch7: mid and mid_warn get rougher by 0.15 m a day. */
-function live9(name: string): Live {
-  const v = name === 'mid_warn' ? FIXTURES.mid : FIXTURES[name];
-  const rough = name === 'mid' || name === 'mid_warn';
-  return liveFixture(Date.UTC(2026, 10, 23, 0), 216, (_s, h): FixtureVals => (rough ? { ...v, wave: 0.4 + 0.15 * Math.floor(h / 24) } : v));
-}
-
 test('golden weekData7 and nextStretch7', () => {
-  const u = Date.UTC(2026, 10, 27, 10);
   for (const name of FIXTURE_NAMES) {
-    const ctx = live(live9(name), name === 'mid_warn' ? WARN : []);
-    expectGoldenEqual(weekData(ctx, NOW), GF[name].weekData7, name + ' weekData7');
-    SPOTS.forEach((s, i) => expect(nextStretch(s, i, whenAt(u), ctx), name + ' ' + s.id).toBe(GF[name].nextStretch7[iso(u) + '|' + s.id]));
+    expectGoldenEqual(built[name].weekData7, GF[name].weekData7, name + ' weekData7');
+    expectGoldenEqual(built[name].nextStretch7, GF[name].nextStretch7, name + ' nextStretch7');
   }
 });
 
 test('golden summary and best-times text', () => {
   let n = 0;
   for (const name of FIXTURE_NAMES) {
-    const { live: L, warnings } = fixtureLive(name), ctx = live(L, warnings), g = GF[name];
-    for (const u of TIMES) {
-      const when = whenAt(u), conds = condsAt(u, ctx);
-      SPOTS.forEach((s, i) => {
-        for (const fish of ['', 'sargo']) {
-          const key = iso(u) + '|' + s.id + '|' + fish;
-          const sm = summary(when, conds, ctx, { followNow: false, fish, spot: i });
-          expect(text(summaryParts(sm, when, { followNow: false, manual: false, loading: false, live: true })), name + ' summary ' + key).toBe(newCopy(g.summary[key]));
-          const bt = bestTimes(when, s, i, fish, ctx, 3, NOW);
-          expect(text(bestTimesParts(bt)), name + ' besttimes ' + key).toBe(g.besttimes[key]);
-          n++;
-        }
-      });
-    }
+    const g = GF[name], b = built[name] as unknown as G[string];
+    for (const key of Object.keys(g.summary)) { expect(b.summary[key], name + ' summary ' + key).toBe(g.summary[key]); n++; }
+    expect(Object.keys(b.summary).sort(), name + ' summary keys').toEqual(Object.keys(g.summary).sort());
+    expectGoldenEqual(b.besttimes, g.besttimes, name + ' besttimes');
   }
   expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length * 2);
 });
@@ -110,22 +75,56 @@ const calmLive = (fn?: (s: number, h: number) => FixtureVals | null): Live =>
 const redWarn = (): Warning => ({ awarenessLevelID: 'red', awarenessTypeName: 'Agitação Marítima', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: '2026-11-25T00:00:00' });
 const MANUAL: ManualValues = { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 };
 
-test('ranks by fishability then score', () => {
+test('ranks by window value, Unsafe spots below, no forecast last', () => {
   const ctx = live(calmLive((s) => (s === 2 ? unsafeFor(2) : s === 0 ? { wave: 0.2, waveDir: 315, per: 8, wind: 45, windDir: 90, gust: 55, sst: 19 } : null)));
   const r = rankSpots(T12, 3, '', ctx);
   expect(r.length).toBe(SPOTS.length);
   const last = r[r.length - 1];
   expect(last.spot.id).toBe(SPOTS[2].id); expect(last.level).toBe(3); expect(last.score).toBe(null);
   expect(r.filter((x) => x.spot.id === SPOTS[0].id)[0].level).toBe(2);
-  expect(r[0].level === 0 && r[1].level === 0 && r[2].level === 0).toBe(true);
-  expect((r[0].score as number) >= (r[1].score as number) && (r[1].score as number) >= (r[2].score as number)).toBe(true);
+  const safe = r.filter((x) => x.level !== 3);
+  for (let k = 1; k < safe.length; k++) expect(safe[k - 1].value as number).toBeGreaterThanOrEqual(safe[k].value as number);
+  const nf = rankSpots(Date.UTC(2031, 0, 1), 3, '', live(calmLive()));
+  nf.forEach((x) => { expect(x.level).toBe(null); expect(x.value).toBe(null); });
+});
+
+test('compareRanked: a Good-and-Fair high scorer beats an all-Good low scorer; Unsafe below all; no forecast last', () => {
+  const w = (name: string, level: number | null, value: number | null) => ({ level, value, spot: { name } as never } as never as Parameters<typeof compareRanked>[0]);
+  const list = [w('nof', null, null), w('unsafeHigh', 3, 90), w('goodLow', 0, 20), w('mixedHigh', 0, 60), w('poorMid', 2, 30)];
+  expect(list.sort(compareRanked).map((x) => x.spot.name)).toEqual(['mixedHigh', 'poorMid', 'goodLow', 'unsafeHigh', 'nof']);
+});
+
+test('compareRanked: equal values put the safer worst level first, then the name', () => {
+  const w = (name: string, level: number | null, value: number | null) => ({ level, value, spot: { name } as never } as never as Parameters<typeof compareRanked>[0]);
+  const list = [w('a fair', 1, 50), w('b poor', 2, 50), w('c good', 0, 50), w('d good', 0, 50)];
+  expect(list.sort(compareRanked).map((x) => x.spot.name)).toEqual(['c good', 'd good', 'a fair', 'b poor']);
+});
+
+test('with a fish picked, value is the level-weighted mean of that fish rel', () => {
+  const ctx = live(calmLive()), W = [1, 0.75, 0.4, 0];
+  const one = rankSpots(T12, 3, 'bogue', ctx).find((x) => x.i === HARB)!;
+  const cells = [0, 1, 2, 3, 4, 5].map((k) => {
+    const w = whenAt(T12 + k * 1800000), c = spotCond(SPOTS[HARB], HARB, w, ctx) as RatedCond;
+    return W[c.rating.level] * relOf('bogue', HARB, w.utc, ctx);
+  });
+  expect(one.value).toBeCloseTo(cells.reduce((a, b) => a + b, 0) / cells.length, 9);
+});
+
+test('value weights levels and counts Unsafe cells as 0 in the mean', () => {
+  const calm = rankSpots(T12, 3, '', live(calmLive()));
+  calm.forEach((x) => { if (x.level === 0) expect(x.value as number).toBeGreaterThan(0); });
+  const mixed = rankSpots(T12, 3, '', live(calmLive((s, h) => (s === 1 && h === 13 ? unsafeFor(1) : null))));
+  const e = mixed.filter((x) => x.i === 1)[0], c = calm.filter((x) => x.i === 1)[0];
+  expect(e.level).toBe(3); expect(e.value as number).toBeLessThan(c.value as number);
+  expect(mixed.indexOf(e)).toBe(mixed.length - 1 - mixed.filter((x) => x.level === 3 && x.i !== 1 && (x.value as number) < (e.value as number)).length);
 });
 
 test('worst half hour wins', () => {
   const r = rankSpots(T12, 3, '', live(calmLive((s, h) => (s === 1 && h === 13 ? unsafeFor(1) : null))));
   const e = r.filter((x) => x.i === 1)[0];
   expect(e.level).toBe(3);
-  expect(e.at !== Date.UTC(2026, 10, 24, 12, 30) && e.at !== Date.UTC(2026, 10, 24, 13)).toBe(true);
+  /* The half hours either side now blend the bad hour with a calm one, so only the bad hour itself is ruled out. */
+  expect(e.at).not.toBe(Date.UTC(2026, 10, 24, 13));
 });
 
 test('picked species', () => {
@@ -314,6 +313,22 @@ test('fishWeek', () => {
   bad.forEach((d) => expect(d.best).toBe(null));
 });
 
+test('fishWeek skips Poor spots', () => {
+  const { live: L, warnings } = fixtureLive('long');
+  const ctx = live(L, warnings);
+  expect(spotCond(SPOTS[0], 0, whenAt(Date.UTC(2026, 10, 24, 10)), ctx).rating?.level).toBe(3); /* the 14 s surge makes Madalena Unsafe now, not Poor */
+  let seen = 0;
+  SPECIES.forEach((sp) => fishWeek(sp.id, ctx, NOW).forEach((d) => {
+    if (!d.best) return;
+    seen++;
+    expect(d.best.level).toBeLessThan(2);
+  }));
+  expect(seen).toBeGreaterThan(0);
+  const rough = fixtureLive('rough');
+  const days = fishWeek('sargo', live(rough.live, rough.warnings), NOW);
+  expect(days.some((d) => d.covered && d.best === null)).toBe(true);
+});
+
 test('fishWeek skips the half hours of today that are over, but counts the one in progress', () => {
   const L = weekLive(), ctx = live(L);
   const morning = fishWeek('sargo', ctx, Date.UTC(2026, 10, 24, 1))[0].best;
@@ -388,4 +403,93 @@ test('sea line says normal', () => {
   expect(anomText(null)).toBe('temperature unknown');
   expect(anomText(1.25)).toBe('1.3 °C warmer than normal');
   expect(signed(3)).toBe('+3'); expect(signed(-2)).toBe('−2'); expect(signed(0)).toBe('0');
+});
+
+test('leadConf boundaries and weekData conf', () => {
+  const at = Date.UTC(2026, 10, 24, 9), H = 3600000;
+  expect(leadConf(at + 48 * H, at)).toBe(0);
+  expect(leadConf(at + 48 * H + 1, at)).toBe(1);
+  expect(leadConf(at + 96 * H, at)).toBe(1);
+  expect(leadConf(at + 96 * H + 1, at)).toBe(2);
+  expect(leadConf(at + 500 * H, null)).toBe(0);
+  const days = weekData(live(weekLive()), NOW);
+  expect(days.map((d) => d.conf)).toEqual([0, 0, 1, 1, 2, 2, 2]);
+  expect(weekData(live(weekLive(), [], 'manual'), NOW).every((d) => d.conf === 0)).toBe(true);
+});
+
+/* ---------- Task 9: one chosen fish is scored without its 'caught from the shore' part ---------- */
+const HARB = SPOTS.findIndex((s) => s.type === 'harbour');
+const relOf = (id: string, i: number, u: number, ctx: CondCtx): number => {
+  const w = whenAt(u);
+  return scoreFor(SPECIES.find((x) => x.id === id)!, SPOTS[i], ctxFor(w, spotCond(SPOTS[i], i, w, ctx) as RatedCond)).rel;
+};
+test('rare fish get windows', () => {
+  /* Bogue peaks in November; the calm fixture is 24 November. */
+  const tl = dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', live(calmLive()));
+  expect(fishWindows(tl, 'bogue')!.top.length).toBeGreaterThan(0);
+  /* Each at a named spot, with a window over a time it feeds: scorpionfish after dark and grouper at dawn on open rock
+     at São Mateus, lizardfish in daylight in Madalena harbour. */
+  ([['scorpionfish', 'saomateus', '21:00'], ['grouper', 'saomateus', '08:00'], ['lizardfish', 'madalena', '12:00']] as const).forEach(([id, spotId, at]) => {
+    const i = SPOTS.findIndex((s) => s.id === spotId), tl = dayTimeline(SPOTS[i], i, 2026, 11, 24, id, live(calmLive()));
+    const f = fishWindows(tl, id)!, k = tl.findIndex((c) => c.utc === whenLocal('2026-11-24', at).utc);
+    expect(f.top.length, id).toBeGreaterThan(0);
+    expect(f.top.some((r) => r.from <= k && k <= r.to), id + ' at ' + at).toBe(true);
+  });
+});
+test('dayTimeline with rel false gives the shared score', () => {
+  const ctx = live(calmLive());
+  const tl = dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', ctx, null, false), bogue = SPECIES.find((x) => x.id === 'bogue')!;
+  tl.forEach((c) => {
+    const w = whenAt(c.utc);
+    expect(c.score).toBe(scoreFor(bogue, SPOTS[HARB], ctxFor(w, spotCond(SPOTS[HARB], HARB, w, ctx) as RatedCond)).score);
+  });
+  expect(tl.some((c, n) => c.score !== dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', ctx)[n].score)).toBe(true);
+});
+test('timeline cells carry rel for the picked fish', () => {
+  const ctx = live(calmLive());
+  dayTimeline(SPOTS[HARB], HARB, 2026, 11, 24, 'bogue', ctx).forEach((c) => expect(c.score).toBe(relOf('bogue', HARB, c.utc, ctx)));
+});
+test('spot window with a fish uses rel, without one uses score', () => {
+  const ctx = live(calmLive());
+  const one = rankSpots(T12, 3, 'bogue', ctx).find((x) => x.i === HARB)!;
+  expect(one.score).toBe(Math.max(...[0, 1, 2, 3, 4, 5].map((k) => relOf('bogue', HARB, T12 + k * 1800000, ctx))));
+  const all = rankSpots(T12, 3, '', ctx).find((x) => x.i === HARB)!;
+  const w = whenAt(all.at!);
+  expect(all.score).toBe(scoreFor(all.sp!, SPOTS[HARB], ctxFor(w, spotCond(SPOTS[HARB], HARB, w, ctx) as RatedCond)).score);
+});
+test('fishWeek uses rel', () => {
+  const ctx = live(weekLive()), day = fishWeek('bogue', ctx, NOW)[1];
+  expect(day.best!.score).toBe(relOf('bogue', SPOTS.indexOf(day.best!.spot), day.best!.utc, ctx));
+  expect(day.best!.score).toBeGreaterThanOrEqual(70);
+});
+test('summary with a picked fish reports rel; without, the top fish by score', () => {
+  const ctx = live(calmLive()), when = whenLocal('2026-11-24', '12:00'), conds = SPOTS.map((s, i) => spotCond(s, i, when, ctx));
+  const sm = summary(when, conds, ctx, { followNow: false, fish: 'bogue', spot: 0 });
+  if (sm.kind !== 'best') throw new Error('expected best');
+  expect(sm.top.score).toBe(relOf('bogue', sm.i, when.utc, ctx));
+  const sm0 = summary(when, conds, ctx, { followNow: false, fish: '', spot: 0 });
+  if (sm0.kind !== 'best') throw new Error('expected best');
+  expect(sm0.top.score).toBe(scoreFor(sm0.top.sp, sm0.spot, ctxFor(when, conds[sm0.i] as RatedCond)).score);
+});
+test('bestPerFish keeps score', () => {
+  const ctx = live(calmLive()), when = whenLocal('2026-11-24', '12:00'), conds = SPOTS.map((s, i) => spotCond(s, i, when, ctx));
+  bestPerFish(conds, when).forEach((b) => {
+    if (b.i === null) return;
+    expect(b.score, b.sp.id).toBe(scoreFor(b.sp, SPOTS[b.i], ctxFor(when, conds[b.i] as RatedCond)).score);
+  });
+});
+
+test('topMean is the mean of the three largest scores', () => {
+  expect(topMean([90, 10, 5, 1])).toBe(35);
+  expect(topMean([80, 70, 60])).toBe(70);
+  expect(topMean([50, 30])).toBe(40);
+  expect(topMean([])).toBe(0);
+});
+
+test('with no fish picked, a spot with three good fish beats one with a single star', () => {
+  const A = { lv: 0, key: topMean([90, 10, 10]), i: 0 }, B = { lv: 0, key: topMean([80, 70, 60]), i: 1 };
+  expect(compareSpots(A, B, 0)).toBeGreaterThan(0);
+  expect([A, B].sort((x, y) => compareSpots(x, y, 0))[0].i).toBe(1);
+  expect(compareSpots({ ...A, lv: 0 }, { ...B, lv: 1 }, 1)).toBeLessThan(0);
+  expect(compareSpots({ lv: 0, key: 5, i: 0 }, { lv: 0, key: 5, i: 1 }, 1)).toBeGreaterThan(0);
 });

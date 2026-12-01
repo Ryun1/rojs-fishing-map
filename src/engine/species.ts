@@ -5,16 +5,37 @@ import { MONTHS } from './time';
 import type { Phase, Species, Spot, TideState, When } from './types';
 
 /** What the species score needs to know about one spot at one moment. */
-export type ScoreCtx = { month: number; anom: number | null; eff: number; phase: Phase; moving: boolean; danger: boolean; sun: { rise: number; set: number } };
+export type ScoreCtx = { y: number; day: number; month: number; anom: number | null; eff: number; phase: Phase; moving: boolean; flow: number; danger: boolean; sun: { rise: number; set: number } };
 /** ScoreCtx as the scorer reads it (sun is not used). */
-export type ScoreInput = Omit<ScoreCtx, 'sun'> & { sun?: ScoreCtx['sun'] };
+export type ScoreInput = Omit<ScoreCtx, 'sun' | 'y' | 'day' | 'flow'> & { sun?: ScoreCtx['sun']; y?: number; day?: number; flow?: number };
+/** Tide rate (m/h) at which the tide counts as fully moving. */
+export const FLOW_FULL = 0.2;
+
+function daysIn(y: number, month: number): number {
+  return new Date(Date.UTC(y, month, 0)).getUTCDate();
+}
+
+/** Season factor on a date: the monthly values sit on the 15th of each month and are interpolated linearly between (December wraps to January). */
+export function seasonAt(sp: Species, y: number, month: number, d: number): number {
+  const m = month - 1;
+  if (d >= 15) {
+    const f = (d - 15) / daysIn(y, month);
+    return sp.season[m] + (sp.season[(m + 1) % 12] - sp.season[m]) * f;
+  }
+  const py = month === 1 ? y - 1 : y, pm = month === 1 ? 12 : month - 1;
+  const n = daysIn(py, pm);
+  const f = (d - 15 + n) / n;
+  return sp.season[(m + 11) % 12] + (sp.season[m] - sp.season[(m + 11) % 12]) * f;
+}
 
 export type Fit = { depth: number; kind: number };
 export type Adj = { temp: number; wave: number; tide: number };
 export type Factors = { base: number; season: number; time: number; habitat: number; cond: number };
-export type Score = { score: number; why: string; f: Factors; fit: Fit; adj: Adj; anom: number | null; capped: boolean };
+/** score: the whole product, to compare fish with each other. rel: the same without `base`, for when one fish is picked
+    (how good the time and place are for that fish). Both are capped at 15 when the spot is Unsafe. */
+export type Score = { score: number; rel: number; why: string; f: Factors; fit: Fit; adj: Adj; anom: number | null; capped: boolean };
 /** A season-only score, used when there is no forecast. */
-export type Unscored = { score: number; why: string; f: null };
+export type Unscored = { score: number; rel: number; why: string; f: null };
 export type FactorRow = { key: string; label: string; value: number; evidence: string };
 
 const band = (x: number, lo: number, hi: number, soft: number): number => {
@@ -42,20 +63,22 @@ export function scoreFor(sp: Species, spot: Spot, c: ScoreInput): Score {
   const fit: Fit = { depth: sp.deep >= 0 ? 1 - sp.deep * (1 - steep) : 1 + sp.deep * steep, kind: sp.kind[spot.type as 'rock' | 'harbour'] };
   const a = c.anom;
   const adj: Adj = {
-    temp: a == null || Math.abs(a) < 1 ? 0 : sp.warm * clamp(a, -2, 2) * 0.05,
+    /* Fades in from 0.5 °C off normal: no step at the threshold, full strength (0.1 x warm) from 2.5 °C. */
+    temp: a == null ? 0 : sp.warm * 0.05 * Math.sign(a) * clamp(Math.abs(a) - 0.5, 0, 2),
     wave: 0.1 * (band(c.eff, sp.wave[0], sp.wave[1], sp.wave[2]) - 1),
-    tide: 0.05 * ((c.moving ? sp.tide.move : sp.tide.slack) - 1)
+    tide: 0.05 * (sp.tide.slack + (sp.tide.move - sp.tide.slack) * (c.flow ?? (c.moving ? 1 : 0)) - 1)
   };
   const f: Factors = {
     base: sp.base,
-    season: sp.season[c.month - 1],
+    season: c.day == null ? sp.season[c.month - 1] : seasonAt(sp, c.y ?? 2001, c.month, c.day),
     time: sp.time[c.phase],
     habitat: fit.depth * fit.kind,
     cond: 1 + adj.temp + adj.wave + adj.tide
   };
   let score = clamp(Math.round(100 * f.base * f.season * f.time * f.habitat * f.cond), 0, 100);
-  if (c.danger) score = Math.min(score, 15);
-  return { score, why: whyOf(sp, spot, c, f, fit, adj), f, fit, adj, anom: a == null ? null : a, capped: !!c.danger };
+  let rel = clamp(Math.round(100 * f.season * f.time * f.habitat * f.cond), 0, 100);
+  if (c.danger) { score = Math.min(score, 15); rel = Math.min(rel, 15); }
+  return { score, rel, why: whyOf(sp, spot, c, f, fit, adj), f, fit, adj, anom: a == null ? null : a, capped: !!c.danger };
 }
 
 type PartKey = 'season' | 'time' | 'habitat' | 'base' | 'cond';
@@ -80,13 +103,15 @@ function whyOf(sp: Species, spot: Spot, c: ScoreInput, f: Factors, fit: Fit, adj
   }
   if (worst === 'base') return 'Seldom caught from the shore (estimated).';
   if (worst === 'cond') {
-    const k = (['temp', 'wave', 'tide'] as (keyof Adj)[]).sort((x, y) => adj[x] - adj[y])[0];
+    /* The temperature only counts as a reason once the sea is 0.5 °C or more off normal, where it starts to adjust. */
+    const ks: (keyof Adj)[] = Math.abs(c.anom ?? 0) >= 0.5 ? ['temp', 'wave', 'tide'] : ['wave', 'tide'];
+    const k = ks.sort((x, y) => adj[x] - adj[y])[0];
     if (k === 'temp') {
       const an = c.anom ?? 0;
       return 'Sea ' + Math.abs(an).toFixed(1) + ' °C ' + (an < 0 ? 'cooler' : 'warmer') + ' than normal for the date (estimated).';
     }
     if (k === 'wave') return (c.eff > sp.wave[1] ? 'Too rough here at ' + c.eff.toFixed(1) + ' m effective, it prefers up to ' + sp.wave[1] + ' m' : 'Too calm here, it prefers at least ' + sp.wave[0] + ' m') + ' (angler lore).';
-    return 'Slack tide, it prefers moving water (angler lore).';
+    return 'Slack or slow tide, it prefers moving water (angler lore).';
   }
   return 'In season, at a good time of day and a good spot for it.';
 }
@@ -118,20 +143,32 @@ export function ctxFor(when: When, cc: RatedCond, tideOverride?: TideState | nul
   const tideState: TideState = tideOverride ? tideOverride : cc.tide ? cc.tide.state : 'rising';
   const sst = cc.raw.sst;
   return {
+    y: when.y,
+    day: when.d,
     month: when.month,
     anom: sst == null || Number.isNaN(sst) ? null : Math.round((sst - sstNormal(when.y, when.month, when.d)) * 10) / 10,
     eff: cc.eff,
     phase: cc.phase,
     moving: tideState === 'rising' || tideState === 'falling',
+    flow: tideOverride ? (tideOverride === 'rising' || tideOverride === 'falling' ? 1 : 0) : cc.tide ? clamp(Math.abs(cc.tide.rate) / FLOW_FULL, 0, 1) : 1,
     danger: cc.rating.level === 3,
     sun: cc.sun
   };
 }
 
+/** Mean of the n largest scores (all of them when fewer; 0 for none): how good a spot is for "any fish". */
+export function topMean(scores: number[], n = 3): number {
+  const t = scores.slice().sort((a, b) => b - a).slice(0, n);
+  return t.length ? t.reduce((a, b) => a + b, 0) / t.length : 0;
+}
+
 /** Species ranked at one spot and moment; with no forecast, by season alone (f is then null). */
 export function rankAt(spot: Spot, c: Cond, when: When, tideOverride?: TideState | null): { sp: Species; r: Score | Unscored }[] {
   if (!c.rating) {
-    return SPECIES.map((sp) => ({ sp, r: { score: Math.round(sp.base * sp.season[when.month - 1] * 100), why: '', f: null } as Score | Unscored }))
+    return SPECIES.map((sp) => {
+      const se = seasonAt(sp, when.y, when.month, when.d);
+      return { sp, r: { score: Math.round(sp.base * se * 100), rel: Math.round(100 * se), why: '', f: null } as Score | Unscored };
+    })
       .sort((a, b) => b.r.score - a.r.score || a.sp.name.localeCompare(b.sp.name));
   }
   const cx = ctxFor(when, c as RatedCond, tideOverride);
@@ -162,5 +199,5 @@ export function signed(n: number): string {
 /** Sea temperature against its 1991-2020 normal for the date, in words. */
 export function anomText(a: number | null | undefined): string {
   if (a == null) return 'temperature unknown';
-  return Math.abs(a) < 1 ? 'about normal for the date' : Math.abs(a).toFixed(1) + ' °C ' + (a > 0 ? 'warmer' : 'cooler') + ' than normal';
+  return Math.abs(a) < 0.5 ? 'about normal for the date' : Math.abs(a).toFixed(1) + ' °C ' + (a > 0 ? 'warmer' : 'cooler') + ' than normal';
 }

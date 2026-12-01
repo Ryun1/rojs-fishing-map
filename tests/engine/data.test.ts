@@ -18,3 +18,23 @@ test('spot and fish ids are unique', () => {
   expect(new Set(SPECIES.map((s) => s.id)).size).toBe(SPECIES.length);
   SPECIES.forEach((s) => expect(s.season.length, s.id).toBe(12));
 });
+
+/* Diel weights from the Pico shore survey and MEPS Table S3 (task 10). */
+test('diel weights follow MEPS Table S3', () => {
+  const sp = (id: string) => SPECIES.find((s) => s.id === id)!;
+  expect(sp('sargo').time.night).toBe(0.9);
+  expect(sp('barracuda').time.day === 0.6 && sp('barracuda').time.night === 0.6 && sp('barracuda').ev.time === 'estimated').toBe(true);
+  expect(sp('bluefish').time.night).toBe(0.2);
+  expect(sp('jackmackerel').time.night).toBe(0.55);
+});
+
+/* Task 17: tideLag (minutes after Horta) for spots at a named Pico port, from the IH Tabela de Marés 2026 Vol. I,
+   p. 3-3 "Concordâncias de marés". Madalena do Pico: HW -0:07/+0:04, LW -0:02/+0:07 (neaps/springs), mean +0.5 min,
+   which rounds to 0 at the app's resolution. Lajes (Pico): 0. Porto do Cais (Pico, the São Roque port): +0:28.
+   Spots not at a named port keep 0. */
+test('tideLag matches the IH secondary-port differences for spots at a named Pico port', () => {
+  const lag = (id: string) => SPOTS.find((s) => s.id === id)!.tideLag;
+  expect(lag('madalena')).toBe(0);
+  expect(lag('lajes')).toBe(0);
+  expect(lag('saoroque')).toBe(28);
+});

@@ -56,8 +56,8 @@ test.describe('home', () => {
     const g = GF.mid.rankSpots['2026-11-24T12:00Z|3|'];
     await expect(cards(page).locator('.nm')).toHaveText(g.map(r => SPOTS.find(s => s.id === r.spot)!.name));
     await expect(cards(page).locator('.badge')).toHaveText(g.map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
-    await expect(cards(page).first()).toContainText('White seabream 89 at 11:00');
-    await expect(cards(page).first()).toContainText('At worst: Waves about 1.0 m here; Fair from 0.7 m.');
+    await expect(cards(page).first()).toContainText('White seabream 84 at 11:00');
+    await expect(cards(page).first()).toContainText('At worst: Waves about 0.9 m here; Fair from 0.7 m.');
     await expect(cards(page).first().locator('img')).toHaveAttribute('src', /sargo[^/]*\.jpg$/);
     await expect(page.locator('.ranked h3')).toHaveText('Best spots, Tue 24 Nov 11:00–14:00');
   });
@@ -173,7 +173,7 @@ test.describe('home', () => {
     await mockNetwork(page, 'mid', WARN);
     await freeze(page, NOV);
     await page.goto('./');
-    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
+    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Wed 25 Nov, 23:00.');
     await expect(page.locator('.warnnote')).toHaveCount(0);
   });
 
@@ -183,7 +183,7 @@ test.describe('home', () => {
     await freeze(page, NOV);
     await page.goto('./#/week');
     await expect(page.locator('.warnbanner')).toHaveCount(1);
-    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Thu 26 Nov, 00:00.');
+    await expect(page.locator('.warnbanner')).toHaveText('IPMA warning in force: sea state (yellow) until Wed 25 Nov, 23:00.');
     await page.goto('./#/spot/madalena');
     await expect(page.locator('.warnbanner')).toHaveCount(1);
     await expect(page.locator('.spot .body .warnbanner')).toBeVisible();

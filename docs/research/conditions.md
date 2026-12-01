@@ -283,6 +283,14 @@ Secondary ports referred to Horta (PDF page 195, printed 3-3, read from the rend
 | Lajes (Pico) | 38 23.9, 28 15.4 | 0:00 | 0:00 | 1.03 |
 | Porto do Cais (Pico), i.e. Cais do Pico / Sao Roque | 38 31.9, 28 19.3 | +0:28 | +0:28 | 1.05 |
 
+**Use in the app (task 17).** Searched: IH "diferencas de mare portos secundarios" for Madalena, Lajes do Pico, Sao Roque do Pico and
+Horta (found only the Vol. I concordance table above); a web search for a Madalena-Horta time difference (only tidetime/tide-forecast
+pages, which derive Madalena from Horta and are not a citable difference); TICON-4 has no Pico station (section 4.2). The citable source
+is IH Tabela de Mares 2026 Vol. I, p. 3-3 (the table above). `tideLag` is set only for spots at a named port: the IH differences for Madalena
+(-7, +4, -2, +7 min) average +0.5 min, which rounds to 0 at the app's resolution, so Madalena = 0; Lajes do Pico = 0; Sao Roque = Porto do Cais, +28 min (single value for HW and LW). Other spots are
+not at a listed port and stay 0 (no lag is derived from distance). Sao Roque has no listed port of its own; its spot is about 0.55 km
+from Porto do Cais, which the table lists as "Porto do Cais (Pico)". Note +28 is much larger than the neighbouring ports (S. Antonio, 1.4 km west, is listed as 0); it is as printed and no second source corroborates it.
+
 Horta reference levels: HW springs 1.57, HW neaps 1.27, mean level 1.00, LW neaps 0.73, LW springs 0.43 m.
 2027 extremes for Horta: highest 1.81 m on 22 Feb 02:59, lowest 0.27 m on 1 Sep 20:52.
 
@@ -417,6 +425,33 @@ so query a point a few kilometres offshore. No rate limit is documented; respons
 OISST cells that matter: centres at 38.375 and 38.625 N, 28.625, 28.375 and 28.125 W. The whole island sits inside
 a 2 x 3 block; the latest values across the six cells differ by 0.2 deg C. A daily climatology from one or two of
 those cells is all the resolution there is.
+
+Open-Meteo model SST against observation (`python3 -I tools/sst_bias.py`, run 2026-12-01): Open-Meteo marine
+`sea_surface_temperature` at Madalena's wavePt (38.575, -28.56), daily means, against observed daily NOAA OISST v2.1
+(CoastWatch ERDDAP `ncdcOisst21Agg_LonPM180`) at the nearest cell (38.625, -28.625), 2022-11-23 to 2026-11-14 (the last day
+OISST had), n = 1425 days. Three comparisons:
+
+| Month | 1. model minus OISST (model bias) | 2. model minus 1991-2020 normal | 3. OISST minus normal (real anomaly) |
+|---|---|---|---|
+| mean | +0.01 | +0.57 | +0.56 |
+| Jan | -0.14 | +0.40 | +0.54 |
+| Feb | -0.13 | +0.20 | +0.33 |
+| Mar | -0.06 | +0.18 | +0.24 |
+| Apr | +0.04 | +0.06 | +0.02 |
+| May | +0.04 | +0.33 | +0.29 |
+| Jun | +0.07 | +0.84 | +0.76 |
+| Jul | +0.07 | +0.61 | +0.55 |
+| Aug | -0.11 | +1.09 | +1.20 |
+| Sep | -0.01 | +0.86 | +0.87 |
+| Oct | +0.08 | +0.95 | +0.87 |
+| Nov | +0.20 | +0.72 | +0.52 |
+| Dec | +0.02 | +0.49 | +0.48 |
+
+The model is unbiased (mean +0.01 C, months of mixed sign, all within 0.2 C), so no offset is applied. The +0.57 C that the
+model shows against the normal is the real warming of 2022-26 (OISST itself is +0.56 C above the 1991-2020 normal), which
+the temperature adjustment is meant to see. (A first pass that compared the model with the normal alone suggested an
+offset of +0.6 C; that would have erased the real anomaly and was dropped.) If a later run gives |mean| >= 0.2 C with months
+agreeing in sign, add `"offset"` to `data/sst-normal.json` and have `sstNormal` return `days[doy] + offset`.
 
 Pre-baked daily climatology: see the appendix at the end of this file.
 

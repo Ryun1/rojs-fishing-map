@@ -31,7 +31,7 @@
     <tr>
       <td class="corner"></td>
       {#each days as d (d.date)}
-        <th scope="col" class:today={d.k === 0}>{#if d.k === 0}Today{:else}{wd(d)}<br />{d.d}{/if}</th>
+        <th scope="col" class:today={d.k === 0} class:conf1={d.conf === 1} class:conf2={d.conf === 2}>{#if d.k === 0}Today{:else}{wd(d)}<br />{d.d}{/if}{#if d.conf}<span class="sr-only">{d.conf === 1 ? ', less certain' : ', rough guide'}</span>{/if}</th>
       {/each}
     </tr>
   </thead>
@@ -40,9 +40,9 @@
       <tr>
         <th scope="row" class:sel={s.id === spot}>{s.short || s.name}</th>
         {#each days as d (d.date)}
-          <td>
+          <td class:conf1={d.conf === 1} class:conf2={d.conf === 2}>
             <button type="button" class="wk" class:sel={d.date === date && s.id === spot} data-week={key(d, si)}
-              aria-label={said(d, si)} onclick={() => onpick(d, si)}>
+              aria-label={said(d, si) + (d.conf === 1 ? ' (less certain)' : d.conf === 2 ? ' (rough guide)' : '')} onclick={() => onpick(d, si)}>
               {#each d.row[si] as v, n (n)}
                 <span class="seg {v === null ? 'lx' : 'l' + v}"><LevelIcon level={v} /></span>
               {/each}
@@ -72,4 +72,9 @@
   .l2 { background: color-mix(in srgb, var(--bad) 18%, var(--surface)); }
   .l3 { background: color-mix(in srgb, var(--bad) 34%, var(--surface)); }
   .lx { background: color-mix(in srgb, var(--line) 50%, var(--surface)); }
+  /* Further out the forecast is less certain: fade the level colours, never below readable. */
+  td.conf1 .seg { opacity: 0.8; }
+  td.conf2 .seg { opacity: 0.6; }
+  thead th.conf1 { opacity: 0.85; }
+  thead th.conf2 { opacity: 0.7; font-style: italic; }
 </style>

@@ -1,6 +1,6 @@
-import { bftKmh, compass16, exposure, F, windRel } from './geo';
+import { bftKmh, compass16, exposure, F, lerpDir, windRel } from './geo';
 import { phaseOf, sunTimes } from './sky';
-import { LEVELS, limitsFor, rate } from './rating';
+import { LEVELS, limitsFor, rate, surgeFactor } from './rating';
 import { tideAt } from './tide';
 import type { Phase, Spot, Tide, When } from './types';
 
@@ -15,6 +15,10 @@ export type MarineHourly = {
   swell_wave_period: (number | null)[];
   wind_wave_height: (number | null)[];
   wind_wave_direction: (number | null)[];
+  /* Absent in forecasts saved before the secondary swell was requested. */
+  secondary_swell_wave_height?: (number | null)[];
+  secondary_swell_wave_direction?: (number | null)[];
+  secondary_swell_wave_period?: (number | null)[];
   sea_surface_temperature: (number | null)[];
 };
 export type WeatherHourly = {
@@ -50,6 +54,9 @@ export type Raw = {
   swellPer: number | null;
   windWaveH: number | null;
   windWaveDir: number | null;
+  swell2H: number | null;
+  swell2Dir: number | null;
+  swell2Per: number | null;
   sst: number | null;
   wind: number;
   windDir: number | null;
@@ -71,21 +78,51 @@ export type Cond = {
   exposure?: number;
   rel?: string;
   eff?: number;
+  /* Surge-adjusted height over eff (each wave train scaled by its own period; at least 1), and the longest period
+     among the trains that are scaled (null when none is). Used by the rating only. */
+  surge?: number;
+  surgePer?: number | null;
 };
 /* A Cond that has a forecast behind it. */
-export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number };
+export type RatedCond = Cond & { raw: Raw; rating: Rating; swellH: number; exposure: number; rel: string; eff: number; surge: number; surgePer: number | null };
 
+/* An hourly value, or null when the series is missing (old saved forecast) or has no entry. */
+function at(a: (number | null)[] | undefined, i: number): number | null {
+  return a && a[i] != null ? a[i] : null;
+}
+
+/* A number between hours i0 and i1 (f of the way); if either hour is missing, the nearer hour's value. */
+function mix(a: (number | null)[] | undefined, i0: number, i1: number, f: number): number | null {
+  const v0 = at(a, i0), v1 = at(a, i1);
+  if (v0 != null && v1 != null) return v0 + (v1 - v0) * f;
+  return f < 0.5 ? v0 : v1;
+}
+function mixDir(a: (number | null)[] | undefined, i0: number, i1: number, f: number): number | null {
+  const v0 = at(a, i0), v1 = at(a, i1);
+  if (v0 != null && v1 != null) return lerpDir(v0, v1, f);
+  return f < 0.5 ? v0 : v1;
+}
+
+/* Open-sea values at a UTC time, interpolated linearly between the two surrounding forecast hours (directions the
+   short way round). Nothing before the first hour or after the last. */
 export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | null {
   const L = ctx.live;
   if (ctx.source !== 'manual' && L && L.m[i] && L.w[i]) {
     const m = L.m[i], w = L.w[i];
-    const mi = Math.round((utc / 1000 - m.time[0]) / 3600), wi = Math.round((utc / 1000 - w.time[0]) / 3600);
-    const wave = m.wave_height[mi], wind = w.wind_speed_10m[wi];
-    if (mi >= 0 && mi < m.time.length && wi >= 0 && wi < w.time.length && wave != null && wind != null) {
-      return { src: 'live', waveH: wave, waveDir: m.wave_direction[mi], wavePer: m.wave_period[mi],
-        swellH: m.swell_wave_height[mi], swellDir: m.swell_wave_direction[mi], swellPer: m.swell_wave_period[mi],
-        windWaveH: m.wind_wave_height[mi], windWaveDir: m.wind_wave_direction[mi], sst: m.sea_surface_temperature[mi],
-        wind, windDir: w.wind_direction_10m[wi], gust: w.wind_gusts_10m[wi] };
+    const mx = (utc / 1000 - m.time[0]) / 3600, wx = (utc / 1000 - w.time[0]) / 3600;
+    const m0 = Math.floor(mx), w0 = Math.floor(wx), mf = mx - m0, wf = wx - w0;
+    if (m0 >= 0 && (mf === 0 ? m0 < m.time.length : m0 + 1 < m.time.length) &&
+        w0 >= 0 && (wf === 0 ? w0 < w.time.length : w0 + 1 < w.time.length)) {
+      const m1 = mf === 0 ? m0 : m0 + 1, w1 = wf === 0 ? w0 : w0 + 1;
+      const wave = mix(m.wave_height, m0, m1, mf), wind = mix(w.wind_speed_10m, w0, w1, wf);
+      if (wave != null && wind != null) {
+        return { src: 'live', waveH: wave, waveDir: mixDir(m.wave_direction, m0, m1, mf), wavePer: mix(m.wave_period, m0, m1, mf),
+          swellH: mix(m.swell_wave_height, m0, m1, mf), swellDir: mixDir(m.swell_wave_direction, m0, m1, mf), swellPer: mix(m.swell_wave_period, m0, m1, mf),
+          windWaveH: mix(m.wind_wave_height, m0, m1, mf), windWaveDir: mixDir(m.wind_wave_direction, m0, m1, mf),
+          swell2H: mix(m.secondary_swell_wave_height, m0, m1, mf), swell2Dir: mixDir(m.secondary_swell_wave_direction, m0, m1, mf),
+          swell2Per: mix(m.secondary_swell_wave_period, m0, m1, mf), sst: mix(m.sea_surface_temperature, m0, m1, mf),
+          wind, windDir: mixDir(w.wind_direction_10m, w0, w1, wf), gust: mix(w.wind_gusts_10m, w0, w1, wf) };
+      }
     }
   }
   /* Outside the loaded forecast there is nothing: hand-entered values only count once chosen (manual). */
@@ -94,20 +131,35 @@ export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | 
   if (mv.waveH == null) return null;
   return { src: 'manual', waveH: mv.waveH, waveDir: mv.waveDir, wavePer: mv.wavePer,
     swellH: mv.waveH, swellDir: mv.waveDir, swellPer: mv.wavePer, windWaveH: 0, windWaveDir: null,
+    swell2H: null, swell2Dir: null, swell2Per: null,
     sst: mv.sst, wind: bftKmh(mv.windF), windDir: mv.windDir, gust: bftKmh(Math.min(12, mv.windF + 1)) };
 }
 
+/* IPMA warning times are taken as UTC. This is inferred, not documented for warnings: the general note on
+   api.ipma.pt says its data are "apresentadas em horas UTC" (that note is in the intro about forecasts; the warnings
+   section names no zone). The live feed agrees: on 2026-12-01 warnings_www.json, last modified 13:15 GMT, held
+   stamps of 12:46 to 12:57 for mainland and Azores areas alike, which rules out Azores time (it would be in the
+   future). Winter data cannot tell UTC from Lisbon time, so a summer check against ipma.pt is still open.
+   A string that already carries 'Z' or an offset is parsed as is. Returns NaN when unparseable or missing. */
+export function warnUtc(s: string | null | undefined): number {
+  if (!s) return NaN;
+  return Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(s) ? s : s + 'Z');
+}
+
+/* Fail safe: an unparseable start counts as already started, an unparseable end as not yet ended. */
 export function activeWarnings(warnings: Warning[] | null, when: When | null): Warning[] {
   if (!warnings || !when) return [];
-  return warnings.filter((w) =>
-    !!w.awarenessLevelID && w.awarenessLevelID !== 'green' && w.startTime <= when.local + ':00' && when.local + ':00' < w.endTime &&
-    /Agita|Vento/.test(w.awarenessTypeName));
+  return warnings.filter((w) => {
+    if (!w.awarenessLevelID || w.awarenessLevelID === 'green' || !/Agita|Vento|Trovoada/.test(w.awarenessTypeName)) return false;
+    const st = warnUtc(w.startTime), en = warnUtc(w.endTime);
+    return !(st > when.utc) && !(when.utc >= en);
+  });
 }
 
 /* Everything for one spot at one moment. Light and tide are always there; raw and rating are null when there is no forecast.
    opt.noTide skips the tide (the week view needs only the rating). */
 export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: { noTide?: boolean }): Cond {
-  const at = ctx.gps || spot, sun = sunTimes(when.y, when.month, when.d, at.lat, at.lon);
+  const sun = sunTimes(when.y, when.month, when.d, spot.lat, spot.lon);
   const phase = phaseOf(when.t, sun.rise, sun.set);
   const c: Cond = { raw: rawFor(spot, i, when.utc, ctx), sun, phase, night: phase === 'night', rating: null,
     tide: opt && opt.noTide ? null : tideAt(when.utc, spot.tideLag) };
@@ -115,9 +167,21 @@ export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: 
   if (!r) return c;
   const sH = (r.swellH != null ? r.swellH : r.waveH) as number, sD = r.swellH != null ? r.swellDir : r.waveDir;
   const sP = r.swellH != null ? (r.swellPer || r.wavePer) : r.wavePer;
-  const fs = exposure(spot, sD, false), fw = exposure(spot, r.windWaveDir, true);
+  const fs = exposure(spot, sD, false, sP), fw = exposure(spot, r.windWaveDir, true);
   c.swellH = sH; c.swellDir = sD; c.swellPer = sP; c.exposure = fs; c.rel = windRel(spot, r.windDir);
-  c.eff = Math.sqrt(Math.pow(sH * fs, 2) + Math.pow((r.windWaveH || 0) * fw, 2));
+  /* Energy adds in squares: primary swell, secondary swell and wind sea each by their own exposure. Wave height the
+     components do not explain (MFWAM's parts can miss a third of the energy) is counted by the exposure of the mean
+     wave direction, or 0.6 when that is missing, rather than dropped. */
+  const s2H = r.swell2H || 0, wwH = r.windWaveH || 0, f2 = exposure(spot, r.swell2Dir, false, r.swell2Per);
+  const parts = [{ v: sH * fs, per: sP }, { v: s2H * f2, per: r.swell2Per }, { v: wwH * fw, per: null as number | null }];
+  const fr = exposure(spot, r.waveDir, false, r.wavePer);
+  const resid = Math.max(0, (r.waveH as number) ** 2 - sH ** 2 - s2H ** 2 - wwH ** 2) * fr * fr;
+  c.eff = Math.sqrt(parts.reduce((a, p) => a + p.v * p.v, 0) + resid);
+  /* Each train surges by its own period (wind sea and the unexplained part are not scaled). */
+  const SL = limitsFor(spot);
+  const sq = parts.reduce((a, p) => a + (p.v * surgeFactor(p.per, SL)) ** 2, 0) + resid;
+  c.surge = c.eff > 0 ? Math.max(1, Math.sqrt(sq) / c.eff) : 1;
+  c.surgePer = parts.reduce<number | null>((a, p) => (p.v > 0 && p.per != null && surgeFactor(p.per, SL) > 1 && (a == null || p.per > a) ? p.per : a), null);
   c.rating = rate(spot, c as RatedCond, activeWarnings(ctx.warnings, when));
   return c;
 }

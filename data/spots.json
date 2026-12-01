@@ -1,10 +1,8 @@
 {
-  "_about": "Spot data and fishability limits. Positions, facings and sectors come from the OpenStreetMap coastline (docs/research/spots.md), not checked on the ground. The spots from São Mateus onward are places the owner has fished (from catch-photo locations, rounded to a 100 m grid); their facings come from the app's map coastline and their depths from the nearest profile in docs/research/spots.md. face = bearing the open water lies toward. open = wind/swell directions (FROM, degrees, clockwise from first to second) with 40 km or more of open ocean. channel = directions with only 2 to 40 km of water (Faial, São Jorge or Pico itself in the way). wavePt = offshore point sent to the Open-Meteo marine service; weather uses the spot position with cell_selection=sea. tideLag = minutes after Horta. d = distance offshore in metres to the 20, 50 and 100 m depths (null = beyond 2 km), from the EMODnet profile in docs/research/spots.md; dSure is false where the grid jumps from the coast straight to deep survey data, so only 'deep water within that distance' is known.",
+  "_about": "Spot data and fishability limits. Positions, facings and sectors come from the OpenStreetMap coastline (docs/research/spots.md), not checked on the ground. The spots from São Mateus onward are places the owner has fished (from catch-photo locations, rounded to a 100 m grid); their facings come from the app's map coastline and their depths from the nearest profile in docs/research/spots.md. face = bearing the open water lies toward. open = wind/swell directions (FROM, degrees, clockwise from first to second) with 40 km or more of open ocean. channel = directions with only 2 to 40 km of water (Faial, São Jorge or Pico itself in the way). wavePt = offshore point sent to the Open-Meteo marine service; weather uses the spot position with cell_selection=sea. tideLag = minutes after Horta (set only for spots at a named Pico port, from the IH tide table concordances; see docs/research/conditions.md 4.1). d = distance offshore in metres to the 20, 50 and 100 m depths (null = beyond 2 km), from the EMODnet profile in docs/research/spots.md; dSure is false where the grid jumps from the coast straight to deep survey data, so only 'deep water within that distance' is known.",
   "limits": {
-    "_about": "Cautious starting values for the Good / Fair / Poor / Unsafe rating. Waves are the effective height at the spot, in metres; wind and gusts are Beaufort forces (0 to 12), each applying from that force up. After dark every wave limit is lowered by nightWaveCut. Tell Claude to change any number.",
+    "_about": "Cautious starting values for the Good / Fair / Poor / Unsafe rating. Waves are the effective height at the spot, in metres; wind and gusts are Beaufort forces (0 to 12), each applying from that force up. After dark every wave limit is lowered by nightWaveCut (0.3 m), scaled up for long swell by the same period factor as the height. Long swell surges higher up the rocks, so the effective height is multiplied by period / surgeRefPeriod (never below 1, never above surgeMax) before it is compared with the wave limits. Tell Claude to change any number.",
     "unsafeWave": 2.0,
-    "unsafeWaveLong": 1.5,
-    "longPeriod": 12,
     "unsafeWind": 7,
     "unsafeGust": 8,
     "poorWave": 1.2,
@@ -15,7 +13,9 @@
     "fairWind": 5,
     "fairOnshoreWind": 4,
     "fairGust": 6,
-    "nightWaveCut": 0.3
+    "nightWaveCut": 0.3,
+    "surgeRefPeriod": 9,
+    "surgeMax": 1.8
   },
   "spots": [
     {
@@ -32,7 +32,7 @@
       "id": "saoroque", "name": "São Roque", "short": "São Roque", "place": "Cais do Pico old quay, São Roque", "coast": "north coast, São Jorge channel",
       "type": "harbour", "lat": 38.52714, "lon": -28.31907, "face": 46,
       "open": [[90, 110], [335, 0]], "channel": [[5, 85], [115, 115]],
-      "wavePt": [38.60, -28.30], "tideLag": 0, "d": [162, 306, 462], "dSure": true,
+      "wavePt": [38.60, -28.30], "tideLag": 28, "d": [162, 306, 462], "dSure": true,
       "depth": "Very steep: 20 m about 160 m out, 100 m about 460 m out.",
       "note": "The old quay in the bay at Cais do Pico. Open to north-north-west and easterly swell; São Jorge blocks most of the north-east. Sheltered in southerly weather.",
       "hazard": "Bathing place beside the quay. Local restrictions may apply here; check before fishing.",
@@ -66,7 +66,7 @@
       "depth": "20 m about 290 m out, 100 m about 680 m out.",
       "note": "Low lava point at the east tip, open through 190 degrees from east-north-east to west-south-west, with strong current.",
       "hazard": "Low lava platform: dangerous in any swell. Stricter wave limits are used here.",
-      "limits": { "unsafeWave": 1.5, "unsafeWaveLong": 1.2, "poorWave": 0.9, "fairWave": 0.5 },
+      "limits": { "unsafeWave": 1.5, "poorWave": 0.9, "fairWave": 0.5 },
       "label": { "dx": 0, "dy": -20, "anchor": "end" }
     },
     {

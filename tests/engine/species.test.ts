@@ -3,16 +3,14 @@ import golden from '../golden/score.json';
 import { SPECIES, SPOTS } from '../../src/engine/data';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, RatedCond } from '../../src/engine/conditions';
-import { factorRows, labelOf, peakText, rankAt, scoreFor, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
+import { anomText, factorRows, labelOf, peakText, rankAt, scoreFor, seasonAt, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
 import type { Score, ScoreInput } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import type { Species, Spot } from '../../src/engine/types';
 import { expectGoldenEqual } from './golden';
+import { buildScoreGolden } from './golden-build';
 import { FIXTURE_NAMES, TIMES, fixtureLive } from './fixtures';
 
-const r6 = (v: number): number => Math.round(v * 1e6) / 1e6;
-const iso = (u: number): string => new Date(u).toISOString().slice(0, 16) + 'Z';
-const plain = (o: unknown): Record<string, unknown> => JSON.parse(JSON.stringify(o));
 const G = golden as unknown as Record<string, Record<string, { ctx: Record<string, unknown> & { sun: { rise: number; set: number } }; species: Record<string, unknown> }>>;
 const S = (id: string): Species => SPECIES.filter((x) => x.id === id)[0];
 const P = (id: string): Spot => SPOTS.filter((x) => x.id === id)[0];
@@ -20,26 +18,11 @@ const cx = (o: Partial<ScoreInput> = {}): ScoreInput => ({ month: 7, anom: 0, ef
 const PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
 
 test('every golden score case matches ctxFor and scoreFor', () => {
+  const built = buildScoreGolden();
   let n = 0;
   for (const name of FIXTURE_NAMES) {
-    const { live, warnings } = fixtureLive(name);
-    const ctx: CondCtx = { source: 'live', live, manual: null, warnings, gps: null };
-    for (const u of TIMES) {
-      const when = whenAt(u);
-      SPOTS.forEach((sp, i) => {
-        const key = iso(u) + '|' + sp.id;
-        const c = spotCond(sp, i, when, ctx) as RatedCond;
-        const g = G[name][key];
-        const cc = plain(ctxFor(when, c)) as { sun: { rise: number; set: number } };
-        cc.sun = { rise: r6(cc.sun.rise), set: r6(cc.sun.set) };
-        expectGoldenEqual(cc, g.ctx, name + ' ' + key + ' ctx');
-        const cs = ctxFor(when, c);
-        const sp2: Record<string, unknown> = {};
-        SPECIES.forEach((s) => { sp2[s.id] = plain(scoreFor(s, sp, cs)); });
-        expectGoldenEqual(sp2, g.species, name + ' ' + key);
-        n++;
-      });
-    }
+    for (const key of Object.keys(G[name])) { expectGoldenEqual(built[name][key], G[name][key], name + ' ' + key); n++; }
+    expect(Object.keys(built[name]).length, name).toBe(TIMES.length * SPOTS.length);
   }
   expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length);
 });
@@ -51,6 +34,10 @@ test('tide override', () => {
   expect(ctxFor(when, c, 'high').moving).toBe(false);
   expect(ctxFor(when, c, 'low').moving).toBe(false);
   expect(ctxFor(when, c, 'falling').moving).toBe(true);
+  expect(ctxFor(when, c, 'high').flow).toBe(0);
+  expect(ctxFor(when, c, 'low').flow).toBe(0);
+  expect(ctxFor(when, c, 'falling').flow).toBe(1);
+  expect(ctxFor(when, c, 'rising').flow).toBe(1);
   expect(ctxFor(when, c, null)).toEqual(ctxFor(when, c));
   expect(ctxFor(when, c).moving).toBe(c.tide?.state === 'rising' || c.tide?.state === 'falling');
 });
@@ -102,12 +89,26 @@ test('habitat', () => {
   expect(scoreFor(S('barracuda'), P('saoroque'), c).score).toBeGreaterThan(scoreFor(S('barracuda'), P('madalena'), c).score);
   expect(scoreFor(S('sargo'), P('madalena'), c).score).toBeGreaterThanOrEqual(scoreFor(S('sargo'), P('saoroque'), c).score);
 });
-test('temperature only counts from 1 degree', () => {
+test('temperature fades in', () => {
+  const t = (a: number): number => scoreFor(S('barracuda'), P('ponta'), cx({ month: 8, phase: 'dawn', anom: a })).adj.temp;
+  expect(S('barracuda').warm).toBe(1);
+  expect(t(0.5)).toBe(0);
+  expect(t(1.0)).toBeCloseTo(0.025, 10);
+  expect(t(2.5)).toBeCloseTo(0.1, 10);
+  expect(t(4)).toBeCloseTo(0.1, 10);
+  expect(t(-1.0)).toBeCloseTo(-0.025, 10);
   const sc = (a: number): Score => scoreFor(S('barracuda'), P('ponta'), cx({ month: 8, phase: 'dawn', anom: a }));
-  expect(sc(0.9).score).toBe(sc(0).score);
+  expect(sc(0.4).score).toBe(sc(0).score);
   expect(sc(2).score).toBeGreaterThan(sc(0).score);
   expect(sc(-2).score).toBeLessThan(sc(0).score);
   expect(sc(-2).why).toContain('cooler than normal');
+});
+test('null sst gives no temperature adjustment', () => {
+  expect(scoreFor(S('barracuda'), P('ponta'), cx({ anom: null })).adj.temp).toBe(0);
+});
+test('anomaly wording uses the 0.5 threshold', () => {
+  expect(anomText(0.6)).toBe('0.6 °C warmer than normal');
+  expect(anomText(0.4)).toBe('about normal for the date');
 });
 test('missing sea temperature', () => {
   const r = scoreFor(S('barracuda'), P('ponta'), cx({ anom: null }));
@@ -211,4 +212,72 @@ test('a fish with no landings curve says its season is estimated', () => {
   const lowLiz = { ...liz, season: Array(12).fill(0.1) };
   expect(scoreFor(lowLiz, P('ponta'), cx({ month: 11, phase: 'day' })).why).toBe('Out of its usual season in November (estimated).');
   expect(scoreFor({ ...S('bonito'), season: Array(12).fill(0.1) }, P('ponta'), cx({ month: 11, phase: 'day' })).why).toBe('Out of its usual season in November (measured).');
+});
+
+/* Task 9: the score without the 'caught from the shore' part, for one chosen fish. */
+test('rel ignores base', () => {
+  SPECIES.forEach((sp) => {
+    /* A made-up spot that suits the fish fully: its best kind, and deep water close in only if it wants it. */
+    const type = (Object.keys(sp.kind) as ('rock' | 'harbour')[]).sort((a, b) => sp.kind[b] - sp.kind[a])[0];
+    const spot: Spot = { ...SPOTS[0], type, d: sp.deep > 0 ? [100, 200, 400] : [1000, 2000, 3000] } as Spot;
+    const month = sp.season.indexOf(Math.max(...sp.season)) + 1;
+    const phase = PHASES.slice().sort((a, b) => sp.time[b] - sp.time[a])[0];
+    const r = scoreFor(sp, spot, cx({ month, phase, eff: (sp.wave[0] + sp.wave[1]) / 2, moving: true, anom: 0 }));
+    expect(r.fit.depth * r.fit.kind, sp.id + ' fit').toBe(1);
+    expect(r.rel, sp.id).toBeGreaterThanOrEqual(95);
+    expect(r.rel, sp.id).toBeGreaterThanOrEqual(r.score);
+  });
+});
+test('rel is capped at 15 when Unsafe', () => {
+  SPECIES.forEach((sp) => expect(scoreFor(sp, P('ponta'), cx({ danger: true, month: 11, phase: 'day' })).rel, sp.id).toBeLessThanOrEqual(15));
+});
+test('species ranking unchanged: rankAt orders by score, not rel', () => {
+  const rk = rankAt(SPOTS[0], calmCond(), when24);
+  expect(rk.map((x) => x.r.score)).toEqual(rk.map((x) => x.r.score).slice().sort((a, b) => b - a));
+  /* The rel order differs, so the ranking really is by score. */
+  expect(rk.map((x) => x.r.rel)).not.toEqual(rk.map((x) => x.r.rel).slice().sort((a, b) => b - a));
+});
+test('no forecast: rel is the season alone', () => {
+  const when = whenAt(Date.UTC(2026, 6, 15, 10));
+  const c = spotCond(SPOTS[0], 0, when, { source: 'live', live: null, manual: null, warnings: [], gps: null });
+  rankAt(SPOTS[0], c, when).forEach((x) => expect(x.r.rel, x.sp.id).toBe(Math.round(100 * x.sp.season[6])));
+});
+
+test('seasonAt: anchored on the 15th, interpolated between months, continuous over the year end', () => {
+  for (const sp of SPECIES) {
+    for (let m = 1; m <= 12; m++) expect(seasonAt(sp, 2026, m, 15), sp.id + m).toBe(sp.season[m - 1]);
+    expect(Math.abs(seasonAt(sp, 2026, 12, 31) - seasonAt(sp, 2027, 1, 1)), sp.id).toBeLessThan(0.02);
+  }
+  const aj = S('amberjack');
+  expect(Math.abs(seasonAt(aj, 2026, 6, 30) - (aj.season[5] + aj.season[6]) / 2)).toBeLessThan(0.03);
+  expect(seasonAt(aj, 2024, 2, 29)).toBeGreaterThan(0);
+});
+
+test('ctxFor sets y and day from when, and scoreFor uses the dated season', () => {
+  const when = whenAt(Date.UTC(2026, 10, 24, 10));
+  const c = spotCond(SPOTS[0], 0, when, { source: 'live', live: null, manual: null, warnings: [], gps: null });
+  expect(c.rating).toBeNull();
+  const k = ctxFor(when, { ...c, raw: { sst: 18 }, eff: 0.8, phase: 'day', rating: { level: 0 }, sun: { rise: 7, set: 17 }, tide: null } as unknown as RatedCond);
+  expect(k.y).toBe(when.y);
+  expect(k.day).toBe(when.d);
+  const sp = S('amberjack');
+  const dated = scoreFor(sp, P('ponta'), { ...k, month: 11, day: 30 });
+  const monthly = scoreFor(sp, P('ponta'), { ...k, month: 11, day: undefined });
+  expect(dated.f!.season).toBeCloseTo(seasonAt(sp, when.y, 11, 30), 10);
+  expect(monthly.f!.season).toBe(sp.season[10]);
+});
+
+test('tide adjustment follows the flow, and a null tide scores as moving', () => {
+  const sargo = S('sargo'), spot = SPOTS[0];
+  expect(scoreFor(sargo, spot, cx({ flow: 0.5 })).adj.tide).toBeCloseTo(-0.0075, 10);
+  expect(scoreFor(sargo, spot, cx({ flow: 1 })).adj.tide).toBeCloseTo(0, 10);
+  expect(scoreFor(sargo, spot, cx({ flow: 0 })).adj.tide).toBeCloseTo(-0.015, 10);
+  expect(scoreFor(sargo, spot, cx({ moving: true })).adj.tide).toBeCloseTo(0, 10);
+  expect(scoreFor(sargo, spot, cx({ moving: false })).adj.tide).toBeCloseTo(-0.015, 10);
+  const { live } = fixtureLive('calm');
+  const when = whenAt(Date.UTC(2026, 10, 24, 10));
+  const c = spotCond(SPOTS[0], 0, when, { source: 'live', live, manual: null, warnings: [], gps: null }) as RatedCond;
+  expect(ctxFor(when, { ...c, tide: null } as RatedCond).flow).toBe(1);
+  const f = ctxFor(when, c).flow;
+  expect(f).toBeGreaterThanOrEqual(0); expect(f).toBeLessThanOrEqual(1);
 });

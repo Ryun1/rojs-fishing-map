@@ -1,4 +1,4 @@
-<!-- A fish's best half hour on each of the next 7 days (engine fishWeek), at any spot that is not Unsafe. It is worked out
+<!-- A fish's best half hour on each of the next 7 days (engine fishWeek), at any spot rated Good or Fair. It is worked out
      only here, after the screen has painted, and remembered; a short note shows while it is worked out. A day opens that
      spot at that time. With typed values or no forecast there is nothing to show. -->
 <script lang="ts">
@@ -6,7 +6,7 @@
   import type { FishDay } from '../../engine/forecast';
   import { labelOf } from '../../engine/species';
   import { hmLocal } from '../../engine/time';
-  import { bestWeek, cachedWeek, weekKey } from '../fishview';
+  import { bestWeek, cachedWeek, NO_SPOT, weekKey } from '../fishview';
   import { go } from '../router.svelte';
   import { app, setWhen } from '../store.svelte';
   import { dayLabel } from '../timebar';
@@ -56,7 +56,7 @@
   {#if !usable}
     <p class="msg">Needs a forecast.{#if app.source === 'manual'}{' '}The best days come from the 7-day forecast, so they are not worked out from typed values.{/if}</p>
   {:else}
-    <p class="msg">The best half hour from 05:00 to 23:00 at any spot that is not Unsafe. Tap a day to open that spot then.</p>
+    <p class="msg">The best half hour from 05:00 to 23:00 at any spot rated Good or Fair. The scores rate the fish against its own best, leaving out how often it is caught from the shore. Tap a day to open that spot then.</p>
     <!-- One live region that stays in place, so the change of text is read out. -->
     <p class="loading" class:idle={!busy} role="status">{busy ? 'Finding the best time each day…' : ''}</p>
     {#if week}
@@ -75,7 +75,7 @@
             {:else}
               <div class="row none">
                 <span class="day">{dayLabel(date(fd.date))}</span>
-                <span class="sr-only">{': '}</span><span class="where">{!fd.remaining ? 'No time left today' : fd.covered ? 'Not fishable' : 'No forecast'}</span>
+                <span class="sr-only">{': '}</span><span class="where">{!fd.remaining ? 'No time left today' : fd.covered ? NO_SPOT : 'No forecast'}</span>
               </div>
             {/if}
           </li>

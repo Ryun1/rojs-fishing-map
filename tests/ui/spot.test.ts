@@ -62,10 +62,11 @@ test('source line', () => {
 
 test('limits used here', () => {
   expect(limitsLines(MAD)).toEqual([
-    'Unsafe: waves 2 m (1.5 m if swell period 12 s or more), wind force 7, gusts force 8.',
+    'Unsafe: waves 2 m, wind force 7, gusts force 8.',
     'Poor: waves 1.2 m, wind force 6 (5 onshore), gusts force 7.',
     'Fair: waves 0.7 m, wind force 5 (4 onshore), gusts force 6.',
-    'After dark every wave limit is 0.3 m lower.',
+    'After dark every wave limit is 0.3 m lower, and for long swell the 0.3 m is scaled up by the same period factor as the height.',
+    'Swell longer than 9 s counts as higher: wave height is multiplied by period / 9, up to 1.8 times.',
   ]);
 });
 
@@ -83,8 +84,8 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(rows.length).toBe(SPECIES.length);
 });
 
-test('day note: with no fish picked it says how to pick another; a picked fish keeps the engine text', () => {
+test('day note: with no fish picked it says how to pick another; for a picked fish it says what the bars leave out', () => {
   const eng = 'Fishability for each half hour from the forecast. The bars show the White seabream score. Tap the timeline, or use the arrow keys on it, to pick a time.';
   expect(dayNote(eng, 'White seabream', false)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. Pick another fish from the time button above. Tap the timeline, or use the arrow keys on it, to pick a time.');
-  expect(dayNote(eng, 'White seabream', true)).toBe(eng);
+  expect(dayNote(eng, 'White seabream', true)).toBe('Fishability for each half hour from the forecast. The bars show the White seabream score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above. Tap the timeline, or use the arrow keys on it, to pick a time.');
 });
