@@ -26,7 +26,6 @@ class AppState {
   when = $state(toMinute(Date.now()));
   followNow = $state(true);
   len = $state<Len>(3);
-  fish = $state('');
   spot = $state('madalena');
   source = $state<Source>('live');
   manual = $state<ManualValues>({ ...DEFAULT_MANUAL });
@@ -55,8 +54,8 @@ class AppState {
   at: When = $derived(whenAt(this.when));
   /** Every spot at `when`, in SPOTS order. */
   conds: Cond[] = $derived(SPOTS.map((s, i) => spotCond(s, i, this.at, this.ctx)));
-  /** Every spot over the window from `when`, best first. */
-  ranked: RankedSpot[] = $derived(rankSpots(this.when, this.len, this.fish, this.ctx, this.tideOverride));
+  /** Every spot over the window from `when`, best first, for any fish (the fish is no longer chosen). */
+  ranked: RankedSpot[] = $derived(rankSpots(this.when, this.len, '', this.ctx, this.tideOverride));
   /** Seven days from today; null with typed values, which the week view does not use (its memo ignores them). */
   week: WeekDay[] | null = $derived(this.source === 'manual' ? null : weekData(this.ctx, this.now));
   /** The status pill: same rules as legacy setStatus. */
@@ -149,7 +148,7 @@ export function restore(nowMs = Date.now()): void {
   const w = restoreWarn(s, nowMs);
   if (w) { app.warn = w.list; app.warnAt = w.at; }
   const p = loadPrefs(s, SPECIES.map(x => x.id));
-  app.fish = ''; app.len = p.len; app.theme = p.theme;
+  app.len = p.len; app.theme = p.theme;
 }
 
 /** Load the forecast (legacy loadLive). An automatic load never replaces typed values; an explicit one (Refresh) does.

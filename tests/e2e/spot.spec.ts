@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SPECIES, SPOTS } from '../../src/engine/data';
+import { spotWindow } from '../../src/engine/forecast';
 import { spotCond, type CondCtx } from '../../src/engine/conditions';
 import { bestTimes, bestTimesParts } from '../../src/engine/text';
 import { rankAt, sstNormal, type Score } from '../../src/engine/species';
@@ -63,7 +64,8 @@ test.describe('spot', () => {
     await openWhy(page);
     const why = page.locator('.spot .why-card');
     await expect(why.locator('li')).toHaveText(['Waves about 0.9 m here; Fair from 0.7 m.', /^Wind force 5 /]);
-    await expect(why).toContainText('Fishing limits around the Madalena islets.');
+    /* The hazard note is shown above the day instead, not again in here. */
+    await expect(why).not.toContainText('Fishing limits around the Madalena islets.');
     await expect(why).toContainText('Forecast for Tue 24 Nov, 10:00. The rating describes the forecast, not the rocks on the day.');
   });
 
@@ -167,14 +169,11 @@ test.describe('spot', () => {
   /* Legacy 'best times renders strip and bars'. */
   test('through the day renders strip and bars', async ({ page }) => {
     await open(page);
-    await pico(page, p => { p.app.fish = 'sargo'; });
     await expect(day(page).locator('.cells .cell')).toHaveCount(48);
     await expect(day(page).locator('.bars .bar')).toHaveCount(48);
     await expect(day(page).locator('.cells .sel')).toHaveCount(1);
     expect(await day(page).locator('.inwin').count()).toBeGreaterThan(0);
-    /* With any fish, the bars show the top fish here at the chosen time (approved mock). */
-    await pico(page, p => { p.app.fish = ''; });
-    await expect(day(page).locator('.bars .bar')).toHaveCount(48);
+    /* The bars show the top fish here at the chosen time (approved mock). */
     await expect(day(page).locator('.windows').first()).toContainText('Good');
   });
 
@@ -402,10 +401,24 @@ test.describe('spot', () => {
     await expect(page.locator('.spot header .answer')).toHaveText(/^Fishable · /);
   });
 
-  test('an Unsafe spot says when it is fishable today, or Unsafe all day', async ({ page }) => {
+  test('an Unsafe spot says when it is fishable today, or Unsafe for the rest of the day, and why', async ({ page }) => {
     await open(page, 'rough');
     await expect(page.locator('.spot header .badge')).toHaveText('Unsafe');
-    await expect(page.locator('.spot header .answer')).toHaveText(/^Unsafe( all day| · fishable from \d\d:\d\d)$/);
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('rough'), manual: null, warnings: [], gps: null };
+    const why = spotWindow(SPOTS[0], 0, Date.parse(AT10), 3, '', ctx, null).worstWhy;
+    expect(why).toBeTruthy();
+    await expect(page.locator('.spot header .answer')).toHaveText(new RegExp('^Unsafe( for the rest of the day| · fishable from \\d\\d:\\d\\d) · '));
+    await expect(page.locator('.spot header .answer .why')).toHaveText(' · ' + why);
+  });
+
+  test('the spot hazard note shows without opening anything, and only once', async ({ page }) => {
+    await open(page, 'mid');
+    const hazard = SPOTS[0].hazard!;
+    await expect(page.locator('.spot .body > .hazard')).toHaveText(hazard);
+    await expect(page.locator('.spot .body > .hazard')).toBeVisible();
+    await openWhy(page);
+    await expect(page.locator('#spot-why .why-card')).toBeVisible();
+    await expect(page.locator('.spot').getByText(hazard)).toHaveCount(1);
   });
 
   test('Why this rating? is collapsed by default', async ({ page }) => {
@@ -416,7 +429,7 @@ test.describe('spot', () => {
     await expect(page.locator('.spot .why-card')).toHaveCount(0);
     await why.click();
     await expect(why).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#spot-why .why-card')).toContainText('Why Fair');
+    await expect(page.locator('#spot-why .why-card h2')).toHaveText('Why Fair at 10:00');
     await why.click();
     await expect(page.locator('.spot .why-card')).toHaveCount(0);
   });
@@ -440,7 +453,6 @@ test.describe('spot', () => {
   test('no horizontal scroll at 360 px, and 44 px targets', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
     await open(page, 'mid');
-    await pico(page, p => { p.app.fish = 'sargo'; });
     await fishBtn(page, 'sargo').click();
     await page.getByRole('button', { name: 'Limits used here' }).click();
     await openWhy(page);

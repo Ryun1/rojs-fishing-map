@@ -1,11 +1,11 @@
 import { expect, test } from 'vitest';
 import { SPECIES, SPOTS } from '../../src/engine/data';
-import { spotCond, type CondCtx, type ManualValues } from '../../src/engine/conditions';
+import { spotCond, type CondCtx, type ManualValues, type Warning } from '../../src/engine/conditions';
 import { rankAt, sstNormal } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import { moonInfo } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
-import { rankSpots } from '../../src/engine/forecast';
+import { rankSpots, spotWindow } from '../../src/engine/forecast';
 import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine, spotAnswer } from '../../src/ui/spot';
 
 const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
@@ -88,12 +88,32 @@ test('breakdown footnote is legacy factorsHtml', () => {
 test('spotAnswer: the window level (as Home ranks it) and the best time, with the mid, rough and no-forecast contexts', () => {
   const at = Date.UTC(2026, 10, 24, 12), w = whenAt(at);
   const mad = rankSpots(at, 3, '', ctx).find((x) => x.spot.id === 'madalena')!;
-  const a = spotAnswer(MAD, 0, w, 3, ctx, null);
+  const a = spotAnswer(MAD, 0, w, 3, ctx, null, at);
   expect(a.level).toBe(mad.level);
   expect(a.line.startsWith('Fishable · ')).toBe(true);
+  expect(a.why).toBeNull();
   const rctx = { ...ctx, live: liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough) };
-  const r = spotAnswer(MAD, 0, w, 3, rctx, null);
+  const r = spotAnswer(MAD, 0, w, 3, rctx, null, at);
   expect(r.level).toBe(3);
-  expect(r.line).toMatch(/^Unsafe( all day| · fishable from \d\d:\d\d)$/);
-  expect(spotAnswer(MAD, 0, w, 3, { ...ctx, live: null }, null)).toEqual({ level: null, line: 'No forecast for this time' });
+  expect(r.line).toMatch(/^Unsafe( for the rest of the day| · fishable from \d\d:\d\d)$/);
+  /* The window's worst reason, as Home's unsafe card gives it. */
+  expect(r.why).toBe(spotWindow(MAD, 0, at, 3, '', rctx, null).worstWhy);
+  expect(r.why).toMatch(/\S/);
+  expect(spotAnswer(MAD, 0, w, 3, { ...ctx, live: null }, null, at)).toEqual({ level: null, line: 'No forecast for this time', why: null });
+});
+
+test('spotAnswer: a Poor window says Poor, not Fishable', () => {
+  /* A yellow wind warning makes every spot no better than Poor. */
+  const at = Date.UTC(2026, 10, 24, 12);
+  const warnings: Warning[] = [{ awarenessLevelID: 'yellow', awarenessTypeName: 'Vento', idAreaAviso: 'ACE', startTime: '2026-11-24T00:00:00', endTime: '2026-11-26T00:00:00' }];
+  const p = spotAnswer(MAD, 0, whenAt(at), 3, { ...ctx, warnings }, null, at);
+  expect(p.level).toBe(2);
+  expect(p.line).toMatch(/^Poor( · |$)/);
+});
+
+test('spotAnswer: an Unsafe window with no fishable cell left says Unsafe for the rest of the day', () => {
+  const at = Date.UTC(2026, 10, 24, 12);
+  const rctx = { ...ctx, live: liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough) };
+  const r = spotAnswer(MAD, 0, whenAt(at), 3, rctx, null, at);
+  expect(r.line).toBe('Unsafe for the rest of the day');
 });

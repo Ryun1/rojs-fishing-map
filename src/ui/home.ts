@@ -132,11 +132,23 @@ export function bestTimeFor(spot: Spot, i: number, when: When, ctx: CondCtx, tid
   });
 }
 
+/** Local days from today (the local date at `nowMs`) to the local date y-m-d. */
+function daysFromToday(y: number, m: number, d: number, nowMs: number): number {
+  const t = whenAt(nowMs);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(t.y, t.month - 1, t.d)) / 864e5);
+}
+
 /** "best 06:00–09:00" when best.level === level, else "Good 15:00–17:00"; "until sunset" always names its level
-    ("Fair until sunset"); "Tomorrow " prefixed when best.tomorrow. */
-export function bestText(level: number, best: BestTime): string {
+    ("Fair until sunset"). When best.tomorrow (the day after the chosen one), its day is prefixed relative to today
+    (the local date at `nowMs`): "Tomorrow " when that is today + 1, else the weekday ("Thu "). */
+export function bestText(level: number, best: BestTime, nowMs: number): string {
   const word = best.level === level && best.label !== 'until sunset' ? 'best' : LEVELS[best.level];
-  return (best.tomorrow ? 'Tomorrow ' : '') + word + ' ' + best.label;
+  let day = '';
+  if (best.tomorrow) {
+    const w = whenAt(best.from);
+    day = (daysFromToday(w.y, w.month, w.d, nowMs) === 1 ? 'Tomorrow' : DAYS[new Date(Date.UTC(w.y, w.month - 1, w.d)).getUTCDay()]) + ' ';
+  }
+  return day + word + ' ' + best.label;
 }
 
 /** "fishable until HH:MM" when the first cell in [fromUtc, toUtc) is Good or Fair (until the end of that run, or the
@@ -159,8 +171,9 @@ export type Better = { kind: 'better'; day: WeekDay; slot: number; si: number; l
 
 /** The earliest week slot after the window [fromUtc, fromUtc + len h) where some spot beats the best level of the
     slots the window overlaps (`fallback` when it overlaps none); { kind: 'best' } when none does; null with no week or
-    no baseline. */
-export function betterSlot(week: readonly WeekDay[] | null, fromUtc: number, len: number, fallback: number | null): Better | null {
+    no baseline. Its day is named relative to today (the local date at `nowMs`): "This" today, "Tomorrow" today + 1,
+    else the weekday. */
+export function betterSlot(week: readonly WeekDay[] | null, fromUtc: number, len: number, fallback: number | null, nowMs: number): Better | null {
   if (!week || !week.length) return null;
   const toUtc = fromUtc + len * 3600000;
   const slots = week.flatMap((day) => SLOTS.map((sl, s) => {
@@ -174,14 +187,13 @@ export function betterSlot(week: readonly WeekDay[] | null, fromUtc: number, len
   }));
   if (base === null) base = fallback;
   if (base === null) return null;
-  const w = whenAt(fromUtc), day0 = Date.UTC(w.y, w.month - 1, w.d);
   for (const x of slots) {
     if (x.a < toUtc) continue;
     let si = -1, level = base as number;
     levels(x.day, x.s).forEach((lv, n) => { if (lv !== null && lv < level) { level = lv; si = n; } });
     if (si < 0) continue;
-    const dayUtc = Date.UTC(x.day.y, x.day.m - 1, x.day.d), diff = Math.round((dayUtc - day0) / 864e5);
-    const when = diff === 0 ? 'This' : diff === 1 ? 'Tomorrow' : DAYS[new Date(dayUtc).getUTCDay()];
+    const diff = daysFromToday(x.day.y, x.day.m, x.day.d, nowMs);
+    const when = diff === 0 ? 'This' : diff === 1 ? 'Tomorrow' : DAYS[new Date(Date.UTC(x.day.y, x.day.m - 1, x.day.d)).getUTCDay()];
     return { kind: 'better', day: x.day, slot: x.s, si, level, label: 'Better: ' + when + ' ' + SLOTS[x.s][2] + ' at ' + SPOTS[si].name };
   }
   return { kind: 'best' };

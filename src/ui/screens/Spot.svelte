@@ -1,6 +1,7 @@
 <!-- One spot (legacy detailHtml, renderRank and renderBest), answer first: the header with the back link, the time pill,
-     the window's rating and the answer line (fishable, and the best time), then the warnings, the day, the conditions,
-     the likely fish, and folded away why it has that rating, the spot notes and the limits. An unknown spot id goes home. -->
+     the window's rating and the answer line (fishable, and the best time; when Unsafe, the worst reason), then the
+     warnings, the spot's hazard note, the day, the conditions, the likely fish, and folded away why it has that rating
+     at the chosen time, the spot notes and the limits. An unknown spot id goes home. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
@@ -30,7 +31,7 @@
   const c = $derived(i >= 0 ? app.conds[i] : null);
   const rated = $derived(!!c && !!c.raw && !!c.rating);
   /* The badge shows the window's level, as the Home card that opened this spot does. */
-  const answer = $derived(spot ? spotAnswer(spot, i, app.at, app.len, app.ctx, app.tideOverride) : { level: null, line: '' });
+  const answer = $derived(spot ? spotAnswer(spot, i, app.at, app.len, app.ctx, app.tideOverride, app.now) : { level: null, line: '', why: null });
   const tiles = $derived(spot && c ? condTiles(spot, c, app.at, app.tideOverride) : []);
   const fish = $derived(spot && c ? rankAt(spot, c, app.at, app.tideOverride) : []);
   const note = $derived(spot && c ? fishNote(spot, c) : null);
@@ -92,7 +93,7 @@
         {#if answer.level !== null}<span class="sr-only">{'Fishability: '}</span>{/if}<Badge level={answer.level} />
       </h1>
       <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
-      <p class="answer">{answer.line}</p>
+      <p class="answer">{answer.line}{#if answer.why}<span class="why">{' · ' + answer.why}</span>{/if}</p>
       {#if sheet}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div id="spot-time" class="sheet" {onkeydown}><TimePresets spotId={spot.id} /></div>
@@ -101,6 +102,7 @@
 
     <div class="body">
       <Warnings inline />
+      {#if spot.hazard}<p class="hazard">{spot.hazard}</p>{/if}
       <DayTimeline {spot} {i} fishId={fish[0]?.sp.id ?? ''} />
 
       <section class="cond" aria-labelledby="h-cond">
@@ -125,7 +127,7 @@
         <button type="button" aria-expanded={whyOpen} aria-controls="spot-why" onclick={() => { whyOpen = !whyOpen; }}>
           Why this rating?<svg class:open={whyOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
         {#if whyOpen}
-          <div id="spot-why" class="panel"><WhyCard {spot} {c} when={app.at} {end} onmanual={() => go('/about')} /></div>
+          <div id="spot-why" class="panel"><WhyCard {spot} {c} when={app.at} {end} hideHazard onmanual={() => go('/about')} /></div>
         {/if}
         <button type="button" aria-expanded={aboutOpen} aria-controls="spot-about" onclick={() => { aboutOpen = !aboutOpen; }}>
           About this spot<svg class:open={aboutOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
@@ -173,10 +175,12 @@
   .name :global(.badge) { font-size: 14px; padding: 2px 12px; }
   .place { margin: 0; font-size: 13.5px; color: var(--muted); }
   .answer { margin: 2px 0 0; font: 600 17px/1.3 var(--font-body); }
+  .answer .why { font-weight: 400; font-size: 15px; }
   .sheet { margin: 4px -16px -12px; border-top: 1px solid var(--line); }
   .sheet :global(.presets) { border-bottom: 0; }
 
   .body { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+  .hazard { margin: 0; padding: 6px 10px; border-left: 3px solid var(--warn); font-size: 13.5px; }
   .cond, .fish { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   h2 { font-size: 22px; line-height: 1; }
   .fishnote { margin: 0; padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--warn); background: var(--surface); font-size: 14px; }

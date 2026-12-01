@@ -1,12 +1,16 @@
-<!-- Why the spot has its rating (legacy detailHtml): the reasons, or the all-clear line, the spot's hazard note and where
-     the values came from. With no forecast it says the spot is not rated and offers typed values instead. -->
+<!-- Why the spot has its rating at the chosen time (legacy detailHtml): the reasons, or the all-clear line, the spot's
+     hazard note (unless `hideHazard`: the spot screen shows it outside the fold) and where the values came from. With
+     no forecast it says the spot is not rated and offers typed values instead. -->
 <script lang="ts">
   import type { Cond } from '../../engine/conditions';
   import type { Spot, When } from '../../engine/types';
+  import { hm } from '../../engine/time';
   import { notRated, sourceLine } from '../spot';
 
-  let { spot, c, when, end, onmanual }: {
+  let { spot, c, when, end, hideHazard = false, onmanual }: {
     spot: Spot; c: Cond; when: When;
+    /** Leave out the hazard note, when the screen shows it elsewhere. */
+    hideHazard?: boolean;
     /** The loaded forecast's last hour in words, when one is in use; said when this time is past it. */
     end: string | null;
     onmanual: () => void;
@@ -17,7 +21,7 @@
 
 <section class="why-card" aria-labelledby="h-why">
   {#if rt}
-    <h2 id="h-why">Why {rt.label}</h2>
+    <h2 id="h-why">Why {rt.label} at {hm(when.t)}</h2>
     <ul class="reasons">
       {#each rt.why.length ? rt.why : [rt.ok] as w, k (k)}<li>{w}</li>{/each}
     </ul>
@@ -25,7 +29,7 @@
     <h2 id="h-why">Not rated</h2>
     <p class="msg">{notRated(end)} <button type="button" class="linkbtn" onclick={onmanual}>Enter conditions by hand</button></p>
   {/if}
-  {#if spot.hazard}<p class="hazard">{spot.hazard}</p>{/if}
+  {#if spot.hazard && !hideHazard}<p class="hazard">{spot.hazard}</p>{/if}
   {#if rt}<p class="fine">{sourceLine(c, when)}</p>{/if}
 </section>
 

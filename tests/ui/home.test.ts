@@ -127,13 +127,24 @@ test('bestTime: null after sunset, or when all is Unsafe or unrated', () => {
 });
 
 test('bestText', () => {
+  /* Today is Tue 24 Nov; the best time on the day after the chosen one (Wed 25 Nov) is tomorrow. */
+  const now = whenLocal('2026-11-24', '10:00').utc, wed = whenLocal('2026-11-25', '07:00').utc;
   const b = { level: 1, from: 0, to: 0, label: '06:00–09:00', tomorrow: false };
-  expect(bestText(1, b)).toBe('best 06:00–09:00');
-  expect(bestText(1, { ...b, level: 0, label: '15:00–17:00' })).toBe('Good 15:00–17:00');
-  expect(bestText(1, { ...b, level: 0, label: '07:00–10:00', tomorrow: true })).toBe('Tomorrow Good 07:00–10:00');
+  expect(bestText(1, b, now)).toBe('best 06:00–09:00');
+  expect(bestText(1, { ...b, level: 0, label: '15:00–17:00' }, now)).toBe('Good 15:00–17:00');
+  expect(bestText(1, { ...b, level: 0, from: wed, label: '07:00–10:00', tomorrow: true }, now)).toBe('Tomorrow Good 07:00–10:00');
   /* "until sunset" always names its level (spec section 5). */
-  expect(bestText(1, { ...b, label: 'until sunset' })).toBe('Fair until sunset');
-  expect(bestText(1, { ...b, level: 0, label: 'until sunset', tomorrow: true })).toBe('Tomorrow Good until sunset');
+  expect(bestText(1, { ...b, label: 'until sunset' }, now)).toBe('Fair until sunset');
+  expect(bestText(1, { ...b, level: 0, from: wed, label: 'until sunset', tomorrow: true }, now)).toBe('Tomorrow Good until sunset');
+});
+
+test('bestText: the day word is relative to today, not to the chosen day', () => {
+  /* Chosen Wed 25 Nov (the Tomorrow preset) after sunset, so the best time is on Thu 26 Nov: that is not tomorrow. */
+  const now = whenLocal('2026-11-24', '10:00').utc, thu = whenLocal('2026-11-26', '07:00').utc;
+  const b = { level: 0, from: thu, to: thu + 3 * 3600000, label: '07:00–10:00', tomorrow: true };
+  expect(bestText(1, b, now)).toBe('Thu Good 07:00–10:00');
+  /* Late on Tue, a Wed best time is tomorrow. */
+  expect(bestText(1, { ...b, from: whenLocal('2026-11-25', '07:00').utc }, whenLocal('2026-11-24', '23:00').utc)).toBe('Tomorrow Good 07:00–10:00');
 });
 
 test('fishableIn', () => {
@@ -154,23 +165,32 @@ function week(): WeekDay[] {
 test('betterSlot: the earliest later slot that beats the window', () => {
   const from = whenLocal('2026-11-24', '10:00').utc;
   let days = week(); days[2].row[2][0] = 0;
-  expect(betterSlot(days, from, 3, null)).toMatchObject({ kind: 'better', slot: 0, si: 2, level: 0, label: 'Better: Thu morning at ' + SPOTS[2].name });
+  expect(betterSlot(days, from, 3, null, from)).toMatchObject({ kind: 'better', slot: 0, si: 2, level: 0, label: 'Better: Thu morning at ' + SPOTS[2].name });
   days = week(); days[0].row[1][2] = 0;
-  expect(betterSlot(days, from, 3, null)).toMatchObject({ kind: 'better', label: 'Better: This evening at ' + SPOTS[1].name });
+  expect(betterSlot(days, from, 3, null, from)).toMatchObject({ kind: 'better', label: 'Better: This evening at ' + SPOTS[1].name });
   days = week(); days[1].row[0][0] = 0;
-  expect(betterSlot(days, from, 3, null)).toMatchObject({ kind: 'better', label: 'Better: Tomorrow morning at ' + SPOTS[0].name });
+  expect(betterSlot(days, from, 3, null, from)).toMatchObject({ kind: 'better', label: 'Better: Tomorrow morning at ' + SPOTS[0].name });
   days = week(); days.forEach((dd) => { dd.row = SPOTS.map(() => [0, 0, 0]); });
-  expect(betterSlot(days, from, 3, null)).toEqual({ kind: 'best' });
+  expect(betterSlot(days, from, 3, null, from)).toEqual({ kind: 'best' });
   /* Tue afternoon overlaps the 10:00–13:00 window, so it sets the baseline instead of being a candidate. */
   days = week(); days[0].row[0][1] = 0;
-  expect(betterSlot(days, from, 3, null)).toEqual({ kind: 'best' });
+  expect(betterSlot(days, from, 3, null, from)).toEqual({ kind: 'best' });
+});
+
+test('betterSlot: the day words are relative to today, not to the chosen day', () => {
+  /* Chosen Wed 25 Nov 10:00 (the Tomorrow preset) while today is Tue 24 Nov. */
+  const from = whenLocal('2026-11-25', '10:00').utc, now = whenLocal('2026-11-24', '10:00').utc;
+  let days = week(); days[1].row[1][2] = 0;
+  expect(betterSlot(days, from, 3, null, now)).toMatchObject({ kind: 'better', label: 'Better: Tomorrow evening at ' + SPOTS[1].name });
+  days = week(); days[2].row[0][0] = 0;
+  expect(betterSlot(days, from, 3, null, now)).toMatchObject({ kind: 'better', label: 'Better: Thu morning at ' + SPOTS[0].name });
 });
 
 test('betterSlot: null levels never count', () => {
   const from = whenLocal('2026-11-24', '10:00').utc, days = week();
   days[3].row = SPOTS.map(() => [null, null, null]);
   days[4].row[0][0] = 0;
-  const b = betterSlot(days, from, 3, null);
+  const b = betterSlot(days, from, 3, null, from);
   expect(b).toMatchObject({ kind: 'better', label: 'Better: Sat morning at ' + SPOTS[0].name });
   expect(b && b.kind === 'better' ? b.day : null).toBe(days[4]);
 });
@@ -178,10 +198,10 @@ test('betterSlot: null levels never count', () => {
 test('betterSlot: a night window uses the fallback baseline', () => {
   const from = whenLocal('2026-11-24', '23:00').utc, days = week();
   days[1].row[0][1] = 0;
-  expect(betterSlot(days, from, 3, 1)).toMatchObject({ kind: 'better', label: 'Better: Tomorrow afternoon at ' + SPOTS[0].name });
-  expect(betterSlot(days, from, 3, null)).toBeNull();
-  expect(betterSlot(null, from, 3, 1)).toBeNull();
-  expect(betterSlot([], from, 3, 1)).toBeNull();
+  expect(betterSlot(days, from, 3, 1, from)).toMatchObject({ kind: 'better', label: 'Better: Tomorrow afternoon at ' + SPOTS[0].name });
+  expect(betterSlot(days, from, 3, null, from)).toBeNull();
+  expect(betterSlot(null, from, 3, 1, from)).toBeNull();
+  expect(betterSlot([], from, 3, 1, from)).toBeNull();
 });
 
 test('bestOrTomorrow: tomorrow only when no daylight is left today', () => {

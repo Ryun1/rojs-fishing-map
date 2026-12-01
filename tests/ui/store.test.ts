@@ -35,7 +35,7 @@ beforeEach(() => {
   io.storage = () => storage;
   io.fetch = offlineFetch;
   Object.assign(app, { source: 'live', live: null, warn: null, warnAt: null, loading: false, loadMsg: null, loadFailed: false, tideOverride: null,
-    fish: '', len: 3, gps: null, theme: 'system', spot: 'madalena', manual: { ...DEFAULT_MANUAL } });
+    len: 3, gps: null, theme: 'system', spot: 'madalena', manual: { ...DEFAULT_MANUAL } });
   setWhen(T12);
   app.now = T12;
 });
@@ -89,7 +89,7 @@ test('restored red warning makes every spot unsafe', () => {
 test('restore reads prefs, including the theme', () => {
   storage.setItem(PREFS_KEY, JSON.stringify({ fish: 'sargo', len: 6, theme: 'dark' }));
   restore(T12);
-  expect([app.fish, app.len, app.theme]).toEqual(['', 6, 'dark']);
+  expect([app.len, app.theme]).toEqual([6, 'dark']);
   setPrefs({ theme: 'light' });
   expect(JSON.parse(storage.getItem(PREFS_KEY) ?? '{}')).toEqual({ fish: '', len: 6, theme: 'light' });
 });
@@ -192,7 +192,7 @@ test('a fetch that throws synchronously cannot leave the load stuck', async () =
 test('a saved fish preference is ignored on restore', () => {
   storage.setItem(PREFS_KEY, '{"fish":"sargo","len":4,"theme":"dark"}');
   restore();
-  expect(app.fish).toBe('');
+  expect('fish' in app).toBe(false);
   expect(app.len).toBe(4);
   expect(app.theme).toBe('dark');
   setPrefs({ len: 2 });

@@ -11,8 +11,6 @@
   const days = $derived((app.week ?? []).filter(d => d.row.some(r => r.some(v => v !== null))));
   const date = $derived(app.at.local.slice(0, 10));
 
-  /* Legacy pickWeek: the part of the day with the best level, the whole part as the window. The window length is not
-     saved as a preference (legacy did not), and nothing is announced: the spot screen focuses its heading. */
   /* Back to the forecast. Steps back in history when the forecast opened this page. */
   function back(e: MouseEvent): void {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -20,6 +18,8 @@
     if (cameFrom() === 'home') history.back(); else go('/');
   }
 
+  /* Legacy pickWeek: the part of the day with the best level, the whole part as the window. The window length is not
+     saved as a preference (legacy did not), and nothing is announced: the spot screen focuses its heading. */
   function pick(day: WeekDay, si: number): void {
     const p = pickSlot(day, si), spot = SPOTS[si];
     app.len = p.len;

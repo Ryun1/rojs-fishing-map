@@ -127,13 +127,14 @@ test.describe('fish', () => {
     await expect(d.locator('.source')).toContainText('Lizardfish is too rarely landed to have a curve, so it is shown as a flat guess.');
   });
 
-  test('a fish page shows its best spot now and links to it', async ({ page }) => {
+  test('a fish page shows its best spot at the chosen time and links to it', async ({ page }) => {
     const iso = '2026-11-24T12:00:00Z';
     await open(page, 'mid', '#/fish/sargo', iso);
     const b = engineBest('mid', iso).find(x => x.sp.id === 'sargo')!;
     if (!b.spot || b.level === null) throw new Error('mid should rate sargo');
     const line = page.locator('.fishdetail .bestnow');
-    await expect(line).toContainText('Best spot now:');
+    /* 12:00 UTC is 11:00 in the Azores. */
+    await expect(line).toContainText('Best spot at 11:00:');
     await expect(line).toContainText(LEVELS[b.level]);
     await expect(line.getByRole('link', { name: b.spot.name })).toHaveAttribute('href', '#/spot/' + b.spot.id);
     await expect(page.getByText('Best time each day')).toHaveCount(0);

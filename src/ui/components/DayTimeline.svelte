@@ -1,4 +1,4 @@
-<!-- "Through the day" at one spot (legacy renderBest): the stretches of each fishability level, the picked fish's best
+<!-- "Through the day" at one spot (legacy renderBest): the stretches of each fishability level, the top fish's best
      windows, then the day as a slider (the fish's score bars over the fishability strip, the tide curve, dark hours and
      the Now line), the chosen half hour in words, a legend and the day's tides, sunrise and sunset. Moving the slider
      changes the shared time. -->

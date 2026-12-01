@@ -1,5 +1,5 @@
 <!-- One fish: its names and peak months, its season by month (legacy Seasons tab, for this fish) with the legacy caveat
-     and source, and the best spot for it now. The month starts at the chosen time's month; picking another
+     and source, and the best spot for it at the chosen time. The month starts at the chosen time's month; picking another
      changes only this page and is forgotten on leaving it. An unknown fish goes to the list. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
@@ -7,6 +7,7 @@
   import { bestPerFish } from '../../engine/forecast';
   import { LEVELS } from '../../engine/conditions';
   import { peakText } from '../../engine/species';
+  import { hm } from '../../engine/time';
   import FishPic from '../components/FishPic.svelte';
   import SeasonSpark from '../components/SeasonSpark.svelte';
   import { CAVEAT, CAVEAT_LEAD, fishReturn, NEEDS_FORECAST, NO_SPOT, SOURCE } from '../fishview';
@@ -56,7 +57,7 @@
         <p class="peak">{peakText(sp)}</p>
         <p class="bestnow">
           {#if !hasForecast}{NEEDS_FORECAST}
-          {:else if best?.spot && best.level !== null}Best spot now: <a href="#/spot/{best.spot.id}">{best.spot.name}</a> · {LEVELS[best.level]}
+          {:else if best?.spot && best.level !== null}Best spot at {hm(app.at.t)}: <a href="#/spot/{best.spot.id}">{best.spot.name}</a> · {LEVELS[best.level]}
           {:else}{NO_SPOT}{/if}
         </p>
       </div>

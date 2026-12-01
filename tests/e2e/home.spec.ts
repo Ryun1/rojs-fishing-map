@@ -65,11 +65,11 @@ test.describe('home', () => {
     await expect(h3).toHaveText(name(g[0].spot) + LEVELS[g[0].level!]);
     await expect(h3.locator('.badge')).toHaveText(LEVELS[g[0].level!]);
     const line = head(page).locator('.line');
-    await expect(line).toHaveText(/^(Tomorrow )?(best|Good|Fair|Poor) (\d\d:\d\d–\d\d:\d\d|until sunset) · .+ likely$/);
+    await expect(line).toHaveText(/^((Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(best|Good|Fair|Poor) (\d\d:\d\d–\d\d:\d\d|until sunset) · Top fish: .+$/);
     const h = headline(rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', ctx), whenAt(Date.UTC(2026, 10, 24, 12)), 3, ctx, null);
     expect(h.kind).toBe('go');
     if (h.kind !== 'go') return;
-    await expect(line).toHaveText(bestText(h.r.level!, h.best!) + ' · ' + h.fish.join(', ') + ' likely');
+    await expect(line).toHaveText(bestText(h.r.level!, h.best!, Date.parse(NOV)) + ' · Top fish: ' + h.fish.join(', '));
     /* The list under "Other spots" starts at the golden ranking's second spot, numbered 2. */
     const list = page.getByRole('region', { name: 'Other spots' });
     await expect(list.locator('.cards .card .nm')).toHaveText(g.slice(1).map(r => name(r.spot)));

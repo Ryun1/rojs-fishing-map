@@ -1,20 +1,22 @@
-<!-- The answer first (spec sections 5 and 5a): where to go now, from the top-ranked spot, with its best time and likely
-     fish; or, when even that spot turns Unsafe in the window, a red "Stay off the rocks" card. Under either card, the
+<!-- The answer first (spec sections 5 and 5a): where to go now, from the top-ranked spot, with its best time and top
+     two fish; or, when even that spot turns Unsafe in the window, a red "Stay off the rocks" card. Under either card, the
      better-this-week line and a link to the week (hidden with typed values or no live forecast: `better` is null).
      The 'none' state is not drawn here: Home shows the Verdict for it. -->
 <script lang="ts">
   import { bestText, type Better, type Headline } from '../home';
   import Badge from './Badge.svelte';
 
-  let { h, better, onopen, onbetter }: {
+  let { h, better, now, onopen, onbetter }: {
     h: Headline;
     better: Better | null;
+    /** Wall clock (UTC ms): the best time's day word is relative to today. */
+    now: number;
     onopen: (id: string) => void;
     onbetter: (b: Extract<Better, { kind: 'better' }>) => void;
   } = $props();
 
   const line = $derived(h.kind === 'go'
-    ? (h.best ? bestText(h.r.level as number, h.best) + ' · ' : '') + h.fish.join(', ') + ' likely'
+    ? (h.best ? bestText(h.r.level as number, h.best, now) + ' · ' : '') + 'Top fish: ' + h.fish.join(', ')
     : '');
 
   /* The whole card is a link to the spot (like a spot card), so a plain click opens it in place. */

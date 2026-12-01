@@ -21,10 +21,10 @@
   const textOpts = $derived({ followNow: app.followNow, manual: app.source === 'manual', loading: app.loading, live: !!app.live });
   const h = $derived(headline(app.ranked, app.at, app.len, app.ctx, app.tideOverride));
   /* Week slots against week slots (spec section 5); not with typed values or without a live forecast. */
-  const better = $derived(app.source === 'manual' || !app.live ? null : betterSlot(app.week, app.when, app.len, app.ranked[0]?.level ?? null));
-  /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */
+  const better = $derived(app.source === 'manual' || !app.live ? null : betterSlot(app.week, app.when, app.len, app.ranked[0]?.level ?? null, app.now));
   /* With a spot to go to, the list holds the rest from 2; otherwise (no forecast, or every spot turns Unsafe) all of them. */
   const listed = $derived(h.kind === 'go' ? app.ranked.slice(1) : app.ranked);
+  /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */
   const msg = $derived(app.loading && !app.live ? null : rankMsg(app.ranked, !!app.live));
 
   /* Open a spot; Home puts focus back on what opened it when it shows again. */
@@ -83,7 +83,7 @@
     {#if h.kind === 'none'}
       <Verdict s={sum} when={app.at} opts={textOpts} onretry={() => void refresh(true)} onmanual={() => go('/about')} />
     {:else}
-      <Headline {h} {better} onopen={id => open(id, '.headline.go')} {onbetter} />
+      <Headline {h} {better} now={app.now} onopen={id => open(id, '.headline.go')} {onbetter} />
     {/if}
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
       onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} onlocate={locate} />
