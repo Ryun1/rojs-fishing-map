@@ -94,9 +94,15 @@ test.describe('spot', () => {
     await expect(page.locator('.spot .fish .fishnote')).toHaveText('No forecast for this time, so the fish are ranked by season alone.');
     await expect(page.locator('.spot .tile .k')).toHaveText(['Tide', 'Light']);
     await expect(page.locator('.spot header .answer')).toHaveText('No forecast for this time');
+    /* The way to rate it by hand shows without opening the fold. */
+    await expect(page.locator('.spot header')).toContainText('The forecast runs to ');
+    await page.locator('.spot header').getByRole('button', { name: 'Enter conditions by hand' }).click();
+    await expect(page).toHaveURL(/#\/about$/);
+    await page.goBack();
+    await expect(page.locator('.spot header .answer')).toHaveText('No forecast for this time');
     await openWhy(page);
     await expect(screen(page)).toContainText('No forecast for this time, so this spot is not rated. The forecast runs to ');
-    await expect(screen(page).getByRole('button', { name: 'Enter conditions by hand' })).toBeVisible();
+    await expect(page.locator('#spot-why').getByRole('button', { name: 'Enter conditions by hand' })).toBeVisible();
     await expect(day(page)).toContainText('No forecast for this date.');
     /* Fish are ranked by season alone, and the breakdown says so. */
     const first = page.locator('.spot .fishrow').first();

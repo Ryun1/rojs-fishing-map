@@ -139,15 +139,12 @@ function daysFromToday(y: number, m: number, d: number, nowMs: number): number {
 }
 
 /** "best 06:00–09:00" when best.level === level, else "Good 15:00–17:00"; "until sunset" always names its level
-    ("Fair until sunset"). When best.tomorrow (the day after the chosen one), its day is prefixed relative to today
-    (the local date at `nowMs`): "Tomorrow " when that is today + 1, else the weekday ("Thu "). */
+    ("Fair until sunset"). When the best time is not on today (the local date at `nowMs`), whether it is the chosen day
+    or the day after, its day is prefixed: "Tomorrow " when that is today + 1, else the weekday ("Thu "). */
 export function bestText(level: number, best: BestTime, nowMs: number): string {
   const word = best.level === level && best.label !== 'until sunset' ? 'best' : LEVELS[best.level];
-  let day = '';
-  if (best.tomorrow) {
-    const w = whenAt(best.from);
-    day = (daysFromToday(w.y, w.month, w.d, nowMs) === 1 ? 'Tomorrow' : DAYS[new Date(Date.UTC(w.y, w.month - 1, w.d)).getUTCDay()]) + ' ';
-  }
+  const w = whenAt(best.from), diff = daysFromToday(w.y, w.month, w.d, nowMs);
+  const day = diff === 0 ? '' : (diff === 1 ? 'Tomorrow' : DAYS[new Date(Date.UTC(w.y, w.month - 1, w.d)).getUTCDay()]) + ' ';
   return day + word + ' ' + best.label;
 }
 
@@ -169,8 +166,9 @@ export function fishableIn(cells: readonly Cell[], fromUtc: number, toUtc: numbe
 
 export type Better = { kind: 'better'; day: WeekDay; slot: number; si: number; level: number; label: string } | { kind: 'best' };
 
-/** The earliest week slot after the window [fromUtc, fromUtc + len h) where some spot beats the best level of the
-    slots the window overlaps (`fallback` when it overlaps none); { kind: 'best' } when none does; null with no week or
+/** The earliest week slot after the window [fromUtc, fromUtc + len h) where some spot beats the baseline: the best
+    of the levels of the slots the window overlaps and `fallback` (the window's own best level: a slot's level is its
+    worst hour over 6 h, so it can be worse than the window); { kind: 'best' } when none does; null with no week or
     no baseline. Its day is named relative to today (the local date at `nowMs`): "This" today, "Tomorrow" today + 1,
     else the weekday. */
 export function betterSlot(week: readonly WeekDay[] | null, fromUtc: number, len: number, fallback: number | null, nowMs: number): Better | null {
@@ -185,7 +183,7 @@ export function betterSlot(week: readonly WeekDay[] | null, fromUtc: number, len
   slots.filter((x) => x.a < toUtc && x.b > fromUtc).forEach((x) => levels(x.day, x.s).forEach((lv) => {
     if (lv !== null && (base === null || lv < base)) base = lv;
   }));
-  if (base === null) base = fallback;
+  if (fallback !== null && (base === null || fallback < base)) base = fallback;
   if (base === null) return null;
   for (const x of slots) {
     if (x.a < toUtc) continue;
@@ -199,28 +197,34 @@ export function betterSlot(week: readonly WeekDay[] | null, fromUtc: number, len
   return { kind: 'best' };
 }
 
+/** The day timelines of every local day from fromUtc's to the one holding toUtc, so a range across midnight reads on
+    into the next day. */
+export function cellsUntil(spot: Spot, i: number, fromUtc: number, toUtc: number, ctx: CondCtx, tideOverride: TideState | null): Cell[] {
+  const cells: Cell[] = [];
+  for (let t = fromUtc; ; ) {
+    const w = whenAt(t), tl = dayTimeline(spot, i, w.y, w.month, w.d, '', ctx, tideOverride);
+    cells.push(...tl);
+    const end = tl.length ? tl[tl.length - 1].utc + HALF : toUtc;
+    if (end >= toUtc) break;
+    t = end;
+  }
+  return cells;
+}
+
 export type Headline =
   | { kind: 'go'; r: RankedSpot; best: BestTime | null; fish: string[] }
-  | { kind: 'unsafe'; r: RankedSpot; fishable: string | null }
+  | { kind: 'unsafe'; r: RankedSpot; fishable: string | null; allRated: boolean }
   | { kind: 'none' };
 
 /** What the headline card says, from the top-ranked spot: 'none' with no forecast, 'unsafe' when even it has an
-    Unsafe half hour in the window (with the short fishable stretch, if any), else 'go' with its best time and top two fish. */
+    Unsafe half hour in the window (with the short fishable stretch, if any, and whether every spot is rated), else 'go' with its best time and top two fish. */
 export function headline(ranked: readonly RankedSpot[], when: When, len: number, ctx: CondCtx, tideOverride: TideState | null): Headline {
   const r = ranked[0];
   if (!r || r.level === null) return { kind: 'none' };
   const toUtc = when.utc + len * 3600000;
   if (r.level === 3) {
-    /* Each local day the window touches, so a window across midnight reads on into the next day. */
-    const cells: Cell[] = [];
-    for (let t = when.utc; ; ) {
-      const w = whenAt(t), tl = dayTimeline(r.spot, r.i, w.y, w.month, w.d, '', ctx, tideOverride);
-      cells.push(...tl);
-      const end = tl.length ? tl[tl.length - 1].utc + HALF : toUtc;
-      if (end >= toUtc) break;
-      t = end;
-    }
-    return { kind: 'unsafe', r, fishable: fishableIn(cells, when.utc, toUtc) };
+    const cells = cellsUntil(r.spot, r.i, when.utc, toUtc, ctx, tideOverride);
+    return { kind: 'unsafe', r, fishable: fishableIn(cells, when.utc, toUtc), allRated: ranked.every((x) => x.level !== null) };
   }
   const fish = rankAt(r.spot, spotCond(r.spot, r.i, when, ctx), when, tideOverride).slice(0, 2).map((x) => x.sp.name);
   return { kind: 'go', r, best: bestTimeFor(r.spot, r.i, when, ctx, tideOverride), fish };

@@ -70,8 +70,9 @@
   onMount(() => {
     const sel = homeReturn.sel;
     homeReturn.sel = null;
-    /* The better line may be gone on return (the window moved to the slot it named): the headline card instead. */
-    if (sel) void tick().then(() => (document.querySelector<HTMLElement | SVGElement>(sel) ?? (sel === '.better button' ? document.querySelector<HTMLElement>('.headline.go') : null))?.focus());
+    /* The better line may be gone on return (the window moved to the slot it named): the headline card instead (the go
+       card, or the unsafe one), else See the week. */
+    if (sel) void tick().then(() => (document.querySelector<HTMLElement | SVGElement>(sel) ?? (sel === '.better button' ? document.querySelector<HTMLElement>('.headline, .better a') : null))?.focus());
   });
 </script>
 
@@ -82,9 +83,8 @@
     {#if app.source === 'manual'}<ManualBanner hasLive={!!app.live} onforecast={useForecast} />{/if}
     {#if h.kind === 'none'}
       <Verdict s={sum} when={app.at} opts={textOpts} onretry={() => void refresh(true)} onmanual={() => go('/about')} />
-    {:else}
-      <Headline {h} {better} now={app.now} onopen={id => open(id, '.headline.go')} {onbetter} />
     {/if}
+    <Headline {h} {better} now={app.now} onopen={id => open(id, '.headline.go')} {onbetter} />
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
       onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} onlocate={locate} />
   </div>

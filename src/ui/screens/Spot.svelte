@@ -94,6 +94,9 @@
       </h1>
       <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
       <p class="answer">{answer.line}{#if answer.why}<span class="why">{' · ' + answer.why}</span>{/if}</p>
+      {#if answer.level === null}
+        <p class="place">{end ? 'The forecast runs to ' + end + '. ' : ''}<button type="button" class="linkbtn" onclick={() => go('/about')}>Enter conditions by hand</button></p>
+      {/if}
       {#if sheet}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div id="spot-time" class="sheet" {onkeydown}><TimePresets spotId={spot.id} /></div>
@@ -176,6 +179,10 @@
   .place { margin: 0; font-size: 13.5px; color: var(--muted); }
   .answer { margin: 2px 0 0; font: 600 17px/1.3 var(--font-body); }
   .answer .why { font-weight: 400; font-size: 15px; }
+  .linkbtn {
+    padding: 0; border: 0; background: none; color: var(--accent); font: 600 13.5px var(--font-body);
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 24px;
+  }
   .sheet { margin: 4px -16px -12px; border-top: 1px solid var(--line); }
   .sheet :global(.presets) { border-bottom: 0; }
 

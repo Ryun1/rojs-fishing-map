@@ -117,3 +117,12 @@ test('spotAnswer: an Unsafe window with no fishable cell left says Unsafe for th
   const r = spotAnswer(MAD, 0, whenAt(at), 3, rctx, null, at);
   expect(r.line).toBe('Unsafe for the rest of the day');
 });
+
+test('spotAnswer: a window across midnight reads its fishable run on past midnight, as Home does', () => {
+  /* Calm to 01:00 UTC on 25 Nov (00:00 Azores), rough after: the 22:00–02:00 local window is fishable until 00:30. */
+  const live2 = liveFixture(Date.UTC(2026, 10, 24, 0), 48, (_s, h) => (h < 26 ? FIXTURES.calm : FIXTURES.rough));
+  const at = Date.UTC(2026, 10, 24, 23);
+  const a = spotAnswer(MAD, 0, whenAt(at), 4, { ...ctx, live: live2 }, null, at);
+  expect(a.level).toBe(3);
+  expect(a.line).toBe('Unsafe · fishable until 00:30');
+});

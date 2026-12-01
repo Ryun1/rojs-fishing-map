@@ -48,7 +48,7 @@ Ship B in three steps, each deployable on its own:
 
 **Tabs.** The bottom bar goes from four tabs to two: **Forecast** and **Fish**. About moves behind a menu button in the top bar (TopBar). Its contents (what-if values, theme, sources) are unchanged and stay at `#/about`.
 
-**Week.** The Week tab goes. The `#/week` screen stays, reached only from the "better this week" line on Home and from a "See the week" link next to it **(call: it's cheap to keep, and it shows every spot across every day, which the headline doesn't)**. Its back link returns to Home.
+**Week.** The Week tab goes. The `#/week` screen stays, reached only from the "better this week" line on Home and from a "See the week" link next to it (the link always shows, even with typed values or no forecast, where Week explains itself) **(call: it's cheap to keep, and it shows every spot across every day, which the headline doesn't)**. Its back link returns to Home.
 
 **Fish picker.** The "Any fish" choice leaves the window popover. Ranking always uses `fishId = ''` (today's default: fishability weighted by the mean of the three best fish). A saved `fish` preference in `pico-prefs-v1` is ignored on load and dropped on the next save. The key's name and shape are kept so older installs still load. Spot cards keep their likely-fish line.
 
@@ -87,7 +87,7 @@ Other spots
 
 **Better-this-week line:**
 - Comes from `weekData`.
-- **The rule (call):** compare week slots only with week slots, so both sides use the same rules (the worst hour, no tide). The baseline is the best level across all spots in the slot or slots the chosen window overlaps. A slot is a candidate when it starts after the chosen window ends (later today counts) and some spot in it beats the baseline. Pick the earliest candidate, and the best spot within it. This works the same whether the chosen time is Now, Tomorrow or any other time.
+- **The rule (call):** compare week slots only with week slots, so both sides use the same rules (the worst hour, no tide). The baseline is the best level across all spots in the slot or slots the chosen window overlaps. It is capped at the chosen window's own best level, because a slot's level is its worst hour over 6 h and can be worse than the window's: a later slot at the window's level is not better. A slot is a candidate when it starts after the chosen window ends (later today counts) and some spot in it beats the baseline. Pick the earliest candidate, and the best spot within it. This works the same whether the chosen time is Now, Tomorrow or any other time.
 - Text: "Better: <weekday> <part> at <spot>". Tapping it does what tapping a Week grid box does today (`pickSlot`: set the time and window, open that spot).
 - When nothing later beats the chosen window, it reads "Nothing better later this week" **(call)** and links to `#/week`. The wording doesn't say "today", because the chosen time may be another day.
 - Hidden with typed values, or with no live forecast.

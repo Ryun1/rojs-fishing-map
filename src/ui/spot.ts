@@ -2,13 +2,13 @@
    line, the limits, the source line, the fish note (renderRank) and the score breakdown's footnote (factorsHtml). Same
    strings as legacy; the condition lines are split into a tile's value and the rest. */
 import { limitsFor, type Cond, type CondCtx, type Live } from '../engine/conditions';
-import { dayTimeline, spotWindow } from '../engine/forecast';
+import { spotWindow } from '../engine/forecast';
 import { bft, compass16 } from '../engine/geo';
 import { anomText, ctxFor, signed, type Score, type Unscored } from '../engine/species';
 import { moonInfo } from '../engine/sky';
 import { tideText } from '../engine/text';
 import { fmtWhen, hm, localMidnight, MONTHS, whenAt } from '../engine/time';
-import { bestText, bestTimeFor, fishableIn } from './home';
+import { bestText, bestTimeFor, cellsUntil, fishableIn } from './home';
 import type { Spot, TideState, When } from '../engine/types';
 import type { RatedCond } from '../engine/conditions';
 
@@ -112,8 +112,9 @@ export function spotAnswer(spot: Spot, i: number, when: When, len: number, ctx: 
   const win = spotWindow(spot, i, when.utc, len, '', ctx, tideOverride), level = win.level;
   if (level === null) return { level, line: 'No forecast for this time', why: null };
   if (level === 3) {
-    const cells = dayTimeline(spot, i, when.y, when.month, when.d, '', ctx, tideOverride);
-    const f = fishableIn(cells, when.utc, localMidnight(when.y, when.month, when.d + 1));
+    /* To the end of the day, or of the window when it runs past midnight. */
+    const to = Math.max(when.utc + len * 3600000, localMidnight(when.y, when.month, when.d + 1));
+    const f = fishableIn(cellsUntil(spot, i, when.utc, to, ctx, tideOverride), when.utc, to);
     return { level, line: f ? 'Unsafe · ' + f : 'Unsafe for the rest of the day', why: win.worstWhy };
   }
   const best = bestTimeFor(spot, i, when, ctx, tideOverride), word = level === 2 ? 'Poor' : 'Fishable';

@@ -1,7 +1,7 @@
 <!-- The answer first (spec sections 5 and 5a): where to go now, from the top-ranked spot, with its best time and top
      two fish; or, when even that spot turns Unsafe in the window, a red "Stay off the rocks" card. Under either card, the
-     better-this-week line and a link to the week (hidden with typed values or no live forecast: `better` is null).
-     The 'none' state is not drawn here: Home shows the Verdict for it. -->
+     better-this-week line (hidden with typed values or no live forecast: `better` is null) and, always, a link to the
+     week. In the 'none' state only that link is drawn: Home shows the Verdict above it. -->
 <script lang="ts">
   import { bestText, type Better, type Headline } from '../home';
   import Badge from './Badge.svelte';
@@ -34,24 +34,24 @@
     <p class="line">{line}</p>
   </a>
 {:else if h.kind === 'unsafe'}
-  <section class="headline bad" aria-labelledby="h-headline">
-    <p class="eyebrow">Every spot turns Unsafe in this window</p>
+  <section class="headline bad" tabindex="-1" aria-labelledby="h-headline">
+    <p class="eyebrow">{h.allRated ? 'Every spot turns Unsafe in this window' : 'Every rated spot turns Unsafe in this window'}</p>
     <h3 id="h-headline">Stay off the rocks</h3>
     {#if h.r.worstWhy}<p>{h.r.worstWhy}</p>{/if}
     {#if h.fishable}<p class="msg">{h.r.spot.name + ' is ' + h.fishable}</p>{/if}
   </section>
 {/if}
 
-{#if better && h.kind !== 'none'}
-  <p class="better">
+<p class="better">
+  {#if better && h.kind !== 'none'}
     {#if better.kind === 'better'}
       <button type="button" class="linkbtn" onclick={() => onbetter(better)}>{better.label}</button>
     {:else}
       <span>Nothing better later this week</span>
     {/if}
-    <a class="linkbtn" href="#/week">See the week</a>
-  </p>
-{/if}
+  {/if}
+  <a class="linkbtn" href="#/week">See the week</a>
+</p>
 
 <style>
   .headline {
@@ -60,6 +60,7 @@
   }
   a.headline:hover { border-color: var(--accent); }
   .headline.bad { box-shadow: inset 4px 0 0 var(--bad); }
+  .headline.bad:focus { outline: none; }
   .eyebrow { margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .bad .eyebrow { color: var(--bad); }
   h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: 32px; line-height: 1; overflow-wrap: anywhere; }

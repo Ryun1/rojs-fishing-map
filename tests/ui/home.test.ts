@@ -129,7 +129,7 @@ test('bestTime: null after sunset, or when all is Unsafe or unrated', () => {
 test('bestText', () => {
   /* Today is Tue 24 Nov; the best time on the day after the chosen one (Wed 25 Nov) is tomorrow. */
   const now = whenLocal('2026-11-24', '10:00').utc, wed = whenLocal('2026-11-25', '07:00').utc;
-  const b = { level: 1, from: 0, to: 0, label: '06:00–09:00', tomorrow: false };
+  const b = { level: 1, from: now, to: now, label: '06:00–09:00', tomorrow: false };
   expect(bestText(1, b, now)).toBe('best 06:00–09:00');
   expect(bestText(1, { ...b, level: 0, label: '15:00–17:00' }, now)).toBe('Good 15:00–17:00');
   expect(bestText(1, { ...b, level: 0, from: wed, label: '07:00–10:00', tomorrow: true }, now)).toBe('Tomorrow Good 07:00–10:00');
@@ -145,6 +145,14 @@ test('bestText: the day word is relative to today, not to the chosen day', () =>
   expect(bestText(1, b, now)).toBe('Thu Good 07:00–10:00');
   /* Late on Tue, a Wed best time is tomorrow. */
   expect(bestText(1, { ...b, from: whenLocal('2026-11-25', '07:00').utc }, whenLocal('2026-11-24', '23:00').utc)).toBe('Tomorrow Good 07:00–10:00');
+});
+
+test('bestText: a best time on the chosen day gets a day word when that day is not today', () => {
+  /* Today is Tue 24 Nov; the Tomorrow preset picks Wed 25 Nov and its best time is that day (tomorrow: false). */
+  const now = whenLocal('2026-11-24', '10:00').utc, wed = whenLocal('2026-11-25', '07:00').utc;
+  const b = { level: 0, from: wed, to: wed + 3 * 3600000, label: '07:00–10:00', tomorrow: false };
+  expect(bestText(0, b, now)).toBe('Tomorrow best 07:00–10:00');
+  expect(bestText(0, { ...b, from: whenLocal('2026-11-27', '07:00').utc }, now)).toBe('Fri best 07:00–10:00');
 });
 
 test('fishableIn', () => {
@@ -195,6 +203,14 @@ test('betterSlot: null levels never count', () => {
   expect(b && b.kind === 'better' ? b.day : null).toBe(days[4]);
 });
 
+test('betterSlot: the window level caps the baseline, so a later slot at that level is not better', () => {
+  /* The 10:00–13:00 window is Good (fallback 0) while the slots it overlaps are Fair over their 6 h. */
+  const from = whenLocal('2026-11-24', '10:00').utc, days = week();
+  days[1].row[0][0] = 0;
+  expect(betterSlot(days, from, 3, 0, from)).toEqual({ kind: 'best' });
+  expect(betterSlot(days, from, 3, 1, from)).toMatchObject({ kind: 'better', label: 'Better: Tomorrow morning at ' + SPOTS[0].name });
+});
+
 test('betterSlot: a night window uses the fallback baseline', () => {
   const from = whenLocal('2026-11-24', '23:00').utc, days = week();
   days[1].row[0][1] = 0;
@@ -235,7 +251,10 @@ test('headline follows ranked[0]', () => {
   expect(h).toMatchObject({ kind: 'go', r: ranked[0] });
   expect(h.kind === 'go' ? h.fish.length : 0).toBe(2);
   const rctx = { ...ctx, live: liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough) };
-  expect(headline(rankSpots(at, 3, '', rctx), when, 3, rctx, null)).toMatchObject({ kind: 'unsafe' });
+  expect(headline(rankSpots(at, 3, '', rctx), when, 3, rctx, null)).toMatchObject({ kind: 'unsafe', allRated: true });
+  /* A spot with no forecast ranks below the Unsafe ones: then not every spot is rated. */
+  const ur = rankSpots(at, 3, '', rctx); ur[ur.length - 1] = { ...ur[ur.length - 1], level: null };
+  expect(headline(ur, when, 3, rctx, null)).toMatchObject({ kind: 'unsafe', allRated: false });
   const nctx = { ...ctx, live: null };
   expect(headline(rankSpots(at, 3, '', nctx), when, 3, nctx, null)).toEqual({ kind: 'none' });
 });

@@ -153,15 +153,15 @@ test.describe('home', () => {
     expect(await page.evaluate(() => history.length)).toBe(len);
   });
 
-  test('typed values hide the better line and See the week', async ({ page }) => {
+  test('typed values hide the better line but keep See the week', async ({ page }) => {
     await open(page);
     await expect(page.locator('.better')).toBeVisible();
     await page.goto('./#/about');
     await page.getByRole('button', { name: 'Rate the spots with these values' }).click();
     await expect(page.locator('.manual')).toBeVisible();
     await expect(head(page)).toBeVisible();
-    await expect(page.locator('.better')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'See the week' })).toHaveCount(0);
+    await expect(page.locator('.better button, .better span')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'See the week' })).toBeVisible();
   });
 
   test('the map has a marker per spot, its level matching the card badge', async ({ page }) => {
@@ -217,7 +217,9 @@ test.describe('home', () => {
     await open(page, 'offline');
     await expect(page.locator('#status')).toContainText('No forecast');
     await expect(head(page)).toHaveCount(0);
-    await expect(page.locator('.better')).toHaveCount(0);
+    await expect(page.locator('.better button, .better span')).toHaveCount(0);
+    /* The week stays one tap away (it says itself that there is no forecast). */
+    await expect(page.getByRole('link', { name: 'See the week' })).toBeVisible();
     await expect(page.locator('.ranked h3')).toHaveText('Spots');
     await expect(cards(page)).toHaveCount(SPOTS.length);
     await expect(cards(page).locator('.badge')).toHaveText(Array(SPOTS.length).fill('No forecast'));
