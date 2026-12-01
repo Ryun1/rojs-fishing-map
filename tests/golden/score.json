@@ -114831,7 +114831,7 @@
     "eff": 0.8888888888888888,
     "phase": "night",
     "moving": true,
-    "danger": false,
+    "danger": true,
     "sun": {
      "rise": 464.26129,
      "set": 1057.428372
@@ -114858,7 +114858,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "bluefish": {
      "score": 4,
@@ -114880,7 +114880,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "barracuda": {
      "score": 6,
@@ -114902,7 +114902,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "bonito": {
      "score": 1,
@@ -114924,10 +114924,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "sargo": {
-     "score": 34,
+     "score": 15,
      "why": "Weaker after dark (measured).",
      "f": {
       "base": 1,
@@ -114946,7 +114946,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "veja": {
      "score": 0,
@@ -114968,10 +114968,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "moray": {
-     "score": 38,
+     "score": 15,
      "why": "Here all year, but quieter in November (measured).",
      "f": {
       "base": 0.75,
@@ -114990,7 +114990,7 @@
       "tide": -0.004999999999999999
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "comber": {
      "score": 7,
@@ -115012,7 +115012,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "triggerfish": {
      "score": 0,
@@ -115034,7 +115034,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "pompano": {
      "score": 6,
@@ -115056,10 +115056,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "jackmackerel": {
-     "score": 28,
+     "score": 15,
      "why": "Here all year, but quieter in November (measured).",
      "f": {
       "base": 0.75,
@@ -115078,10 +115078,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "scorpionfish": {
-     "score": 18,
+     "score": 15,
      "why": "Prefers deep water close in; it is shallow here (estimated).",
      "f": {
       "base": 0.5,
@@ -115100,7 +115100,7 @@
       "tide": -0.004999999999999999
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "grouper": {
      "score": 2,
@@ -115122,7 +115122,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "safia": {
      "score": 15,
@@ -115144,7 +115144,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "lizardfish": {
      "score": 15,
@@ -115166,10 +115166,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "bogue": {
-     "score": 23,
+     "score": 15,
      "why": "Seldom caught from the shore (estimated).",
      "f": {
       "base": 0.45,
@@ -115188,7 +115188,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     }
    }
   },
@@ -119247,7 +119247,7 @@
     "eff": 1,
     "phase": "night",
     "moving": true,
-    "danger": false,
+    "danger": true,
     "sun": {
      "rise": 463.999813,
      "set": 1057.065689
@@ -119274,7 +119274,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "bluefish": {
      "score": 7,
@@ -119296,7 +119296,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "barracuda": {
      "score": 12,
@@ -119318,7 +119318,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "bonito": {
      "score": 1,
@@ -119340,10 +119340,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "sargo": {
-     "score": 35,
+     "score": 15,
      "why": "Weaker after dark (measured).",
      "f": {
       "base": 1,
@@ -119362,7 +119362,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "veja": {
      "score": 0,
@@ -119384,10 +119384,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "moray": {
-     "score": 47,
+     "score": 15,
      "why": "Here all year, but quieter in November (measured).",
      "f": {
       "base": 0.75,
@@ -119406,7 +119406,7 @@
       "tide": -0.004999999999999999
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "comber": {
      "score": 11,
@@ -119428,7 +119428,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "triggerfish": {
      "score": 0,
@@ -119450,7 +119450,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "pompano": {
      "score": 8,
@@ -119472,10 +119472,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "jackmackerel": {
-     "score": 28,
+     "score": 15,
      "why": "Here all year, but quieter in November (measured).",
      "f": {
       "base": 0.75,
@@ -119494,10 +119494,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "scorpionfish": {
-     "score": 29,
+     "score": 15,
      "why": "Here all year, but quieter in November (measured).",
      "f": {
       "base": 0.5,
@@ -119516,7 +119516,7 @@
       "tide": -0.004999999999999999
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "grouper": {
      "score": 7,
@@ -119538,7 +119538,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "safia": {
      "score": 15,
@@ -119560,7 +119560,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "lizardfish": {
      "score": 9,
@@ -119582,10 +119582,10 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     },
     "bogue": {
-     "score": 19,
+     "score": 15,
      "why": "Seldom caught from the shore (estimated).",
      "f": {
       "base": 0.45,
@@ -119604,7 +119604,7 @@
       "tide": 0
      },
      "anom": 0.3,
-     "capped": false
+     "capped": true
     }
    }
   },

@@ -113,11 +113,19 @@ export function rawFor(spot: Spot, i: number, utc: number, ctx: CondCtx): Raw | 
     sst: mv.sst, wind: bftKmh(mv.windF), windDir: mv.windDir, gust: bftKmh(Math.min(12, mv.windF + 1)) };
 }
 
+/* IPMA warning times are UTC. Source: api.ipma.pt says its data are "apresentadas em horas UTC" (the Azores legal
+   time is UTC-1 in winter, UTC in summer, so they are not local). Checked on 2026-12-01: warnings_www.json, last
+   modified 13:15 GMT, held start times of 12:45 to 12:57 for mainland and ACE/AOR areas alike, so the stamps are
+   not Azores time (that would put them in the future) and are the same clock for every area. */
+export function warnUtc(s: string): number {
+  return Date.parse(s + 'Z');
+}
+
 export function activeWarnings(warnings: Warning[] | null, when: When | null): Warning[] {
   if (!warnings || !when) return [];
   return warnings.filter((w) =>
-    !!w.awarenessLevelID && w.awarenessLevelID !== 'green' && w.startTime <= when.local + ':00' && when.local + ':00' < w.endTime &&
-    /Agita|Vento/.test(w.awarenessTypeName));
+    !!w.awarenessLevelID && w.awarenessLevelID !== 'green' && warnUtc(w.startTime) <= when.utc && when.utc < warnUtc(w.endTime) &&
+    /Agita|Vento|Trovoada/.test(w.awarenessTypeName));
 }
 
 /* Everything for one spot at one moment. Light and tide are always there; raw and rating are null when there is no forecast.

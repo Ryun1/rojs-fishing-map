@@ -30,7 +30,13 @@ export function rate(spot: Spot, c: RatedCond, warns: Warning[]): Rating {
   else if (bw >= L.fairWind || (on && bw >= L.fairOnshoreWind) || bg >= L.fairGust)
     hit(1, 'Wind force ' + bw + ' ' + c.rel + ', gusts force ' + bg + '; Fair from force ' + (on ? L.fairOnshoreWind + ' onshore' : L.fairWind) + ' or gusts force ' + L.fairGust + '.');
   warns.forEach((w) => {
-    const lvl = w.awarenessLevelID, sea = /Agita/.test(w.awarenessTypeName), name = (sea ? 'sea' : 'wind') + ' warning (' + lvl + ')';
+    const lvl = w.awarenessLevelID;
+    if (/Trovoada/.test(w.awarenessTypeName)) {
+      if (lvl === 'orange' || lvl === 'red') hit(3, 'Official IPMA thunderstorm warning (' + lvl + '): lightning risk on open rock.');
+      else hit(2, 'Official IPMA thunderstorm warning (yellow): lightning risk on open rock.');
+      return;
+    }
+    const sea = /Agita/.test(w.awarenessTypeName), name = (sea ? 'sea' : 'wind') + ' warning (' + lvl + ')';
     if (sea && (lvl === 'orange' || lvl === 'red')) hit(3, 'Official IPMA ' + name + ' for the central group.');
     else if (sea && c.exposure >= 0.75) hit(3, 'Official IPMA ' + name + ', and this spot is open to the swell.');
     else hit(2, 'Official IPMA ' + name + ' for the central group.');

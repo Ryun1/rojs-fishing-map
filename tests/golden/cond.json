@@ -17065,9 +17065,10 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
+     "Official IPMA sea warning (yellow), and this spot is open to the swell.",
      "Waves about 0.9 m here; Poor from 0.9 m after dark.",
      "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6."
     ],
@@ -17121,9 +17122,10 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
+     "Official IPMA sea warning (yellow) for the central group.",
      "Waves about 0.6 m here; Fair from 0.4 m after dark.",
      "Wind force 5 offshore, gusts force 6; Fair from force 5 or gusts force 6."
     ],
@@ -17180,7 +17182,8 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
+     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group."
     ],
     "ok": "Waves about 0.3 m here and wind force 5 are under every limit after dark."
    },
@@ -17232,9 +17235,10 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
+     "Official IPMA sea warning (yellow) for the central group.",
      "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6."
     ],
     "ok": "Waves about 0.2 m here and wind force 5 are under every limit after dark."
@@ -17287,9 +17291,10 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
+     "Official IPMA sea warning (yellow) for the central group.",
      "Waves about 0.2 m here; Fair from 0.2 m after dark.",
      "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6."
     ],
@@ -17347,6 +17352,7 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group.",
      "Waves about 0.4 m here; Fair from 0.4 m after dark."
     ],
     "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
@@ -17402,7 +17408,8 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
+     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group."
     ],
     "ok": "Waves about 0.2 m here and wind force 5 are under every limit after dark."
    },
@@ -17454,9 +17461,10 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
+     "Official IPMA sea warning (yellow) for the central group.",
      "Wind force 5 cross-shore, gusts force 6; Fair from force 5 or gusts force 6."
     ],
     "ok": "Waves about 0.2 m here and wind force 5 are under every limit after dark."
@@ -17512,7 +17520,8 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
+     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group."
     ],
     "ok": "Waves about 0.3 m here and wind force 5 are under every limit after dark."
    },
@@ -17568,6 +17577,7 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group.",
      "Waves about 0.4 m here; Fair from 0.4 m after dark."
     ],
     "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
@@ -17624,6 +17634,7 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group.",
      "Waves about 0.4 m here; Fair from 0.4 m after dark."
     ],
     "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
@@ -17679,7 +17690,8 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
+     "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
+     "Official IPMA sea warning (yellow) for the central group."
     ],
     "ok": "Waves about 0.2 m here and wind force 5 are under every limit after dark."
    },
@@ -17731,9 +17743,10 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
+     "Official IPMA sea warning (yellow), and this spot is open to the swell.",
      "Waves about 1.0 m here; Poor from 0.9 m after dark.",
      "Wind force 5 offshore, gusts force 6; Fair from force 5 or gusts force 6."
     ],

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import golden from '../golden/cond.json';
-import { activeWarnings, condSummary, rawFor, spotCond } from '../../src/engine/conditions';
+import { activeWarnings, condSummary, warnUtc, rawFor, spotCond } from '../../src/engine/conditions';
 import type { CondCtx, ManualValues, RatedCond } from '../../src/engine/conditions';
 import { SPOTS } from '../../src/engine/data';
 import { bftKmh, exposure } from '../../src/engine/geo';
@@ -137,4 +137,26 @@ test('old saved forecast without secondary swell still rates', () => {
   expect(c.rating).not.toBeNull();
   expect(c.raw?.swell2H).toBeNull();
   expect(c.eff).toBeCloseTo(1.2 * exposure(sp, 276, false), 9);
+});
+
+test('warning window is compared in UTC', () => {
+  for (const [start, end] of [['2026-11-24T10:00:00', '2026-11-24T20:00:00'], ['2026-07-24T10:00:00', '2026-07-24T20:00:00']]) {
+    const w = [{ ...WARN[0], startTime: start, endTime: end }];
+    const t = warnUtc(start);
+    expect(t).toBe(Date.parse(start + 'Z'));
+    expect(activeWarnings(w, whenAt(t))).toHaveLength(1);
+    expect(activeWarnings(w, whenAt(t - 60000))).toHaveLength(0);
+    expect(activeWarnings(w, whenAt(warnUtc(end) - 60000))).toHaveLength(1);
+    expect(activeWarnings(w, whenAt(warnUtc(end)))).toHaveLength(0);
+  }
+});
+
+test('thunderstorm warning', () => {
+  const yellow = [{ ...WARN[0], awarenessTypeName: 'Trovoada', awarenessLevelID: 'yellow' }];
+  const orange = [{ ...yellow[0], awarenessLevelID: 'orange' }];
+  expect(activeWarnings(yellow, when)).toHaveLength(1);
+  const y = spotCond(SPOTS[0], 0, when, liveCtx({ warnings: yellow })).rating!;
+  expect(y.level).toBeGreaterThanOrEqual(2);
+  expect(y.why.join(' ')).toMatch(/thunderstorm/);
+  expect(spotCond(SPOTS[0], 0, when, liveCtx({ warnings: orange })).rating!.level).toBe(3);
 });
