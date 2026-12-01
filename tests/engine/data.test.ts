@@ -18,3 +18,12 @@ test('spot and fish ids are unique', () => {
   expect(new Set(SPECIES.map((s) => s.id)).size).toBe(SPECIES.length);
   SPECIES.forEach((s) => expect(s.season.length, s.id).toBe(12));
 });
+
+/* Diel weights from the Pico shore survey and MEPS Table S3 (task 10). */
+test('diel weights follow MEPS Table S3', () => {
+  const sp = (id: string) => SPECIES.find((s) => s.id === id)!;
+  expect(sp('sargo').time.night).toBe(0.9);
+  expect(sp('barracuda').time.day === 0.6 && sp('barracuda').time.night === 0.6 && sp('barracuda').ev.time === 'estimated').toBe(true);
+  expect(sp('bluefish').time.night).toBe(0.2);
+  expect(sp('jackmackerel').time.night).toBe(0.55);
+});

@@ -198,17 +198,18 @@ test.describe('spot', () => {
     expect(spotCond(SPOTS[0], 0, w, ctx).rating).not.toBeNull();
   });
 
-  /* At 21:00 local the top fish at Madalena is moray (seldom caught from the shore: 38 shared, 51 on its own). With no
-     fish picked the bars and readout match its row; picked, they rate it against its own best. */
+  /* At 21:00 local the top fish at Madalena is sargo (73 shared; its shore catch rate is already 1, so 73 on its own too).
+     With no fish picked the bars and readout match its row; picked, they rate moray against its own best (seldom caught
+     from the shore: 38 shared, 51 on its own). */
   test('the default fish shares its row\'s score; a picked fish is rated on its own', async ({ page }) => {
     await open(page, 'calm', '2026-11-24T22:00:00Z');
     const row = page.locator('.spot .fishrow').first();
-    await expect(row).toHaveAttribute('data-fish', 'moray');
+    await expect(row).toHaveAttribute('data-fish', 'sargo');
     const name = await row.locator('.sname').evaluate(e => e.firstChild?.textContent?.trim() ?? '');
-    await expect(row.locator('.score')).toContainText('38');
-    await expect(day(page).locator('.readout')).toContainText(name + ' 38');
+    await expect(row.locator('.score')).toContainText('73');
+    await expect(day(page).locator('.readout')).toContainText(name + ' 73');
     await pico(page, p => { p.app.fish = 'moray'; });
-    await expect(day(page).locator('.readout')).toContainText(name + ' 51');
+    await expect(day(page).locator('.readout')).toContainText('Moray eel 51');
   });
 
   /* Legacy 'best times note names the picked fish'. With any fish the bars show the top fish here, and the note says how
