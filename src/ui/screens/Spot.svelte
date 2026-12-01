@@ -1,6 +1,6 @@
-<!-- One spot (legacy detailHtml, renderRank and renderBest): the header with the back link, the time pill and the rating,
-     then the conditions, why it has that rating, the likely fish, the day, and the spot notes and limits. An unknown
-     spot id goes home. -->
+<!-- One spot (legacy detailHtml, renderRank and renderBest), answer first: the header with the back link, the time pill,
+     the window's rating and the answer line (fishable, and the best time), then the warnings, the day, the conditions,
+     the likely fish, and folded away why it has that rating, the spot notes and the limits. An unknown spot id goes home. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
@@ -15,7 +15,7 @@
   import WhyCard from '../components/WhyCard.svelte';
   import { homeReturn } from '../home';
   import { cameFrom, go, route } from '../router.svelte';
-  import { condTiles, fishNote, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine, SEASON_ALONE } from '../spot';
+  import { condTiles, fishNote, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine, SEASON_ALONE, spotAnswer } from '../spot';
   import { app } from '../store.svelte';
   import { windowText } from '../timebar';
 
@@ -29,6 +29,8 @@
 
   const c = $derived(i >= 0 ? app.conds[i] : null);
   const rated = $derived(!!c && !!c.raw && !!c.rating);
+  /* The badge shows the window's level, as the Home card that opened this spot does. */
+  const answer = $derived(spot ? spotAnswer(spot, i, app.at, app.len, app.ctx, app.tideOverride) : { level: null, line: '' });
   const tiles = $derived(spot && c ? condTiles(spot, c, app.at, app.tideOverride) : []);
   const fish = $derived(spot && c ? rankAt(spot, c, app.at, app.tideOverride) : []);
   const note = $derived(spot && c ? fishNote(spot, c) : null);
@@ -45,6 +47,7 @@
     pill?.focus();
   }
 
+  let whyOpen = $state(false);
   let aboutOpen = $state(false);
   let limitsOpen = $state(false);
 
@@ -77,7 +80,7 @@
     <header class="head">
       <div class="toprow">
         <a class="back" href={backToPrev ? '#/' + from : '#/'} onclick={back}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>{backToPrev ? 'Back' : 'Best spots'}</a>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>{backToPrev ? 'Back' : 'Forecast'}</a>
         <button type="button" class="when" bind:this={pill} aria-expanded={sheet} aria-controls="spot-time"
           aria-label={readout + ', change the time'} onclick={() => { sheet = !sheet; }} {onkeydown}>
           <span>{readout}</span>
@@ -86,9 +89,10 @@
       </div>
       <h1 id="spot-name" class="name" tabindex="-1" bind:this={heading}>
         {spot.name}
-        {#if rated}<span class="sr-only">{'Fishability: '}</span>{/if}<Badge level={rated && c.rating ? c.rating.level : null} />
+        {#if answer.level !== null}<span class="sr-only">{'Fishability: '}</span>{/if}<Badge level={answer.level} />
       </h1>
       <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p class="answer">{answer.line}</p>
       {#if sheet}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div id="spot-time" class="sheet" {onkeydown}><TimePresets spotId={spot.id} /></div>
@@ -97,12 +101,12 @@
 
     <div class="body">
       <Warnings inline />
+      <DayTimeline {spot} {i} fishId={fish[0]?.sp.id ?? ''} />
+
       <section class="cond" aria-labelledby="h-cond">
         <h2 id="h-cond">Conditions</h2>
         <CondTiles {tiles} />
       </section>
-
-      <WhyCard {spot} {c} when={app.at} {end} onmanual={() => go('/about')} />
 
       <section class="fish" aria-labelledby="h-fish">
         <h2 id="h-fish">Likely fish at {hm(app.at.t)}</h2>
@@ -117,9 +121,12 @@
         </ol>
       </section>
 
-      <DayTimeline {spot} {i} fishId={fish[0]?.sp.id ?? ''} />
-
       <section class="more" aria-label={'More about ' + spot.name}>
+        <button type="button" aria-expanded={whyOpen} aria-controls="spot-why" onclick={() => { whyOpen = !whyOpen; }}>
+          Why this rating?<svg class:open={whyOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+        {#if whyOpen}
+          <div id="spot-why" class="panel"><WhyCard {spot} {c} when={app.at} {end} onmanual={() => go('/about')} /></div>
+        {/if}
         <button type="button" aria-expanded={aboutOpen} aria-controls="spot-about" onclick={() => { aboutOpen = !aboutOpen; }}>
           About this spot<svg class:open={aboutOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
         {#if aboutOpen}
@@ -165,6 +172,7 @@
   .name:focus { outline: none; }
   .name :global(.badge) { font-size: 14px; padding: 2px 12px; }
   .place { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .answer { margin: 2px 0 0; font: 600 17px/1.3 var(--font-body); }
   .sheet { margin: 4px -16px -12px; border-top: 1px solid var(--line); }
   .sheet :global(.presets) { border-bottom: 0; }
 
@@ -186,6 +194,8 @@
   .panel { padding: 0 14px 12px; font-size: 14px; }
   .panel p { margin: 0 0 6px; }
   .fine { font-size: 12.5px; color: var(--muted); }
+  /* Inside the fold the card drops its own box. */
+  #spot-why :global(.why-card) { padding: 0; border: 0; background: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .spot { animation: slide-in 0.2s ease-out; }

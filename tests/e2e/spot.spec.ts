@@ -28,13 +28,14 @@ const screen = (page: Page) => page.locator('.spot');
 const day = (page: Page) => page.locator('.spot .day');
 const daySlider = (page: Page) => page.getByRole('slider', { name: 'Time of day at Madalena' });
 const fishBtn = (page: Page, id: string) => page.locator(`.spot .fishrow[data-fish="${id}"]`);
+const openWhy = (page: Page) => page.getByRole('button', { name: 'Why this rating?' }).click();
 const tile = (page: Page, k: string) => page.locator('.spot .tile').filter({ has: page.locator('.k', { hasText: new RegExp('^' + k + '$') }) });
 
 test.describe('spot', () => {
-  test('header: back link, time pill, name with badge, place line and Maps link', async ({ page }) => {
+  test('header: back link, time pill, name with badge, place line, Maps link and the answer line', async ({ page }) => {
     await open(page, 'mid');
     const head = page.locator('.spot header');
-    await expect(head.getByRole('link', { name: 'Best spots' })).toBeVisible();
+    await expect(head.getByRole('link', { name: 'Forecast' })).toBeVisible();
     await expect(head.getByRole('heading', { level: 1, name: /^Madalena/ })).toBeVisible();
     /* The approved mock has no app top bar on this screen; the status is on the other screens. */
     await expect(page.locator('header.top')).toHaveCount(0);
@@ -47,10 +48,11 @@ test.describe('spot', () => {
     await expect(maps).toHaveAttribute('target', '_blank');
     await expect(maps).toHaveAttribute('rel', /noopener/);
     await expect(head.locator('button.when')).toHaveText(/Tue 24 Nov · 10:00–13:00/);
-    /* Sections in order. */
+    await expect(head.locator('.answer')).toHaveText(/^Fishable · /);
+    /* Sections in order: the day, the conditions, the fish, then the folds. */
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(screen(page).locator('h2')).toHaveText(['Conditions', 'Why Fair', 'Likely fish at 10:00', 'Through the day']);
-    await expect(screen(page).locator('.more button')).toHaveText(['About this spot', 'Limits used here']);
+    await expect(screen(page).locator('h2')).toHaveText(['Through the day', 'Conditions', 'Likely fish at 10:00']);
+    await expect(screen(page).locator('.more button')).toHaveText(['Why this rating?', 'About this spot', 'Limits used here']);
   });
 
   test('conditions tiles, why card and the rating line', async ({ page }) => {
@@ -58,6 +60,7 @@ test.describe('spot', () => {
     await expect(page.locator('.spot .tile .k')).toHaveText(['Here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
     await expect(tile(page, 'Wind')).toContainText('Force 5 from SW');
     await expect(tile(page, 'Light')).toContainText('Daylight');
+    await openWhy(page);
     const why = page.locator('.spot .why-card');
     await expect(why.locator('li')).toHaveText(['Waves about 0.9 m here; Fair from 0.7 m.', /^Wind force 5 /]);
     await expect(why).toContainText('Fishing limits around the Madalena islets.');
@@ -88,6 +91,8 @@ test.describe('spot', () => {
     await expect(screen(page)).not.toContainText('Fishability:');
     await expect(page.locator('.spot .fish .fishnote')).toHaveText('No forecast for this time, so the fish are ranked by season alone.');
     await expect(page.locator('.spot .tile .k')).toHaveText(['Tide', 'Light']);
+    await expect(page.locator('.spot header .answer')).toHaveText('No forecast for this time');
+    await openWhy(page);
     await expect(screen(page)).toContainText('No forecast for this time, so this spot is not rated. The forecast runs to ');
     await expect(screen(page).getByRole('button', { name: 'Enter conditions by hand' })).toBeVisible();
     await expect(day(page)).toContainText('No forecast for this date.');
@@ -383,6 +388,39 @@ test.describe('spot', () => {
     await expect(page).toHaveURL('about:blank');
   });
 
+  test('the answer line and badge match the Home card that opened the spot', async ({ page }) => {
+    await mockNetwork(page, 'mid');
+    await freeze(page, AT10);
+    await page.goto('./');
+    await expect(page.locator('#status')).toContainText('Forecast');
+    const card = page.locator('a.headline.go[data-spot]');
+    const want = norm(await card.locator('.badge').first().innerText());
+    const id = await card.getAttribute('data-spot');
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
+    await expect(page.locator('.spot header .badge')).toHaveText(want);
+    await expect(page.locator('.spot header .answer')).toHaveText(/^Fishable · /);
+  });
+
+  test('an Unsafe spot says when it is fishable today, or Unsafe all day', async ({ page }) => {
+    await open(page, 'rough');
+    await expect(page.locator('.spot header .badge')).toHaveText('Unsafe');
+    await expect(page.locator('.spot header .answer')).toHaveText(/^Unsafe( all day| · fishable from \d\d:\d\d)$/);
+  });
+
+  test('Why this rating? is collapsed by default', async ({ page }) => {
+    await open(page, 'mid');
+    const why = page.getByRole('button', { name: 'Why this rating?' });
+    await expect(why).toHaveAttribute('aria-expanded', 'false');
+    await expect(why).toHaveAttribute('aria-controls', 'spot-why');
+    await expect(page.locator('.spot .why-card')).toHaveCount(0);
+    await why.click();
+    await expect(why).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#spot-why .why-card')).toContainText('Why Fair');
+    await why.click();
+    await expect(page.locator('.spot .why-card')).toHaveCount(0);
+  });
+
   test('about this spot and limits are collapsed disclosures', async ({ page }) => {
     await open(page, 'mid');
     const about = page.getByRole('button', { name: 'About this spot' });
@@ -405,6 +443,7 @@ test.describe('spot', () => {
     await pico(page, p => { p.app.fish = 'sargo'; });
     await fishBtn(page, 'sargo').click();
     await page.getByRole('button', { name: 'Limits used here' }).click();
+    await openWhy(page);
     await page.locator('.spot header button.when').click();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);

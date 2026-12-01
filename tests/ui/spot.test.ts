@@ -5,7 +5,8 @@ import { rankAt, sstNormal } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import { moonInfo } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
-import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine } from '../../src/ui/spot';
+import { rankSpots } from '../../src/engine/forecast';
+import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine, spotAnswer } from '../../src/ui/spot';
 
 const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -82,4 +83,17 @@ test('breakdown footnote is legacy factorsHtml', () => {
   expect(fishNote(MAD, uc)).toEqual({ unsafe: true, text: 'Madalena is rated Unsafe at this time, so species scores are capped.' });
   expect(fishNote(MAD, c)).toBeNull();
   expect(rows.length).toBe(SPECIES.length);
+});
+
+test('spotAnswer: the window level (as Home ranks it) and the best time, with the mid, rough and no-forecast contexts', () => {
+  const at = Date.UTC(2026, 10, 24, 12), w = whenAt(at);
+  const mad = rankSpots(at, 3, '', ctx).find((x) => x.spot.id === 'madalena')!;
+  const a = spotAnswer(MAD, 0, w, 3, ctx, null);
+  expect(a.level).toBe(mad.level);
+  expect(a.line.startsWith('Fishable · ')).toBe(true);
+  const rctx = { ...ctx, live: liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough) };
+  const r = spotAnswer(MAD, 0, w, 3, rctx, null);
+  expect(r.level).toBe(3);
+  expect(r.line).toMatch(/^Unsafe( all day| · fishable from \d\d:\d\d)$/);
+  expect(spotAnswer(MAD, 0, w, 3, { ...ctx, live: null }, null)).toEqual({ level: null, line: 'No forecast for this time' });
 });

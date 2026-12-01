@@ -1,12 +1,14 @@
 /* Words for the spot screen that the engine's text builders don't cover: the conditions (legacy detailHtml), the not-rated
    line, the limits, the source line, the fish note (renderRank) and the score breakdown's footnote (factorsHtml). Same
    strings as legacy; the condition lines are split into a tile's value and the rest. */
-import { limitsFor, type Cond, type Live } from '../engine/conditions';
+import { limitsFor, type Cond, type CondCtx, type Live } from '../engine/conditions';
+import { dayTimeline, spotWindow } from '../engine/forecast';
 import { bft, compass16 } from '../engine/geo';
 import { anomText, ctxFor, signed, type Score, type Unscored } from '../engine/species';
 import { moonInfo } from '../engine/sky';
 import { tideText } from '../engine/text';
-import { fmtWhen, hm, MONTHS, whenAt } from '../engine/time';
+import { fmtWhen, hm, localMidnight, MONTHS, whenAt } from '../engine/time';
+import { bestText, bestTimeFor, fishableIn } from './home';
 import type { Spot, TideState, When } from '../engine/types';
 import type { RatedCond } from '../engine/conditions';
 
@@ -99,4 +101,19 @@ export function breakdownNote(r: Score | Unscored, month: number): string {
   return 'The score is these multiplied together, so one weak part pulls it down. ' +
     'Conditions: sea ' + anomText(s.anom) + ' (' + pts('temp') + ', estimated); swell ' + pts('wave') + ' and tide ' + pts('tide') + ' (angler lore).' +
     (s.capped ? ' Capped at 15 because the spot is Unsafe.' : '');
+}
+
+/** The line under the spot's name, with the window's level for its badge (the level Home ranks the spot by, so the two
+    match): "Fishable · best 06:00–09:00" by the Home headline's rules; when Unsafe, when it is fishable later today
+    ("Unsafe · fishable from 15:00") or "Unsafe all day"; "No forecast for this time" with none. */
+export function spotAnswer(spot: Spot, i: number, when: When, len: number, ctx: CondCtx, tideOverride: TideState | null): { level: number | null; line: string } {
+  const level = spotWindow(spot, i, when.utc, len, '', ctx, tideOverride).level;
+  if (level === null) return { level, line: 'No forecast for this time' };
+  if (level === 3) {
+    const cells = dayTimeline(spot, i, when.y, when.month, when.d, '', ctx, tideOverride);
+    const f = fishableIn(cells, when.utc, localMidnight(when.y, when.month, when.d + 1));
+    return { level, line: f ? 'Unsafe · ' + f : 'Unsafe all day' };
+  }
+  const best = bestTimeFor(spot, i, when, ctx, tideOverride);
+  return { level, line: best ? 'Fishable · ' + bestText(level, best) : 'Fishable' };
 }
