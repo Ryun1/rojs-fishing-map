@@ -4343,9 +4343,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4401,9 +4401,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4515,9 +4515,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4573,9 +4573,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4610,9 +4610,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -4631,9 +4631,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4688,9 +4688,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4745,9 +4745,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4802,9 +4802,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4839,9 +4839,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -4860,9 +4860,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4897,9 +4897,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -4918,9 +4918,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -4975,9 +4975,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5091,9 +5091,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5149,9 +5149,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5263,9 +5263,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5321,9 +5321,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5358,9 +5358,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -5379,9 +5379,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5436,9 +5436,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5493,9 +5493,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5550,9 +5550,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5587,9 +5587,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -5608,9 +5608,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5645,9 +5645,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -5666,9 +5666,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5723,9 +5723,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5839,9 +5839,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -5896,9 +5896,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6010,9 +6010,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6067,9 +6067,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6105,7 +6105,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -6124,9 +6124,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6181,9 +6181,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6238,9 +6238,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6295,9 +6295,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6332,9 +6332,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -6353,9 +6353,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6391,7 +6391,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -6410,9 +6410,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6467,9 +6467,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6583,9 +6583,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6640,9 +6640,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6754,9 +6754,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6811,9 +6811,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6849,7 +6849,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -6868,9 +6868,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6925,9 +6925,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -6982,9 +6982,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7039,9 +7039,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7077,7 +7077,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -7096,9 +7096,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7134,7 +7134,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -7153,9 +7153,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7210,9 +7210,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7326,9 +7326,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7383,9 +7383,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7497,9 +7497,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7554,9 +7554,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7592,7 +7592,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -7611,9 +7611,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7668,9 +7668,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7725,9 +7725,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7782,9 +7782,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7820,7 +7820,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -7839,9 +7839,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7877,7 +7877,7 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -7896,9 +7896,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -7953,9 +7953,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8069,9 +8069,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8127,9 +8127,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8241,9 +8241,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8299,9 +8299,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8336,9 +8336,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8357,9 +8357,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8414,9 +8414,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8471,9 +8471,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8528,9 +8528,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8565,9 +8565,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8586,9 +8586,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8623,9 +8623,9 @@
     "label": "Poor",
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8644,9 +8644,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8701,9 +8701,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -8797,10 +8797,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here, counted as 2.4 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.3 m here, counted as 2.6 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here (counted as 2.4 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.3 m here (counted as 2.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8819,9 +8819,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9090909090909091,
    "rel": "onshore",
-   "eff": 2.2222222222222223,
+   "eff": 2.2727272727272725,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -8855,10 +8855,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.6 m here, counted as 1.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 1.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8877,9 +8877,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6363636363636364,
    "rel": "onshore",
-   "eff": 1.3888888888888888,
+   "eff": 1.5909090909090908,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -8972,9 +8972,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -8993,9 +8993,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9030,9 +9030,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Poor from 0.6 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9051,9 +9051,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9088,9 +9088,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9109,9 +9109,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9146,9 +9146,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9167,9 +9167,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9204,9 +9204,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9225,9 +9225,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9262,9 +9262,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.8 m here, counted as 0.9 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.0 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.8 m here (counted as 0.9 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.0 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9283,9 +9283,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.3,
+   "exposure": 0.36363636363636365,
    "rel": "offshore",
-   "eff": 0.75,
+   "eff": 0.9090909090909092,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9320,9 +9320,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9341,9 +9341,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "cross-shore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9378,9 +9378,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9399,9 +9399,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9436,9 +9436,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -9457,9 +9457,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9551,10 +9551,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here, counted as 2.4 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.3 m here, counted as 2.6 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here (counted as 2.4 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.3 m here (counted as 2.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9573,9 +9573,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9090909090909091,
    "rel": "onshore",
-   "eff": 2.2222222222222223,
+   "eff": 2.2727272727272725,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9609,10 +9609,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.6 m here, counted as 1.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 1.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9631,9 +9631,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6363636363636364,
    "rel": "onshore",
-   "eff": 1.3888888888888888,
+   "eff": 1.5909090909090908,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9726,9 +9726,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9747,9 +9747,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9784,9 +9784,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Poor from 0.6 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9805,9 +9805,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9842,9 +9842,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9863,9 +9863,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9900,9 +9900,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9921,9 +9921,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -9958,9 +9958,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -9979,9 +9979,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10016,9 +10016,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.8 m here, counted as 0.9 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.0 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.8 m here (counted as 0.9 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.0 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -10037,9 +10037,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.3,
+   "exposure": 0.36363636363636365,
    "rel": "offshore",
-   "eff": 0.75,
+   "eff": 0.9090909090909092,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10074,9 +10074,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -10095,9 +10095,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "cross-shore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10132,9 +10132,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -10153,9 +10153,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10190,9 +10190,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -10211,9 +10211,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10305,10 +10305,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here, counted as 2.4 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.3 m here, counted as 2.6 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here (counted as 2.4 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.3 m here (counted as 2.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -10327,9 +10327,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9090909090909091,
    "rel": "onshore",
-   "eff": 2.2222222222222223,
+   "eff": 2.2727272727272725,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10364,9 +10364,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.6 m here, counted as 1.8 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.6 m here (counted as 1.8 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10385,9 +10385,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6363636363636364,
    "rel": "onshore",
-   "eff": 1.3888888888888888,
+   "eff": 1.5909090909090908,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10479,9 +10479,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10500,9 +10501,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10536,9 +10537,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.5 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10557,9 +10559,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10594,9 +10596,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10615,9 +10617,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10651,9 +10653,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10672,9 +10675,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10708,9 +10711,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10729,9 +10733,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10766,9 +10770,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.8 m here, counted as 0.9 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.0 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.8 m here (counted as 0.9 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.0 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -10787,9 +10791,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.3,
+   "exposure": 0.36363636363636365,
    "rel": "offshore",
-   "eff": 0.75,
+   "eff": 0.9090909090909092,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10824,9 +10828,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -10845,9 +10849,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "cross-shore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10882,9 +10886,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10903,9 +10907,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -10939,9 +10943,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -10960,9 +10965,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11054,10 +11059,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here, counted as 2.4 m for the 10 s swell; the Unsafe limit is 2.0 m.",
+     "Waves about 2.3 m here, counted as 2.6 m for the 10 s swell; the Unsafe limit is 2.0 m.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here (counted as 2.4 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 2.3 m here (counted as 2.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11076,9 +11081,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9090909090909091,
    "rel": "onshore",
-   "eff": 2.2222222222222223,
+   "eff": 2.2727272727272725,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11113,9 +11118,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.6 m here, counted as 1.8 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.6 m here (counted as 1.8 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11134,9 +11139,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6363636363636364,
    "rel": "onshore",
-   "eff": 1.3888888888888888,
+   "eff": 1.5909090909090908,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11228,9 +11233,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11249,9 +11255,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11285,9 +11291,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.5 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11306,9 +11313,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11343,9 +11350,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11364,9 +11371,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11400,9 +11407,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11421,9 +11429,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11457,9 +11465,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11478,9 +11487,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11515,9 +11524,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.8 m here, counted as 0.9 m for the 10 s swell; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.0 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.8 m here (counted as 0.9 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.0 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11536,9 +11545,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.3,
+   "exposure": 0.36363636363636365,
    "rel": "offshore",
-   "eff": 0.75,
+   "eff": 0.9090909090909092,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11573,9 +11582,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11594,9 +11603,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "cross-shore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11631,9 +11640,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11652,9 +11661,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11688,9 +11697,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -11709,9 +11719,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11803,10 +11813,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here, counted as 2.4 m for the 10 s swell; the Unsafe limit is 2.0 m.",
+     "Waves about 2.3 m here, counted as 2.6 m for the 10 s swell; the Unsafe limit is 2.0 m.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here (counted as 2.4 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 2.3 m here (counted as 2.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11825,9 +11835,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9090909090909091,
    "rel": "onshore",
-   "eff": 2.2222222222222223,
+   "eff": 2.2727272727272725,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11862,9 +11872,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.6 m here, counted as 1.8 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.6 m here (counted as 1.8 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11883,9 +11893,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6363636363636364,
    "rel": "onshore",
-   "eff": 1.3888888888888888,
+   "eff": 1.5909090909090908,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -11977,9 +11987,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -11998,9 +12009,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12034,9 +12045,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.5 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12055,9 +12067,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12092,9 +12104,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12113,9 +12125,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12149,9 +12161,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12170,9 +12183,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12206,9 +12219,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12227,9 +12241,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12264,9 +12278,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.8 m here, counted as 0.9 m for the 10 s swell; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.0 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.8 m here (counted as 0.9 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.0 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12285,9 +12299,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.3,
+   "exposure": 0.36363636363636365,
    "rel": "offshore",
-   "eff": 0.75,
+   "eff": 0.9090909090909092,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12322,9 +12336,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12343,9 +12357,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "cross-shore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12380,9 +12394,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 1.2 m."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12401,9 +12415,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12437,9 +12451,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7."
+     "Wind force 7; Unsafe from force 7.",
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -12458,9 +12473,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12552,10 +12567,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 2.2 m here, counted as 2.4 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Waves about 2.3 m here, counted as 2.6 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
      "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 2.2 m here (counted as 2.4 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 2.3 m here (counted as 2.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12574,9 +12589,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9090909090909091,
    "rel": "onshore",
-   "eff": 2.2222222222222223,
+   "eff": 2.2727272727272725,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12610,10 +12625,10 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.6 m here, counted as 1.8 m for the 10 s swell; the Unsafe limit is 1.7 m after dark.",
+     "Wind force 7; Unsafe from force 7."
     ],
-    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.6 m here (counted as 1.8 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12632,9 +12647,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6363636363636364,
    "rel": "onshore",
-   "eff": 1.3888888888888888,
+   "eff": 1.5909090909090908,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12727,9 +12742,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12748,9 +12763,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12785,9 +12800,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Poor from 0.6 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12806,9 +12821,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12843,9 +12858,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12864,9 +12879,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12901,9 +12916,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12922,9 +12937,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -12959,9 +12974,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -12980,9 +12995,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -13017,9 +13032,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.8 m here, counted as 0.9 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 0.9 m here, counted as 1.0 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 0.8 m here (counted as 0.9 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.0 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13038,9 +13053,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.3,
+   "exposure": 0.36363636363636365,
    "rel": "offshore",
-   "eff": 0.75,
+   "eff": 0.9090909090909092,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -13075,9 +13090,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13096,9 +13111,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "cross-shore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -13133,9 +13148,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 1.1 m here, counted as 1.2 m for the 10 s swell; Poor from 0.9 m after dark."
+     "Waves about 1.4 m here, counted as 1.6 m for the 10 s swell; Poor from 0.9 m after dark."
     ],
-    "ok": "Waves about 1.1 m here (counted as 1.2 m for the 10 s swell) and wind force 7 are under every limit after dark."
+    "ok": "Waves about 1.4 m here (counted as 1.6 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13154,9 +13169,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5454545454545454,
    "rel": "offshore",
-   "eff": 1.1111111111111112,
+   "eff": 1.3636363636363635,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -13191,9 +13206,9 @@
     "label": "Unsafe",
     "why": [
      "Wind force 7; Unsafe from force 7.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.6 m here, counted as 0.7 m for the 10 s swell; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 7 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.7 m for the 10 s swell) and wind force 7 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13212,9 +13227,9 @@
    "swellH": 2.5,
    "swellDir": 315,
    "swellPer": 10,
-   "exposure": 0.15,
+   "exposure": 0.23333333333333334,
    "rel": "offshore",
-   "eff": 0.375,
+   "eff": 0.5833333333333334,
    "effPer": 10,
    "surge": 1.1111111111111112,
    "surgePer": 10
@@ -13308,9 +13323,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
+     "Waves about 1.5 m here, counted as 2.3 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.5 m here (counted as 2.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13329,9 +13344,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9333333333333333,
    "rel": "offshore",
-   "eff": 1.4222222222222223,
+   "eff": 1.4933333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13362,12 +13377,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.2 m here (counted as 1.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13386,9 +13401,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.7333333333333334,
    "rel": "onshore",
-   "eff": 0.888888888888889,
+   "eff": 1.1733333333333336,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13422,9 +13437,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13443,9 +13458,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.4666666666666667,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.7466666666666667,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13476,12 +13491,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13500,9 +13515,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13533,12 +13548,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.0 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13557,9 +13572,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13590,12 +13605,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13614,9 +13629,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13647,12 +13662,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13671,9 +13686,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13704,12 +13719,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13728,9 +13743,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13764,9 +13779,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13785,9 +13800,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.5333333333333333,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.8533333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13818,12 +13833,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13842,9 +13857,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13875,12 +13890,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13899,9 +13914,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -13932,12 +13947,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -13956,9 +13971,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14049,9 +14064,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
+     "Waves about 1.5 m here, counted as 2.3 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.5 m here (counted as 2.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14070,9 +14085,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9333333333333333,
    "rel": "offshore",
-   "eff": 1.4222222222222223,
+   "eff": 1.4933333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14103,12 +14118,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.2 m here (counted as 1.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14127,9 +14142,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.7333333333333334,
    "rel": "onshore",
-   "eff": 0.888888888888889,
+   "eff": 1.1733333333333336,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14163,9 +14178,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14184,9 +14199,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.4666666666666667,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.7466666666666667,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14217,12 +14232,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14241,9 +14256,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14274,12 +14289,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.0 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14298,9 +14313,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14331,12 +14346,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14355,9 +14370,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14388,12 +14403,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14412,9 +14427,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14445,12 +14460,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14469,9 +14484,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14505,9 +14520,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14526,9 +14541,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.5333333333333333,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.8533333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14559,12 +14574,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14583,9 +14598,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14616,12 +14631,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14640,9 +14655,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14673,12 +14688,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -14697,9 +14712,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14790,9 +14805,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
+     "Waves about 1.5 m here, counted as 2.3 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.5 m here (counted as 2.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -14811,9 +14826,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9333333333333333,
    "rel": "offshore",
-   "eff": 1.4222222222222223,
+   "eff": 1.4933333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14847,9 +14862,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
+     "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.2 m here (counted as 1.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14868,9 +14883,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.7333333333333334,
    "rel": "onshore",
-   "eff": 0.888888888888889,
+   "eff": 1.1733333333333336,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14904,9 +14919,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14925,9 +14940,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.4666666666666667,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.7466666666666667,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -14958,10 +14973,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -14980,9 +14997,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15013,10 +15030,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 2,
+    "label": "Poor",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.9 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -15035,9 +15054,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15068,12 +15087,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -15092,9 +15111,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15125,10 +15144,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -15147,9 +15168,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15180,10 +15201,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -15202,9 +15225,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15238,9 +15261,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -15259,9 +15282,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.5333333333333333,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.8533333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15292,12 +15315,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -15316,9 +15339,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15349,12 +15372,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -15373,9 +15396,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15406,10 +15429,12 @@
    "phase": "dawn",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -15428,9 +15453,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15521,9 +15546,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 2.0 m."
+     "Waves about 1.5 m here, counted as 2.3 m for the 14 s swell; the Unsafe limit is 2.0 m."
     ],
-    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.5 m here (counted as 2.3 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15542,9 +15567,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9333333333333333,
    "rel": "offshore",
-   "eff": 1.4222222222222223,
+   "eff": 1.4933333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15578,9 +15603,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
+     "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.2 m here (counted as 1.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15599,9 +15624,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.7333333333333334,
    "rel": "onshore",
-   "eff": 0.888888888888889,
+   "eff": 1.1733333333333336,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15635,9 +15660,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15656,9 +15681,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.4666666666666667,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.7466666666666667,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15689,10 +15714,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15711,9 +15738,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15744,10 +15771,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 2,
+    "label": "Poor",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.9 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15766,9 +15795,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15799,12 +15828,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15823,9 +15852,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15856,10 +15885,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15878,9 +15909,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15911,10 +15942,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15933,9 +15966,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -15966,12 +15999,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -15990,9 +16023,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.5333333333333333,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.8533333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16023,12 +16056,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -16047,9 +16080,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16080,12 +16113,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -16104,9 +16137,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16137,10 +16170,12 @@
    "phase": "day",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -16159,9 +16194,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16252,9 +16287,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 2.0 m."
+     "Waves about 1.5 m here, counted as 2.3 m for the 14 s swell; the Unsafe limit is 2.0 m."
     ],
-    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.5 m here (counted as 2.3 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16273,9 +16308,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9333333333333333,
    "rel": "offshore",
-   "eff": 1.4222222222222223,
+   "eff": 1.4933333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16309,9 +16344,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
+     "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.2 m here (counted as 1.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16330,9 +16365,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.7333333333333334,
    "rel": "onshore",
-   "eff": 0.888888888888889,
+   "eff": 1.1733333333333336,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16366,9 +16401,9 @@
     "level": 1,
     "label": "Fair",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16387,9 +16422,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.4666666666666667,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.7466666666666667,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16420,10 +16455,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16442,9 +16479,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16475,10 +16512,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 2,
+    "label": "Poor",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.9 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16497,9 +16536,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16530,12 +16569,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16554,9 +16593,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16587,10 +16626,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16609,9 +16650,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16642,10 +16683,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16664,9 +16707,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16697,12 +16740,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16721,9 +16764,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.5333333333333333,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.8533333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16754,12 +16797,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16778,9 +16821,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16811,12 +16854,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Fair from 0.7 m."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; Poor from 1.2 m."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16835,9 +16878,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16868,10 +16911,12 @@
    "phase": "dusk",
    "night": false,
    "rating": {
-    "level": 0,
-    "label": "Good",
-    "why": [],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit."
+    "level": 1,
+    "label": "Fair",
+    "why": [
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Fair from 0.7 m."
+    ],
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -16890,9 +16935,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -16983,9 +17028,9 @@
     "level": 3,
     "label": "Unsafe",
     "why": [
-     "Waves about 1.4 m here, counted as 2.2 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
+     "Waves about 1.5 m here, counted as 2.3 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 1.4 m here (counted as 2.2 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.5 m here (counted as 2.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17004,9 +17049,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9333333333333333,
    "rel": "offshore",
-   "eff": 1.4222222222222223,
+   "eff": 1.4933333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17037,12 +17082,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.2 m here, counted as 1.9 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.2 m here (counted as 1.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17061,9 +17106,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.7333333333333334,
    "rel": "onshore",
-   "eff": 0.888888888888889,
+   "eff": 1.1733333333333336,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17097,9 +17142,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17118,9 +17163,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.4666666666666667,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.7466666666666667,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17151,12 +17196,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17175,9 +17220,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17208,12 +17253,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.0 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17232,9 +17277,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "onshore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17265,12 +17310,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17289,9 +17334,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17322,12 +17367,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17346,9 +17391,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17379,12 +17424,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17403,9 +17448,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17439,9 +17484,9 @@
     "level": 2,
     "label": "Poor",
     "why": [
-     "Waves about 0.5 m here, counted as 0.8 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 0.9 m here, counted as 1.4 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.5 m here (counted as 0.8 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.9 m here (counted as 1.4 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17460,9 +17505,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.3,
+   "exposure": 0.5333333333333333,
    "rel": "offshore",
-   "eff": 0.48,
+   "eff": 0.8533333333333334,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17493,12 +17538,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17517,9 +17562,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17550,12 +17595,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 2,
-    "label": "Poor",
+    "level": 3,
+    "label": "Unsafe",
     "why": [
-     "Waves about 0.7 m here, counted as 1.1 m for the 14 s swell; Poor from 0.7 m after dark."
+     "Waves about 1.1 m here, counted as 1.7 m for the 14 s swell; the Unsafe limit is 1.5 m after dark."
     ],
-    "ok": "Waves about 0.7 m here (counted as 1.1 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 1.1 m here (counted as 1.7 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17574,9 +17619,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.6666666666666667,
    "rel": "offshore",
-   "eff": 0.7111111111111111,
+   "eff": 1.0666666666666669,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17607,12 +17652,12 @@
    "phase": "night",
    "night": true,
    "rating": {
-    "level": 1,
-    "label": "Fair",
+    "level": 2,
+    "label": "Poor",
     "why": [
-     "Waves about 0.2 m here, counted as 0.3 m for the 14 s swell; Fair from 0.2 m after dark."
+     "Waves about 0.6 m here, counted as 0.9 m for the 14 s swell; Poor from 0.7 m after dark."
     ],
-    "ok": "Waves about 0.2 m here (counted as 0.3 m for the 14 s swell) and wind force 2 are under every limit after dark."
+    "ok": "Waves about 0.6 m here (counted as 0.9 m for the 14 s swell) and wind force 2 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -17631,9 +17676,9 @@
    "swellH": 1.6,
    "swellDir": 315,
    "swellPer": 14,
-   "exposure": 0.15,
+   "exposure": 0.4,
    "rel": "cross-shore",
-   "eff": 0.24,
+   "eff": 0.6400000000000001,
    "effPer": 14,
    "surge": 1.5555555555555556,
    "surgePer": 14
@@ -17749,9 +17794,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -17808,9 +17853,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -17924,9 +17969,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -17983,9 +18028,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18021,9 +18066,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -18042,9 +18087,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18100,9 +18145,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18158,9 +18203,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18216,9 +18261,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18254,9 +18299,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -18275,9 +18320,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18313,9 +18358,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -18334,9 +18379,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18392,9 +18437,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18510,9 +18555,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18569,9 +18614,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18685,9 +18730,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18744,9 +18789,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18782,9 +18827,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -18803,9 +18848,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18861,9 +18906,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18919,9 +18964,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -18977,9 +19022,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19015,9 +19060,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -19036,9 +19081,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19074,9 +19119,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "falling",
@@ -19095,9 +19140,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19153,9 +19198,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19271,9 +19316,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19329,9 +19374,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19445,9 +19490,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19503,9 +19548,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19542,7 +19587,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -19561,9 +19606,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19619,9 +19664,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19677,9 +19722,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19735,9 +19780,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19773,9 +19818,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "low",
@@ -19794,9 +19839,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19833,7 +19878,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "low",
@@ -19852,9 +19897,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -19910,9 +19955,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20028,9 +20073,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20086,9 +20131,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20202,9 +20247,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20260,9 +20305,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20299,7 +20344,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -20318,9 +20363,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20376,9 +20421,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20434,9 +20479,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20492,9 +20537,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20531,7 +20576,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -20550,9 +20595,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20589,7 +20634,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "rising",
@@ -20608,9 +20653,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20666,9 +20711,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20784,9 +20829,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20842,9 +20887,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -20958,9 +21003,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21016,9 +21061,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21055,7 +21100,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -21074,9 +21119,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21132,9 +21177,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21190,9 +21235,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21248,9 +21293,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21287,7 +21332,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -21306,9 +21351,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21345,7 +21390,7 @@
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit."
    },
    "tide": {
     "state": "falling",
@@ -21364,9 +21409,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21422,9 +21467,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21540,9 +21585,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.8888888888888888,
+   "exposure": 0.9,
    "rel": "cross-shore",
-   "eff": 0.8888888888888888,
+   "eff": 0.9,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21599,9 +21644,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.5555555555555556,
+   "exposure": 0.6,
    "rel": "offshore",
-   "eff": 0.5555555555555556,
+   "eff": 0.6,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21715,9 +21760,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21774,9 +21819,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21812,9 +21857,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -21833,9 +21878,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21891,9 +21936,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -21949,9 +21994,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "cross-shore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -22007,9 +22052,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.3,
+   "exposure": 0.30000000000000004,
    "rel": "onshore",
-   "eff": 0.3,
+   "eff": 0.30000000000000004,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -22045,9 +22090,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -22066,9 +22111,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -22104,9 +22149,9 @@
     "why": [
      "Wind force 5 onshore, gusts force 6; Poor from force 5 onshore or gusts force 7.",
      "Official IPMA sea warning (yellow) for the central group.",
-     "Waves about 0.4 m here; Fair from 0.4 m after dark."
+     "Waves about 0.5 m here; Fair from 0.4 m after dark."
     ],
-    "ok": "Waves about 0.4 m here and wind force 5 are under every limit after dark."
+    "ok": "Waves about 0.5 m here and wind force 5 are under every limit after dark."
    },
    "tide": {
     "state": "rising",
@@ -22125,9 +22170,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.4444444444444444,
+   "exposure": 0.5,
    "rel": "onshore",
-   "eff": 0.4444444444444444,
+   "eff": 0.5,
    "effPer": 9,
    "surge": 1,
    "surgePer": null
@@ -22183,9 +22228,9 @@
    "swellH": 1,
    "swellDir": 315,
    "swellPer": 9,
-   "exposure": 0.15,
+   "exposure": 0.19166666666666665,
    "rel": "onshore",
-   "eff": 0.15,
+   "eff": 0.19166666666666665,
    "effPer": 9,
    "surge": 1,
    "surgePer": null

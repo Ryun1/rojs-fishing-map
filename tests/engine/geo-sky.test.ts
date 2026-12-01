@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { bft, bftKmh, F, compass16, mapXY, km, angDiff, lerpDir } from '../../src/engine/geo';
+import { bft, bftKmh, F, compass16, mapXY, km, angDiff, lerpDir, exposure } from '../../src/engine/geo';
+import { SPOTS } from '../../src/engine/data';
 import { sunTimes, moonInfo, phaseOf } from '../../src/engine/sky';
 
 test('geo helpers', () => {
@@ -47,4 +48,18 @@ test('lerpDir goes the short way round', () => {
   expect(lerpDir(350, 10, 0.5)).toBe(0);
   expect(lerpDir(10, 350, 0.25)).toBe(5);
   expect(lerpDir(90, 90, 0.7)).toBe(90);
+});
+
+test('exposure of long swell bends round headlands, short swell and wind sea do not', () => {
+  const m = SPOTS.find((x) => x.id === 'madalena')!;
+  const today = exposure(m, 90, false);
+  expect(exposure(m, 90, false, 8)).toBe(today);
+  expect(exposure(m, 90, false, 5)).toBe(today);
+  expect(exposure(m, 90, false, null)).toBe(today);
+  expect(exposure(m, 90, false, 14)).toBeGreaterThanOrEqual(0.4);
+  for (let p = 8; p < 16; p++) expect(exposure(m, 90, false, p + 1)).toBeGreaterThanOrEqual(exposure(m, 90, false, p));
+  expect(exposure(m, 90, false, 14)).toBeGreaterThan(today);
+  expect(exposure(m, 340, false, 14)).toBe(1);
+  expect(exposure(m, 340, false, 3)).toBe(1);
+  expect(exposure(m, 90, true, 14)).toBe(exposure(m, 90, true));
 });

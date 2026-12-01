@@ -169,11 +169,11 @@ export function spotCond(spot: Spot, i: number, when: When, ctx: CondCtx, opt?: 
   if (!r) return c;
   const sH = (r.swellH != null ? r.swellH : r.waveH) as number, sD = r.swellH != null ? r.swellDir : r.waveDir;
   const sP = r.swellH != null ? (r.swellPer || r.wavePer) : r.wavePer;
-  const fs = exposure(spot, sD, false), fw = exposure(spot, r.windWaveDir, true);
+  const fs = exposure(spot, sD, false, sP), fw = exposure(spot, r.windWaveDir, true);
   c.swellH = sH; c.swellDir = sD; c.swellPer = sP; c.exposure = fs; c.rel = windRel(spot, r.windDir);
   /* Energy adds in squares: primary swell, secondary swell and wind sea each by their own exposure. Wave height the
      components do not explain is counted at 0.6 (the shore's average exposure) rather than dropped. */
-  const s2H = r.swell2H || 0, wwH = r.windWaveH || 0, f2 = exposure(spot, r.swell2Dir, false);
+  const s2H = r.swell2H || 0, wwH = r.windWaveH || 0, f2 = exposure(spot, r.swell2Dir, false, r.swell2Per);
   const parts = [{ v: sH * fs, per: sP }, { v: s2H * f2, per: r.swell2Per }, { v: wwH * fw, per: null as number | null }];
   const resid = Math.max(0, (r.waveH as number) ** 2 - sH ** 2 - s2H ** 2 - wwH ** 2) * 0.36;
   c.eff = Math.sqrt(parts.reduce((a, p) => a + p.v * p.v, 0) + resid);
