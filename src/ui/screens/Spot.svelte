@@ -10,7 +10,7 @@
   import CondTiles from '../components/CondTiles.svelte';
   import DayTimeline from '../components/DayTimeline.svelte';
   import FishRow from '../components/FishRow.svelte';
-  import TimeBar from '../components/TimeBar.svelte';
+  import TimePresets from '../components/TimePresets.svelte';
   import Warnings from '../components/Warnings.svelte';
   import WhyCard from '../components/WhyCard.svelte';
   import { homeReturn } from '../home';
@@ -35,7 +35,7 @@
   const end = $derived(app.live && app.source !== 'manual' ? forecastEnd(app.live) : null);
   const readout = $derived(windowText(app.when, app.len));
 
-  /* The time pill opens the full time bar for this spot below the header. */
+  /* The time pill opens the time presets for this spot below the header (their "Other time…" opens the full time bar). */
   let sheet = $state(false);
   let pill: HTMLButtonElement | undefined = $state();
   function onkeydown(e: KeyboardEvent): void {
@@ -91,7 +91,7 @@
       <p class="place">{spot.place} · {placeLine(spot)} · <a href={mapsUrl(spot)} target="_blank" rel="noopener">open in Maps<span class="sr-only"> (opens in a new tab)</span></a></p>
       {#if sheet}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div id="spot-time" class="sheet" {onkeydown}><TimeBar spotId={spot.id} /></div>
+        <div id="spot-time" class="sheet" {onkeydown}><TimePresets spotId={spot.id} /></div>
       {/if}
     </header>
 
@@ -166,6 +166,7 @@
   .name :global(.badge) { font-size: 14px; padding: 2px 12px; }
   .place { margin: 0; font-size: 13.5px; color: var(--muted); }
   .sheet { margin: 4px -16px -12px; border-top: 1px solid var(--line); }
+  .sheet :global(.presets) { border-bottom: 0; }
 
   .body { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
   .cond, .fish { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

@@ -1,9 +1,11 @@
 /* Pure helpers behind the time bar: the week's dates, the half hours of a local day, keys, Dawn and Dusk, and labels. */
-import type { WeekDay } from '../engine/forecast';
+import type { CondCtx } from '../engine/conditions';
+import { SPOTS } from '../engine/data';
+import { dayTimeline, type WeekDay } from '../engine/forecast';
 import { LEVELS } from '../engine/rating';
 import { sunTimes } from '../engine/sky';
-import { azParts, DAYS, hmLocal, localMidnight, MONTHS, pad, whenAt } from '../engine/time';
-import type { LatLon } from '../engine/types';
+import { azParts, DAYS, hm, hmLocal, localMidnight, MONTHS, pad, whenAt, whenLocal } from '../engine/time';
+import type { LatLon, TideState } from '../engine/types';
 
 export const HALF = 1800000;
 
@@ -88,6 +90,28 @@ export function dayParts(week: readonly WeekDay[] | null, date: string, spot?: n
 export function sunStart(y: number, m: number, d: number, at: LatLon, which: 'dawn' | 'dusk'): number {
   const sun = sunTimes(y, m, d, at.lat, at.lon);
   return Math.max(0, Math.floor((which === 'dawn' ? sun.rise - 60 : sun.set - 120) / 15) * 15);
+}
+
+/** The start (UTC ms) of the Dawn preset's 3 h window on the local day after nowMs. */
+export function tomorrowDawn(nowMs: number, at: LatLon): number {
+  const t = weekDates(nowMs)[1];
+  return whenLocal(t.date, hm(sunStart(t.y, t.m, t.d, at, 'dawn'))).utc;
+}
+
+/** The spot the time bar's strip shows: the screen's spot (`fixed`, -1 for none); else the spot the verdict names
+    (`follow`); else the best-ranked spot when any spot has a forecast for the window; else the chosen spot. */
+export function stripSpot(fixed: number, follow: number | undefined, ranked: readonly { i: number; level: number | null }[], chosen: number): number {
+  if (fixed >= 0) return fixed;
+  if (follow !== undefined) return follow;
+  const top = ranked[0];
+  return top && top.level !== null ? top.i : chosen;
+}
+
+/** What the slider would read for `utc` on spot `i`'s strip, for buttons that move the time to announce. */
+export function spokenAt(utc: number, i: number, ctx: CondCtx, tideOverride: TideState | null): string {
+  const w = whenAt(utc), cells = dayTimeline(SPOTS[i], i, w.y, w.month, w.d, '', ctx, tideOverride);
+  const k = cellIndex(cells, utc);
+  return valueText(utc, k >= 0 ? cells[k].level : null, SPOTS[i].name);
 }
 
 /** The slider's spoken value: "Tue 24 Nov 07:30, Fair at Madalena", or "…, no forecast". */

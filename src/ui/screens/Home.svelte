@@ -1,4 +1,4 @@
-<!-- Home: where should I fish, and when? The time bar (sticky), the map, the verdict and the ranked spot cards.
+<!-- Home: where should I fish, and when? The time presets (sticky), the map, the verdict and the ranked spot cards.
      At 900 px and wider the map and verdict sit beside the list. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
@@ -6,8 +6,7 @@
   import { summary } from '../../engine/forecast';
   import MapView from '../components/MapView.svelte';
   import SpotCard from '../components/SpotCard.svelte';
-  import TimeBar from '../components/TimeBar.svelte';
-  import TimeRow from '../components/TimeRow.svelte';
+  import TimePresets from '../components/TimePresets.svelte';
   import Verdict from '../components/Verdict.svelte';
   import { homeReturn, rankMsg, rankedHeading } from '../home';
   import { go } from '../router.svelte';
@@ -27,14 +26,6 @@
     go('/spot/' + id);
   }
 
-  /* The compact row's readout: bring the full time bar back and put focus on its slider. */
-  let tb: HTMLElement | undefined = $state();
-  function toBar(): void {
-    if (!tb) return;
-    tb.scrollIntoView({ block: 'start' });
-    tb.querySelector<HTMLElement>('[role=slider]')?.focus({ preventScroll: true });
-  }
-
   /* The ranking can re-order under a focused card (a refresh, the clock): the keyed list moves the cards, which drops
      focus, so it is put back on the same spot's card. */
   let keep: string | null = null;
@@ -51,7 +42,7 @@
     keep = null;
   });
 
-  /* The sticky row's height keeps focused content from scrolling under it. */
+  /* The sticky presets' height keeps focused content from scrolling under it. */
   let barH = $state(0);
   $effect(() => {
     document.documentElement.style.scrollPaddingTop = barH + 'px';
@@ -66,8 +57,7 @@
 </script>
 
 <h2 class="sr-only">Forecast</h2>
-<div bind:this={tb}><TimeBar split follow={sum.kind === 'best' ? sum.i : undefined} /></div>
-<div class="bar" bind:offsetHeight={barH}><TimeRow onreadout={toBar} /></div>
+<div class="bar" bind:offsetHeight={barH}><TimePresets follow={sum.kind === 'best' ? sum.i : undefined} /></div>
 <div class="home">
   <div class="main">
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}

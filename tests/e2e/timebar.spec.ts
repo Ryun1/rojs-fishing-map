@@ -6,10 +6,17 @@ import { freeze, mockNetwork } from './fixtures';
 /* Time bar keyboard-step budget in ms (default one 60 Hz frame); override with PERF_STEP_MS. */
 const STEP_BUDGET_MS = Number(process.env.PERF_STEP_MS) || 16;
 
-/* The time bar, and on Home the compact sticky row under it that holds the readout and the window popover. */
-const bar = (page: Page) => page.locator('.timebar, .timerow');
-const readout = (page: Page) => bar(page).locator('.readout');
+/* The presets row (Now, Dawn, Dusk, Tomorrow, Other time… and the readout), and the full time bar that "Other time…"
+   opens under it. */
+const presets = (page: Page) => page.locator('.presets');
+const bar = (page: Page) => page.getByRole('region', { name: 'When' });
+const readout = (page: Page) => presets(page).locator('.readout');
 const slider = (page: Page) => bar(page).getByRole('slider');
+const otherBtn = (page: Page) => page.getByRole('button', { name: 'Other time…' });
+async function other(page: Page): Promise<void> {
+  await otherBtn(page).click();
+  await expect(bar(page)).toBeVisible();
+}
 const hhmm = (m: number): string => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 
 /* 10:00 UTC on 24 Nov is 09:00 in the Azores (UTC-1 in winter). */
@@ -36,20 +43,78 @@ for (const tz of ['Europe/London', 'America/New_York']) {
 }
 
 test.describe('time bar', () => {
-  test('following now hides Now until the time changes', async ({ page }) => {
+  test('Now is pressed while following now, until the time changes', async ({ page }) => {
     await open(page);
-    const now = bar(page).getByRole('button', { name: 'Now', exact: true });
-    await expect(now).toHaveCount(0);
+    const now = presets(page).getByRole('button', { name: 'Now', exact: true });
+    await expect(now).toHaveAttribute('aria-pressed', 'true');
+    await other(page);
     await slider(page).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(now).toBeVisible();
+    await expect(now).toHaveAttribute('aria-pressed', 'false');
     await now.click();
-    await expect(now).toHaveCount(0);
+    await expect(now).toHaveAttribute('aria-pressed', 'true');
     await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–12:00');
+    await expect(page.locator('#announce')).toHaveText(/^Tue 24 Nov 09:00, (Good|Fair|Poor|Unsafe) at [A-Z]/);
+  });
+
+  test('Other time… opens the full time bar under the presets; Escape closes it and returns focus', async ({ page }) => {
+    await open(page);
+    await expect(otherBtn(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(bar(page)).toHaveCount(0);
+    await other(page);
+    await expect(otherBtn(page)).toHaveAttribute('aria-expanded', 'true');
+    await expect(bar(page).getByRole('group', { name: 'Day' })).toBeVisible();
+    await expect(bar(page).getByRole('button', { name: /^3 h$/ })).toBeVisible();
+    await slider(page).focus();
+    await page.keyboard.press('Escape');
+    await expect(bar(page)).toHaveCount(0);
+    await expect(otherBtn(page)).toBeFocused();
+    await expect(otherBtn(page)).toHaveAttribute('aria-expanded', 'false');
+    /* A second tap closes it too. */
+    await other(page);
+    await otherBtn(page).click();
+    await expect(bar(page)).toHaveCount(0);
+  });
+
+  test('Tomorrow sets a 3 h window from tomorrow\'s dawn', async ({ page }) => {
+    await open(page, '2026-11-24T14:00:00Z');
+    const spots = JSON.parse(readFileSync('data/spots.json', 'utf8')).spots as { id: string; lat: number; lon: number }[];
+    const m = spots.filter(s => s.id === 'madalena')[0], sun = sunTimes(2026, 11, 25, m.lat, m.lon);
+    const dawn = Math.max(0, Math.floor((sun.rise - 60) / 15) * 15);
+    /* A 2 h window first, so Tomorrow is seen to set 3 h. */
+    await other(page);
+    await bar(page).getByRole('button', { name: /^3 h$/ }).click();
+    await page.getByRole('dialog', { name: 'Date and window' }).getByRole('radio', { name: '2 h' }).check();
+    await page.keyboard.press('Escape');
+    await expect(readout(page)).toHaveText('Tue 24 Nov · 13:00–15:00');
+    await presets(page).getByRole('button', { name: 'Tomorrow' }).click();
+    await expect(readout(page)).toHaveText(/^Wed 25 Nov/);
+    await expect(readout(page)).toHaveText(`Wed 25 Nov · ${hhmm(dawn)}–${hhmm(dawn + 180)}`);
+    await expect(presets(page).getByRole('button', { name: 'Now', exact: true })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#announce')).toHaveText(new RegExp(`^Wed 25 Nov ${hhmm(dawn)}, (Good|Fair|Poor|Unsafe) at [A-Z]`));
+    await expect(page.locator('#announce')).toHaveText(await slider(page).getAttribute('aria-valuetext') ?? 'x');
+  });
+
+  test('the presets row has no horizontal scroll at 360 px', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    for (const name of ['Now', 'Dawn', 'Dusk', 'Tomorrow', 'Other time…']) {
+      const b = (await presets(page).getByRole('button', { name, exact: true }).boundingBox())!;
+      expect(b.x, name).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width, name).toBeLessThanOrEqual(360);
+    }
+    const r = (await readout(page).boundingBox())!;
+    expect(r.x + r.width).toBeLessThanOrEqual(360);
+    /* Still none with a window that ends the next day, and with the full bar open. */
+    await presets(page).getByRole('button', { name: 'Dusk' }).click();
+    await other(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });
 
   test('arrow keys move the time by 30 min, PageUp by 3 h, Home and End to the day ends', async ({ page }) => {
     await open(page);
+    await other(page);
     const s = slider(page);
     await expect(s).toHaveAttribute('aria-valuemin', '0');
     await expect(s).toHaveAttribute('aria-valuemax', '47');
@@ -72,6 +137,7 @@ test.describe('time bar', () => {
 
   test('tapping a day chip keeps the time of day', async ({ page }) => {
     await open(page);
+    await other(page);
     const chips = bar(page).getByRole('group', { name: 'Day' }).getByRole('button');
     await expect(chips).toHaveCount(7);
     await expect(chips.first()).toHaveAttribute('aria-pressed', 'true');
@@ -96,7 +162,7 @@ test.describe('time bar', () => {
     await expect(bar(page).locator('.days [tabindex="0"]')).toHaveCount(1);
     await expect(chips.nth(5)).toHaveAttribute('tabindex', '0');
     /* Now returns to the current time and says so. */
-    await bar(page).getByRole('button', { name: 'Now', exact: true }).click();
+    await presets(page).getByRole('button', { name: 'Now', exact: true }).click();
     await expect(page.locator('#announce')).toHaveText(/^Tue 24 Nov 09:00, /);
     await expect(chips.first()).toHaveAttribute('tabindex', '0');
     await expect(bar(page).locator('.days [tabindex="0"]')).toHaveCount(1);
@@ -104,6 +170,7 @@ test.describe('time bar', () => {
 
   test('day chips show the best level per part of the day; neutral with no forecast', async ({ page }) => {
     await open(page);
+    await other(page);
     const segs = bar(page).locator('.days .seg');
     await expect(segs).toHaveCount(21);
     await expect(bar(page).locator('.days .seg.lx')).toHaveCount(0);
@@ -113,6 +180,7 @@ test.describe('time bar', () => {
 
   test('with no forecast the bars and the strip are neutral', async ({ page }) => {
     await open(page, NOV, 'offline');
+    await other(page);
     await expect(bar(page).locator('.days .seg.lx')).toHaveCount(21);
     await expect(bar(page).locator('.cells .cell')).toHaveCount(48);
     await expect(bar(page).locator('.cells .cell.lx')).toHaveCount(48);
@@ -121,6 +189,7 @@ test.describe('time bar', () => {
 
   test('25 October has 50 steps, and 00:00 and 00:30 come twice', async ({ page }) => {
     await open(page, '2026-10-25T12:00:00Z', 'offline');
+    await other(page);
     const s = slider(page);
     await expect(s).toHaveAttribute('aria-valuemax', '49');
     await s.focus();
@@ -140,21 +209,23 @@ test.describe('time bar', () => {
 
   test('Dawn and Dusk start a 3 h window before sunrise and sunset, as legacy', async ({ page }) => {
     await open(page);
+    await other(page);
     const spots = JSON.parse(readFileSync('data/spots.json', 'utf8')).spots as { id: string; lat: number; lon: number }[];
     const m = spots.filter(s => s.id === 'madalena')[0], sun = sunTimes(2026, 11, 24, m.lat, m.lon);
     const dawn = Math.max(0, Math.floor((sun.rise - 60) / 15) * 15), dusk = Math.max(0, Math.floor((sun.set - 120) / 15) * 15);
-    await bar(page).getByRole('button', { name: 'Dawn' }).click();
+    await presets(page).getByRole('button', { name: 'Dawn' }).click();
     await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dawn)}–${hhmm(dawn + 180)}`);
     /* Buttons say where the time went, in the slider's words. */
     await expect(page.locator('#announce')).toHaveText(new RegExp(`^Tue 24 Nov ${hhmm(dawn)}, (Good|Fair|Poor|Unsafe) at [A-Z]`));
     await expect(page.locator('#announce')).toHaveText(await slider(page).getAttribute('aria-valuetext') ?? 'x');
-    await expect(bar(page).getByRole('button', { name: 'Now', exact: true })).toBeVisible();
-    await bar(page).getByRole('button', { name: 'Dusk' }).click();
+    await expect(presets(page).getByRole('button', { name: 'Now', exact: true })).toHaveAttribute('aria-pressed', 'false');
+    await presets(page).getByRole('button', { name: 'Dusk' }).click();
     await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dusk)}–${hhmm(dusk + 180)}`);
   });
 
   test('the window popover sets length, closes on Escape, and the length survives a reload', async ({ page }) => {
     await open(page);
+    await other(page);
     const trigger = bar(page).getByRole('button', { name: /^3 h$/ });
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(page.getByText('Any fish')).toHaveCount(0);
@@ -178,6 +249,7 @@ test.describe('time bar', () => {
     await expect(dlg).toHaveCount(0);
     await expect(t2).toBeFocused();
     await page.reload();
+    await other(page);
     await expect(bar(page).getByRole('button', { name: /^2 h$/ })).toBeVisible();
   });
 
@@ -185,6 +257,7 @@ test.describe('time bar', () => {
   test('the popover picks any date: outside the forecast nothing is rated, but tide, sun, moon and fish still show', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await open(page);
+    await other(page);
     await bar(page).getByRole('button', { name: /^3 h$/ }).click();
     const dlg = page.getByRole('dialog', { name: 'Date and window' });
     const date = dlg.getByLabel('Date');
@@ -218,6 +291,7 @@ test.describe('time bar', () => {
     await page.goto('./?test');
     await expect(page.locator('#status')).toContainText('Forecast');
     await page.evaluate(`window.pico.useManual()`);
+    await other(page);
     await bar(page).getByRole('button', { name: /^3 h$/ }).click();
     await page.getByRole('dialog', { name: 'Date and window' }).getByLabel('Date').fill('2027-03-15');
     await expect(readout(page)).toHaveText('Mon 15 Mar · 09:00–12:00');
@@ -227,12 +301,13 @@ test.describe('time bar', () => {
   test('no horizontal scroll at 360 px, and touch targets are 44 px', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await open(page);
-    await bar(page).getByRole('button', { name: 'Dawn' }).click();
+    await other(page);
+    await presets(page).getByRole('button', { name: 'Dawn' }).click();
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(sw).toBeLessThanOrEqual(360);
     /* The pills are 36 px as drawn, with a 44 px hit area that reaches 4 px above and below. */
-    for (const name of ['Now', 'Dawn', 'Dusk']) {
-      const hit = await bar(page).getByRole('button', { name, exact: true }).evaluate(el => {
+    for (const name of ['Now', 'Dawn', 'Dusk', 'Tomorrow', 'Other time…']) {
+      const hit = await presets(page).getByRole('button', { name, exact: true }).evaluate(el => {
         const r = el.getBoundingClientRect(), cx = r.left + r.width / 2;
         return [Math.round(r.height), el.contains(document.elementFromPoint(cx, r.top - 3)), el.contains(document.elementFromPoint(cx, r.bottom + 3))];
       });
@@ -247,6 +322,7 @@ test.describe('time bar', () => {
 
   test('dragging the scrubber moves the time on half-hour boundaries', async ({ page }) => {
     await open(page);
+    await other(page);
     const box = await slider(page).boundingBox();
     if (!box) throw new Error('no slider');
     const y = box.y + box.height / 2;
@@ -263,6 +339,7 @@ test.describe('time bar', () => {
     test.use({ hasTouch: true });
     test('a tap sets the time; a vertical swipe over the scrubber does not', async ({ page }) => {
       await open(page);
+    await other(page);
       const box = await slider(page).boundingBox();
       if (!box) throw new Error('no slider');
       const x = (k: number) => box.x + box.width * (k + 0.5) / 48, y = box.y + box.height / 2;
@@ -298,6 +375,7 @@ test.describe('time bar', () => {
   /* The budget can be raised on a slow or loaded machine with PERF_STEP_MS (see tests/README.md); 16 ms is one frame. */
   test(`20 keyboard steps on the mid forecast take under ${STEP_BUDGET_MS} ms each on average`, async ({ page }) => {
     await open(page);
+    await other(page);
     await expect(bar(page).locator('.cells .cell.lx')).toHaveCount(0);
     const avg = await page.evaluate(async () => {
       const s = document.querySelector<HTMLElement>('[role=slider]');

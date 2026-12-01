@@ -21,6 +21,8 @@ const verdict = (page: Page) => page.locator('.verdict');
 const cards = (page: Page) => page.locator('.cards .card');
 const markers = (page: Page) => page.locator('.map .mk');
 const slider = (page: Page) => page.getByRole('region', { name: 'When' }).getByRole('slider');
+/* The full time bar (day strip, scrubber, window popover) opens under the presets with "Other time…". */
+const otherTime = (page: Page) => page.getByRole('button', { name: 'Other time…' }).click();
 const textOf = async (page: Page, sel: string): Promise<string> => norm(await page.locator(sel).evaluate(e => e.textContent ?? ''));
 
 async function open(page: Page, kind: 'mid' | 'offline' = 'mid', iso = NOV, path = './'): Promise<void> {
@@ -49,6 +51,7 @@ test.describe('home', () => {
     await expect(cards(page).locator('.nm')).toHaveText(order);
 
     /* Four half hours on: 11:00 local, 12:00 UTC, the golden summary and ranking for that case. */
+    await otherTime(page);
     await slider(page).focus();
     for (let k = 0; k < 4; k++) await page.keyboard.press('ArrowRight');
     await expect(slider(page)).toHaveAttribute('aria-valuetext', /^Tue 24 Nov 11:00/);
@@ -122,6 +125,7 @@ test.describe('home', () => {
     await expect(verdict(page)).toContainText('The forecast could not be loaded. Tide, light and the fish in season are still shown for each spot.');
     await expect(verdict(page).getByRole('button', { name: 'Try the forecast again' })).toBeVisible();
     await expect(page.locator('.ranked .msg')).toHaveText('No forecast loaded. Refresh the forecast, or enter conditions by hand under About.');
+    await otherTime(page);
     await expect(page.locator('.strip-at')).toHaveText('no forecast');
   });
 
@@ -150,12 +154,13 @@ test.describe('home', () => {
     await expect(verdict(page).locator('.eyebrow')).toHaveText('Now · your own values');
   });
 
-  /* Legacy #sunline's moon phase, under the time bar's buttons; one line at 360 px for every phase of a month. */
+  /* Legacy #sunline's moon phase, under the full time bar (Other time…); one line at 360 px for every phase of a month. */
   test('the moon phase shows under the time bar, on one line at 360 px through a whole month', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await mockNetwork(page, 'offline');
     await freeze(page, NOV);
     await page.goto('./?test');
+    await otherTime(page);
     const moon = page.locator('.timebar .moon');
     await expect(moon).toHaveText(moonInfo(2026, 11, 24));
     for (let k = 0; k < 30; k++) {
@@ -230,6 +235,7 @@ test.describe('home', () => {
   test('the scrubber says which spot its strip shows', async ({ page }) => {
     await open(page);
     const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
+    await otherTime(page);
     await expect(page.locator('.strip-at')).toHaveText('at ' + rankSpots(T10, 3, '', ctx)[0].spot.name);
   });
 
@@ -243,21 +249,25 @@ test.describe('home', () => {
     expect(rankSpots(T, 3, '', ctx)[0].i).not.toBe(s.i);
     await open(page, 'mid', '2026-11-24T18:00:00Z');
     await expect(page.locator('#h-verdict')).toContainText(s.spot.name);
+    await otherTime(page);
     await expect(page.locator('.strip-at')).toHaveText('at ' + s.spot.name);
   });
 
-  test('only a compact time row sticks; tapping it brings back the time bar', async ({ page }) => {
+  test('the presets row sticks at the top; Other time… opens the full bar inside it', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page);
-    const row = page.locator('.timerow'), bar = page.getByRole('region', { name: 'When' });
+    const row = page.locator('.presets'), bar = page.getByRole('region', { name: 'When' });
+    await expect(bar).toHaveCount(0);
+    await expect(row.locator('.readout')).toHaveText('Tue 24 Nov · 09:00–12:00');
     const r0 = (await row.boundingBox())!, m0 = (await page.locator('.mapbox').boundingBox())!;
     expect(m0.y).toBeGreaterThanOrEqual(r0.y + r0.height - 1);
     await page.mouse.wheel(0, 600);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
     await expect.poll(async () => (await row.boundingBox())!.y).toBeLessThanOrEqual(1);
     const r = (await row.boundingBox())!;
-    expect(r.height).toBeLessThanOrEqual(60);
-    /* The day strip and scrubber have scrolled away; the cards show under the row. */
-    expect((await bar.boundingBox())!.y + (await bar.boundingBox())!.height).toBeLessThanOrEqual(r.y + 1);
+    console.log('presets row height', r.height);
+    expect(r.height).toBeLessThanOrEqual(100);
+    /* The cards show under the row. */
     const visible = await cards(page).evaluateAll((els, bottom) => els.filter(e => {
       const b = e.getBoundingClientRect();
       return b.top >= bottom - 1 && b.top < window.innerHeight;
@@ -268,10 +278,10 @@ test.describe('home', () => {
     await last.focus();
     const rb = (await row.boundingBox())!, lb = (await last.boundingBox())!;
     expect(lb.y).toBeGreaterThanOrEqual(rb.y + rb.height - 1);
-    /* The readout brings the full bar back and focuses the slider. */
-    await row.getByRole('button', { name: /^Tue 24 Nov · 09:00–12:00, change the time$/ }).click();
-    await expect(slider(page)).toBeFocused();
-    await expect.poll(async () => (await bar.boundingBox())!.y).toBeGreaterThanOrEqual(-1);
+    /* Other time… opens the full bar in the sticky row, on screen while scrolled. */
+    await otherTime(page);
+    await expect(bar).toBeVisible();
+    expect((await bar.boundingBox())!.y).toBeGreaterThanOrEqual(0);
     expect((await slider(page).boundingBox())!.y).toBeGreaterThanOrEqual(0);
   });
 

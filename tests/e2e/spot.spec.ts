@@ -245,21 +245,32 @@ test.describe('spot', () => {
     await expect(s).toBeFocused();
   });
 
-  test('the time pill opens the full time bar for this spot, and it changes the screen live', async ({ page }) => {
+  test('the time pill opens the time presets for this spot, Other time… the full bar, and they change the screen live', async ({ page }) => {
     await open(page, 'mid');
     const pill = page.locator('.spot header button.when');
     await expect(pill).toHaveAttribute('aria-expanded', 'false');
     await expect(page.getByRole('region', { name: 'When' })).toHaveCount(0);
     await pill.click();
     await expect(pill).toHaveAttribute('aria-expanded', 'true');
+    const sheet = page.locator('#spot-time');
+    await expect(sheet.getByRole('button', { name: 'Tomorrow' })).toBeVisible();
     const bar = page.getByRole('region', { name: 'When' });
+    await expect(bar).toHaveCount(0);
+    await sheet.getByRole('button', { name: 'Other time…' }).click();
     await expect(bar).toBeVisible();
     await expect(bar.getByRole('slider')).toHaveAttribute('aria-valuetext', /at Madalena$/);
-    await bar.getByRole('button', { name: 'Dusk' }).click();
+    await sheet.getByRole('button', { name: 'Dusk' }).click();
+    await expect(page.locator('#announce')).toHaveText(await bar.getByRole('slider').getAttribute('aria-valuetext') ?? 'x');
     await expect(page.locator('#announce')).toHaveText(/^Tue 24 Nov \d\d:\d\d, /);
     const t = norm(await pill.innerText());
     expect(t).not.toContain('10:00–13:00');
     await expect(page.locator('.spot h2').nth(2)).toHaveText('Likely fish at ' + t.slice(t.indexOf('· ') + 2, t.indexOf('· ') + 7));
+    /* Escape closes the full bar first (focus back on Other time…), then the sheet (focus back on the pill). */
+    await bar.getByRole('slider').focus();
+    await page.keyboard.press('Escape');
+    await expect(bar).toHaveCount(0);
+    await expect(sheet.getByRole('button', { name: 'Other time…' })).toBeFocused();
+    await expect(pill).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
     await expect(pill).toHaveAttribute('aria-expanded', 'false');
     await expect(pill).toBeFocused();
@@ -270,11 +281,12 @@ test.describe('spot', () => {
     await freeze(page, AT10);
     await page.goto('./');
     await expect(page.locator('#status')).toContainText('Forecast');
+    await page.getByRole('button', { name: 'Other time…' }).click();
     const hs = page.getByRole('region', { name: 'When' }).getByRole('slider');
     await hs.focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    const readout = norm(await page.locator('.timerow .readout').innerText());
+    const readout = norm(await page.locator('.presets .readout').innerText());
     const card = page.locator('.cards .card[data-spot="madalena"]');
     await card.focus();
     await page.keyboard.press('Enter');
@@ -282,7 +294,7 @@ test.describe('spot', () => {
     await expect(page.locator('.spot header button.when')).toHaveText(new RegExp(readout.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     await page.goBack();
     await expect(page).not.toHaveURL(/spot/);
-    await expect(page.locator('.timerow .readout')).toHaveText(readout);
+    await expect(page.locator('.presets .readout')).toHaveText(readout);
     await expect(card).toBeFocused();
 
     /* The back link does the same, without adding a history entry. */
@@ -293,7 +305,7 @@ test.describe('spot', () => {
     await expect(page).not.toHaveURL(/spot/);
     await expect(card).toBeFocused();
     expect(await page.evaluate(() => history.length)).toBe(before);
-    await expect(page.locator('.timerow .readout')).toHaveText(readout);
+    await expect(page.locator('.presets .readout')).toHaveText(readout);
   });
 
   /* Opened directly (a shared link), there is no Home entry behind the spot, so the back link adds one (go('/')) rather
