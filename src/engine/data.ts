@@ -8,3 +8,5 @@ export const SPOTS: Spot[] = spotsFile.spots as unknown as Spot[];
 export const SPECIES: Species[] = speciesFile as unknown as Species[];
 export const LIMITS: Limits = spotsFile.limits as unknown as Limits;
 export const SSTN: number[] = sstFile.days;
+/** Added to the normal so it matches the forecast model's own sea temperature (measured by tools/sst_bias.py); 0 when none was found. */
+export const SST_OFFSET: number = (sstFile as { offset?: number }).offset ?? 0;

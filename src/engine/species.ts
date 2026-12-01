@@ -1,4 +1,4 @@
-import { SPECIES, SSTN } from './data';
+import { SPECIES, SSTN, SST_OFFSET } from './data';
 import type { RatedCond, Cond } from './conditions';
 import { clamp } from './geo';
 import { MONTHS } from './time';
@@ -41,10 +41,10 @@ const band = (x: number, lo: number, hi: number, soft: number): number => {
   return clamp(1 - d / soft, 0, 1);
 };
 
-/** Normal sea temperature for a date (1991-2020); 31 December of a leap year uses day 365. */
+/** Normal sea temperature for a date (1991-2020, plus the offset that makes it match the forecast model's own sea temperature); 31 December of a leap year uses day 365. */
 export function sstNormal(y: number, month: number, d: number): number {
   const doy = Math.round((Date.UTC(y, month - 1, d) - Date.UTC(y, 0, 1)) / 86400000);
-  return SSTN[Math.min(doy, SSTN.length - 1)];
+  return SSTN[Math.min(doy, SSTN.length - 1)] + SST_OFFSET;
 }
 
 /** How quickly deep water comes in: 1 when the 50 m depth is within 300 m, 0 from 1.5 km (or unknown, beyond 2 km). */
@@ -61,7 +61,8 @@ export function scoreFor(sp: Species, spot: Spot, c: ScoreInput): Score {
   const fit: Fit = { depth: sp.deep >= 0 ? 1 - sp.deep * (1 - steep) : 1 + sp.deep * steep, kind: sp.kind[spot.type as 'rock' | 'harbour'] };
   const a = c.anom;
   const adj: Adj = {
-    temp: a == null || Math.abs(a) < 1 ? 0 : sp.warm * clamp(a, -2, 2) * 0.05,
+    /* Fades in from 0.5 °C off normal: no step at the threshold, full strength (0.1 x warm) from 2.5 °C. */
+    temp: a == null ? 0 : sp.warm * 0.05 * Math.sign(a) * clamp(Math.abs(a) - 0.5, 0, 2),
     wave: 0.1 * (band(c.eff, sp.wave[0], sp.wave[1], sp.wave[2]) - 1),
     tide: 0.05 * ((c.moving ? sp.tide.move : sp.tide.slack) - 1)
   };
@@ -100,7 +101,9 @@ function whyOf(sp: Species, spot: Spot, c: ScoreInput, f: Factors, fit: Fit, adj
   }
   if (worst === 'base') return 'Seldom caught from the shore (estimated).';
   if (worst === 'cond') {
-    const k = (['temp', 'wave', 'tide'] as (keyof Adj)[]).sort((x, y) => adj[x] - adj[y])[0];
+    /* The temperature only counts as a reason once the sea is 0.5 °C or more off normal, where it starts to adjust. */
+    const ks: (keyof Adj)[] = Math.abs(c.anom ?? 0) >= 0.5 ? ['temp', 'wave', 'tide'] : ['wave', 'tide'];
+    const k = ks.sort((x, y) => adj[x] - adj[y])[0];
     if (k === 'temp') {
       const an = c.anom ?? 0;
       return 'Sea ' + Math.abs(an).toFixed(1) + ' °C ' + (an < 0 ? 'cooler' : 'warmer') + ' than normal for the date (estimated).';
@@ -187,5 +190,5 @@ export function signed(n: number): string {
 /** Sea temperature against its 1991-2020 normal for the date, in words. */
 export function anomText(a: number | null | undefined): string {
   if (a == null) return 'temperature unknown';
-  return Math.abs(a) < 1 ? 'about normal for the date' : Math.abs(a).toFixed(1) + ' °C ' + (a > 0 ? 'warmer' : 'cooler') + ' than normal';
+  return Math.abs(a) < 0.5 ? 'about normal for the date' : Math.abs(a).toFixed(1) + ' °C ' + (a > 0 ? 'warmer' : 'cooler') + ' than normal';
 }

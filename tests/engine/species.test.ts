@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
 import golden from '../golden/score.json';
-import { SPECIES, SPOTS } from '../../src/engine/data';
+import { SPECIES, SPOTS, SST_OFFSET } from '../../src/engine/data';
+import sstFile from '../../data/sst-normal.json';
 import { spotCond } from '../../src/engine/conditions';
 import type { CondCtx, RatedCond } from '../../src/engine/conditions';
-import { factorRows, labelOf, peakText, rankAt, scoreFor, seasonAt, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
+import { anomText, factorRows, labelOf, peakText, rankAt, scoreFor, seasonAt, seasonLevel, sstNormal, steepOf, ctxFor } from '../../src/engine/species';
 import type { Score, ScoreInput } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import type { Species, Spot } from '../../src/engine/types';
@@ -42,6 +43,12 @@ test('normal on day 366', () => {
   const v = sstNormal(2028, 12, 31);
   expect(typeof v === 'number' && !isNaN(v)).toBe(true);
   expect(v).toBe(sstNormal(2027, 12, 31));
+});
+test('normal is the day value plus the offset', () => {
+  expect(sstFile.offset).toBe(0.6);
+  expect(SST_OFFSET).toBe(sstFile.offset);
+  expect(sstNormal(2026, 1, 1)).toBeCloseTo(sstFile.days[0] + SST_OFFSET, 10);
+  expect(sstNormal(2026, 8, 20)).toBeCloseTo(sstFile.days[231] + SST_OFFSET, 10);
 });
 test('normal follows the year', () => {
   expect(sstNormal(2026, 8, 20)).toBeGreaterThan(22);
@@ -85,12 +92,26 @@ test('habitat', () => {
   expect(scoreFor(S('barracuda'), P('saoroque'), c).score).toBeGreaterThan(scoreFor(S('barracuda'), P('madalena'), c).score);
   expect(scoreFor(S('sargo'), P('madalena'), c).score).toBeGreaterThanOrEqual(scoreFor(S('sargo'), P('saoroque'), c).score);
 });
-test('temperature only counts from 1 degree', () => {
+test('temperature fades in', () => {
+  const t = (a: number): number => scoreFor(S('barracuda'), P('ponta'), cx({ month: 8, phase: 'dawn', anom: a })).adj.temp;
+  expect(S('barracuda').warm).toBe(1);
+  expect(t(0.5)).toBe(0);
+  expect(t(1.0)).toBeCloseTo(0.025, 10);
+  expect(t(2.5)).toBeCloseTo(0.1, 10);
+  expect(t(4)).toBeCloseTo(0.1, 10);
+  expect(t(-1.0)).toBeCloseTo(-0.025, 10);
   const sc = (a: number): Score => scoreFor(S('barracuda'), P('ponta'), cx({ month: 8, phase: 'dawn', anom: a }));
-  expect(sc(0.9).score).toBe(sc(0).score);
+  expect(sc(0.4).score).toBe(sc(0).score);
   expect(sc(2).score).toBeGreaterThan(sc(0).score);
   expect(sc(-2).score).toBeLessThan(sc(0).score);
   expect(sc(-2).why).toContain('cooler than normal');
+});
+test('null sst gives no temperature adjustment', () => {
+  expect(scoreFor(S('barracuda'), P('ponta'), cx({ anom: null })).adj.temp).toBe(0);
+});
+test('anomaly wording uses the 0.5 threshold', () => {
+  expect(anomText(0.6)).toBe('0.6 °C warmer than normal');
+  expect(anomText(0.4)).toBe('about normal for the date');
 });
 test('missing sea temperature', () => {
   const r = scoreFor(S('barracuda'), P('ponta'), cx({ anom: null }));

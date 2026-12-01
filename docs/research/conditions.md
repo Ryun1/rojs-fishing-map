@@ -418,6 +418,14 @@ OISST cells that matter: centres at 38.375 and 38.625 N, 28.625, 28.375 and 28.1
 a 2 x 3 block; the latest values across the six cells differ by 0.2 deg C. A daily climatology from one or two of
 those cells is all the resolution there is.
 
+Forecast SST against that normal (`python3 -I tools/sst_bias.py`, run 2026-12-01): Open-Meteo marine `sea_surface_temperature`
+at Madalena's wavePt (38.575, -28.56), daily means 2022-11-23 to 2026-11-30, n = 1457 days, minus the 1991-2020 normal
+(without any offset). Mean bias +0.56 C. Per month: Jan +0.40, Feb +0.19, Mar +0.18, Apr +0.06, May +0.33, Jun +0.84,
+Jul +0.61, Aug +1.09, Sep +0.86, Oct +0.95, Nov +0.67, Dec +0.46. Every month is positive and the mean is above 0.2 C, so
+`data/sst-normal.json` carries `"offset": 0.6` and the app compares the forecast with normal + 0.6. Part of the bias is the
+recent warming (the 4 years are warmer than the 1991-2020 mean), part is model-versus-OISST difference; the offset does not
+separate them.
+
 Pre-baked daily climatology: see the appendix at the end of this file.
 
 ---
