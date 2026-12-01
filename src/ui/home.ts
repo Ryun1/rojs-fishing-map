@@ -7,7 +7,7 @@ import { SLOTS, dayTimeline, type Cell, type RankedSpot, type WeekDay } from '..
 import { F } from '../engine/geo';
 import { sunTimes } from '../engine/sky';
 import { rankAt } from '../engine/species';
-import { DAYS, MONTHS, fmtWhen, hm, hmLocal, localMidnight, whenAt } from '../engine/time';
+import { DAYS, MONTHS, fmtWhen, hm, hmLocal, localMidnight, pad, whenAt, whenLocal } from '../engine/time';
 import type { Spot, TideState, When } from '../engine/types';
 
 /** "Best spots, Tue 24 Nov 23:00–02:00 next day". */
@@ -91,11 +91,12 @@ export type BestTime = { level: number; from: number; to: number; label: string;
 
 /** The best level among the daylight cells from `fromUtc` on (the cell in progress counts; Unsafe and unrated cells
     don't), then the longest run at that level, the earliest on a tie. label: "HH:MM–HH:MM" (local, end exclusive), or
-    "until sunset" when the run covers every counted cell. null with no counted cell. */
+    "until sunset" when the run covers every daylight cell left (so an Unsafe or unrated cell before sunset rules it
+    out). null with no counted cell. */
 export function bestTime(cells: readonly Cell[], fromUtc: number, sun: { rise: number; set: number }): BestTime | null {
-  const ok = (c: Cell) => sun.rise <= c.utc && c.utc < sun.set && c.utc + HALF > fromUtc && c.level !== null && c.level !== 3;
-  const idx: number[] = [];
-  cells.forEach((c, n) => { if (ok(c)) idx.push(n); });
+  const day: number[] = [];
+  cells.forEach((c, n) => { if (sun.rise <= c.utc && c.utc < sun.set && c.utc + HALF > fromUtc) day.push(n); });
+  const idx = day.filter((n) => cells[n].level !== null && cells[n].level !== 3);
   if (!idx.length) return null;
   const level = Math.min(...idx.map((n) => cells[n].level as number));
   let best: [number, number] | null = null;
@@ -106,34 +107,48 @@ export function bestTime(cells: readonly Cell[], fromUtc: number, sun: { rise: n
     if (!best || q - p > best[1] - best[0]) best = [p, q];
     p = q;
   }
-  const [p, q] = best as [number, number];
-  const from = cells[idx[p]].utc, to = cells[idx[q]].utc + HALF;
-  return { level, from, to, label: p === 0 && q === idx.length - 1 ? 'until sunset' : hmLocal(from) + '–' + hmLocal(to), tomorrow: false };
+  const a = idx[(best as [number, number])[0]], b = idx[(best as [number, number])[1]];
+  const from = cells[a].utc, to = cells[b].utc + HALF;
+  /* The run's cells are adjacent, so starting at the first daylight cell and ending at the last means no gap. */
+  const toSunset = a === day[0] && b === day[day.length - 1];
+  return { level, from, to, label: toSunset ? 'until sunset' : hmLocal(from) + '–' + hmLocal(to), tomorrow: false };
 }
 
-/* Sunrise and sunset at a spot on a local day, as UTC ms. */
-function sunUtc(spot: Spot, y: number, m: number, d: number): { rise: number; set: number } {
-  const mid = localMidnight(y, m, d), s = sunTimes(y, m, d, spot.lat, spot.lon);
-  return { rise: mid + s.rise * 60000, set: mid + s.set * 60000 };
+/** Sunrise and sunset at a spot on a local day, as UTC ms (through whenLocal, so right on the days the clocks change). */
+export function sunUtc(spot: Spot, y: number, m: number, d: number): { rise: number; set: number } {
+  const s = sunTimes(y, m, d, spot.lat, spot.lon), date = y + '-' + pad(m) + '-' + pad(d);
+  return { rise: whenLocal(date, hm(s.rise)).utc, set: whenLocal(date, hm(s.set)).utc };
 }
 
-/** Today's bestTime at the spot, else tomorrow's daylight from sunrise (tomorrow: true); null when neither has a rated non-Unsafe cell. */
-export function bestTimeFor(spot: Spot, i: number, when: When, ctx: CondCtx, tideOverride: TideState | null): BestTime | null {
-  const today = bestTime(dayTimeline(spot, i, when.y, when.month, when.d, '', ctx, tideOverride), when.utc, sunUtc(spot, when.y, when.month, when.d));
-  if (today) return today;
-  const dt = new Date(Date.UTC(when.y, when.month - 1, when.d + 1));
-  const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), sun = sunUtc(spot, y, m, d);
-  const next = bestTime(dayTimeline(spot, i, y, m, d, '', ctx, tideOverride), sun.rise, sun);
+type DayCells = { cells: readonly Cell[]; sun: { rise: number; set: number } };
+
+/** Today's bestTime from `fromUtc`; only when no daylight cell is left today, tomorrow's from sunrise (tomorrow: true).
+    Daylight left that is all Unsafe or unrated gives null. */
+export function bestOrTomorrow(today: DayCells, fromUtc: number, tomorrow: () => DayCells): BestTime | null {
+  const left = today.cells.some((c) => today.sun.rise <= c.utc && c.utc < today.sun.set && c.utc + HALF > fromUtc);
+  if (left) return bestTime(today.cells, fromUtc, today.sun);
+  const t = tomorrow(), next = bestTime(t.cells, t.sun.rise, t.sun);
   return next ? { ...next, tomorrow: true } : null;
 }
 
-/** "best 06:00–09:00" when best.level === level, else "Good 15:00–17:00"; "Tomorrow " prefixed when best.tomorrow. */
-export function bestText(level: number, best: BestTime): string {
-  return (best.tomorrow ? 'Tomorrow ' : '') + (best.level === level ? 'best' : LEVELS[best.level]) + ' ' + best.label;
+/** bestOrTomorrow at a spot, from the spot's day timelines (no fish picked) and its sunrise and sunset. */
+export function bestTimeFor(spot: Spot, i: number, when: When, ctx: CondCtx, tideOverride: TideState | null): BestTime | null {
+  return bestOrTomorrow({ cells: dayTimeline(spot, i, when.y, when.month, when.d, '', ctx, tideOverride), sun: sunUtc(spot, when.y, when.month, when.d) }, when.utc, () => {
+    const dt = new Date(Date.UTC(when.y, when.month - 1, when.d + 1));
+    const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+    return { cells: dayTimeline(spot, i, y, m, d, '', ctx, tideOverride), sun: sunUtc(spot, y, m, d) };
+  });
 }
 
-/** "fishable until HH:MM" when the first cell in [fromUtc, toUtc) is Good or Fair (until the end of that run, within
-    the range), else "fishable from HH:MM" at the first Good or Fair cell in the range, else null. A cell counts when
+/** "best 06:00–09:00" when best.level === level, else "Good 15:00–17:00"; "until sunset" always names its level
+    ("Fair until sunset"); "Tomorrow " prefixed when best.tomorrow. */
+export function bestText(level: number, best: BestTime): string {
+  const word = best.level === level && best.label !== 'until sunset' ? 'best' : LEVELS[best.level];
+  return (best.tomorrow ? 'Tomorrow ' : '') + word + ' ' + best.label;
+}
+
+/** "fishable until HH:MM" when the first cell in [fromUtc, toUtc) is Good or Fair (until the end of that run, or the
+    window's end if the run goes past it), else "fishable from HH:MM" at the first Good or Fair cell in the range, else null. A cell counts when
     its half hour overlaps the range, so the cell in progress at fromUtc is the first. */
 export function fishableIn(cells: readonly Cell[], fromUtc: number, toUtc: number): string | null {
   const inRange = cells.filter((c) => c.utc + HALF > fromUtc && c.utc < toUtc);
@@ -142,7 +157,7 @@ export function fishableIn(cells: readonly Cell[], fromUtc: number, toUtc: numbe
   if (fish(inRange[0])) {
     let n = 0;
     while (n + 1 < inRange.length && fish(inRange[n + 1])) n++;
-    return 'fishable until ' + hmLocal(inRange[n].utc + HALF);
+    return 'fishable until ' + hmLocal(Math.min(inRange[n].utc + HALF, toUtc));
   }
   const first = inRange.find(fish);
   return first ? 'fishable from ' + hmLocal(first.utc) : null;

@@ -2,10 +2,11 @@ import { expect, test } from 'vitest';
 import { SPOTS } from '../../src/engine/data';
 import { spotCond, type CondCtx, type Warning } from '../../src/engine/conditions';
 import { rankSpots, type Cell, type WeekDay } from '../../src/engine/forecast';
-import { localMidnight, whenAt, whenLocal } from '../../src/engine/time';
+import { hm, localMidnight, whenAt, whenLocal } from '../../src/engine/time';
+import { sunTimes } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 import { FAIAL, PICO, SAO_JORGE, VIEWBOX } from '../../src/ui/map-paths';
-import { bestText, bestTime, bestTimeFor, betterSlot, cardLine, dials, fishableIn, headline, markerLabel, rankMsg, rankedHeading, warnBanner, warnNote, worstText } from '../../src/ui/home';
+import { bestOrTomorrow, bestText, bestTime, bestTimeFor, betterSlot, cardLine, dials, fishableIn, headline, markerLabel, rankMsg, rankedHeading, sunUtc, warnBanner, warnNote, worstText } from '../../src/ui/home';
 import { fishPhoto } from '../../src/ui/fish';
 import { readFileSync } from 'node:fs';
 
@@ -111,6 +112,15 @@ test('bestTime: covers the rest of daylight', () => {
   expect(bestTime(cells(() => 1), M + 34 * HALF, SUN)).toMatchObject({ level: 1, label: 'until sunset' });
 });
 
+test('bestTime: "until sunset" only when the run reaches sunset through every daylight cell', () => {
+  /* Fair then Unsafe before sunset: the Fair run stops at 15:00. */
+  expect(bestTime(cells((k) => (k >= 30 ? 3 : 1)), M, SUN)).toMatchObject({ level: 1, label: '07:30–15:00' });
+  /* Unsafe from sunrise, then Fair to sunset: the run doesn't start at the first daylight cell. */
+  expect(bestTime(cells((k) => (k <= 27 ? 3 : 1)), M, SUN)).toMatchObject({ level: 1, label: '14:00–17:30' });
+  /* An unrated daylight cell breaks "until sunset" too. */
+  expect(bestTime(cells((k) => (k === 34 ? null : 1)), M + 30 * HALF, SUN)).toMatchObject({ label: '15:00–17:00' });
+});
+
 test('bestTime: the cell in progress counts', () => {
   const c = cells((k) => (k === 20 ? 0 : 1));
   expect(bestTime(c, M + 20 * HALF + 600000, SUN)).toMatchObject({ level: 0, label: '10:00–10:30' });
@@ -127,6 +137,9 @@ test('bestText', () => {
   expect(bestText(1, b)).toBe('best 06:00–09:00');
   expect(bestText(1, { ...b, level: 0, label: '15:00–17:00' })).toBe('Good 15:00–17:00');
   expect(bestText(1, { ...b, level: 0, label: '07:00–10:00', tomorrow: true })).toBe('Tomorrow Good 07:00–10:00');
+  /* "until sunset" always names its level (spec section 5). */
+  expect(bestText(1, { ...b, label: 'until sunset' })).toBe('Fair until sunset');
+  expect(bestText(1, { ...b, level: 0, label: 'until sunset', tomorrow: true })).toBe('Tomorrow Good until sunset');
 });
 
 test('fishableIn', () => {
@@ -175,6 +188,23 @@ test('betterSlot: a night window uses the fallback baseline', () => {
   expect(betterSlot(days, from, 3, null)).toBeNull();
   expect(betterSlot(null, from, 3, 1)).toBeNull();
   expect(betterSlot([], from, 3, 1)).toBeNull();
+});
+
+test('bestOrTomorrow: tomorrow only when no daylight is left today', () => {
+  const D = 48 * HALF, tomorrowCells = (lv: (k: number) => number | null): Cell[] => cells(lv).map((c) => ({ ...c, utc: c.utc + D }));
+  const next = () => ({ cells: tomorrowCells((k) => (k >= 20 && k <= 23 ? 0 : 1)), sun: { rise: SUN.rise + D, set: SUN.set + D } });
+  /* After sunset: tomorrow's best, from sunrise. */
+  expect(bestOrTomorrow({ cells: cells(() => 1), sun: SUN }, M + 36 * HALF, next)).toMatchObject({ level: 0, label: '10:00–12:00', tomorrow: true });
+  /* Daylight left but all of it Unsafe or unrated: null, not tomorrow. */
+  expect(bestOrTomorrow({ cells: cells((k) => (k < 30 ? 1 : k < 33 ? 3 : null)), sun: SUN }, M + 30 * HALF, next)).toBeNull();
+  /* Daylight left with a fishable cell: today. */
+  expect(bestOrTomorrow({ cells: cells(() => 1), sun: SUN }, M + 30 * HALF, next)).toMatchObject({ level: 1, label: 'until sunset', tomorrow: false });
+});
+
+test('sunUtc is right on the day the clocks go back', () => {
+  const s = SPOTS[0], st = sunTimes(2026, 10, 25, s.lat, s.lon);
+  expect(sunUtc(s, 2026, 10, 25).rise).toBe(whenLocal('2026-10-25', hm(st.rise)).utc);
+  expect(sunUtc(s, 2026, 10, 25).set).toBe(whenLocal('2026-10-25', hm(st.set)).utc);
 });
 
 test('bestTimeFor after sunset looks at tomorrow', () => {
