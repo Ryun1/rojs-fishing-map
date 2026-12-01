@@ -8,11 +8,9 @@ import type { Score, ScoreInput } from '../../src/engine/species';
 import { whenAt } from '../../src/engine/time';
 import type { Species, Spot } from '../../src/engine/types';
 import { expectGoldenEqual } from './golden';
+import { buildScoreGolden } from './golden-build';
 import { FIXTURE_NAMES, TIMES, fixtureLive } from './fixtures';
 
-const r6 = (v: number): number => Math.round(v * 1e6) / 1e6;
-const iso = (u: number): string => new Date(u).toISOString().slice(0, 16) + 'Z';
-const plain = (o: unknown): Record<string, unknown> => JSON.parse(JSON.stringify(o));
 const G = golden as unknown as Record<string, Record<string, { ctx: Record<string, unknown> & { sun: { rise: number; set: number } }; species: Record<string, unknown> }>>;
 const S = (id: string): Species => SPECIES.filter((x) => x.id === id)[0];
 const P = (id: string): Spot => SPOTS.filter((x) => x.id === id)[0];
@@ -20,26 +18,11 @@ const cx = (o: Partial<ScoreInput> = {}): ScoreInput => ({ month: 7, anom: 0, ef
 const PHASES = ['dawn', 'day', 'dusk', 'night'] as const;
 
 test('every golden score case matches ctxFor and scoreFor', () => {
+  const built = buildScoreGolden();
   let n = 0;
   for (const name of FIXTURE_NAMES) {
-    const { live, warnings } = fixtureLive(name);
-    const ctx: CondCtx = { source: 'live', live, manual: null, warnings, gps: null };
-    for (const u of TIMES) {
-      const when = whenAt(u);
-      SPOTS.forEach((sp, i) => {
-        const key = iso(u) + '|' + sp.id;
-        const c = spotCond(sp, i, when, ctx) as RatedCond;
-        const g = G[name][key];
-        const cc = plain(ctxFor(when, c)) as { sun: { rise: number; set: number } };
-        cc.sun = { rise: r6(cc.sun.rise), set: r6(cc.sun.set) };
-        expectGoldenEqual(cc, g.ctx, name + ' ' + key + ' ctx');
-        const cs = ctxFor(when, c);
-        const sp2: Record<string, unknown> = {};
-        SPECIES.forEach((s) => { sp2[s.id] = plain(scoreFor(s, sp, cs)); });
-        expectGoldenEqual(sp2, g.species, name + ' ' + key);
-        n++;
-      });
-    }
+    for (const key of Object.keys(G[name])) { expectGoldenEqual(built[name][key], G[name][key], name + ' ' + key); n++; }
+    expect(Object.keys(built[name]).length, name).toBe(TIMES.length * SPOTS.length);
   }
   expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length);
 });

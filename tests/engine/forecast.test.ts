@@ -8,6 +8,7 @@ import { bestPerFish, dayTimeline, fishWeek, fishWindows, nextStretch, rankSpots
 import { bestTimes, bestTimesParts, summaryParts } from '../../src/engine/text';
 import { whenAt, whenLocal } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
+import { buildForecastGolden } from './golden-build';
 import { FIXTURES, FIXTURE_NAMES, TIMES, WARN, fixtureLive, liveFixture } from './fixtures';
 import type { FixtureVals } from './fixtures';
 
@@ -21,77 +22,41 @@ const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 /* textContent of the parts as the DOM would give it: concatenated with nothing between them. */
 const text = (parts: string[]): string => norm(parts.join(''));
 const NOW = Date.UTC(2026, 10, 24, 9);
-/* The new app changed exactly two phrases of the legacy summary on purpose, because the panels they pointed at left
-   Home (Task 11 fix round). The legacy golden strings are mapped through these, and nothing else. */
-const COPY: [string, string][] = [
-  ['Look at This week below for a better day.', 'Look at the Week tab for a better day.'],
-  ['are still shown below.', 'are still shown for each spot.'],
-];
-const newCopy = (s: string): string => COPY.reduce((t, [a, b]) => t.split(a).join(b), s);
 const T12 = Date.UTC(2026, 10, 24, 12);
 const live = (l: Live | null, warnings: Warning[] = [], source: 'live' | 'manual' = 'live', manual: ManualValues | null = null): CondCtx =>
   ({ source, live: l, manual, warnings, gps: null });
 const condsAt = (u: number, ctx: CondCtx) => SPOTS.map((s, i) => spotCond(s, i, whenAt(u), ctx));
 
 /* ---------- Golden equality ---------- */
+const built = buildForecastGolden();
+
 test('golden rankSpots, dayTimeline and nextStretch', () => {
   for (const name of FIXTURE_NAMES) {
-    const { live: L, warnings } = fixtureLive(name), ctx = live(L, warnings), g = GF[name];
-    for (const u of TIMES) for (const len of [1, 3, 6]) for (const fish of ['', 'sargo', 'veja']) {
-      const key = iso(u) + '|' + len + '|' + fish;
-      const got = rankSpots(u, len, fish, ctx).map((r) => ({ ...r, spot: r.spot.id, sp: r.sp ? r.sp.id : null }));
-      expectGoldenEqual(got, g.rankSpots[key], name + ' rankSpots ' + key);
-    }
-    SPOTS.forEach((s, i) => {
-      for (const fish of ['', 'barracuda']) {
-        const key = '2026-11-24|' + s.id + '|' + fish;
-        expectGoldenEqual(dayTimeline(s, i, 2026, 11, 24, fish, ctx), g.dayTimeline[key], name + ' dayTimeline ' + key);
-      }
-      for (const u of TIMES) expect(nextStretch(s, i, whenAt(u), ctx), name + ' nextStretch').toBe(g.nextStretch[iso(u) + '|' + s.id]);
-    });
+    const g = GF[name], b = built[name] as unknown as G[string];
+    expectGoldenEqual(b.rankSpots, g.rankSpots, name + ' rankSpots');
+    expectGoldenEqual(b.dayTimeline, g.dayTimeline, name + ' dayTimeline');
+    expectGoldenEqual(b.nextStretch, g.nextStretch, name + ' nextStretch');
   }
 });
 
 test('golden weekData', () => {
-  for (const name of FIXTURE_NAMES) {
-    const { live: L, warnings } = fixtureLive(name);
-    expectGoldenEqual(weekData(live(L, warnings), NOW), GF[name].weekData, name + ' weekData');
-  }
+  for (const name of FIXTURE_NAMES) expectGoldenEqual(built[name].weekData, GF[name].weekData, name + ' weekData');
 });
 
-/* The 9-day fixture behind weekData7 and nextStretch7: mid and mid_warn get rougher by 0.15 m a day. */
-function live9(name: string): Live {
-  const v = name === 'mid_warn' ? FIXTURES.mid : FIXTURES[name];
-  const rough = name === 'mid' || name === 'mid_warn';
-  return liveFixture(Date.UTC(2026, 10, 23, 0), 216, (_s, h): FixtureVals => (rough ? { ...v, wave: 0.4 + 0.15 * Math.floor(h / 24) } : v));
-}
-
 test('golden weekData7 and nextStretch7', () => {
-  const u = Date.UTC(2026, 10, 27, 10);
   for (const name of FIXTURE_NAMES) {
-    const ctx = live(live9(name), name === 'mid_warn' ? WARN : []);
-    expectGoldenEqual(weekData(ctx, NOW), GF[name].weekData7, name + ' weekData7');
-    SPOTS.forEach((s, i) => expect(nextStretch(s, i, whenAt(u), ctx), name + ' ' + s.id).toBe(GF[name].nextStretch7[iso(u) + '|' + s.id]));
+    expectGoldenEqual(built[name].weekData7, GF[name].weekData7, name + ' weekData7');
+    expectGoldenEqual(built[name].nextStretch7, GF[name].nextStretch7, name + ' nextStretch7');
   }
 });
 
 test('golden summary and best-times text', () => {
   let n = 0;
   for (const name of FIXTURE_NAMES) {
-    const { live: L, warnings } = fixtureLive(name), ctx = live(L, warnings), g = GF[name];
-    for (const u of TIMES) {
-      const when = whenAt(u), conds = condsAt(u, ctx);
-      SPOTS.forEach((s, i) => {
-        for (const fish of ['', 'sargo']) {
-          const key = iso(u) + '|' + s.id + '|' + fish;
-          const sm = summary(when, conds, ctx, { followNow: false, fish, spot: i });
-          expect(text(summaryParts(sm, when, { followNow: false, manual: false, loading: false, live: true })), name + ' summary ' + key).toBe(newCopy(g.summary[key]));
-          const bt = bestTimes(when, s, i, fish, ctx, 3, NOW);
-          expect(text(bestTimesParts(bt)), name + ' besttimes ' + key).toBe(g.besttimes[key]);
-          n++;
-        }
-      });
-    }
+    const g = GF[name], b = built[name] as unknown as G[string];
+    for (const key of Object.keys(g.summary)) { expect(b.summary[key], name + ' summary ' + key).toBe(g.summary[key]); n++; }
+    expect(Object.keys(b.summary).sort(), name + ' summary keys').toEqual(Object.keys(g.summary).sort());
+    expectGoldenEqual(b.besttimes, g.besttimes, name + ' besttimes');
   }
   expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length * 2);
 });

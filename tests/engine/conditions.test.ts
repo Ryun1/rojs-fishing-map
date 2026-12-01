@@ -7,28 +7,17 @@ import { bftKmh } from '../../src/engine/geo';
 import { sunTimes } from '../../src/engine/sky';
 import { whenAt } from '../../src/engine/time';
 import { expectGoldenEqual } from './golden';
+import { buildCondGolden } from './golden-build';
 import { FIXTURE_NAMES, TIMES, fixtureLive, liveFixture, WARN } from './fixtures';
 
-const r6 = (v: number): number => Math.round(v * 1e6) / 1e6;
-const iso = (u: number): string => new Date(u).toISOString().slice(0, 16) + 'Z';
-const plain = (o: unknown): Record<string, unknown> => JSON.parse(JSON.stringify(o));
 const G = golden as unknown as Record<string, Record<string, unknown>>;
 
 test('every golden cond case matches spotCond', () => {
+  const built = buildCondGolden();
   let n = 0;
   for (const name of FIXTURE_NAMES) {
-    const { live, warnings } = fixtureLive(name);
-    const ctx: CondCtx = { source: 'live', live, manual: null, warnings, gps: null };
-    for (const u of TIMES) {
-      const when = whenAt(u);
-      SPOTS.forEach((sp, i) => {
-        const key = iso(u) + '|' + sp.id;
-        const c = plain(spotCond(sp, i, when, ctx)) as { sun: { rise: number; set: number } };
-        c.sun = { rise: r6(c.sun.rise), set: r6(c.sun.set) };
-        expectGoldenEqual(c, G[name][key], name + ' ' + key);
-        n++;
-      });
-    }
+    for (const key of Object.keys(G[name])) { expectGoldenEqual(built[name][key], G[name][key], name + ' ' + key); n++; }
+    expect(Object.keys(built[name]).length, name).toBe(TIMES.length * SPOTS.length);
   }
   expect(n).toBe(FIXTURE_NAMES.length * TIMES.length * SPOTS.length);
 });
