@@ -51,7 +51,7 @@ test.describe('week', () => {
     await expect(page.locator('.week thead th.conf1').first()).toContainText('less certain');
     await expect(page.locator('.week thead th.conf2').first()).toContainText('rough guide');
     await expect(page.locator('.week thead th').first()).not.toHaveClass(/conf/);
-    await expect(page.locator('.week .fine')).toHaveText(/^Each box is morning, afternoon and evening, top to bottom \(06–12, 12–18, 18–22\), rated by its worst hour\. Tap one to look at that spot and time\. Days 3 and 4 are less certain; days 5 to 7 are a rough guide\.$/);
+    await expect(page.locator('.week .fine')).toHaveText(/^Each box is morning, afternoon and evening, top to bottom \(06–12, 12–18, 18–22\), rated by its worst hour\. Tap one to look at that spot and time\. Days further out are fainter because the forecast is less certain there\.$/);
   });
 
   /* Legacy 'week view lists one row per spot and one column per day'. */

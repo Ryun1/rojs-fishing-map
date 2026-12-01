@@ -131,6 +131,9 @@ test.describe('about: how it works and theme', () => {
     const t = (await how.textContent()) ?? '';
     expect(t).toContain('multiplied');
     expect(t).not.toContain('cap the total');
+    expect(t).toContain('Days further out are shown fainter because the forecast is less certain there.');
+    expect(t).not.toContain('forecast run');
+    expect(t).toContain('Warning times are read as UTC, which is inferred from IPMA\'s feed and not stated in its documentation.');
     await expect(how.locator('#limitsline')).toContainText('Unsafe: waves');
     await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is 0.3 m lower, scaled up for long swell by the same period factor as the height.');
     await expect(how.locator('#limitsline')).toContainText('wind force from 7');
