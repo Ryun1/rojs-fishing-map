@@ -251,7 +251,7 @@ export type FishDay = {
 };
 
 /** For each of the 7 local days from nowMs: the best score for the fish at any spot in any half hour from 05:00 to
-    23:00 local (cells starting 05:00 to 22:30) that has a forecast and is not Unsafe. Half hours that are over by nowMs
+    23:00 local (cells starting 05:00 to 22:30) that has a forecast and is rated Good or Fair (not Poor or Unsafe). Half hours that are over by nowMs
     are left out (the one in progress counts). Ties keep the earlier spot, then time. */
 export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverride?: TideState | null): FishDay[] {
   const sp = speciesById(fishId);
@@ -267,7 +267,7 @@ export function fishWeek(fishId: string, ctx: CondCtx, nowMs: number, tideOverri
       const c = spotCond(s, i, w, ctx);
       if (!rated(c)) return;
       out.covered = true;
-      if (!sp || c.rating.level === 3 || w.utc + HALF <= nowMs) return;
+      if (!sp || c.rating.level >= 2 || w.utc + HALF <= nowMs) return;
       const sc = scoreFor(sp, s, ctxFor(w, c, tideOverride)).score;
       if (!out.best || sc > out.best.score) out.best = { spot: s, utc: w.utc, score: sc, level: c.rating.level };
     }));
