@@ -14,7 +14,7 @@
   import { app, locate, refresh, useForecast } from '../store.svelte';
 
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
-  const sum = $derived(summary(app.at, app.conds, app.ctx, { followNow: app.followNow, fish: app.fish, spot: chosen, tideOverride: app.tideOverride }));
+  const sum = $derived(summary(app.at, app.conds, app.ctx, { followNow: app.followNow, fish: '', spot: chosen, tideOverride: app.tideOverride }));
   const textOpts = $derived({ followNow: app.followNow, manual: app.source === 'manual', loading: app.loading, live: !!app.live });
   const heading = $derived(rankedHeading(app.at, app.len));
   /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */

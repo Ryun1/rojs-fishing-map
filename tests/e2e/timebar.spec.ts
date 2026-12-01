@@ -154,21 +154,21 @@ test.describe('time bar', () => {
     await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dusk)}–${hhmm(dusk + 180)}`);
   });
 
-  test('the window popover sets length and fish, closes on Escape, and the fish survives a reload', async ({ page }) => {
+  test('the window popover sets length, closes on Escape, and the length survives a reload', async ({ page }) => {
     await open(page);
-    const trigger = bar(page).getByRole('button', { name: /3 h · Any fish/ });
+    const trigger = bar(page).getByRole('button', { name: /^3 h$/ });
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByText('Any fish')).toHaveCount(0);
     await trigger.click();
     const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
     await expect(dlg).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(dlg.getByRole('radio')).toHaveCount(5 + 1 + SPECIES.length);
+    await expect(dlg.getByRole('radio')).toHaveCount(5);
     await dlg.getByRole('radio', { name: '2 h' }).check();
-    await dlg.getByRole('radio', { name: 'White seabream' }).check();
     await expect(readout(page)).toHaveText('Tue 24 Nov · 09:00–11:00');
     await page.keyboard.press('Escape');
     await expect(dlg).toHaveCount(0);
-    const t2 = bar(page).getByRole('button', { name: /2 h · White seabream/ });
+    const t2 = bar(page).getByRole('button', { name: /^2 h$/ });
     await expect(t2).toBeFocused();
     /* Escape also closes it while focus is on the trigger. */
     await t2.click();
@@ -178,14 +178,14 @@ test.describe('time bar', () => {
     await expect(dlg).toHaveCount(0);
     await expect(t2).toBeFocused();
     await page.reload();
-    await expect(bar(page).getByRole('button', { name: /2 h · White seabream/ })).toBeVisible();
+    await expect(bar(page).getByRole('button', { name: /^2 h$/ })).toBeVisible();
   });
 
   /* Legacy #f-date: any date, not only the forecast's 7 days. */
   test('the popover picks any date: outside the forecast nothing is rated, but tide, sun, moon and fish still show', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await open(page);
-    await bar(page).getByRole('button', { name: /3 h · Any fish/ }).click();
+    await bar(page).getByRole('button', { name: /^3 h$/ }).click();
     const dlg = page.getByRole('dialog', { name: 'Date, window and fish' });
     const date = dlg.getByLabel('Date');
     await expect(date).toHaveValue('2026-11-24');
@@ -218,7 +218,7 @@ test.describe('time bar', () => {
     await page.goto('./?test');
     await expect(page.locator('#status')).toContainText('Forecast');
     await page.evaluate(`window.pico.useManual()`);
-    await bar(page).getByRole('button', { name: /3 h · Any fish/ }).click();
+    await bar(page).getByRole('button', { name: /^3 h$/ }).click();
     await page.getByRole('dialog', { name: 'Date, window and fish' }).getByLabel('Date').fill('2027-03-15');
     await expect(readout(page)).toHaveText('Mon 15 Mar · 09:00–12:00');
     for (const b of await page.locator('.cards .card .badge').all()) await expect(b).not.toHaveText('No forecast');

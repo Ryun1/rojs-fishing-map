@@ -89,9 +89,9 @@ test('restored red warning makes every spot unsafe', () => {
 test('restore reads prefs, including the theme', () => {
   storage.setItem(PREFS_KEY, JSON.stringify({ fish: 'sargo', len: 6, theme: 'dark' }));
   restore(T12);
-  expect([app.fish, app.len, app.theme]).toEqual(['sargo', 6, 'dark']);
+  expect([app.fish, app.len, app.theme]).toEqual(['', 6, 'dark']);
   setPrefs({ theme: 'light' });
-  expect(JSON.parse(storage.getItem(PREFS_KEY) ?? '{}')).toEqual({ fish: 'sargo', len: 6, theme: 'light' });
+  expect(JSON.parse(storage.getItem(PREFS_KEY) ?? '{}')).toEqual({ fish: '', len: 6, theme: 'light' });
 });
 
 test('explicit failed load switches back to the saved forecast', async () => {
@@ -187,4 +187,14 @@ test('a fetch that throws synchronously cannot leave the load stuck', async () =
   await expect(refresh(true)).resolves.toBeUndefined();
   expect(app.loading).toBe(false);
   expect(app.loadFailed).toBe(true);
+});
+
+test('a saved fish preference is ignored on restore', () => {
+  storage.setItem(PREFS_KEY, '{"fish":"sargo","len":4,"theme":"dark"}');
+  restore();
+  expect(app.fish).toBe('');
+  expect(app.len).toBe(4);
+  expect(app.theme).toBe('dark');
+  setPrefs({ len: 2 });
+  expect(JSON.parse(storage.data[PREFS_KEY]).fish).toBe('');
 });

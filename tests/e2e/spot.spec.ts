@@ -201,7 +201,7 @@ test.describe('spot', () => {
   /* Typed values on 15 July 2027 at 21:00 UTC (21:00 in the Azores, UTC+0 in summer): there sargo is out of season, so
      the top fish at Calheta is one seldom caught from the shore (jackmackerel as the data stand), whose shared and own
      scores differ. With no fish picked the row, readout and bars all show the shared score; picked, the own score. */
-  test('the default fish shares its row\'s score; a picked fish is rated on its own', async ({ page }) => {
+  test('the top fish shares its row\'s score in the readout and the bars', async ({ page }) => {
     const M = { sst: 19, waveH: 1.8, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 }, U = Date.UTC(2027, 6, 15, 21);
     const i = SPOTS.findIndex(x => x.id === 'calheta'), spot = SPOTS[i], w = whenAt(U);
     const ctx: CondCtx = { source: 'manual', live: null, manual: M, warnings: [], gps: null };
@@ -209,8 +209,7 @@ test.describe('spot', () => {
     /* The case only discriminates if the top fish's shore catch rate is below 1 and the two scores differ. */
     expect(top.sp.base).toBeLessThan(1);
     expect(r.rel).not.toBe(r.score);
-    const shared = bestTimes(w, spot, i, top.sp.id, ctx, 3, U, null, false), own = bestTimes(w, spot, i, top.sp.id, ctx, 3, U);
-    expect(shared.barsLabel).not.toBe(own.barsLabel);
+    const shared = bestTimes(w, spot, i, top.sp.id, ctx, 3, U, null, false);
     await open(page, 'calm', AT10, '#/spot/calheta');
     await page.evaluate(([m, u]) => {
       const p = (window as unknown as { pico: Pico }).pico;
@@ -221,9 +220,6 @@ test.describe('spot', () => {
     await expect(row.locator('.score')).toContainText(String(r.score));
     await expect(day(page).locator('.readout')).toContainText(top.sp.name + ' ' + r.score);
     await expect(day(page).locator('.bars')).toHaveAttribute('aria-label', shared.barsLabel);
-    await page.evaluate(id => { (window as unknown as { pico: Pico }).pico.app.fish = id; }, top.sp.id);
-    await expect(day(page).locator('.readout')).toContainText(top.sp.name + ' ' + r.rel);
-    await expect(day(page).locator('.bars')).toHaveAttribute('aria-label', own.barsLabel);
   });
 
   /* Legacy 'best times note names the picked fish'. With any fish the bars show the top fish here, and the note says how
@@ -234,12 +230,6 @@ test.describe('spot', () => {
     await expect(day(page).locator('.note')).toContainText('The bars show the ' + top + ' score. Pick another fish from the time button above.');
     await expect(day(page)).not.toContainText('Pick a fish above');
     await expect(day(page).locator('.legend')).toContainText(top + ' score');
-    await pico(page, p => { p.app.fish = 'veja'; });
-    await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score.');
-    await expect(day(page).locator('.note')).not.toContainText('Pick another fish');
-    await expect(day(page).locator('.note')).toContainText('The bars show the Parrotfish score. They rate it against its own best, leaving out how often it is caught from the shore, so they can read higher than its row above.');
-    await expect(day(page).locator('.legend')).toContainText('Parrotfish score');
-    await expect(day(page).locator('.readout')).toContainText('Parrotfish');
   });
 
   /* Legacy 'the best-times timeline moves the time with the arrow keys'. */

@@ -132,13 +132,12 @@ export function applyTheme(theme: Theme): void {
   else document.documentElement.setAttribute('data-theme', theme);
 }
 
-/** Change the fish, window length or theme, and save them. */
+/** Change the window length or theme, and save them. The fish is no longer chosen: it is always saved as ''. */
 export function setPrefs(p: Partial<Prefs>): void {
-  if (p.fish !== undefined) app.fish = p.fish;
   if (p.len !== undefined) app.len = p.len;
   if (p.theme !== undefined) { app.theme = p.theme; applyTheme(p.theme); }
   const s = io.storage();
-  if (s) savePrefs(s, { fish: app.fish, len: app.len, theme: app.theme });
+  if (s) savePrefs(s, { fish: '', len: app.len, theme: app.theme });
 }
 
 /** Restore the saved forecast, warnings and preferences (legacy restoreLive, restoreWarn, loadPrefs). */
@@ -150,7 +149,7 @@ export function restore(nowMs = Date.now()): void {
   const w = restoreWarn(s, nowMs);
   if (w) { app.warn = w.list; app.warnAt = w.at; }
   const p = loadPrefs(s, SPECIES.map(x => x.id));
-  app.fish = p.fish; app.len = p.len; app.theme = p.theme;
+  app.fish = ''; app.len = p.len; app.theme = p.theme;
 }
 
 /** Load the forecast (legacy loadLive). An automatic load never replaces typed values; an explicit one (Refresh) does.

@@ -1,9 +1,8 @@
-<!-- The "3 h · Any fish" button and its popover: any date (legacy #f-date; the day strip only covers the forecast's 7
-     days), and the window length and the fish to rate for, saved to the preferences.
+<!-- The "3 h" button and its popover: any date (legacy #f-date; the day strip only covers the forecast's 7
+     days) and the window length, saved to the preferences.
      Non-modal: Escape, Done, a tap outside or tabbing away closes it; Escape and Done return focus to the button. -->
 <script lang="ts">
   import { tick } from 'svelte';
-  import { SPECIES } from '../../engine/data';
   import type { Len } from '../../engine/live';
   import { app, setPrefs, setWhen } from '../store.svelte';
   import { sameTimeOn } from '../timebar';
@@ -25,8 +24,6 @@
     if (!m) return;
     setWhen(sameTimeOn(+m[1], +m[2], +m[3], app.when));
   }
-
-  const fishName = $derived(SPECIES.filter(s => s.id === app.fish)[0]?.name ?? 'Any fish');
 
   async function show(): Promise<void> {
     open = true;
@@ -60,7 +57,7 @@
 <div class="wrap" bind:this={wrap} {onfocusout}>
   <button bind:this={trigger} type="button" class="pill trigger" aria-haspopup="dialog" aria-expanded={open} aria-controls={uid}
     onclick={() => (open ? close(false) : void show())}>
-    <span class="txt">{app.len} h · {fishName}</span>
+    <span class="txt">{app.len} h</span>
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
   </button>
   {#if open}
@@ -74,15 +71,6 @@
         <div class="opts lens">
           {#each LENS as l (l)}
             <label><input type="radio" name="{uid}-len" value={l} checked={app.len === l} onchange={() => setPrefs({ len: l })} /><span>{l} h</span></label>
-          {/each}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Fish for</legend>
-        <div class="opts fish">
-          <label><input type="radio" name="{uid}-fish" value="" checked={app.fish === ''} onchange={() => setPrefs({ fish: '' })} /><span>Any fish</span></label>
-          {#each SPECIES as sp (sp.id)}
-            <label><input type="radio" name="{uid}-fish" value={sp.id} checked={app.fish === sp.id} onchange={() => setPrefs({ fish: sp.id })} /><span>{sp.name}</span></label>
           {/each}
         </div>
       </fieldset>
