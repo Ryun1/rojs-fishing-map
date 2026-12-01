@@ -1,21 +1,27 @@
-<!-- Home: where should I fish, and when? The time presets (sticky), the map, the verdict and the ranked spot cards.
-     At 900 px and wider the map and verdict sit beside the list. -->
+<!-- Home: where should I fish, and when? The time presets (sticky), the typed-values banner, the headline (go here, best
+     time, better this week; the engine's verdict only when there is no forecast), the map, then the other spots ranked
+     from 2. At 900 px and wider the headline and map sit beside the list. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
   import { summary } from '../../engine/forecast';
+  import Headline from '../components/Headline.svelte';
+  import ManualBanner from '../components/ManualBanner.svelte';
   import MapView from '../components/MapView.svelte';
   import SpotCard from '../components/SpotCard.svelte';
   import TimePresets from '../components/TimePresets.svelte';
   import Verdict from '../components/Verdict.svelte';
-  import { homeReturn, rankMsg, rankedHeading } from '../home';
+  import { betterSlot, headline, homeReturn, rankMsg, type Better } from '../home';
   import { go } from '../router.svelte';
-  import { app, locate, refresh, useForecast } from '../store.svelte';
+  import { app, locate, refresh, setWhen, useForecast } from '../store.svelte';
+  import { pickSlot } from '../week';
 
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
   const sum = $derived(summary(app.at, app.conds, app.ctx, { followNow: app.followNow, fish: '', spot: chosen, tideOverride: app.tideOverride }));
   const textOpts = $derived({ followNow: app.followNow, manual: app.source === 'manual', loading: app.loading, live: !!app.live });
-  const heading = $derived(rankedHeading(app.at, app.len));
+  const h = $derived(headline(app.ranked, app.at, app.len, app.ctx, app.tideOverride));
+  /* Week slots against week slots (spec section 5); not with typed values or without a live forecast. */
+  const better = $derived(app.source === 'manual' || !app.live ? null : betterSlot(app.week, app.when, app.len, app.ranked[0]?.level ?? null));
   /* While the first forecast loads, "No forecast loaded" would contradict the verdict's "Loading the forecast…". */
   const msg = $derived(app.loading && !app.live ? null : rankMsg(app.ranked, !!app.live));
 
@@ -24,6 +30,16 @@
     homeReturn.sel = sel;
     app.spot = id;
     go('/spot/' + id);
+  }
+
+  /* The better line does what a tap on that week box does (Week's pick): that day's best part, that spot. */
+  function onbetter(b: Extract<Better, { kind: 'better' }>): void {
+    const p = pickSlot(b.day, b.si), spot = SPOTS[b.si];
+    homeReturn.sel = '.better button';
+    app.len = p.len;
+    app.spot = spot.id;
+    setWhen(p.start, false);
+    go('/spot/' + spot.id);
   }
 
   /* The ranking can re-order under a focused card (a refresh, the clock): the keyed list moves the cards, which drops
@@ -57,20 +73,25 @@
 </script>
 
 <h2 class="sr-only">Forecast</h2>
-<TimePresets sticky bind:rowH={barH} follow={sum.kind === 'best' ? sum.i : undefined} />
+<TimePresets sticky bind:rowH={barH} follow={h.kind === 'none' ? undefined : h.r.i} />
 <div class="home">
   <div class="main">
+    {#if app.source === 'manual'}<ManualBanner hasLive={!!app.live} onforecast={useForecast} />{/if}
+    {#if h.kind === 'none'}
+      <Verdict s={sum} when={app.at} opts={textOpts}
+        onshow={id => open(id, `.cards .card[data-spot="${id}"]`)} onretry={() => void refresh(true)} onmanual={() => go('/about')} />
+    {:else}
+      <Headline {h} {better} onopen={id => open(id, '.headline.go')} {onbetter} />
+    {/if}
     <MapView conds={app.conds} ranked={app.ranked} selected={app.spot} gps={app.gps}
       onpick={id => open(id, `.map .mk[data-spot="${id}"]`)} onlocate={locate} />
-    <Verdict s={sum} when={app.at} opts={textOpts} manual={app.source === 'manual'} hasLive={!!app.live}
-      onshow={id => open(id, `.cards .card[data-spot="${id}"]`)} onretry={() => void refresh(true)} onmanual={() => go('/about')} onforecast={useForecast} />
   </div>
   <section class="ranked" aria-labelledby="h-rank">
-    <h3 id="h-rank">{heading}</h3>
+    <h3 id="h-rank">Other spots</h3>
     {#if msg}<p class="msg">{msg}</p>{/if}
     <ol class="cards">
-      {#each app.ranked as r, k (r.spot.id)}
-        <li><SpotCard {r} rank={k + 1} selected={r.spot.id === app.spot} gps={app.gps} onopen={id => open(id, `.cards .card[data-spot="${id}"]`)} /></li>
+      {#each app.ranked.slice(h.kind === 'none' ? 0 : 1) as r, k (r.spot.id)}
+        <li><SpotCard {r} rank={k + (h.kind === 'none' ? 1 : 2)} selected={r.spot.id === app.spot} gps={app.gps} onopen={id => open(id, `.cards .card[data-spot="${id}"]`)} /></li>
       {/each}
     </ol>
   </section>

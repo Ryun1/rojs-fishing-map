@@ -52,14 +52,16 @@ test.describe('about: what-if', () => {
     await rate(page).click();
     await expect(page).toHaveURL(/#\/$/);
     await expect(page.locator('.manual')).toContainText('Using your own conditions');
-    await expect(badges(page)).toHaveCount(SPOTS.length);
+    /* The top spot is the headline; the list holds the rest. */
+    await expect(badges(page)).toHaveCount(SPOTS.length - 1);
     /* Each card's badge is the engine's window level for exactly the typed values (3 hours from 10:00 UTC, tide rising). */
     const ctx: CondCtx = { source: 'manual', live: null, warnings: [], gps: null,
       manual: { sst: 19, waveH: 3, waveDir: 315, wavePer: 10, windF: 4, windDir: 270 } };
     const want = rankSpots(Date.UTC(2026, 10, 24, 10), 3, '', ctx, 'rising');
     expect(want.some(r => r.level !== null && r.level >= 2)).toBe(true);
-    await expect(page.locator('.cards .card .nm')).toHaveText(want.map(r => SPOTS.find(s => s.id === r.spot.id)!.name));
-    await expect(badges(page)).toHaveText(want.map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
+    await expect(page.locator('.headline')).toBeVisible();
+    await expect(page.locator('.cards .card .nm')).toHaveText(want.slice(1).map(r => SPOTS.find(s => s.id === r.spot.id)!.name));
+    await expect(badges(page)).toHaveText(want.slice(1).map(r => (r.level === null ? 'No forecast' : LEVELS[r.level])));
   });
 
   test('"Use the forecast again" clears the banner, and only shows with a forecast and manual values', async ({ page }) => {
@@ -98,7 +100,7 @@ test.describe('about: what-if', () => {
     await open(page, 'offline');
     await page.getByLabel('Sea temp °C').fill('');
     await rate(page).click();
-    await expect(badges(page)).toHaveCount(SPOTS.length);
+    await expect(badges(page)).toHaveCount(SPOTS.length - 1);
     for (const b of await badges(page).all()) await expect(b).not.toHaveText('No forecast');
     await page.locator('.cards .card').first().click();
     await expect(page.locator('main')).toContainText('temperature unknown');

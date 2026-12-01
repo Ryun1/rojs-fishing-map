@@ -1,6 +1,6 @@
 <!-- When to fish, in one tap: Now, Dawn, Dusk and Tomorrow, then the chosen window. "Other time…" opens the full time
      bar (day strip, scrubber, date and window length) below the row; Escape closes it and returns focus to the button.
-     On Home (no spotId) the bar's strip follows the spot the verdict names (`follow`); with a spotId it is that spot's.
+     On Home (no spotId) the bar's strip follows the spot the headline names (`follow`); with a spotId it is that spot's.
      `sticky` (Home): only the preset row sticks to the top, its height in `rowH`; the open bar scrolls with the page. -->
 <script lang="ts">
   import { tick } from 'svelte';

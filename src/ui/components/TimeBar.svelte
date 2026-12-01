@@ -1,5 +1,5 @@
 <!-- Any other time (opened by TimePresets' "Other time…"): the day strip, the scrubber over the chosen day and the window
-     popover; on Home also the moon phase. On Home (no spotId) the strip follows the spot the verdict names (`follow`),
+     popover; on Home also the moon phase. On Home (no spotId) the strip follows the spot the headline names (`follow`),
      else the best spot for the window, and the day bars the best spot per part of the day; with a spotId (the Spot
      screen) both are for that spot. -->
 <script lang="ts">
@@ -16,8 +16,8 @@
   import Scrubber from './Scrubber.svelte';
   import WindowPopover from './WindowPopover.svelte';
 
-  /* `follow` (Home): the spot the verdict names, so the strip under it never shows a different spot (the verdict rates
-     right now, the ranking the whole window, so their first spots can differ). */
+  /* `follow` (Home): the spot the headline names (the top of the window ranking), so the strip never shows a different
+     spot from the answer above it. */
   let { spotId, follow }: { spotId?: string; follow?: number } = $props();
 
   const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);

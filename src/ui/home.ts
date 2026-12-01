@@ -1,4 +1,4 @@
-/* Words and numbers for the home screen that the engine's text builders don't cover: the ranked heading and cards
+/* Words and numbers for the home screen that the engine's text builders don't cover: the headline, the spot cards
    (legacy renderRanked), the warning banner and note (renderWarnBanner, renderWarnNote) and the map's wind and sea
    dials (drawMap). Same strings as legacy. */
 import { SPOTS } from '../engine/data';
@@ -7,16 +7,8 @@ import { SLOTS, dayTimeline, type Cell, type RankedSpot, type WeekDay } from '..
 import { F } from '../engine/geo';
 import { sunTimes } from '../engine/sky';
 import { rankAt } from '../engine/species';
-import { DAYS, MONTHS, fmtWhen, hm, hmLocal, localMidnight, pad, whenAt, whenLocal } from '../engine/time';
+import { DAYS, fmtWhen, hm, hmLocal, localMidnight, pad, whenAt, whenLocal } from '../engine/time';
 import type { Spot, TideState, When } from '../engine/types';
-
-/** "Best spots, Tue 24 Nov 23:00–02:00 next day". */
-export function rankedHeading(when: When, len: number): string {
-  const end = whenAt(when.utc + len * 3600000);
-  const later = end.y * 10000 + end.month * 100 + end.d > when.y * 10000 + when.month * 100 + when.d;
-  const dow = DAYS[new Date(Date.UTC(when.y, when.month - 1, when.d)).getUTCDay()];
-  return 'Best spots, ' + dow + ' ' + when.d + ' ' + MONTHS[when.month - 1].slice(0, 3) + ' ' + hm(when.t) + '–' + hm(end.t) + (later ? ' next day' : '');
-}
 
 /** The best fish over the window: "White seabream 85 at 11:00"; the unsafe line; or '' with no forecast. */
 export function cardLine(r: RankedSpot): string {

@@ -6,7 +6,7 @@ import { hm, localMidnight, whenAt, whenLocal } from '../../src/engine/time';
 import { sunTimes } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 import { FAIAL, PICO, SAO_JORGE, VIEWBOX } from '../../src/ui/map-paths';
-import { bestOrTomorrow, bestText, bestTime, bestTimeFor, betterSlot, cardLine, dials, fishableIn, headline, markerLabel, rankMsg, rankedHeading, sunUtc, warnBanner, warnNote, worstText } from '../../src/ui/home';
+import { bestOrTomorrow, bestText, bestTime, bestTimeFor, betterSlot, cardLine, dials, fishableIn, headline, markerLabel, rankMsg, sunUtc, warnBanner, warnNote, worstText } from '../../src/ui/home';
 import { fishPhoto } from '../../src/ui/fish';
 import { readFileSync } from 'node:fs';
 
@@ -17,12 +17,6 @@ test('the map paths are the legacy ones, unchanged', () => {
   const html = readFileSync('tests/legacy/index.html', 'utf8');
   expect(html).toContain('viewBox="' + VIEWBOX + '"');
   for (const d of [FAIAL, SAO_JORGE, PICO]) expect(html).toContain('d="' + d + '"');
-});
-
-test('ranked heading: a window across midnight says next day (legacy renderRanked)', () => {
-  /* 00:00 UTC on 25 Nov is 23:00 on 24 Nov in the Azores. */
-  expect(rankedHeading(whenAt(Date.UTC(2026, 10, 25, 0)), 3)).toBe('Best spots, Tue 24 Nov 23:00–02:00 next day');
-  expect(rankedHeading(whenAt(Date.UTC(2026, 10, 24, 12)), 3)).toBe('Best spots, Tue 24 Nov 11:00–14:00');
 });
 
 test('card text: best fish, worst reason and the unsafe line', () => {

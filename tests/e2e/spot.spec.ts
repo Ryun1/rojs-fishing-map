@@ -287,10 +287,12 @@ test.describe('spot', () => {
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     const readout = norm(await page.locator('.presets .readout').innerText());
-    const card = page.locator('.cards .card[data-spot="madalena"]');
+    /* A listed spot (the top one is the headline, not a card). */
+    const id = await page.locator('.cards .card').first().getAttribute('data-spot');
+    const card = page.locator(`.cards .card[data-spot="${id}"]`);
     await card.focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/spot\/madalena$/);
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
     await expect(page.locator('.spot header button.when')).toHaveText(new RegExp(readout.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     await page.goBack();
     await expect(page).not.toHaveURL(/spot/);
@@ -299,7 +301,7 @@ test.describe('spot', () => {
 
     /* The back link does the same, without adding a history entry. */
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/spot\/madalena$/);
+    await expect(page).toHaveURL(new RegExp(`#/spot/${id}$`));
     const before = await page.evaluate(() => history.length);
     await page.locator('.spot a.back').click();
     await expect(page).not.toHaveURL(/spot/);
@@ -375,7 +377,7 @@ test.describe('spot', () => {
     const before = await page.evaluate(() => history.length);
     await open(page, 'mid', AT10, '#/spot/nowhere');
     await expect(page).toHaveURL(/#\/$/);
-    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length);
+    await expect(page.locator('.cards .card')).toHaveCount(SPOTS.length - 1);
     expect(await page.evaluate(() => history.length)).toBe(before + 1);
     await page.goBack();
     await expect(page).toHaveURL('about:blank');
