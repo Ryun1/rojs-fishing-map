@@ -16,7 +16,7 @@
   import WhyCard from '../components/WhyCard.svelte';
   import { homeReturn } from '../home';
   import { cameFrom, go, route } from '../router.svelte';
-  import { condTiles, fishNote, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine, SEASON_ALONE, spotAnswer } from '../spot';
+  import { condTiles, fishNote, fishShown, forecastEnd, LIMITS_NOTE, limitsLines, mapsUrl, placeLine, SEASON_ALONE, spotAnswer } from '../spot';
   import { app } from '../store.svelte';
   import { windowText } from '../timebar';
 
@@ -35,6 +35,12 @@
   const tiles = $derived(spot && c ? condTiles(spot, c, app.at, app.tideOverride) : []);
   const fish = $derived(spot && c ? rankAt(spot, c, app.at, app.tideOverride) : []);
   const note = $derived(spot && c ? fishNote(spot, c) : null);
+  /* By default the fish that are Possible or better (at least the top three, and any with its breakdown open); "Show
+     all" lists every fish until another spot opens. */
+  let allFor = $state<string | null>(null);
+  const showAll = $derived(!!spot && allFor === spot.id);
+  const few = $derived(fishShown(fish, app.openFish));
+  const shown = $derived(showAll ? fish : few);
   const end = $derived(app.live && app.source !== 'manual' ? forecastEnd(app.live) : null);
   const readout = $derived(windowText(app.when, app.len));
 
@@ -119,11 +125,15 @@
           <p class="fishnote" class:unsafe={note.unsafe}>{#if note.unsafe}<strong>Stay off the rocks.</strong>{' '}{/if}{note.text}</p>
         {/if}
         {#if !rated}<p class="fishnote">{SEASON_ALONE}</p>{/if}
-        <ol class="fishlist">
-          {#each fish as x (x.sp.id)}
+        <ol class="fishlist" id="spot-fish">
+          {#each shown as x (x.sp.id)}
             <FishRow sp={x.sp} r={x.r} month={app.at.month} open={!!app.openFish[x.sp.id]} ontoggle={() => toggleFish(x.sp.id)} />
           {/each}
         </ol>
+        {#if few.length < fish.length}
+          <button type="button" class="allfish" aria-expanded={showAll} aria-controls="spot-fish"
+            onclick={() => { allFor = showAll ? null : spot.id; }}>{showAll ? 'Show fewer fish' : 'Show all ' + fish.length + ' fish'}</button>
+        {/if}
       </section>
 
       <section class="more" aria-label={'More about ' + spot.name}>
@@ -194,6 +204,10 @@
   .fishnote.unsafe { border: 1px solid var(--bad); border-left-width: 3px; background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
   .fishnote strong { color: var(--bad); }
   .fishlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .allfish {
+    align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--accent); font: 600 14px var(--font-body); cursor: pointer;
+  }
 
   .more { display: flex; flex-direction: column; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
   .more button {

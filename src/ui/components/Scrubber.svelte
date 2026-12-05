@@ -165,19 +165,23 @@
   }
   .cells { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; gap: 1px; height: 12px; padding: 0 2px; pointer-events: none; }
   .cell { flex: 1; min-width: 0; border-radius: 2px; }
-  /* With a fish's bars (the spot screen): taller, the bars above the strip, and the chosen half hour outlined. */
+  /* With a fish's bars (the spot screen): taller, with a taller fishability strip so it reads first, the bars above it
+     (a soft tint outside the chosen window, full strength inside), and the chosen half hour outlined. */
   .scrub.tall { height: 120px; }
+  .tall .cells { height: 18px; }
   .tall .handle, .tall .now { z-index: 1; }
   .tall .cell.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
   .bars {
-    position: absolute; left: 0; right: 0; top: 6px; bottom: 20px; display: flex; align-items: flex-end; gap: 1px; padding: 0 2px;
+    position: absolute; left: 0; right: 0; top: 6px; bottom: 26px; display: flex; align-items: flex-end; gap: 1px; padding: 0 2px;
     pointer-events: none;
   }
-  .bar { flex: 1; min-width: 0; border-radius: 2px 2px 0 0; }
-  .bar.lk2 { background: var(--accent); }
-  .bar.lk1 { background: color-mix(in srgb, var(--accent) 50%, var(--muted)); }
-  .bar.lk0 { background: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
-  .bar.lx { background: color-mix(in srgb, var(--line) 80%, var(--surface)); }
+  .bar { flex: 1; min-width: 0; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--c) 35%, var(--surface)); }
+  .bar.inwin { background: var(--c); }
+  .bar.lk2 { --c: var(--accent); }
+  .bar.lk1 { --c: color-mix(in srgb, var(--accent) 50%, var(--muted)); }
+  .bar.lk0 { --c: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
+  /* No forecast for the half hour: no score to tint. */
+  .bar.lx, .bar.lx.inwin { background: color-mix(in srgb, var(--line) 80%, var(--surface)); }
   .l0 { background: color-mix(in srgb, var(--good) 80%, var(--surface)); }
   .l1 { background: color-mix(in srgb, var(--warn) 80%, var(--surface)); }
   .l2 { background: color-mix(in srgb, var(--bad) 80%, var(--surface)); }

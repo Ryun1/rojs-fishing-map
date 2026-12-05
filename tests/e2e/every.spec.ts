@@ -15,6 +15,12 @@ test('every spot and every fish opens without errors', async ({ page }) => {
   for (const s of SPOTS) {
     await page.goto('./?test#/spot/' + s.id);
     await expect(page.getByRole('heading', { level: 1, name: new RegExp('^' + s.name) })).toBeVisible();
+    /* Every species is reachable: the list shows the likely ones, and Show all the rest. */
+    const all = page.locator('.spot .fish button.allfish');
+    await expect(all).toHaveText('Show all ' + SPECIES.length + ' fish');
+    expect(await page.locator('.fishrow').count()).toBeLessThan(SPECIES.length);
+    await all.click();
+    await expect(all).toHaveText('Show fewer fish');
     await expect(page.locator('.fishrow')).toHaveCount(SPECIES.length);
   }
   for (const sp of SPECIES) {

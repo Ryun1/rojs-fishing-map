@@ -1,5 +1,5 @@
-<!-- "Through the day" at one spot (legacy renderBest): the stretches of each fishability level, the top fish's best
-     windows, then the day as a slider (the fish's score bars over the fishability strip, the tide curve, dark hours and
+<!-- "Through the day" at one spot (legacy renderBest): the stretches of each fishability level (headed "Fishability"),
+     the top fish's best windows (headed "Best for <fish>", each with its peak score and the conditions then), then the day as a slider (the fish's score bars over the fishability strip, the tide curve, dark hours and
      the Now line), the chosen half hour in words, a legend and the day's tides, sunrise and sunset. Moving the slider
      changes the shared time. -->
 <script lang="ts">
@@ -30,19 +30,21 @@
 
 <section class="day" aria-labelledby="h-day">
   <h2 id="h-day">Through the day</h2>
+  <h3 id="h-fishability">Fishability</h3>
   {#if bt.stretches.length}
-    <ol class="windows">
+    <ol class="windows" aria-labelledby="h-fishability">
       {#each bt.stretches as r (r.from)}<li><span class="t">{r.label}</span> <span class="r l{r.level}">{LEVELS[r.level]}</span></li>{/each}
     </ol>
   {:else}
     <p class="msg">No forecast for this date.</p>
   {/if}
   {#if f}
+    <h3 id="h-fishwin">Best for {f.sp.name}</h3>
     {#if f.flat}
       <p class="msg">{f.sp.name} scores about the same all day ({Math.round(f.flat.lo)}–{Math.round(f.flat.hi)}), so no time stands out.</p>
     {:else if f.top.length}
-      <ol class="windows fishwin">
-        {#each f.top as r (r.from)}<li><span class="t">{r.label}</span> <span>{f.sp.name} {Math.round(r.peak)}</span> <span class="r l{r.level}">{LEVELS[r.level]}</span></li>{/each}
+      <ol class="windows fishwin" aria-labelledby="h-fishwin">
+        {#each f.top as r (r.from)}<li><span class="t">{r.label}</span> <span class="sc">score {Math.round(r.peak)}</span> <span class="r l{r.level}">{LEVELS[r.level]} conditions</span></li>{/each}
       </ol>
     {:else}
       <p class="msg">No standout window for {f.sp.name} on this date.</p>
@@ -72,11 +74,15 @@
     border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
   }
   h2 { font-size: 22px; line-height: 1; }
+  /* The two lists' labels: small headings in the body font. */
+  h3 { margin: 4px 0 -4px; font: 600 14px/1.3 var(--font-body); }
+  h2 + h3 { margin-top: 0; }
   .windows {
     list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; font-size: 14px;
   }
   .windows li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-  .fishwin { grid-template-columns: max-content minmax(0, 1fr) auto; }
+  .fishwin { grid-template-columns: max-content max-content minmax(0, 1fr); }
+  .sc { font-family: var(--font-data); }
   .t { font-family: var(--font-data); }
   .r { font-weight: 600; }
   .l0 { color: var(--good); }
@@ -91,7 +97,11 @@
   .sw-dark { width: 14px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 14%, transparent); }
   .sw-tide { width: 14px; border-top: 2px dashed color-mix(in srgb, var(--fg) 60%, transparent); }
   .sw-now { width: 0; height: 12px; border-left: 2px dotted color-mix(in srgb, var(--fg) 70%, transparent); }
-  .sw-fish { width: 10px; height: 12px; border-radius: 2px 2px 0 0; background: var(--accent); }
+  /* As the bars: a soft tint outside the chosen window, full strength inside it. */
+  .sw-fish {
+    width: 14px; height: 12px; border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, var(--surface)) 0 6px, transparent 6px 8px, var(--accent) 8px);
+  }
   .keys {
     list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px 16px; font-size: 13.5px;

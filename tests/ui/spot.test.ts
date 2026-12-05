@@ -6,7 +6,7 @@ import { whenAt } from '../../src/engine/time';
 import { moonInfo } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 import { rankSpots, spotWindow } from '../../src/engine/forecast';
-import { breakdownNote, condTiles, fishNote, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine, spotAnswer } from '../../src/ui/spot';
+import { breakdownNote, condTiles, FISH_CUT, fishNote, fishShown, forecastEnd, limitsLines, mapsUrl, notRated, placeLine, sourceLine, spotAnswer } from '../../src/ui/spot';
 
 const live = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.mid);
 const ctx: CondCtx = { source: 'live', live, manual: null, warnings: [], gps: null };
@@ -22,9 +22,9 @@ test('header: place line and the Maps link as legacy detailHtml builds them', ()
 
 test('conditions tiles carry the legacy condition lines', () => {
   const t = condTiles(MAD, c, when, null);
-  expect(t.map(x => x.k)).toEqual(['Here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
+  expect(t.map(x => x.k)).toEqual(['Waves here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
   const by = Object.fromEntries(t.map(x => [x.k, x.v + ' ' + x.s]));
-  expect(by.Here).toBe('about 0.9 m at the spot (partly sheltered from this swell)');
+  expect(by['Waves here']).toBe('about 0.9 m at the spot (partly sheltered from this swell)');
   expect(by.Wind).toBe('Force 5 from SW fresh breeze, cross-shore, gusts force 6 · 30–45 km/h');
   expect(by.Swell).toBe('1.0 m from NW 9 s');
   expect(by.Tide).toMatch(/^(Rising|Falling|Slack high|Slack low) about \d\.\d m\./);
@@ -125,4 +125,39 @@ test('spotAnswer: a window across midnight reads its fishable run on past midnig
   const a = spotAnswer(MAD, 0, whenAt(at), 4, { ...ctx, live: live2 }, null, at);
   expect(a.level).toBe(3);
   expect(a.line).toBe('Unsafe · fishable until 00:30');
+});
+
+/* The likely-fish list: by default the fish scoring 45 or more (Possible or better), never fewer than the top three,
+   and any fish whose breakdown is open. */
+const fl = (...scores: number[]) => scores.map((score, k) => ({ sp: { id: 'f' + k }, r: { score } }));
+const ids = (xs: { sp: { id: string } }[]) => xs.map(x => x.sp.id);
+
+test('fishShown: several fish at 45 or more show, and no others', () => {
+  expect(FISH_CUT).toBe(45);
+  expect(ids(fishShown(fl(90, 72, 60, 45, 44, 20, 5), {}))).toEqual(['f0', 'f1', 'f2', 'f3']);
+});
+
+test('fishShown: fewer than three at 45 or more still shows the top three', () => {
+  expect(ids(fishShown(fl(80, 44.9, 30, 10, 2), {}))).toEqual(['f0', 'f1', 'f2']);
+});
+
+test('fishShown: none at 45 or more shows the top three', () => {
+  expect(ids(fishShown(fl(40, 30, 20, 10), {}))).toEqual(['f0', 'f1', 'f2']);
+  expect(ids(fishShown(fl(40, 30), {}))).toEqual(['f0', 'f1']);
+  expect(fishShown([], {})).toEqual([]);
+});
+
+test('fishShown: a fish with its breakdown open shows below the cut, in its place', () => {
+  expect(ids(fishShown(fl(90, 72, 60, 50, 30, 20, 5), { f5: true, f4: false }))).toEqual(['f0', 'f1', 'f2', 'f3', 'f5']);
+});
+
+test('fishShown: the rule on a real ranking, with and without a forecast', () => {
+  const ranked = rankAt(MAD, c, when);
+  const shown = fishShown(ranked, {});
+  expect(shown.length).toBeGreaterThanOrEqual(3);
+  expect(shown.length).toBeLessThan(SPECIES.length);
+  expect(shown).toEqual(ranked.filter((x, k) => k < 3 || x.r.score >= 45));
+  const later = whenAt(Date.UTC(2027, 0, 5, 12));
+  const seasonOnly = rankAt(MAD, spotCond(MAD, 0, later, ctx), later);
+  expect(fishShown(seasonOnly, {})).toEqual(seasonOnly.filter((x, k) => k < 3 || x.r.score >= 45));
 });

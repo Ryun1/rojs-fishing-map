@@ -31,7 +31,7 @@ export type Tile = { k: string; v: string; s: string };
 
 const rated = (c: Cond): c is RatedCond => !!c.raw && !!c.rating;
 
-/** The conditions as tiles: Here, Wind, Swell, Tide, Sea and Light; only Tide and Light without a forecast. Light carries
+/** The conditions as tiles: Waves here, Wind, Swell, Tide, Sea and Light; only Tide and Light without a forecast. Light carries
     the moon phase, as legacy's sun line did (for planning only; it changes no rating). */
 export function condTiles(spot: Spot, c: Cond, when: When, tideOverride: TideState | null): Tile[] {
   const tt = tideText(c.tide), cut = c.tide ? tt.indexOf(', ') : -1;
@@ -43,7 +43,7 @@ export function condTiles(spot: Spot, c: Cond, when: When, tideOverride: TideSta
   const r = c.raw, bw = bft(r.wind);
   const shelter = c.exposure >= 1 ? 'open to this swell' : c.exposure <= 0.2 ? 'sheltered from this swell' : 'partly sheltered from this swell';
   return [
-    { k: 'Here', v: 'about ' + c.eff.toFixed(1) + ' m', s: 'at the spot (' + shelter + ')' },
+    { k: 'Waves here', v: 'about ' + c.eff.toFixed(1) + ' m', s: 'at the spot (' + shelter + ')' },
     { k: 'Wind', v: 'Force ' + bw + ' from ' + compass16(r.windDir as number),
       s: BFT_NAME[bw] + ', ' + c.rel + (r.gust ? ', gusts force ' + bft(r.gust) : '') + ' · ' + Math.round(r.wind) + (r.gust ? '–' + Math.round(r.gust) : '') + ' km/h' },
     { k: 'Swell', v: c.swellH.toFixed(1) + ' m from ' + compass16(c.swellDir as number),
@@ -53,6 +53,17 @@ export function condTiles(spot: Spot, c: Cond, when: When, tideOverride: TideSta
     r.sst != null ? { k: 'Sea', v: r.sst.toFixed(1) + ' °C', s: anomText(ctxFor(when, c).anom) } : { k: 'Sea', v: '—', s: 'temperature unknown' },
     light,
   ];
+}
+
+/** The likely-fish list by default shows every fish scoring at least this ("Possible" or better, as labelOf), */
+export const FISH_CUT = 45;
+/** ... and never fewer than this many. */
+export const FISH_MIN = 3;
+
+/** The fish the spot's list shows by default, in the given order (best first, as rankAt gives them): those scoring
+    FISH_CUT or more, at least the first FISH_MIN, and any whose breakdown is open (`open`, by species id). */
+export function fishShown<T extends { sp: { id: string }; r: { score: number } }>(fish: T[], open: Record<string, boolean>): T[] {
+  return fish.filter((x, k) => k < FISH_MIN || x.r.score >= FISH_CUT || !!open[x.sp.id]);
 }
 
 /** The last hour of the loaded forecast in words, or null with none. */

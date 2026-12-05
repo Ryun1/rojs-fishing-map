@@ -5,6 +5,7 @@ import { spotCond, type CondCtx } from '../../src/engine/conditions';
 import { bestTimes, bestTimesParts } from '../../src/engine/text';
 import { rankAt, sstNormal, type Score } from '../../src/engine/species';
 import { hm, whenAt } from '../../src/engine/time';
+import { fishShown } from '../../src/ui/spot';
 import { fixtureFor, freeze, mockNetwork, type NetKind } from './fixtures';
 
 /* 11:00 UTC on 24 Nov is 10:00 in the Azores, the time most legacy spot tests use. */
@@ -29,6 +30,13 @@ const screen = (page: Page) => page.locator('.spot');
 const day = (page: Page) => page.locator('.spot .day');
 const daySlider = (page: Page) => page.getByRole('slider', { name: 'Time of day at Madalena' });
 const fishBtn = (page: Page, id: string) => page.locator(`.spot .fishrow[data-fish="${id}"]`);
+/* The fish list shows the Possible-or-better fish by default; this lists every fish. */
+const allFish = (page: Page) => page.locator('.spot .fish button.allfish');
+async function showAll(page: Page): Promise<void> {
+  await allFish(page).click();
+  await expect(allFish(page)).toHaveText('Show fewer fish');
+}
+const ctxOf = (kind: 'calm' | 'mid' | 'rough'): CondCtx => ({ source: 'live', live: fixtureFor(kind), manual: null, warnings: [], gps: null });
 const openWhy = (page: Page) => page.getByRole('button', { name: 'Why this rating?' }).click();
 const tile = (page: Page, k: string) => page.locator('.spot .tile').filter({ has: page.locator('.k', { hasText: new RegExp('^' + k + '$') }) });
 
@@ -58,7 +66,7 @@ test.describe('spot', () => {
 
   test('conditions tiles, why card and the rating line', async ({ page }) => {
     await open(page, 'mid');
-    await expect(page.locator('.spot .tile .k')).toHaveText(['Here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
+    await expect(page.locator('.spot .tile .k')).toHaveText(['Waves here', 'Wind', 'Swell', 'Tide', 'Sea', 'Light']);
     await expect(tile(page, 'Wind')).toContainText('Force 5 from SW');
     await expect(tile(page, 'Light')).toContainText('Daylight');
     await openWhy(page);
@@ -133,6 +141,7 @@ test.describe('spot', () => {
   /* Legacy 'breakdown shows evidence'. */
   test('breakdown shows evidence', async ({ page }) => {
     await open(page);
+    await showAll(page);
     await fishBtn(page, 'veja').click();
     const t = await page.locator('#bd-veja').innerText();
     expect(t).toContain('measured');
@@ -145,6 +154,7 @@ test.describe('spot', () => {
     await open(page);
     const sst = Math.round((sstNormal(2026, 11, 24) + 1.5) * 10) / 10;
     await page.evaluate(`window.pico.app.manual.sst = ${sst}; window.pico.useManual();`);
+    await showAll(page);
     await fishBtn(page, 'veja').click();
     const row = (await page.locator('#bd-veja .factors li').nth(4).locator('.v').innerText()).replace('−', '-');
     const note = (await page.locator('#bd-veja .factors + p').innerText()).replace(/−/g, '-');
@@ -157,12 +167,73 @@ test.describe('spot', () => {
   test('fish rows: photo or drawing, Portuguese name, score, label and bar', async ({ page }) => {
     await open(page, 'mid');
     const rows = page.locator('.spot .fishrow');
-    await expect(rows).toHaveCount(SPECIES.length);
     await expect(rows.first()).toContainText('White seabream');
     await expect(rows.first()).toContainText('sargo');
     await expect(rows.first().locator('.score')).toHaveText(/^\d+(Likely|Possible|Unlikely)$/);
     await expect(rows.first().locator('img')).toHaveAttribute('src', /sargo[^/]*\.jpg$/);
+    await showAll(page);
+    await expect(rows).toHaveCount(SPECIES.length);
     await expect(fishBtn(page, 'moray').locator('svg.pic')).toHaveCount(1);
+  });
+
+  /* By default the fish scoring 45 or more (Possible or better), never fewer than the top three; Show all lists every
+     fish, keeps focus on the button and lasts until another spot opens. */
+  test('the fish list shows the Possible-or-better fish, and Show all lists every fish', async ({ page }) => {
+    await open(page, 'mid');
+    const w = whenAt(Date.parse(AT10));
+    const ranked = rankAt(SPOTS[0], spotCond(SPOTS[0], 0, w, ctxOf('mid')), w);
+    const want = fishShown(ranked, {});
+    expect(want.length).toBeGreaterThanOrEqual(3);
+    expect(want.length).toBeLessThan(SPECIES.length);
+    const rows = page.locator('.spot .fishrow');
+    await expect(rows).toHaveCount(want.length);
+    expect(await rows.evaluateAll(es => es.map(e => e.getAttribute('data-fish')))).toEqual(want.map(x => x.sp.id));
+    const b = allFish(page);
+    await expect(b).toHaveText('Show all ' + SPECIES.length + ' fish');
+    await expect(b).toHaveAttribute('aria-expanded', 'false');
+    await expect(b).toHaveAttribute('aria-controls', 'spot-fish');
+    await b.focus();
+    await page.keyboard.press('Enter');
+    await expect(b).toHaveText('Show fewer fish');
+    await expect(b).toHaveAttribute('aria-expanded', 'true');
+    await expect(b).toBeFocused();
+    await expect(rows).toHaveCount(SPECIES.length);
+    expect(await rows.evaluateAll(es => es.map(e => e.getAttribute('data-fish')))).toEqual(ranked.map(x => x.sp.id));
+    /* A fish below the cut with its breakdown open stays when the list folds back. */
+    const low = ranked[ranked.length - 1].sp.id;
+    await fishBtn(page, low).click();
+    await expect(fishBtn(page, low)).toHaveAttribute('aria-expanded', 'true');
+    await b.focus();
+    await page.keyboard.press(' ');
+    await expect(b).toHaveText('Show all ' + SPECIES.length + ' fish');
+    await expect(b).toBeFocused();
+    await expect(rows).toHaveCount(want.length + 1);
+    await expect(fishBtn(page, low)).toHaveAttribute('aria-expanded', 'true');
+    await expect(rows.last()).toHaveAttribute('data-fish', low);
+    await fishBtn(page, low).click();
+    await expect(rows).toHaveCount(want.length);
+    /* The choice resets when another spot opens. */
+    await b.click();
+    await expect(rows).toHaveCount(SPECIES.length);
+    await page.evaluate(() => { location.hash = '#/spot/lajes'; });
+    await expect(page.getByRole('heading', { level: 1, name: /^Lajes/ })).toBeVisible();
+    await expect(allFish(page)).toHaveText('Show all ' + SPECIES.length + ' fish');
+    expect(await rows.count()).toBeLessThan(SPECIES.length);
+  });
+
+  /* Without a forecast the fish are ranked by season alone, by the same rule. */
+  test('without a forecast the fish list keeps the same rule', async ({ page }) => {
+    await open(page);
+    await pico(page, p => { p.app.when = Date.UTC(2027, 0, 5, 12); p.app.followNow = false; });
+    await expect(page.locator('.spot header .badge')).toHaveText('No forecast');
+    const w = whenAt(Date.UTC(2027, 0, 5, 12));
+    const ranked = rankAt(SPOTS[0], spotCond(SPOTS[0], 0, w, ctxOf('calm')), w);
+    const want = fishShown(ranked, {});
+    const rows = page.locator('.spot .fishrow');
+    await expect(rows).toHaveCount(want.length);
+    expect(await rows.evaluateAll(es => es.map(e => e.getAttribute('data-fish')))).toEqual(want.map(x => x.sp.id));
+    await showAll(page);
+    await expect(rows).toHaveCount(SPECIES.length);
   });
 
   test('an Unsafe spot says stay off the rocks, and capped scores say so', async ({ page }) => {
@@ -181,6 +252,24 @@ test.describe('spot', () => {
     expect(await day(page).locator('.inwin').count()).toBeGreaterThan(0);
     /* The bars show the top fish here at the chosen time (approved mock). */
     await expect(day(page).locator('.windows').first()).toContainText('Good');
+    /* Fishability reads first: the strip is 18 px tall with the bars clear above it, and the bars are a soft tint
+       outside the chosen window and full strength inside it. */
+    const strip = (await day(page).locator('.cells').boundingBox())!;
+    expect(strip.height).toBe(18);
+    const bars = (await day(page).locator('.bars').boundingBox())!;
+    expect(bars.y + bars.height).toBeLessThanOrEqual(strip.y);
+    const bg = (sel: string) => day(page).locator(sel).first().evaluate(e => getComputedStyle(e).backgroundColor);
+    const inside = await bg('.bar.lk2.inwin, .bar.lk1.inwin, .bar.lk0.inwin');
+    const cls = await day(page).locator('.bar.inwin:not(.lx)').first().getAttribute('class');
+    const lk = cls!.split(' ').find(c => /^lk\d$/.test(c))!;
+    const outside = await bg('.bar.' + lk + ':not(.inwin)');
+    expect(outside).not.toBe(inside);
+    /* Home's time bar has no bars and keeps its 12 px strip. */
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.getByRole('button', { name: 'Other time…' }).click();
+    const home = page.getByRole('region', { name: 'When' }).locator('.cells');
+    expect((await home.boundingBox())!.height).toBe(12);
+    await expect(page.getByRole('region', { name: 'When' }).locator('.bars')).toHaveCount(0);
   });
 
   test('through the day matches the engine text', async ({ page }) => {
@@ -192,6 +281,17 @@ test.describe('spot', () => {
     const bt = bestTimes(w, SPOTS[0], 0, top.id, ctx, 3, Date.UTC(2026, 10, 24, 11), null, false);
     const parts = bestTimesParts(bt);
     await expect(day(page).locator('.windows:not(.fishwin) li')).toHaveText(bt.stretches.map(s => s.label + ' ' + ['Good', 'Fair', 'Poor', 'Unsafe'][s.level]));
+    /* The two lists are labelled: the fishability stretches, then the fish's windows, whose rows give the time, the
+       peak score and the conditions then (the engine's parts, with the fish's name moved into the label). */
+    await expect(day(page).locator('h3')).toHaveText(['Fishability', 'Best for ' + top.name]);
+    await expect(day(page).getByRole('list', { name: 'Fishability' })).toHaveCount(1);
+    const f = bt.fish!;
+    expect(f.flat).toBeFalsy();
+    expect(f.top.length).toBeGreaterThan(0);
+    const fishParts = f.top.map(r => [r.label, top.name + ' ' + Math.round(r.peak), ['Good', 'Fair', 'Poor', 'Unsafe'][r.level]]);
+    expect(parts.join('|')).toContain(fishParts.flat().join('|'));
+    await expect(day(page).getByRole('list', { name: 'Best for ' + top.name }).locator('li'))
+      .toHaveText(fishParts.map(([t, sc, lv]) => t + ' score ' + sc.slice(top.name.length + 1) + ' ' + lv + ' conditions'));
     await expect(day(page).locator('.readout')).toHaveText(bt.readout!.time + ' ' + bt.readout!.text);
     await expect(day(page).locator('.keys > *')).toHaveText(bt.keys.map(k => hm(k.m) + ' ' + k.name));
     await expect(day(page).locator('.legend')).toContainText('Now');
@@ -465,12 +565,16 @@ test.describe('spot', () => {
     await page.locator('.spot header button.when').click();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
-    const targets = page.locator('.spot a.back, .spot header button.when, .spot .fishrow, .spot .more button');
+    const targets = page.locator('.spot a.back, .spot header button.when, .spot .fishrow, .spot .fish button.allfish, .spot .more button');
     const n = await targets.count();
     for (let k = 0; k < n; k++) {
       const box = await targets.nth(k).boundingBox();
       expect(box!.height, await targets.nth(k).innerText()).toBeGreaterThanOrEqual(44);
     }
+    /* At 320 px too, with every fish listed. */
+    await page.setViewportSize({ width: 320, height: 780 });
+    await showAll(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 
   test('the screen slides in, except with reduced motion', async ({ page }) => {
