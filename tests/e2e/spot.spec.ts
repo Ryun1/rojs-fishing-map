@@ -282,7 +282,7 @@ test.describe('spot', () => {
     const parts = bestTimesParts(bt);
     await expect(day(page).locator('.windows:not(.fishwin) li')).toHaveText(bt.stretches.map(s => s.label + ' ' + ['Good', 'Fair', 'Poor', 'Unsafe'][s.level]));
     /* The two lists are labelled: the fishability stretches, then the fish's windows, whose rows give the time, the
-       peak score and the conditions then (the engine's parts, with the fish's name moved into the label). */
+       peak score and the worst fishability in it (the engine's parts, with the fish's name moved into the label). */
     await expect(day(page).locator('h3')).toHaveText(['Fishability', 'Best for ' + top.name]);
     await expect(day(page).getByRole('list', { name: 'Fishability' })).toHaveCount(1);
     const f = bt.fish!;
@@ -291,7 +291,7 @@ test.describe('spot', () => {
     const fishParts = f.top.map(r => [r.label, top.name + ' ' + Math.round(r.peak), ['Good', 'Fair', 'Poor', 'Unsafe'][r.level]]);
     expect(parts.join('|')).toContain(fishParts.flat().join('|'));
     await expect(day(page).getByRole('list', { name: 'Best for ' + top.name }).locator('li'))
-      .toHaveText(fishParts.map(([t, sc, lv]) => t + ' score ' + sc.slice(top.name.length + 1) + ' ' + lv + ' conditions'));
+      .toHaveText(fishParts.map(([t, sc, lv]) => t + ' score ' + sc.slice(top.name.length + 1) + ' ' + lv + ' at worst'));
     await expect(day(page).locator('.readout')).toHaveText(bt.readout!.time + ' ' + bt.readout!.text);
     await expect(day(page).locator('.keys > *')).toHaveText(bt.keys.map(k => hm(k.m) + ' ' + k.name));
     await expect(day(page).locator('.legend')).toContainText('Now');

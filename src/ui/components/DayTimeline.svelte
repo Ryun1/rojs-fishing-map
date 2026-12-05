@@ -1,5 +1,5 @@
 <!-- "Through the day" at one spot (legacy renderBest): the stretches of each fishability level (headed "Fishability"),
-     the top fish's best windows (headed "Best for <fish>", each with its peak score and the conditions then), then the day as a slider (the fish's score bars over the fishability strip, the tide curve, dark hours and
+     the top fish's best windows (headed "Best for <fish>", each with its peak score and the worst fishability in it), then the day as a slider (the fish's score bars over the fishability strip, the tide curve, dark hours and
      the Now line), the chosen half hour in words, a legend and the day's tides, sunrise and sunset. Moving the slider
      changes the shared time. -->
 <script lang="ts">
@@ -44,7 +44,7 @@
       <p class="msg">{f.sp.name} scores about the same all day ({Math.round(f.flat.lo)}–{Math.round(f.flat.hi)}), so no time stands out.</p>
     {:else if f.top.length}
       <ol class="windows fishwin" aria-labelledby="h-fishwin">
-        {#each f.top as r (r.from)}<li><span class="t">{r.label}</span> <span class="sc">score {Math.round(r.peak)}</span> <span class="r l{r.level}">{LEVELS[r.level]} conditions</span></li>{/each}
+        {#each f.top as r (r.from)}<li><span class="t">{r.label}</span> <span class="sc">score {Math.round(r.peak)}</span> <span class="r l{r.level}">{LEVELS[r.level]} at worst</span></li>{/each}
       </ol>
     {:else}
       <p class="msg">No standout window for {f.sp.name} on this date.</p>
