@@ -5,10 +5,9 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
-  import { hm, whenLocal } from '../../engine/time';
   import { announce } from '../a11y';
   import { app, setNow, setPrefs, setWhen } from '../store.svelte';
-  import { spokenAt, stripSpot, sunStart, tomorrowDawn, windowText } from '../timebar';
+  import { activePreset, spokenAt, stripSpot, sunPresetStart, tomorrowDawn, windowText } from '../timebar';
   import TimeBar from './TimeBar.svelte';
 
   let { spotId, follow, sticky = false, rowH = $bindable(0) }: { spotId?: string; follow?: number; sticky?: boolean; rowH?: number } = $props();
@@ -17,6 +16,8 @@
   const fixed = $derived(spotId ? SPOTS.findIndex(s => s.id === spotId) : -1);
   const chosen = $derived(Math.max(0, SPOTS.findIndex(s => s.id === app.spot)));
   const readout = $derived(windowText(app.when, app.len));
+  /* The preset the window is, worked out the same way the buttons set it, so at most one shows pressed. */
+  const active = $derived(activePreset(app.when, app.len, app.followNow, app.now, SPOTS[chosen]));
 
   let other = $state(false);
   let otherBtn: HTMLButtonElement | undefined = $state();
@@ -34,9 +35,8 @@
 
   /* Legacy setTimeFor on the chosen day: the sun at the chosen spot; a 3 h window. */
   function sunAt(which: 'dawn' | 'dusk'): void {
-    const a = app.at, date = a.local.slice(0, 10);
     setPrefs({ len: 3 });
-    setWhen(whenLocal(date, hm(sunStart(a.y, a.month, a.d, SPOTS[chosen], which))).utc);
+    setWhen(sunPresetStart(app.when, SPOTS[chosen], which));
     void said();
   }
 
@@ -60,10 +60,10 @@
 <div class="presets" class:sticky {onkeydown}>
   <div class="row" bind:offsetHeight={rowH}>
     <div class="quick" role="group" aria-label="Time">
-      <button type="button" class="pill" aria-pressed={app.followNow} onclick={now}>Now</button>
-      <button type="button" class="pill" onclick={() => sunAt('dawn')}>Dawn</button>
-      <button type="button" class="pill" onclick={() => sunAt('dusk')}>Dusk</button>
-      <button type="button" class="pill" onclick={tomorrow}>Tomorrow</button>
+      <button type="button" class="pill" aria-pressed={active === 'now'} onclick={now}>Now</button>
+      <button type="button" class="pill" aria-pressed={active === 'dawn'} onclick={() => sunAt('dawn')}>Dawn</button>
+      <button type="button" class="pill" aria-pressed={active === 'dusk'} onclick={() => sunAt('dusk')}>Dusk</button>
+      <button type="button" class="pill" aria-pressed={active === 'tomorrow'} onclick={tomorrow}>Tomorrow</button>
       <button type="button" class="pill" bind:this={otherBtn} aria-expanded={other} aria-controls={uid}
         onclick={() => { other = !other; }}>Other time…</button>
       <!-- In the same wrapping flow as the buttons, so it shares their last line when there is room. -->

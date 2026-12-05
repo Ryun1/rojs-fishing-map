@@ -223,6 +223,52 @@ test.describe('time bar', () => {
     await expect(readout(page)).toHaveText(`Tue 24 Nov · ${hhmm(dusk)}–${hhmm(dusk + 180)}`);
   });
 
+  test('the preset the window is shows pressed, one at a time; moving the time any other way un-presses it', async ({ page }) => {
+    await open(page);
+    const names = ['Now', 'Dawn', 'Dusk', 'Tomorrow'];
+    const only = async (pressed: string | null): Promise<void> => {
+      for (const name of names) {
+        await expect(presets(page).getByRole('button', { name, exact: true }), name).toHaveAttribute('aria-pressed', String(name === pressed));
+      }
+    };
+    await only('Now');
+    await presets(page).getByRole('button', { name: 'Dawn' }).click();
+    await only('Dawn');
+    /* Styled like the pressed Now button. */
+    const dawnBg = await presets(page).getByRole('button', { name: 'Dawn' }).evaluate(e => getComputedStyle(e).backgroundColor);
+    await presets(page).getByRole('button', { name: 'Dusk' }).click();
+    await only('Dusk');
+    await other(page);
+    await slider(page).focus();
+    await page.keyboard.press('ArrowRight');
+    await only(null);
+    await presets(page).getByRole('button', { name: 'Dawn' }).click();
+    await only('Dawn');
+    /* A day chip keeps the time of day: un-pressed, unless that is also the preset's start on the new day (Dawn is on a
+       15 min step, so it often is). Tomorrow's chip is then the Tomorrow preset, which wins over Dawn. */
+    const spots = JSON.parse(readFileSync('data/spots.json', 'utf8')).spots as { id: string; lat: number; lon: number }[];
+    const m = spots.filter(s => s.id === 'madalena')[0];
+    const dawnOn = (d: number): number => { const sun = sunTimes(2026, 11, d, m.lat, m.lon); return Math.max(0, Math.floor((sun.rise - 60) / 15) * 15); };
+    const chips = bar(page).getByRole('group', { name: 'Day' }).getByRole('button');
+    await chips.nth(1).click();
+    await only(dawnOn(25) === dawnOn(24) ? 'Tomorrow' : null);
+    await chips.nth(2).click();
+    await only(dawnOn(26) === dawnOn(24) ? 'Dawn' : null);
+    await chips.first().click();
+    /* Back to today at the same time of day: Dawn again. */
+    await only('Dawn');
+    /* A different window length always un-presses. */
+    await bar(page).getByRole('button', { name: /^3 h$/ }).click();
+    await page.getByRole('dialog', { name: 'Date and window' }).getByRole('radio', { name: '2 h' }).check();
+    await page.keyboard.press('Escape');
+    await only(null);
+    await presets(page).getByRole('button', { name: 'Tomorrow' }).click();
+    await only('Tomorrow');
+    await presets(page).getByRole('button', { name: 'Now', exact: true }).click();
+    await only('Now');
+    expect(await presets(page).getByRole('button', { name: 'Now', exact: true }).evaluate(e => getComputedStyle(e).backgroundColor)).toBe(dawnBg);
+  });
+
   test('the window popover sets length, closes on Escape, and the length survives a reload', async ({ page }) => {
     await open(page);
     await other(page);

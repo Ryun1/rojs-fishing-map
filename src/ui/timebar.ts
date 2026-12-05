@@ -92,10 +92,29 @@ export function sunStart(y: number, m: number, d: number, at: LatLon, which: 'da
   return Math.max(0, Math.floor((which === 'dawn' ? sun.rise - 60 : sun.set - 120) / 15) * 15);
 }
 
+/** The start (UTC ms) of the Dawn or Dusk preset's 3 h window on the local day holding dayUtc. */
+export function sunPresetStart(dayUtc: number, at: LatLon, which: 'dawn' | 'dusk'): number {
+  const w = whenAt(dayUtc);
+  return whenLocal(w.local.slice(0, 10), hm(sunStart(w.y, w.month, w.d, at, which))).utc;
+}
+
 /** The start (UTC ms) of the Dawn preset's 3 h window on the local day after nowMs. */
 export function tomorrowDawn(nowMs: number, at: LatLon): number {
   const t = weekDates(nowMs)[1];
   return whenLocal(t.date, hm(sunStart(t.y, t.m, t.d, at, 'dawn'))).utc;
+}
+
+export type Preset = 'now' | 'dawn' | 'dusk' | 'tomorrow';
+
+/** Which preset the chosen window is, so its button shows pressed: Now while following the clock; Tomorrow, Dawn or
+    Dusk when the window is the 3 h one that button sets (at spot `at`); else null. Tomorrow wins over Dawn. */
+export function activePreset(when: number, len: number, followNow: boolean, nowMs: number, at: LatLon): Preset | null {
+  if (followNow) return 'now';
+  if (len !== 3) return null;
+  if (when === tomorrowDawn(nowMs, at)) return 'tomorrow';
+  if (when === sunPresetStart(when, at, 'dawn')) return 'dawn';
+  if (when === sunPresetStart(when, at, 'dusk')) return 'dusk';
+  return null;
 }
 
 /** The spot the time bar's strip shows: the screen's spot (`fixed`, -1 for none); else the spot the verdict names

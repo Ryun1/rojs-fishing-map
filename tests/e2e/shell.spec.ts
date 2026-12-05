@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { freeze, mockNetwork, savedForecast } from './fixtures';
 
 const TABS = [
@@ -148,26 +148,63 @@ test.describe('status pill during a load', () => {
 });
 
 test.describe('top bar', () => {
-  for (const width of [390, 360]) {
-    test('stays one line at ' + width + ' px', async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 });
-      await freeze(page, '2026-11-24T10:00:00Z');
-      await mockNetwork(page, 'calm');
-      await page.goto('./');
-      await expect(page.locator('#status .st')).toHaveText('Forecast 09:00');
-      const h1 = await page.locator('header h1').boundingBox();
-      const pill = await page.locator('#status').boundingBox();
-      /* 26 px type at line-height 1: one line is 26 px tall. */
-      expect(h1!.height).toBeLessThanOrEqual(27);
-      expect(pill!.height).toBeLessThanOrEqual(46);
-      const about = await page.getByRole('link', { name: 'About and settings' }).boundingBox();
-      expect(about!.width).toBeGreaterThanOrEqual(44);
-      expect(about!.height).toBeGreaterThanOrEqual(44);
-      expect(h1!.x + h1!.width).toBeLessThanOrEqual(about!.x);
-      expect(about!.x + about!.width).toBeLessThanOrEqual(pill!.x);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    });
+  type Box = { x: number; y: number; width: number; height: number };
+  const apart = (a: Box, b: Box): boolean =>
+    a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
+
+  /* A fresh forecast, and the widest the pill gets: a saved forecast is kept up to 7 days, so three-digit hours.
+     (At 320 px an "h old" pill drops to a line of its own under the title rather than cover it.) */
+  const STATES = [
+    { pill: 'Forecast 09:00', setup: async (page: Page) => { await freeze(page, '2026-11-24T10:00:00Z'); await mockNetwork(page, 'calm'); } },
+    { pill: 'Forecast 160 h old', setup: async (page: Page) => {
+      await freeze(page, '2026-11-30T15:00:00Z');
+      await savedForecast(page, 'calm', Date.UTC(2026, 10, 23, 23));
+      await mockNetwork(page, 'offline');
+    } },
+  ];
+
+  for (const width of [320, 390]) {
+    for (const st of STATES) {
+      test(`title, About and the pill don't overlap at ${width} px with "${st.pill}"`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await st.setup(page);
+        await page.goto('./');
+        await expect(page.locator('#status .st')).toHaveText(st.pill);
+        const h1 = page.locator('header h1');
+        const title = (await h1.boundingBox())!;
+        const about = (await page.getByRole('link', { name: 'About and settings' }).boundingBox())!;
+        const pill = (await page.locator('#status').boundingBox())!;
+        expect(apart(title, about)).toBe(true);
+        expect(apart(title, pill)).toBe(true);
+        expect(apart(about, pill)).toBe(true);
+        /* Not cut off: the title's text fits its box, at 20 px or more. */
+        expect(await h1.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true);
+        expect(parseFloat(await h1.evaluate(e => getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(20);
+        expect(about.width).toBeGreaterThanOrEqual(44);
+        expect(about.height).toBeGreaterThanOrEqual(44);
+        expect(pill.height).toBeGreaterThanOrEqual(44);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      });
+    }
   }
+
+  test('has no eyebrow, and its content lines up with main\'s 880 px column on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await freeze(page, '2026-11-24T10:00:00Z');
+    await mockNetwork(page, 'calm');
+    await page.goto('./');
+    await expect(page.locator('header')).not.toContainText('Pico, Azores');
+    await expect(page.locator('header h1')).toHaveText('Pico Fishing Forecast');
+    const header = (await page.locator('header.top').boundingBox())!;
+    const main = (await page.locator('main').boundingBox())!;
+    const title = (await page.locator('header h1').boundingBox())!;
+    const pill = (await page.locator('#status').boundingBox())!;
+    expect(header.width).toBe(1280);
+    expect(main.width).toBe(880);
+    /* The screens inset their content 16 px inside main; the bar does the same. */
+    expect(title.x).toBeCloseTo(main.x + 16, 0);
+    expect(pill.x + pill.width).toBeCloseTo(main.x + main.width - 16, 0);
+  });
 });
 
 test.describe('theme', () => {

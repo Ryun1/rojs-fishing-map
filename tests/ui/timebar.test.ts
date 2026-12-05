@@ -3,7 +3,7 @@ import { SPOTS } from '../../src/engine/data';
 import type { WeekDay } from '../../src/engine/forecast';
 import { sunTimes } from '../../src/engine/sky';
 import { hm, hmLocal, whenAt, whenLocal } from '../../src/engine/time';
-import { cellIndex, dayLabel, dayParts, halfHours, keyStep, sameTimeOn, touchIntent, spokenAt, stripSpot, sunStart, tomorrowDawn, valueText, weekDates } from '../../src/ui/timebar';
+import { activePreset, cellIndex, dayLabel, dayParts, halfHours, keyStep, sameTimeOn, touchIntent, spokenAt, stripSpot, sunPresetStart, sunStart, tomorrowDawn, valueText, weekDates } from '../../src/ui/timebar';
 
 const at = (date: string, time: string): number => whenLocal(date, time).utc;
 
@@ -84,6 +84,34 @@ test('tomorrowDawn starts the Dawn window on the next local day', () => {
   expect(tomorrowDawn(Date.UTC(2026, 10, 24, 14), SPOTS[0])).toBe(dawn25);
   /* 00:30 UTC on 25 Nov is 23:30 on 24 Nov in the Azores: tomorrow is still the 25th. */
   expect(tomorrowDawn(Date.UTC(2026, 10, 25, 0, 30), SPOTS[0])).toBe(dawn25);
+});
+
+test('sunPresetStart is the Dawn or Dusk start on the local day holding the time', () => {
+  const m = SPOTS[0];
+  const dawn = whenLocal('2026-11-24', hm(sunStart(2026, 11, 24, m, 'dawn'))).utc;
+  const dusk = whenLocal('2026-11-24', hm(sunStart(2026, 11, 24, m, 'dusk'))).utc;
+  expect(sunPresetStart(at('2026-11-24', '13:00'), m, 'dawn')).toBe(dawn);
+  expect(sunPresetStart(at('2026-11-24', '23:30'), m, 'dusk')).toBe(dusk);
+});
+
+test('activePreset names the preset the window is, Tomorrow over Dawn, else null', () => {
+  const m = SPOTS[0], now = at('2026-11-24', '10:00');
+  const dawn = sunPresetStart(now, m, 'dawn'), dusk = sunPresetStart(now, m, 'dusk'), tom = tomorrowDawn(now, m);
+  expect(activePreset(now, 3, true, now, m)).toBe('now');
+  expect(activePreset(now, 2, true, now, m)).toBe('now');
+  expect(activePreset(dawn, 3, false, now, m)).toBe('dawn');
+  expect(activePreset(dusk, 3, false, now, m)).toBe('dusk');
+  /* Tomorrow's window is also Dawn on that day: Tomorrow wins. */
+  expect(sunPresetStart(tom, m, 'dawn')).toBe(tom);
+  expect(activePreset(tom, 3, false, now, m)).toBe('tomorrow');
+  /* Dawn on the day after tomorrow is Dawn, not Tomorrow. */
+  const later = sunPresetStart(at('2026-11-26', '12:00'), m, 'dawn');
+  expect(activePreset(later, 3, false, now, m)).toBe('dawn');
+  /* A moved time, or another window length, is no preset. */
+  expect(activePreset(dawn + 1800000, 3, false, now, m)).toBeNull();
+  expect(activePreset(now, 3, false, now, m)).toBeNull();
+  expect(activePreset(dawn, 2, false, now, m)).toBeNull();
+  expect(activePreset(tom, 4, false, now, m)).toBeNull();
 });
 
 test('stripSpot: the screen\'s spot, else the verdict\'s, else the best-ranked rated spot, else the chosen one', () => {
