@@ -10,10 +10,14 @@ import { rankAt } from '../engine/species';
 import { DAYS, fmtWhen, hm, hmLocal, localMidnight, pad, whenAt, whenLocal } from '../engine/time';
 import type { Spot, TideState, When } from '../engine/types';
 
-/** The best fish over the window: "White seabream 85 at 11:00"; the unsafe line; or '' with no forecast. */
+/** A spot rated Poor or Unsafe over the window gets a compact card: no fish line or picture, only the reason. */
+export const compactCard = (r: RankedSpot): boolean => r.level !== null && r.level >= 2;
+
+/** The best fish over the window on a Good or Fair card: "White seabream 85 at 11:00"; '' on a compact card (the badge
+    says Poor or Unsafe) or with no score. */
 export function cardLine(r: RankedSpot): string {
-  if (r.score !== null && r.sp && r.at !== null) return r.sp.name + ' ' + r.score + ' at ' + hmLocal(r.at);
-  return r.level === 3 ? 'No species score: unsafe for the whole window' : '';
+  if (compactCard(r)) return '';
+  return r.score !== null && r.sp && r.at !== null ? r.sp.name + ' ' + r.score + ' at ' + hmLocal(r.at) : '';
 }
 
 export function worstText(r: RankedSpot): string | null {

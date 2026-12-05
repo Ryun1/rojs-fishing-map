@@ -6,7 +6,7 @@ import { rankSpots, summary } from '../../src/engine/forecast';
 import { moonInfo } from '../../src/engine/sky';
 import { summaryParts } from '../../src/engine/text';
 import { whenAt } from '../../src/engine/time';
-import { bestText, headline } from '../../src/ui/home';
+import { bestText, cardLine, compactCard, headline, partial, worstText } from '../../src/ui/home';
 import { WARN } from '../engine/fixtures';
 import { fixtureFor, freeze, mockNetwork, savedForecast, type NetKind } from './fixtures';
 
@@ -64,12 +64,15 @@ test.describe('home', () => {
     const h3 = head(page).getByRole('heading', { level: 3 });
     await expect(h3).toHaveText(name(g[0].spot) + LEVELS[g[0].level!]);
     await expect(h3.locator('.badge')).toHaveText(LEVELS[g[0].level!]);
-    const line = head(page).locator('.line');
-    await expect(line).toHaveText(/^((Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(best|Good|Fair|Poor) (\d\d:\d\d–\d\d:\d\d|until sunset) · Top fish: .+$/);
+    /* Two lines: the best time first, then the fish. */
+    const lines = head(page).locator('.lines p');
+    await expect(lines).toHaveCount(2);
+    await expect(lines.nth(0)).toHaveClass(/\bbest\b/);
+    await expect(lines.nth(0)).toHaveText(/^((Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?(best|Good|Fair|Poor) (\d\d:\d\d–\d\d:\d\d|until sunset)$/);
     const h = headline(rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', ctx), whenAt(Date.UTC(2026, 10, 24, 12)), 3, ctx, null);
     expect(h.kind).toBe('go');
     if (h.kind !== 'go') return;
-    await expect(line).toHaveText(bestText(h.r.level!, h.best!, Date.parse(NOV)) + ' · Top fish: ' + h.fish.join(', '));
+    await expect(lines).toHaveText([bestText(h.r.level!, h.best!, Date.parse(NOV)), 'Top fish: ' + h.fish.join(', ')]);
     /* The list under "Other spots" starts at the golden ranking's second spot, numbered 2. */
     const list = page.getByRole('region', { name: 'Other spots' });
     await expect(list.locator('.cards .card .nm')).toHaveText(g.slice(1).map(r => name(r.spot)));
@@ -81,6 +84,33 @@ test.describe('home', () => {
     await expect(cards(page).first().locator('img')).toHaveAttribute('src', /sargo[^/]*\.jpg$/);
     /* The engine summary (the old verdict) is not shown when there is a forecast. */
     await expect(verdict(page)).toHaveCount(0);
+  });
+
+  test('the best time is in the body colour at weight 600, the fish under it muted', async ({ page }) => {
+    await open(page);
+    const st = await head(page).evaluate(e => {
+      const c = (s: string) => getComputedStyle(e.querySelector(s)!);
+      return { best: c('.best').color, weight: c('.best').fontWeight, fish: c('.fish').color, fg: c('h3').color };
+    });
+    expect(st.weight).toBe('600');
+    expect(st.best).toBe(st.fg);
+    expect(st.fish).not.toBe(st.fg);
+  });
+
+  /* 22:00 with a forecast that ends at 02:00: no daylight left today and none rated tomorrow, so no best time. */
+  test('with no best time the go card shows only the fish line', async ({ page }) => {
+    const now = Date.UTC(2026, 10, 24, 23), until = Date.UTC(2026, 10, 25, 2);
+    await mockNetwork(page, 'mid', [], { until });
+    await freeze(page, new Date(now).toISOString());
+    await page.goto('./');
+    await expect(page.locator('#status')).toContainText('Forecast');
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid', until), manual: null, warnings: [], gps: null };
+    const h = headline(rankSpots(now, 3, '', ctx), whenAt(now), 3, ctx, null);
+    expect(h.kind).toBe('go');
+    if (h.kind !== 'go') return;
+    expect(h.best).toBeNull();
+    await expect(head(page).locator('.lines p')).toHaveText(['Top fish: ' + h.fish.join(', ')]);
+    await expect(head(page).locator('.best')).toHaveCount(0);
   });
 
   test('tapping the headline opens its spot, and Back returns focus to it', async ({ page }) => {
@@ -139,6 +169,52 @@ test.describe('home', () => {
     await expect(page.locator('.ranked h3')).toHaveText('Spots');
     await expect(cards(page)).toHaveCount(SPOTS.length);
     await expect(cards(page).locator('.rk').first()).toHaveText('1');
+    /* Every card is compact: the Unsafe badge says it, so no fish line, picture or "No species score" line. */
+    await expect(cards(page).locator('.line, img, svg.pic')).toHaveCount(0);
+    await expect(page.getByText('No species score')).toHaveCount(0);
+    await expect(cards(page).locator('.why').first()).toHaveText(/^At worst: .+/);
+  });
+
+  /* Poor and Unsafe cards are compact (rank, name, badge, reason); Good, Fair and unrated ones keep the fish line and
+     picture; the partial-forecast note shows on any card it applies to. The forecast here ends an hour before the
+     window does. */
+  test('card contents follow the level, with the partial-forecast note where it applies', async ({ page }) => {
+    const until = T10 + 2 * 3600000;
+    await mockNetwork(page, 'mid', [], { until });
+    await freeze(page, NOV);
+    await page.goto('./');
+    await expect(page.locator('#status')).toContainText('Forecast');
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid', until), manual: null, warnings: [], gps: null };
+    const listed = rankSpots(T10, 3, '', ctx).slice(1);
+    expect(listed.some(compactCard)).toBe(true);
+    expect(listed.some(r => !compactCard(r))).toBe(true);
+    expect(listed.some(partial)).toBe(true);
+    await expect(cards(page)).toHaveCount(listed.length);
+    for (const [k, r] of listed.entries()) {
+      const card = cards(page).nth(k);
+      await expect(card).toHaveAttribute('data-spot', r.spot.id);
+      const whys = [worstText(r), partial(r) ? 'The forecast covers only part of this window.' : null].filter((x): x is string => !!x);
+      await expect(card.locator('.why')).toHaveText(whys);
+      if (compactCard(r)) {
+        await expect(card.locator('.line, img, svg.pic')).toHaveCount(0);
+      } else {
+        await expect(card.locator('.line')).toHaveText(cardLine(r));
+        await expect(card.locator('.line img')).toHaveAttribute('width', '40');
+      }
+      /* One link, read in order: rank, name, level, then the rest. */
+      const text = norm(await card.innerText());
+      expect(text.startsWith(norm(`${k + 2} ${r.spot.name} ${r.level === null ? 'No forecast' : LEVELS[r.level]}`))).toBe(true);
+    }
+  });
+
+  test('the mid forecast at 390 px: compact Poor cards keep Home short, and the fish line is one line', async ({ page }) => {
+    await open(page);
+    const ctx: CondCtx = { source: 'live', live: fixtureFor('mid'), manual: null, warnings: [], gps: null };
+    const listed = rankSpots(T10, 3, '', ctx).slice(1);
+    expect(listed.filter(compactCard).length).toBe(7);
+    await expect(cards(page).locator('.line')).toHaveCount(listed.length - 7);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1950);
+    for (const l of await cards(page).locator('.line').all()) expect((await l.boundingBox())!.height).toBeLessThan(26);
   });
 
   test('See the week opens the week, and its back link returns to Home', async ({ page }) => {
@@ -479,6 +555,34 @@ test.describe('home', () => {
     expect(Math.abs(h.x - m.x)).toBeLessThan(2);
     expect(l.x).toBeGreaterThanOrEqual(m.x + m.width);
     expect(Math.abs(l.y - h.y)).toBeLessThan(80);
+  });
+
+  test('at 900 px and wider and tall enough, the headline and map stay below the preset row while the list scrolls', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page);
+    await page.mouse.wheel(0, 5000);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+    const box = () => page.evaluate(() => {
+      const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      return { head: r('.headline').top, main: r('.main').bottom, row: r('.presets .row').bottom, tab: r('.tabbar').top };
+    });
+    const b = await box();
+    expect(b.head).toBeGreaterThanOrEqual(b.row);
+    expect(b.head).toBeLessThan(b.row + 40);
+    expect(b.main).toBeLessThanOrEqual(b.tab);
+    /* Too short a window: the column scrolls with the page as on a phone. */
+    await page.setViewportSize({ width: 1280, height: 700 });
+    await page.mouse.wheel(0, 5000);
+    await expect.poll(() => page.locator('.main').evaluate(e => getComputedStyle(e).position)).toBe('static');
+    expect((await box()).head).toBeLessThan(0);
+  });
+
+  test('the headline column does not stick when it is taller than the room under the preset row', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 760 });
+    await open(page, 'offline');
+    await expect(verdict(page)).toBeVisible();
+    await expect(page.locator('.main')).not.toHaveClass(/\bfits\b/);
+    await expect.poll(() => page.locator('.main').evaluate(e => getComputedStyle(e).position)).toBe('static');
   });
 
   test('marker colours cross-fade, except with reduced motion', async ({ page }) => {

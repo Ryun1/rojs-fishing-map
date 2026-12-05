@@ -6,7 +6,7 @@ import { hm, localMidnight, whenAt, whenLocal } from '../../src/engine/time';
 import { sunTimes } from '../../src/engine/sky';
 import { FIXTURES, liveFixture } from '../engine/fixtures';
 import { FAIAL, PICO, SAO_JORGE, VIEWBOX } from '../../src/ui/map-paths';
-import { bestOrTomorrow, bestText, bestTime, bestTimeFor, betterSlot, cardLine, dials, fishableIn, headline, markerLabel, rankMsg, sunUtc, warnBanner, warnNote, worstText } from '../../src/ui/home';
+import { bestOrTomorrow, bestText, bestTime, bestTimeFor, betterSlot, cardLine, compactCard, dials, fishableIn, headline, markerLabel, rankMsg, sunUtc, warnBanner, warnNote, worstText } from '../../src/ui/home';
 import { fishPhoto } from '../../src/ui/fish';
 import { readFileSync } from 'node:fs';
 
@@ -19,15 +19,26 @@ test('the map paths are the legacy ones, unchanged', () => {
   for (const d of [FAIAL, SAO_JORGE, PICO]) expect(html).toContain('d="' + d + '"');
 });
 
-test('card text: best fish, worst reason and the unsafe line', () => {
+test('card text: best fish and worst reason; Poor and Unsafe cards are compact, with no fish line', () => {
   const r = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', ctx);
   const mad = r.find((x) => x.spot.id === 'madalena')!;
+  expect(mad.level).toBe(1);
+  expect(compactCard(mad)).toBe(false);
   expect(cardLine(mad)).toBe('White seabream 84 at 11:00');
   expect(worstText(mad)).toBe('At worst: Waves about 0.9 m here; Fair from 0.7 m.');
+  /* A Poor spot has a fish score, but its card shows only the reason. */
+  const poor = r.find((x) => x.level === 2)!;
+  expect(poor.score).not.toBeNull();
+  expect(compactCard(poor)).toBe(true);
+  expect(cardLine(poor)).toBe('');
+  expect(worstText(poor)).toMatch(/^At worst: .+/);
   const rough = liveFixture(Date.UTC(2026, 10, 24, 0), 48, () => FIXTURES.rough);
   const u = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', { ...ctx, live: rough })[0];
-  expect(cardLine(u)).toBe('No species score: unsafe for the whole window');
+  expect(u.level).toBe(3);
+  expect(compactCard(u)).toBe(true);
+  expect(cardLine(u)).toBe('');
   const none = rankSpots(Date.UTC(2026, 10, 24, 12), 3, '', { ...ctx, live: null })[0];
+  expect(compactCard(none)).toBe(false);
   expect(cardLine(none)).toBe('');
   expect(worstText(none)).toBeNull();
 });

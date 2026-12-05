@@ -1,6 +1,7 @@
 <!-- Home: where should I fish, and when? The time presets (sticky), the typed-values banner, the headline (go here, best
      time, better this week; the engine's verdict only when there is no forecast), the map, then the other spots ranked
-     from 2 (every spot from 1 when the headline names none to go to). At 900 px and wider the headline and map sit beside the list. -->
+     from 2 (every spot from 1 when the headline names none to go to). At 900 px and wider the headline and map sit beside the list,
+     and stick below the preset row while it scrolls when the window is tall enough. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SPOTS } from '../../engine/data';
@@ -67,6 +68,13 @@
     return () => { document.documentElement.style.scrollPaddingTop = ''; };
   });
 
+  /* At 900 px and wider (and at least 760 px tall) the headline column sticks below the preset row, but only when it
+     fits between the row and the tab bar (the 16 px gaps above and below, and main's 76 px room for the tab bar):
+     a taller one (a long verdict, the typed-values banner on a short window) would be pushed under the row at the end
+     of the list, so it scrolls with the page instead. */
+  let mainH = $state(0), winH = $state(0);
+  const fits = $derived(mainH > 0 && barH + 16 + mainH + 16 + 76 <= winH);
+
   onMount(() => {
     const sel = homeReturn.sel;
     homeReturn.sel = null;
@@ -76,10 +84,11 @@
   });
 </script>
 
+<svelte:window bind:innerHeight={winH} />
 <h2 class="sr-only">Forecast</h2>
 <TimePresets sticky bind:rowH={barH} follow={h.kind === 'none' ? undefined : h.r.i} />
-<div class="home">
-  <div class="main">
+<div class="home" style:--bar-h="{barH}px">
+  <div class="main" class:fits bind:offsetHeight={mainH}>
     {#if app.source === 'manual'}<ManualBanner hasLive={!!app.live} onforecast={useForecast} />{/if}
     {#if h.kind === 'none'}
       <Verdict s={sum} when={app.at} opts={textOpts} onretry={() => void refresh(true)} onmanual={() => go('/about')} />
@@ -105,9 +114,14 @@
   .ranked { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   h3 { margin: 6px 0 0; font-size: 24px; line-height: 1.05; }
   .msg { margin: 0; color: var(--muted); }
-  .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   @media (min-width: 900px) {
     .home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
     h3 { margin-top: 0; }
+  }
+  /* On a wide screen tall enough to hold it, the headline and map stay in view below the sticky preset row while the
+     list scrolls; on a shorter one they scroll as before. */
+  @media (min-width: 900px) and (min-height: 760px) {
+    .main.fits { position: sticky; top: calc(var(--bar-h, 0px) + 16px); }
   }
 </style>

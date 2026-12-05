@@ -15,9 +15,9 @@
     onbetter: (b: Extract<Better, { kind: 'better' }>) => void;
   } = $props();
 
-  const line = $derived(h.kind === 'go'
-    ? (h.best ? bestText(h.r.level as number, h.best, now) + ' · ' : '') + 'Top fish: ' + h.fish.join(', ')
-    : '');
+  /* Two lines: the best time first (the decision), then the fish. No best time: only the fish line. */
+  const best = $derived(h.kind === 'go' && h.best ? bestText(h.r.level as number, h.best, now) : '');
+  const fish = $derived(h.kind === 'go' ? 'Top fish: ' + h.fish.join(', ') : '');
 
   /* The whole card is a link to the spot (like a spot card), so a plain click opens it in place. */
   function onclick(e: MouseEvent): void {
@@ -31,7 +31,10 @@
   <a class="headline go" href="#/spot/{h.r.spot.id}" data-spot={h.r.spot.id} {onclick}>
     <p class="eyebrow">Go to</p>
     <h3>{h.r.spot.name}<Badge level={h.r.level} /></h3>
-    <p class="line">{line}</p>
+    <div class="lines">
+      {#if best}<p class="best">{best}</p>{/if}
+      <p class="fish">{fish}</p>
+    </div>
   </a>
 {:else if h.kind === 'unsafe'}
   <section class="headline bad" tabindex="-1" aria-labelledby="h-headline">
@@ -68,6 +71,9 @@
   h3 :global(.badge) { font-size: 14px; padding: 2px 12px; }
   p { margin: 0; }
   .msg { color: var(--muted); }
+  .lines { display: flex; flex-direction: column; gap: 2px; }
+  .best { font-weight: 600; color: var(--fg); }
+  .fish { color: var(--muted); }
   .better { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: -8px 0 0; font-size: 14px; }
   .better span { color: var(--muted); }
   .linkbtn {
