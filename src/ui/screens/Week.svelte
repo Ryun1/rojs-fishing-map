@@ -3,13 +3,17 @@
 <script lang="ts">
   import { SPOTS } from '../../engine/data';
   import type { WeekDay } from '../../engine/forecast';
+  import LevelIcon from '../components/LevelIcon.svelte';
   import WeekGrid from '../components/WeekGrid.svelte';
   import { pickSlot } from '../week';
   import { cameFrom, go } from '../router.svelte';
+  import { LEVELS } from '../../engine/rating';
   import { app, setWhen, useForecast } from '../store.svelte';
 
   const days = $derived((app.week ?? []).filter(d => d.row.some(r => r.some(v => v !== null))));
   const date = $derived(app.at.local.slice(0, 10));
+  /* The key names "No forecast" only when a box has a part without one. */
+  const anyNone = $derived(days.some(d => d.row.some(r => r.some(v => v === null))));
 
   /* Back to the forecast. Steps back in history when the forecast opened this page. */
   function back(e: MouseEvent): void {
@@ -42,6 +46,11 @@
     <p class="msg">The saved forecast does not reach today. Refresh it.</p>
   {:else}
     <div class="card"><WeekGrid {days} {date} spot={app.spot} onpick={pick} /></div>
+    <div class="key">
+      {#each [0, 1, 2, 3, ...(anyNone ? [null] : [])] as k (k)}
+        <span><LevelIcon level={k} />{k === null ? 'No forecast' : LEVELS[k]}</span>
+      {/each}
+    </div>
     <p class="fine">Each box is morning, afternoon and evening, top to bottom (06–12, 12–18, 18–22), rated by its worst hour. Tap one to look at that spot and time. Days further out are fainter because the forecast is less certain there.</p>
   {/if}
 </section>
@@ -56,6 +65,8 @@
   h2 { margin: 0; font-size: 24px; line-height: 1.05; }
   .card { padding: 6px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
   .msg { margin: 0; color: var(--muted); }
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 0 4px; font-size: 12.5px; color: var(--muted); }
+  .key span { display: inline-flex; align-items: center; gap: 5px; }
   .fine { margin: 0; font-size: 12.5px; color: var(--muted); }
   .linkbtn {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent);

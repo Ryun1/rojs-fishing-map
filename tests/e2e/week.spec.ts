@@ -108,6 +108,28 @@ test.describe('week', () => {
   });
 
   /* Legacy 'week view says when typed values are in use'. */
+  test('a key names the four shapes under the grid, above the note', async ({ page }) => {
+    await open(page, 'mid');
+    const key = page.locator('.week .key');
+    await expect(key.locator('span')).toHaveText(['Good', 'Fair', 'Poor', 'Unsafe']);
+    await expect(key.locator('svg')).toHaveCount(4);
+    /* Each word has its shape: circle, triangle, square, cross. */
+    expect(await key.locator('svg').evaluateAll(els => els.map(e => e.firstElementChild!.classList[0]))).toEqual(['s0', 's1', 's2', 's3bg']);
+    const y = async (sel: string) => (await page.locator(sel).boundingBox())!.y;
+    expect(await y('.week .key')).toBeGreaterThan(await y('.week .card'));
+    expect(await y('.week .key')).toBeLessThan(await y('.week .fine'));
+  });
+
+  test('the key adds "No forecast" only when a box has a part without one', async ({ page }) => {
+    /* The forecast ends at 15:00 UTC on the 26th, so that day's evening and later parts have none. */
+    await mockNetwork(page, 'mid', [], { until: Date.parse('2026-11-26T15:00:00Z') });
+    await freeze(page, AT10);
+    await page.goto('./?test#/week');
+    await expect(page.locator('.week .wk').first()).toBeVisible();
+    await expect(page.locator('.week .key span')).toHaveText(['Good', 'Fair', 'Poor', 'Unsafe', 'No forecast']);
+    await expect(page.locator('.week .key svg').last().locator('circle.sn')).toHaveCount(1);
+  });
+
   test('says so, and offers the forecast, when typed values are in use', async ({ page }) => {
     await open(page);
     await pico(page, p => p.useManual());

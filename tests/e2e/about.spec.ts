@@ -136,11 +136,83 @@ test.describe('about: how it works and theme', () => {
     expect(t).toContain('Days further out are shown fainter because the forecast is less certain there.');
     expect(t).not.toContain('forecast run');
     expect(t).toContain('Warning times are read as UTC, which is inferred from IPMA\'s feed and not stated in its documentation.');
+    /* What a reader sees once the section is open. */
+    await how.locator('summary', { hasText: 'Default limits' }).click();
+    await expect(how.locator('#limitsline')).toBeVisible();
     await expect(how.locator('#limitsline')).toContainText('Unsafe: waves');
     await expect(how.locator('#limitsline')).toContainText('After dark every wave limit is 0.3 m lower, scaled up for long swell by the same period factor as the height.');
     await expect(how.locator('#limitsline')).toContainText('wind force from 7');
+    await how.locator('summary', { hasText: 'Sources' }).click();
     await expect(how.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute('rel', 'noopener');
+    await how.locator('summary', { hasText: 'Tide' }).click();
     await expect(how.getByRole('link', { name: 'TICON-4' })).toHaveAttribute('target', '_blank');
+  });
+
+  test('each topic is a titled section; only the first is open on load', async ({ page }) => {
+    await open(page, 'offline');
+    const how = page.getByRole('region', { name: 'How the ratings and scores work' });
+    const sums = how.locator('details > summary');
+    await expect(sums).toHaveText(['Fishability', 'Waves and shelter', 'Wind', 'Official warnings', 'Default limits',
+      'Where the forecast comes from', 'Fish scores', 'How spots are ordered', 'Colours', 'This week',
+      'When there is no forecast', 'Pictures and the moon', 'Tide', 'Sources']);
+    expect(await how.locator('details').evaluateAll(els => els.map(e => (e as HTMLDetailsElement).open))).toEqual([true, ...Array(13).fill(false)]);
+    /* The safety caveat reads at once; the rest stay folded. */
+    await expect(how.getByText('Look at the sea before you go down, and more so at night.')).toBeVisible();
+    await expect(how.locator('#limitsline')).toBeHidden();
+    for (const s of await sums.all()) expect((await s.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('opening "Default limits" shows the limits text, and closing it hides it again', async ({ page }) => {
+    await open(page, 'offline');
+    const how = page.getByRole('region', { name: 'How the ratings and scores work' });
+    const limits = how.locator('summary', { hasText: 'Default limits' });
+    await limits.click();
+    await expect(how.locator('#limitsline')).toBeVisible();
+    await expect(how.locator('#limitsline')).toHaveText(/^The limits used by default: Unsafe: waves from /);
+    /* Opening one leaves the others as they were. */
+    expect(await how.locator('details[open]').count()).toBe(2);
+    await limits.press('Enter');
+    await expect(how.locator('#limitsline')).toBeHidden();
+  });
+
+  test('the body text wraps at about 70 characters on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page, 'offline');
+    /* A long section, so the short last line hardly counts. */
+    await page.locator('.howto summary', { hasText: 'Fish scores' }).click();
+    const w = await page.locator('.howto details[open] p').last().evaluate(e => {
+      const r = document.createRange(); r.selectNodeContents(e);
+      /* Characters per line: the text's length over the number of lines it takes. */
+      const lines = new Set(Array.from(r.getClientRects()).map(x => Math.round(x.top))).size;
+      return (e.textContent ?? '').length / lines;
+    });
+    expect(w).toBeGreaterThan(60);
+    expect(w).toBeLessThan(80);
+  });
+
+  test('the back link returns to Home, stepping back in history when Home opened About', async ({ page }) => {
+    await mockNetwork(page, 'mid');
+    await freeze(page, NOV);
+    await savedForecast(page, 'mid', Date.UTC(2026, 10, 24, 9, 30));
+    await page.goto('./#/');
+    await page.getByRole('link', { name: 'About and settings' }).click();
+    await expect(page).toHaveURL(/#\/about$/);
+    const n = await page.evaluate(() => history.length);
+    const back = page.getByRole('link', { name: 'Forecast' }).and(page.locator('a.back'));
+    expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await back.click();
+    await expect(page).toHaveURL(/#\/$/);
+    /* It stepped back rather than adding an entry. */
+    expect(await page.evaluate(() => history.length)).toBe(n);
+    await page.goForward();
+    await expect(page).toHaveURL(/#\/about$/);
+  });
+
+  test('opened directly, the back link goes to Home; the title matches the other screens', async ({ page }) => {
+    await open(page, 'offline');
+    await expect(page.getByRole('heading', { level: 2, name: 'About' })).toHaveCSS('font-size', '24px');
+    await page.getByRole('link', { name: 'Forecast' }).and(page.locator('a.back')).click();
+    await expect(page).toHaveURL(/#\/$/);
   });
 
   test('theme is a three-way radio group and is saved', async ({ page }) => {
